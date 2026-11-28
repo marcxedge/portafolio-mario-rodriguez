@@ -284,7 +284,8 @@ const I18N_TRANSLATIONS = {
     contact: {
       tag: 'Contacto', title: '¿Hablamos de tu próximo proyecto?',
       description: 'Autorizado para trabajar hasta 30 h/semana (estancia por estudios), en Valencia o en remoto. Escríbeme y con gusto conversamos.',
-      emailLabel: 'Email', locationLabel: 'Ubicación', locationValue: 'Burjassot, Valencia (España)'
+      emailLabel: 'Email',
+      phoneLabel: 'Teléfono', locationLabel: 'Ubicación', locationValue: 'Burjassot, Valencia (España)'
     },
     common: { verMas: 'Ver más', verMenos: 'Ver menos' },
     footer: {
@@ -573,7 +574,8 @@ const I18N_TRANSLATIONS = {
     contact: {
       tag: 'Contact', title: "Shall we talk about your next project?",
       description: "Authorized to work up to 30 h/week (student residence permit), in Valencia or remotely. Reach out and let's talk.",
-      emailLabel: 'Email', locationLabel: 'Location', locationValue: 'Burjassot, Valencia (Spain)'
+      emailLabel: 'Email',
+      phoneLabel: 'Phone', locationLabel: 'Location', locationValue: 'Burjassot, Valencia (Spain)'
     },
     common: { verMas: 'Show more', verMenos: 'Show less' },
     footer: {
