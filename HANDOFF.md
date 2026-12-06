@@ -201,9 +201,11 @@ Flujo vigente desde diciembre de 2026 (decidido por Mario):
 - **Cada cambio va en su propia rama y se propone con un PR contra `main`**. Mario revisa y
   fusiona; fusionar el PR es lo que publica. **No fusionar ni empujar a `main` sin que Mario
   lo pida explícitamente** (frases como "súbelo al sitio en vivo", "publícalo", "fusiónalo").
-- **`diseno-app` está retirada**: era la rama de preview del flujo anterior, se quedó en
-  `5b06788` (ancestro de `main`, 35 commits por detrás) y Mario pidió borrarla. Si todavía
-  aparece en el remoto, se puede borrar sin perder nada. No volver a usarla.
+- **`diseno-app` está desfasada**: era la rama de preview del flujo anterior y se quedó en
+  `5b06788` (ancestro de `main`, 35 commits por detrás). Se conserva por ahora, pero no se
+  trabaja en ella; no borrarla sin que Mario lo pida.
+- **Ver un cambio antes de fusionarlo**: `git fetch origin <rama> && git checkout <rama>` y
+  `python -m http.server 8080` en la raíz; luego abrir `http://localhost:8080/`.
 - **`diseno-original`** (referencia anterior al rediseño app-shell) ya no existe en el remoto.
 - **Commits**: en español, describiendo QUÉ cambió y (cuando ayuda) por qué, en el tono que ya
   tienen los commits existentes (ver `git log --oneline`). **Sin ninguna firma de Claude**: ni
