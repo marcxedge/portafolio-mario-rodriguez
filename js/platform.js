@@ -252,79 +252,6 @@
     new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-platform'] });
   };
 
-  /* ---------- Centro de control ---------- */
-  const initControlCenter = () => {
-    const device = document.querySelector('.device');
-    const cc = document.getElementById('controlCenter');
-    if (!device || !cc) return;
-    const panel = cc.querySelector('.cc-panel');
-
-    const refresh = () => {
-      const dark = root.getAttribute('data-theme') !== 'light';
-      const ios = root.dataset.platform === 'ios';
-      cc.querySelector('[data-cc-state="theme"]').textContent = t(dark ? 'cc.dark' : 'cc.light');
-      cc.querySelector('[data-cc-icon="theme"]').textContent = dark ? 'dark_mode' : 'light_mode';
-      cc.querySelector('[data-cc-state="lang"]').textContent = t('cc.langValue');
-      cc.querySelector('[data-cc-state="platform"]').textContent = ios ? 'iOS' : 'Android';
-      cc.querySelector('[data-cc-icon="platform"]').textContent = ios ? 'phone_iphone' : 'phone_android';
-    };
-    const open = () => { refresh(); cc.classList.add('is-open'); cc.setAttribute('aria-hidden', 'false'); };
-    const close = () => { cc.classList.remove('is-open'); cc.setAttribute('aria-hidden', 'true'); panel.style.transform = ''; };
-
-    cc.querySelectorAll('[data-cc]').forEach((tile) => {
-      tile.addEventListener('click', () => {
-        document.getElementById(tile.dataset.cc)?.click();
-        requestAnimationFrame(refresh);
-      });
-    });
-    cc.querySelectorAll('[data-cc-close]').forEach((el) => el.addEventListener('click', close));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cc.classList.contains('is-open')) close(); });
-    document.addEventListener('i18n:changed', refresh);
-
-    // Un toque en la barra de estado también lo abre (con ratón no hay gesto)
-    document.querySelectorAll('.statusbar, .launcher-battery').forEach((bar) => {
-      bar.classList.add('cc-handle');
-      bar.setAttribute('title', t('cc.open'));
-      bar.addEventListener('click', open);
-    });
-
-    // Deslizar hacia abajo desde el borde superior de la pantalla
-    let y0 = null, dy = 0;
-    device.addEventListener('pointerdown', (e) => {
-      if (cc.classList.contains('is-open')) return;
-      const r = device.getBoundingClientRect();
-      if (e.clientY - r.top - device.clientTop > 40) return;
-      y0 = e.clientY; dy = 0;
-    });
-    device.addEventListener('pointermove', (e) => {
-      if (y0 === null) return;
-      dy = e.clientY - y0;
-      if (dy > 12 && !cc.classList.contains('is-dragging')) {
-        cc.classList.add('is-dragging', 'is-open');
-        refresh();
-      }
-      if (cc.classList.contains('is-dragging')) {
-        const h = panel.offsetHeight || 200;
-        panel.style.transform = `translateY(${Math.min(0, dy - h)}px)`;
-      }
-    });
-    const end = () => {
-      if (y0 === null) return;
-      const dragged = cc.classList.contains('is-dragging');
-      cc.classList.remove('is-dragging');
-      panel.style.transform = '';
-      if (dragged) { if (dy > 70) open(); else close(); }
-      y0 = null;
-    };
-    device.addEventListener('pointerup', end);
-    device.addEventListener('pointercancel', end);
-    // Arrastrar el panel hacia arriba lo cierra
-    let py = null;
-    panel.addEventListener('pointerdown', (e) => { py = e.clientY; });
-    panel.addEventListener('pointerup', (e) => { if (py !== null && py - e.clientY > 40) close(); py = null; });
-    new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-platform'] });
-  };
-
   document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('platformToggle')?.addEventListener('click', togglePlatform);
 
@@ -336,7 +263,6 @@
 
     initSheets();
     initLargeTitle();
-    initControlCenter();
     initOverflowMenu();
   });
 })();

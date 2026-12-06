@@ -77,27 +77,6 @@
       <span class="splash-name" data-i18n="appbar.brand">Mi Portafolio</span>
       <span class="splash-bar"><span></span></span>
     </div>
-    <!-- Centro de control: se abre deslizando hacia abajo desde la barra de estado -->
-    <div class="control-center" id="controlCenter" aria-hidden="true">
-      <div class="cc-scrim" data-cc-close></div>
-      <div class="cc-panel" role="dialog" data-i18n-attr="aria-label:cc.title" aria-label="Centro de control">
-        <div class="cc-tiles">
-          <button class="cc-tile" type="button" data-cc="themeToggle">
-            <span class="cc-ico material-symbols-rounded" aria-hidden="true" data-cc-icon="theme">dark_mode</span>
-            <span class="cc-text"><strong data-i18n="cc.theme">Tema</strong><small data-cc-state="theme"></small></span>
-          </button>
-          <button class="cc-tile" type="button" data-cc="langToggle">
-            <span class="cc-ico material-symbols-rounded" aria-hidden="true">translate</span>
-            <span class="cc-text"><strong data-i18n="cc.lang">Idioma</strong><small data-cc-state="lang"></small></span>
-          </button>
-          <button class="cc-tile" type="button" data-cc="platformToggle">
-            <span class="cc-ico material-symbols-rounded" aria-hidden="true" data-cc-icon="platform">phone_android</span>
-            <span class="cc-text"><strong data-i18n="cc.platform">Interfaz</strong><small data-cc-state="platform"></small></span>
-          </button>
-        </div>
-        <span class="cc-grip" aria-hidden="true"></span>
-      </div>
-    </div>
     <!-- Aviso al cambiar de interfaz: snackbar en Android, HUD en iOS -->
     <div class="platform-toast" id="platformToast" role="status" aria-live="polite"></div>
     <!-- Notificación simulada al entrar: lleva a Contacto -->
