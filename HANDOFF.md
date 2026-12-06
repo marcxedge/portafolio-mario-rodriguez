@@ -2,24 +2,25 @@
 
 > Este documento existe para que una nueva sesión de Claude Code (en otra máquina, otro IDE)
 > pueda retomar este proyecto sin perder contexto. Resume qué es el proyecto, cómo está
-> organizado, las reglas de trabajo (branches, publicación) y el historial de lo que se ha
+> organizado, las reglas de trabajo (ramas, publicación) y el historial de lo que se ha
 > hecho hasta ahora. Actualízalo cuando termines un bloque de trabajo importante.
+>
+> Última revisión: diciembre de 2026, contra `main` en `55a63dd`.
 
 ## Qué es esto
 
-Portafolio personal de Mario Antonio Rodríguez Cedeño — Desarrollador Móvil
-especializado en desarrollo móvil (Flutter, React Native, Android, iOS) y Edge AI/Machine
-Learning. Es un sitio estático (HTML + CSS + JS puro, sin build step ni frameworks) presentado
-como un **app-shell**: el sitio completo vive dentro de un marco de tablet/teléfono simulado
-(barra de estado, barra de apps, pestañas inferiores, pantalla de inicio con iconos, botón
-físico lateral), como si fuera una app móvil real corriendo en un dispositivo.
+Portafolio personal de Mario Antonio Rodríguez Cedeño — Desarrollador Móvil (Flutter, React
+Native, Android, iOS) con experiencia en Edge AI/Machine Learning. Es un sitio estático (HTML +
+CSS + JS puro, sin build step ni frameworks) presentado como un **app-shell**: el sitio completo
+vive dentro de un marco de tablet/teléfono simulado (barra de estado, barra de apps, pestañas
+inferiores, escritorio con iconos, botón físico lateral), como si fuera un dispositivo real.
 
 - **Repo**: `https://github.com/marcxedge/portafolio-mario-rodriguez` (público)
 - **Sitio en vivo**: `https://marcxedge.github.io/portafolio-mario-rodriguez/` (GitHub Pages,
   sirve desde la rama `main`, carpeta `/`)
 - **Dueño/Git user**: Mario Rodríguez — email `marior8488@gmail.com`
-- **GitHub CLI (`gh`)**: ya autenticado en la cuenta `mightycoan` con scopes `repo`, `read:org`,
-  `gist` — en una máquina nueva hay que correr `gh auth login` si no está autenticado.
+- **GitHub CLI (`gh`)**: en una máquina nueva hay que correr `gh auth login` si no está
+  autenticado.
 
 ## Estructura de archivos
 
@@ -27,26 +28,36 @@ físico lateral), como si fuera una app móvil real corriendo en un dispositivo.
 ├── index.html          # Todo el contenido y estructura del sitio (muy largo, una sola página)
 ├── css/
 │   ├── style.css        # Estilos "de contenido": tema claro/oscuro, tipografía, tarjetas,
-│   │                     #   animaciones de scroll-reveal, galería, formularios, etc.
+│   │                     #   timelines, galerías, tiras de tecnologías, modales
 │   └── app.css           # Estilos del "app-shell": marco del dispositivo, barra de estado,
-│                          #   barra de apps, tabbar inferior, launcher/pantalla de inicio,
-│                          #   splash screen, boot screen, apps de ejemplo del launcher
+│                          #   barra de apps, tabbar, escritorio, guía inicial, apps del
+│                          #   escritorio (visores de PDF, fichas de proyecto), tirar para recargar
 ├── js/
 │   ├── i18n.js            # Diccionario de traducciones ES/EN + motor de aplicación
-│   │                       #   (data-i18n, data-i18n-html, data-i18n-attr)
-│   ├── main.js              # Interacciones del CONTENIDO: menú, scroll reveal, contador,
-│   │                         #   typing effect, tema, galería de fotos (lightbox)
-│   └── app.js                 # Interacciones del APP-SHELL: tabs, launcher, splash/boot
-│                               #   screen, apps de ejemplo (stack), drag-to-scroll, status bar
+│   │                       #   (data-i18n, data-i18n-html, data-i18n-attr) + I18N_CV_PATHS
+│   ├── main.js              # Interacciones del CONTENIDO: tema, idioma, scroll reveal,
+│   │                         #   contadores, typing, timelines, navegación de proyectos,
+│   │                         #   galerías y lightbox, "Ver más", tiras de tecnologías y su
+│   │                         #   modal (TECH_PROYECTOS/TECH_LOGOS/TECH_NOMBRES), ?for=impacto
+│   └── app.js                 # Interacciones del APP-SHELL: encendido, escritorio, guía
+│                               #   inicial, pestañas, apps del escritorio, arrastre para
+│                               #   desplazar, tirar para recargar, barra de estado
 ├── assets/
-│   ├── CV_Mario_Rodriguez_ES.pdf   # CV en español — "Descargar CV" lo sirve cuando el sitio está en ES
-│   ├── CV_Mario_Rodriguez_EN.pdf   # CV en inglés — lo sirve cuando el sitio está en EN
-│   │                                #   (rutas en I18N_CV_PATHS de js/i18n.js; la fuente original
-│   │                                #   de los PDF está en Documents\CV ESPAÑA\ en la máquina de Mario)
-│   └── img/                         # Imágenes (foto de perfil, capturas de proyectos, etc.)
-├── README.md            # README genérico orientado a "cómo personalizar el sitio"
-│                         #   (está desactualizado: no menciona app.css/app.js/i18n.js ni el
-│                         #   rediseño app-shell — no confiar en él para el estado actual)
+│   ├── CV_Mario_Rodriguez_ES.pdf   # CV en español — "Descargar CV" y Mi CV lo sirven en ES
+│   ├── CV_Mario_Rodriguez_EN.pdf   # CV en inglés — lo sirven cuando el sitio está en EN
+│   │                                #   (la fuente original de los PDF está en
+│   │                                #   Documents\CV ESPAÑA\ en la máquina de Mario)
+│   ├── doc/tesis-sl-assist.pdf      # Tesis de grado, la abre la app Mi Grado
+│   └── img/
+│       ├── profile.webp              # Retrato
+│       ├── cv-es.webp / cv-en.webp   # Vista previa del CV (respaldo si el PDF no carga)
+│       ├── tesis-portada.webp        # Portada de la tesis (respaldo de Mi Grado)
+│       ├── icon-*.svg / icon-*.png   # Iconos de las apps del escritorio
+│       ├── logo-*.png                # Logos de empresas, universidades y certificadores
+│       ├── project/ amobile/ lift-xto/  # Capturas de SL Assist, AMobile 7 y Lift.xto
+│       ├── stack/                    # Logos de tecnologías de Devicon (MIT, ver LICENSE-devicon.txt)
+│       └── store/                    # Insignias de Google Play / App Store
+├── README.md            # Resumen del sitio y cómo actualizar contenido
 └── HANDOFF.md            # Este archivo
 ```
 
@@ -58,24 +69,28 @@ python -m http.server 8080
 # luego abrir http://localhost:8080/
 ```
 
+Parámetros de URL útiles:
+- `?tour=1` fuerza la guía inicial aunque ya se haya visto (se guarda en `localStorage`,
+  clave `mr-tour-seen`).
+- `?for=impacto` (o `?for=impact`) activa la adaptación por candidatura (ver abajo).
+
 ## Sistema de traducción (i18n)
 
 - `js/i18n.js` define `I18N_TRANSLATIONS = { es: {...}, en: {...} }` con un objeto por idioma,
-  organizado por secciones (`launcher`, `hero`, `skills`, `hobbies`, etc.).
+  organizado por secciones (`launcher`, `hero`, `skills`, `tour`, `projectsSection`, etc.).
 - En el HTML:
   - `data-i18n="clave.anidada"` → reemplaza `textContent`.
   - `data-i18n-html="clave.anidada"` → reemplaza `innerHTML` (permite negritas, etc. dentro
     del texto traducido).
   - `data-i18n-attr="attr:clave;attr2:clave2"` → traduce atributos (ej. `aria-label`, `title`,
     `content` de meta tags).
-- El toggle de idioma (botón `EN`/`ES` en la barra de apps y su réplica en la pantalla de
-  inicio) dispara el evento `i18n:changed`, al que varias partes de `app.js` están suscritas
-  para re-renderizar contenido dinámico (reloj, apps de ejemplo abiertas, etc.).
-- **Convención importante**: el contenido generado dinámicamente por JS (texto de las apps de
-  ejemplo del launcher, notas de calendario, etc.) NO usa el diccionario `I18N_TRANSLATIONS`;
-  usa un patrón `en() ? 'texto inglés' : 'texto español'` directamente en el código, donde
-  `en()` es `document.documentElement.lang === 'en'`. Si agregas contenido dinámico nuevo,
-  sigue ese mismo patrón para mantener consistencia con el resto del archivo.
+- El toggle de idioma (botón `EN`/`ES` en la barra de apps y su réplica en el escritorio)
+  dispara el evento `i18n:changed`, al que varias partes de `app.js` y `main.js` están
+  suscritas para re-renderizar contenido dinámico (reloj, visores, apps abiertas, etc.).
+- Desde JS se lee el diccionario con `window.I18N.get(lang, 'clave')` y se reaplica con
+  `window.I18N.apply(lang)`. Es lo que usan la guía inicial y los visores de Mi CV / Mi Grado.
+  Código más antiguo usa el patrón `en() ? 'texto inglés' : 'texto español'` directamente;
+  para contenido nuevo es preferible añadir claves al diccionario.
 
 ## Arquitectura del app-shell (`index.html` + `app.css` + `app.js`)
 
@@ -88,57 +103,83 @@ Estructura DOM (simplificada), de afuera hacia adentro:
       .device-screen          → la "pantalla" real, con su propio radio de esquina
                                  independiente del marco (ver nota de bordes redondeados abajo)
         .boot-screen           → pantalla negra de "encendido", solo al cargar la página
-        .splash                → splash "Mi Portafolio" al abrir la app
-        .statusbar              → hora + batería, fijo arriba
-        .appbar                  → marca + botones de idioma/tema + Descargar CV
-        .screens                  → contenedor de las 5 secciones (#inicio, #experiencia,
-                                     #proyecto, #habilidades, #contacto), cada una con su
-                                     .screen-scroll interno
-        .tabbar                   → navegación inferior entre las 5 secciones
-        .mockapp (#mockApp)       → pantalla de "app de ejemplo" que se abre desde el launcher
-                                     (ver sección "Apps del stack" abajo)
-        .launcher (#launcher)     → pantalla de inicio del dispositivo (reloj, iconos de apps)
+        .splash                → splash heredado; hoy queda siempre en .is-done (no se usa)
+        .statusbar              → hora + batería (real si el navegador la expone), fijo arriba
+        .appbar                  → volver al escritorio + marca + idioma/tema + Descargar CV
+        .screens                  → las 5 secciones, cada una con su .screen-scroll interno:
+                                     #inicio, #proyecto, #experiencia, #habilidades, #contacto
+        .tabbar                   → Inicio · Proyectos · Trayectoria · Competencias · Contacto
+        .to-top                   → botón de volver arriba dentro de la pantalla activa
+        .tour (#tour)             → guía inicial (foco + tarjeta con pasos)
+        .pull-refresh             → indicador de "tirar para recargar"
+        .mockapp (#mockApp)       → pantalla donde se abren las apps del escritorio
+        .launcher (#launcher)     → escritorio: reloj, fecha, chips de idioma/tema, iconos
     .home-btn (#homeBtn)        → botón físico lateral (derecha en desktop/tablet, abajo en
-                                   móvil portrait) que alterna entre el launcher y la app
+                                   móvil portrait) que alterna entre el escritorio y la app
+#techModal, #galleryModal     → modales fuera del marco (detalle de tecnologías y lightbox)
 ```
 
 ### Secuencia al cargar la página
 
 1. **Boot screen** (`initBootScreen` en `app.js`): pantalla negra con un punto que se enciende
-   y luego se desvanece, simulando que el dispositivo se prende. Dura `BOOT_DURATION` (~2.55s,
-   constantes `BOOT_ON_DELAY`/`BOOT_OFF_DELAY` al inicio de `app.js`).
-2. Una vez termina el boot, arranca la secuencia que YA existía antes del boot screen (sin
-   cambiar sus tiempos relativos): se ve el launcher un instante, se simula un tap en el icono
-   "Mi Portafolio", aparece el aviso "Abriendo Mi Portafolio", y finalmente se muestra el
-   splash de la app antes de revelar el contenido.
+   y luego se desvanece. Dura `BOOT_DURATION` (~2.55s, constantes `BOOT_ON_DELAY` /
+   `BOOT_OFF_DELAY` al inicio de `app.js`).
+2. El dispositivo queda en el **escritorio** (ya no abre el portafolio solo).
+3. Tras el encendido arranca la **guía inicial** (`initTour`) si es la primera visita: 4 pasos
+   (bienvenida → Mi Portafolio → apps de proyectos → botón de inicio). El foco se calcula sobre
+   los elementos reales, así que sigue al diseño aunque cambie la rejilla. Al terminar, el
+   visitante se queda en el escritorio para elegir.
+4. Al tocar **Mi Portafolio** el icono hace un pulso y la app entra directa, sin aviso de
+   apertura ni splash.
 
-### Apps de ejemplo del launcher ("apps del stack")
+### Apps del escritorio
 
-El launcher tiene 6 iconos: "Mi Portafolio" (abre el sitio real) + 5 apps de ejemplo que
-representan el **stack tecnológico** de Mario: **Flutter, React Native, Android, iOS, Edge AI**.
-Cada una, al abrirse (`views` dentro de `initMockApps()` en `app.js`), muestra:
+La rejilla tiene 6 iconos, en este orden:
 
-1. Un párrafo corto explicando que esa tecnología es parte del stack.
-2. Una fila de etiquetas (`tags`/`tag`, reutilizando las clases ya existentes del sitio) con
-   herramientas relacionadas (ej. Flutter → Dart, Provider, SQLite, Firebase).
-3. Una mini-demo interactiva específica de esa tecnología:
-   - **Flutter**: contador `+`/`−` con conteo de "widgets reconstruidos".
-   - **React Native**: switch Android/iOS que re-pinta la misma tarjeta (forma de botón,
-     colores) y una nota que explica la diferencia visual.
-   - **Android**: botón FAB + snackbar "Guardado", más un selector de color dinámico
-     (Material You) que repinta el FAB en vivo.
-   - **iOS**: control segmentado General/Privacidad que cambia una lista de interruptores
-     (switches) estilo iOS.
-   - **Edge AI**: métricas en vivo (latencia, inferencias/s, precisión) que se actualizan solas,
-     con una etiqueta que rota entre "Reconocimiento facial" / "OCR en vivo".
+1. **Mi Portafolio** (`data-open-app`): el sitio real.
+2. **Mi CV** (`data-mock="cv"`, `cvView` en `app.js`): visor estilo Drive que ocupa el área bajo
+   la barra, con interruptor ES/EN propio (cambia el idioma de todo el portafolio). Si un
+   bloqueador corta el PDF, muestra la vista previa `cv-es.webp` / `cv-en.webp`.
+3. **Mi Grado** (`data-mock="tesis"`, `tesisView`): visor de `assets/doc/tesis-sl-assist.pdf`,
+   con el mismo respaldo (portada en `tesis-portada.webp`).
+4. **SL Assist**, **AMobile 7**, **Lift.xto** (`slassist`, `amobile`, `liftxto`, mapa
+   `PROJECT_APPS`): cada una **clona el DOM** de su ficha en la pestaña Proyectos
+   (`#project-tesis`, `#project-amobile`, `#project-liftxto`), así que nunca se desincronizan:
+   para cambiar el contenido se edita solo la ficha. Al pie llevan un botón para saltar a esa
+   ficha dentro del portafolio.
 
-**No tienen enlaces de vuelta al portafolio** (se quitaron a propósito — ver historial abajo).
+**Código heredado**: `initMockApps()` todavía contiene las vistas de las antiguas apps del stack
+(`flutter`, `reactnative`, `android`, `ios`, `edgeai`) y sus estilos `.mock-*` en `app.css`,
+pero ningún icono las abre. Se pueden borrar en una limpieza.
 
-**Responsive**: cada app envuelve su contenido en `.mock-stack > .mock-info (intro + tags) +
-.mock-demo (la demo)`. En pantallas angostas/portrait queda todo apilado en una columna; a
-partir de `min-width: 700px` (el mismo breakpoint que usa el resto del sitio) pasa a dos
-columnas (info a la izquierda, demo a la derecha) para aprovechar el ancho en desktop/tablet/
-landscape.
+### Pestañas del portafolio
+
+- **Inicio**: retrato, presentación con efecto de escritura, redes, "Sobre mí" con contadores.
+- **Proyectos**: timeline de 3 columnas (SL Assist, AMobile 7, Lift.xto) con ficha estilo Play
+  Store al pulsar; cada ficha tiene galería de capturas y una **tira de tecnologías** (máximo 5
+  logos + contador) que abre `#techModal` con el papel de cada tecnología en ese proyecto
+  (datos en `TECH_PROYECTOS` de `main.js`). SL Assist incluye el caso de estudio, la tesis y el
+  contacto del coautor.
+- **Trayectoria**: experiencia y formación con el mismo patrón de timeline.
+- **Competencias**: habilidades con logos oficiales (Devicon), certificaciones, idiomas,
+  Unity/Blender como conocimientos autodidactas.
+- **Contacto**: correo, teléfono (`+34 612 430 478`) y LinkedIn.
+
+### Adaptación por candidatura (`?for=impacto`)
+
+`initAudience()` en `main.js`: sin cambiar ningún hecho, pone SL Assist primero y abierto en
+Proyectos, sube la tarjeta de Unity/Blender al frente de Competencias y cambia algunos textos
+por variantes declaradas en `i18n.js` (p. ej. `projectsSection.introImpact`). Sin parámetro, el
+sitio se comporta como siempre.
+
+### Gestos dentro del marco
+
+- **Arrastre para desplazar** (`initDragScroll`) en `.screen-scroll` y `.mock-body`. Solo
+  captura el puntero cuando hay un arrastre real (>4px), para no romper los clics.
+- **Tirar para recargar** (`initPullToRefresh`): como el documento no desplaza (todo el scroll
+  vive en `.screen-scroll`), el gesto nativo del navegador móvil no funciona; se reimplementó
+  dentro del marco (umbral 72px).
+- Márgenes laterales unificados con la variable CSS `--screen-pad`.
 
 ### Nota sobre los bordes redondeados del marco
 
@@ -154,32 +195,34 @@ usuario pidió revertirlo explícitamente.
 
 ## Flujo de trabajo de Git (MUY IMPORTANTE)
 
-- **Rama de trabajo**: `diseno-app`. Todo el desarrollo activo ocurre aquí. Haz commits
-  normales en esta rama por cada cambio/tarea completada.
+> **Estado real (dic 2026)**: desde finales de octubre todo el trabajo se publica en `main`,
+> con cambios grandes en ramas aparte y PR. La rama `diseno-app` se borró el 6 de dic de 2026
+> (estaba 35 commits por detrás de `main` y no tenía commits propios). No publicar a `main`
+> sin que Mario lo pida.
+
+Flujo documentado originalmente (histórico, ya no aplica tal cual):
+
+- **Rama de trabajo**: `diseno-app`. Commits normales por cada cambio/tarea completada.
 - **Rama en vivo**: `main`. Es lo que sirve GitHub Pages. **Nunca se mergea ni se publica a
   `main` salvo que el usuario lo pida explícitamente** (frases como "súbelo al sitio en vivo",
-  "publícalo", "sube eso"). Hasta entonces, `main` se queda como está aunque `diseno-app` tenga
-  commits nuevos — eso es intencional, es el mecanismo de "preview antes de publicar".
-- **Rama `diseno-original`**: es un punto de referencia/ancestro histórico (anterior al
-  rediseño app-shell). Es ancestro directo de `diseno-app` (no divergió). Tratarla como
-  snapshot de respaldo, no como rama activa.
+  "publícalo", "sube eso").
+- **Rama `diseno-original`**: punto de referencia histórico anterior al rediseño app-shell. Ya
+  no existe en el remoto.
 - **Commits**: en español, describiendo QUÉ cambió y (cuando ayuda) por qué, en el tono que ya
   tienen los commits existentes (ver `git log --oneline`). **No agregar la línea
-  `Co-Authored-By: Claude`** a los commits de este repo — preferencia explícita del usuario.
+  `Co-Authored-By: Claude`** a los commits de este repo — preferencia explícita del usuario
+  (nota: algunos commits de nov 2026 sí la llevan; confirmar con Mario si la preferencia sigue).
 
-### Procedimiento exacto para publicar al sitio en vivo (solo cuando el usuario lo pida)
+### Procedimiento para publicar al sitio en vivo (solo cuando el usuario lo pida)
 
 ```bash
 git status --short                      # confirmar árbol limpio
-git branch --show-current               # confirmar que estás en diseno-app
 git fetch -q origin
-git log --oneline -1 origin/main        # y origin/diseno-app, main, diseno-app
+git log --oneline -1 origin/main        # comparar con la rama de trabajo
 # confirmar que todo es fast-forward antes de tocar nada
-git push -q origin diseno-app
 git checkout -q main
-git merge --ff-only diseno-app
+git merge --ff-only <rama-de-trabajo>
 git push -q origin main
-git checkout -q diseno-app              # volver a la rama de trabajo
 
 # esperar a que GitHub Pages termine de construir:
 for i in 1 2 3 4 5 6 7 8; do
@@ -190,8 +233,8 @@ for i in 1 2 3 4 5 6 7 8; do
 done
 ```
 
-Si en algún punto `main` y `diseno-app` divergen de forma que `--ff-only` falla, **parar y
-avisar al usuario** — no forzar merges ni hacer rebase sin que lo pida.
+Si `--ff-only` falla porque las ramas divergen, **parar y avisar al usuario** — no forzar
+merges ni hacer rebase sin que lo pida.
 
 ## Google Drive — PENDIENTE
 
@@ -221,8 +264,11 @@ assets/CV? — y cuándo).
   corregirle ni comentar sobre ellas.
 - Cuando pide "solo dime" / "no hagas nada" sobre una idea, es literal: dar la opinión/plan sin
   tocar código hasta que diga "impleméntalo" o similar.
-- Para verificación visual de cambios de UI, usar capturas con Edge headless (ver sección de
-  testing abajo) en vez de asumir que algo se ve bien solo por el código.
+- Para verificación visual de cambios de UI, usar capturas con un navegador headless (ver
+  sección de testing abajo) en vez de asumir que algo se ve bien solo por el código.
+- Español neutro en los textos del sitio.
+- No volver a poner "Ingeniero en Sistemas Informáticos" como título profesional (solo como
+  nombre del grado en Formación).
 - No agregar `Co-Authored-By: Claude` a los commits de este repo (ver arriba).
 
 ## Testing / verificación visual (gotchas de las herramientas)
@@ -254,7 +300,7 @@ perder tiempo re-descubriéndolas:
 ## Historial de trabajo (resumen cronológico)
 
 El rediseño "app-shell" (marco de dispositivo simulado) ya estaba en marcha antes de esta
-sesión de contexto. Lo que se hizo en las sesiones recientes, en orden:
+sesión de contexto. Lo que se hizo después, en orden:
 
 1. **Scroll por arrastre con el mouse** en `.screen-scroll`/`.mock-body`, simulando un gesto
    táctil. Se exploró (y se descartó) una función de selección de texto automática con
@@ -287,7 +333,7 @@ sesión de contexto. Lo que se hizo en las sesiones recientes, en orden:
    primero con enlaces "Ver en mi [sección]" de vuelta al portafolio (se quitaron a pedido del
    usuario), se amplió el contenido de cada demo, y finalmente se hizo responsive (dos columnas
    en desktop/landscape, apilado en móvil portrait) — ver arquitectura arriba para el detalle
-   final de cada app.
+   final de cada app. *(Después sustituidas por las apps propias, ver punto 13.)*
 9. **Textos alineados con los CV actualizados (oct 2026)**. Fuente: los PDF de
    `Documents\CV ESPAÑA\` (`CV_Mario_Rodriguez_ES.pdf` / `_EN.pdf`). Se actualizaron, en ES y EN:
    - Perfil (portada y "Sobre mí") con el resumen del CV: +4 años, +3 apps en producción, clientes
@@ -312,11 +358,44 @@ sesión de contexto. Lo que se hizo en las sesiones recientes, en orden:
     profesional: se eliminó el subtítulo (`hero.eyebrow`) de la portada y se cambió la
     meta-descripción a "Desarrollador Móvil / Mobile Developer". Se mantiene únicamente como
     nombre del grado en la tarjeta de Formación. No volver a ponerlo como título profesional.
-11. **Publicaciones a producción**: tras los puntos 5-6, tras el punto 8, y la más reciente tras
-    los puntos 9-10 (commit `b583a85`, 12 oct 2026, incluyendo este `HANDOFF.md`). Para saber si
-    hay cambios sin publicar, comparar `git log --oneline -1 origin/main` con
-    `git log --oneline -1 diseno-app`.
+11. **Publicación de oct 2026**: commit `b583a85` (12 oct 2026), con los puntos 9-10 y la
+    primera versión de este `HANDOFF.md`.
+12. **Proyectos estilo Play Store** (finales oct 2026, ya directo en `main`): fichas con icono de
+    la app, insignias de tienda, capturas; textos condensados y menú reordenado; se quitaron los
+    nombres de clientes de las fichas. Luego, **timeline de 3 columnas** con detalle al pulsar,
+    y el mismo patrón aplicado a Experiencia y Formación. El proyecto de tesis pasa a llamarse
+    **SL Assist**.
+13. **Escritorio con apps propias**: las apps del stack del punto 8 se sustituyeron por AMobile
+    7, Lift.xto y SL Assist (clonan la ficha real), y el escritorio pasó a ser lo primero que se
+    ve, con la **guía inicial** de 4 pasos.
+14. **Capa de misiones (descartada)**: se añadió `js/quest.js` con ocho misiones, anillo de
+    progreso y panel; poco después **se retiró entera** (archivo, estilos y textos). De ella solo
+    sobrevive `?for=impacto`, movido a `main.js`. En el mismo cambio se unificaron márgenes
+    (`--screen-pad`) y se actualizó el retrato.
+15. **Tirar para recargar** reimplementado dentro del marco.
+16. **Mi CV** (nov 2026): nueva app con visor estilo Drive, respaldo con imagen si el PDF no
+    llega, y CV actualizados. El icono de Mi Portafolio pasó de la foto a un maletín SVG.
+17. **Unity y Blender** como conocimientos autodidactas, visibles para candidaturas de juegos
+    serios (y al frente con `?for=impacto`).
+18. **SL Assist con contexto**: caso de estudio, la tesis en PDF y la app **Mi Grado** (antes
+    "Tesis"), agrupada junto a Mi CV. Correo del coautor de la tesis.
+19. **Logos oficiales de tecnologías** (Devicon, MIT) en Competencias y **tira de tecnologías**
+    por proyecto con modal de detalle; afinada después para que los logos sean más discretos.
+20. **Teléfono de contacto** añadido al portafolio y a los CV (`55a63dd`, 28 nov 2026). Es el
+    último commit de `main` a la fecha de esta revisión.
 
 Para el detalle línea por línea de cada decisión (incluyendo callejones sin salida explorados y
-descartados), el historial de commits en `diseno-app` tiene mensajes descriptivos — úsalo como
-fuente de verdad en caso de duda, no este resumen.
+descartados), el historial de commits de `main` tiene mensajes descriptivos — úsalo como fuente
+de verdad en caso de duda, no este resumen.
+
+## Pendientes y hallazgos conocidos
+
+- Confirmar el flujo de ramas (ver "Flujo de trabajo de Git").
+- Carpeta de Google Drive para respaldos (ver arriba).
+- Código y estilos heredados de las antiguas apps del stack en `app.js` / `app.css`.
+- La meta-descripción todavía menciona "Flutter, React Native, Android, iOS, Edge AI y Machine
+  Learning"; revisar si sigue siendo el mensaje deseado.
+- Vista previa al compartir (og:/twitter, favicon propio) y paso de imágenes a WebP: en PR
+  aparte (#2 y #1), pendientes de revisión en dic 2026.
+- La tarjeta de Android Enterprise Associate (Competencias) ya no lleva botón "Mostrar
+  credencial": el enlace llevaba a una página de "unauthorized" y Mario prefirió quitarlo.

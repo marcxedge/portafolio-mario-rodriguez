@@ -1,32 +1,63 @@
 # Portafolio — Mario Rodríguez Cedeño
 
-Portafolio personal de una sola página construido con HTML, CSS y JavaScript puro (sin frameworks ni dependencias de build).
+Portafolio personal de Mario Antonio Rodríguez Cedeño, desarrollador móvil. Es un sitio
+estático en HTML, CSS y JavaScript puro (sin frameworks, sin dependencias y sin paso de build),
+presentado como un dispositivo simulado: al cargar se enciende una tablet/teléfono con su
+escritorio, y desde ahí se abren el portafolio y el resto de apps.
+
+**En vivo:** https://marcxedge.github.io/portafolio-mario-rodriguez/ (GitHub Pages, rama `main`).
+
+## Qué hay dentro
+
+- **Escritorio (launcher)** con seis apps:
+  - **Mi Portafolio**: el sitio en sí, con cinco pestañas (Inicio, Proyectos, Trayectoria,
+    Competencias, Contacto).
+  - **Mi CV**: visor del CV en PDF (ES/EN) con vista previa de respaldo si el PDF no carga.
+  - **Mi Grado**: visor de la tesis de grado en PDF.
+  - **SL Assist**, **AMobile 7** y **Lift.xto**: abren la ficha de cada proyecto.
+- **Guía inicial** de 4 pasos la primera vez que se visita (se puede forzar con `?tour=1`).
+- **Idioma ES/EN** y **tema claro/oscuro**, desde la barra superior o el escritorio.
+- **Adaptación por candidatura**: con `?for=impacto` SL Assist y Unity/Blender pasan al frente.
+- Gestos de móvil dentro del marco: arrastre para desplazar y tirar hacia abajo para recargar.
 
 ## Estructura
 
 ```
-├── index.html          # Contenido y estructura del sitio
-├── css/style.css        # Estilos, tema claro/oscuro, animaciones
-├── js/main.js            # Interacciones: menú, scroll reveal, contador, typing, tema
-└── assets/
-    ├── CV_Mario_Rodriguez_ES.pdf  # CV en español (botón "Descargar CV" con el sitio en ES)
-    ├── CV_Mario_Rodriguez_EN.pdf  # CV en inglés (botón "Descargar CV" con el sitio en EN)
-    └── img/profile.jpg          # Foto de perfil (extraída del CV)
+├── index.html            # Todo el contenido y el marco del dispositivo (una sola página)
+├── css/
+│   ├── style.css          # Estilos del contenido: tema, tarjetas, timelines, galerías, modales
+│   └── app.css            # Estilos del dispositivo: marco, barras, escritorio, apps, guía
+├── js/
+│   ├── i18n.js            # Textos ES/EN y motor de traducción
+│   ├── main.js            # Interacciones del contenido: tema, timelines, galerías, tiras de tecnologías
+│   └── app.js             # Interacciones del dispositivo: encendido, escritorio, guía, apps, pestañas
+├── assets/
+│   ├── CV_Mario_Rodriguez_ES.pdf / _EN.pdf   # CV que sirven "Descargar CV" y Mi CV
+│   ├── doc/tesis-sl-assist.pdf               # Tesis que abre Mi Grado
+│   └── img/                                  # Retrato, iconos, capturas de proyectos, logos
+│       └── stack/                            # Logos de tecnologías (Devicon, licencia MIT)
+├── README.md
+└── HANDOFF.md            # Contexto detallado para retomar el proyecto
 ```
 
-## Cómo verlo
+## Cómo verlo en local
 
-Solo abre `index.html` en el navegador, o sirve la carpeta con cualquier servidor estático, por ejemplo:
+Sirve la carpeta con cualquier servidor estático (abrir `index.html` directamente funciona,
+pero los visores de PDF se comportan mejor servidos):
 
 ```bash
-npx serve .
-# o
 python -m http.server 8080
+# luego abre http://localhost:8080/
 ```
 
-## Personalizar
+## Actualizar contenido
 
-- **Datos**: edita directamente el texto en `index.html` (experiencia, certificaciones, habilidades, etc.).
-- **Colores**: variables CSS en `:root` dentro de `css/style.css` (`--accent`, `--bg`, etc.).
-- **CV descargable**: reemplaza `assets/CV_Mario_Rodriguez_ES.pdf` y `assets/CV_Mario_Rodriguez_EN.pdf` por las versiones más recientes.
-- **Redes**: enlaces de LinkedIn/GitHub/Email están en el `hero-social` y en la sección de contacto de `index.html`.
+- **Textos**: casi todo el texto visible está en `js/i18n.js`, en español (`es`) e inglés (`en`).
+  Cambia los dos idiomas a la vez.
+- **CV**: reemplaza `assets/CV_Mario_Rodriguez_ES.pdf` y `_EN.pdf`, y regenera las vistas previas
+  `assets/img/cv-es.webp` y `cv-en.webp`.
+- **Proyectos**: cada ficha vive en `index.html` (`#project-tesis`, `#project-amobile`,
+  `#project-liftxto`); las apps del escritorio la clonan, así que basta con editarla ahí.
+- **Colores**: variables CSS en `:root` de `css/style.css`.
+
+Para la arquitectura, las convenciones y el historial, ver [HANDOFF.md](HANDOFF.md).
