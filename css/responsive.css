@@ -469,3 +469,10 @@
   /* El botón ⋮ / ··· es un botón de icono estándar: sin borde ni relleno */
   .device .appbar-actions .appbar-more { border-color: transparent; background: transparent; }
 }
+
+/* Sin animaciones al pulsar: ni ripple, ni hundido, ni atenuado, ni resaltado del navegador */
+.device :is(button, a, [role="button"], .app-icon) { -webkit-tap-highlight-color: transparent; }
+/* En táctil el hover se activa al tocar: los botones no se mueven ni giran (se mantiene el cambio de color) */
+.device :is(.btn, .btn-primary, .btn-ghost, .icon-btn, #langToggle, .hero-featured, .hero-social a, .widget, .tag, .store-btn, .cert-link):hover,
+.device .hero-featured:hover .hero-featured-arrow,
+.app-icon:hover .app-ico { transform: none; }
