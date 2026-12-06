@@ -244,8 +244,8 @@ body { background: #0f1528; }
   display: grid;
   place-items: center;
   color: #fff;
-  background: linear-gradient(135deg, #3b82f6, #7c5cff);
-  box-shadow: 0 10px 24px -10px rgba(99, 102, 241, 0.7);
+  background: var(--accent);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.4);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -295,10 +295,7 @@ body { background: #0f1528; }
   display: flex;
   flex-direction: column;
   padding: 36px 48px 56px;
-  background:
-    radial-gradient(circle at 18% 12%, var(--accent-soft), transparent 55%),
-    radial-gradient(circle at 85% 90%, rgba(124, 92, 255, 0.18), transparent 50%),
-    var(--bg);
+  background: var(--bg);
   opacity: 0;
   visibility: hidden;
   transform: scale(1.04);
@@ -472,7 +469,7 @@ body { background: #0f1528; }
 .device { border-color: #0a0f2e; }
 .home-btn { background: #151d4a; }
 
-/* Section headings with a gradient underline */
+/* Section headings with a flat accent underline */
 .device .section-title { position: relative; padding-bottom: 14px; }
 .device .section-title::after {
   content: "";
@@ -482,7 +479,7 @@ body { background: #0f1528; }
   width: 44px;
   height: 3px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #38bdf8, #7c5cff);
+  background: var(--accent);
 }
 .device .section-tag,
 .device .project-kicker { color: var(--accent); letter-spacing: 0.12em; }
@@ -528,26 +525,23 @@ body { background: #0f1528; }
 .device .soft-skills:focus-within,
 .device .languages:focus-within {
   border-color: transparent;
-  background:
-    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
-    linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(124, 92, 255, 0.4)) border-box;
-  box-shadow: 0 0 14px -10px rgba(56, 189, 248, 0.3);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 :root:not([data-theme="light"]) { --card-bg: #0b1234; --card-border: #1a2660; }
 :root[data-theme="light"] { --card-bg: #e9edf7; --card-border: #d2d9ea; }
 
-/* Gradient buttons */
+/* Flat accent buttons */
 .device .btn-primary {
-  background: linear-gradient(135deg, #3b82f6, #7c5cff);
+  background: var(--accent);
   color: #fff;
-  box-shadow: 0 10px 28px -10px rgba(99, 102, 241, 0.7);
+  box-shadow: none;
 }
 
-/* Bottom tab bar: gradient pill for the active tab */
+/* Bottom tab bar: soft accent pill for the active tab */
 .device .tabbar { background: var(--bg-alt); }
 .device .tab.is-active {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(124, 92, 255, 0.18));
+  background: var(--accent-soft);
   color: #fff;
 }
 
@@ -567,9 +561,9 @@ body { background: #0f1528; }
   /* Projects: Play Store single-column layout — header → gallery → description → links */
   .device .project-card { display: block; }
 
-  /* Contact: gradient panel around the contact cards */
+  /* Contact: soft accent panel around the contact cards */
   .device #contacto .app-block > .container {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(124, 92, 255, 0.16));
+    background: var(--accent-soft);
     border: 1px solid var(--border);
     border-radius: 28px;
     /* el panel arranca en el margen común y su relleno es el suyo propio */
@@ -611,7 +605,7 @@ body { background: #0f1528; }
 /* Light mode: active tab uses dark blue icon and label on a soft tint */
 :root[data-theme="light"] .device .tab.is-active {
   color: #1d3a8a;
-  background: linear-gradient(135deg, rgba(47, 111, 237, 0.1), rgba(99, 102, 241, 0.1));
+  background: var(--accent-soft);
 }
 
 /* Projects without screenshots: description constrained for readability */
@@ -669,10 +663,7 @@ body { background: #0f1528; }
   align-items: center;
   justify-content: center;
   gap: 18px;
-  background:
-    radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.16), transparent 55%),
-    radial-gradient(circle at 75% 85%, rgba(124, 92, 255, 0.18), transparent 50%),
-    var(--bg);
+  background: var(--bg);
   transition: opacity 0.5s var(--ease), visibility 0.5s;
 }
 .splash.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -690,7 +681,7 @@ body { background: #0f1528; }
   display: block;
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, #38bdf8, #7c5cff);
+  background: var(--accent);
   animation: splashLoad 1.6s ease 0.2s forwards;
 }
 @keyframes splashIn { from { opacity: 0; transform: scale(0.88); } to { opacity: 1; transform: none; } }
@@ -716,10 +707,8 @@ body { background: #0f1528; }
 /* Home screen: wallpaper with colored symbols, bigger clock lower down, icons closer to the edges on phones */
 .launcher {
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke-width='2' stroke-linecap='round' stroke-opacity='0.35'%3E%3Ccircle cx='24' cy='28' r='6' stroke='%2338bdf8'/%3E%3Cpath d='M104 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z' stroke='%237c5cff'/%3E%3Cpath d='M22 120q10-12 20 0t20 0' stroke='%23ec4899'/%3E%3Cpath d='M112 96l12-20 12 20z' stroke='%23f97316'/%3E%3Cpath d='M64 52v14M57 59h14' stroke='%2322c55e'/%3E%3Ccircle cx='118' cy='138' r='3' fill='%2338bdf8' stroke='none'/%3E%3Cpath d='M58 128l6-14 6 14' stroke='%23facc15'/%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(circle at 18% 12%, var(--accent-soft), transparent 55%),
-    radial-gradient(circle at 85% 90%, rgba(124, 92, 255, 0.18), transparent 50%);
-  background-size: 150px 150px, auto, auto;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke-width='2' stroke-linecap='round' stroke-opacity='0.35'%3E%3Ccircle cx='24' cy='28' r='6' stroke='%2338bdf8'/%3E%3Cpath d='M104 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z' stroke='%237c5cff'/%3E%3Cpath d='M22 120q10-12 20 0t20 0' stroke='%23ec4899'/%3E%3Cpath d='M112 96l12-20 12 20z' stroke='%23f97316'/%3E%3Cpath d='M64 52v14M57 59h14' stroke='%2322c55e'/%3E%3Ccircle cx='118' cy='138' r='3' fill='%2338bdf8' stroke='none'/%3E%3Cpath d='M58 128l6-14 6 14' stroke='%23facc15'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 150px 150px;
   background-color: var(--bg);
 }
 .launcher-time { font-size: 5rem; margin-top: 30px; }
@@ -732,10 +721,8 @@ body { background: #0f1528; }
 /* Home screen: more side margin for the icons on phones; calmer wallpaper with fewer, fainter symbols */
 .launcher {
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke-width='1.6' stroke-linecap='round' stroke-opacity='0.16'%3E%3Cpath d='M70 60l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z' stroke='%237c5cff'/%3E%3Ccircle cx='200' cy='150' r='7' stroke='%2338bdf8'/%3E%3Cpath d='M60 200h18M69 191v18' stroke='%2322c55e'/%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(circle at 18% 12%, var(--accent-soft), transparent 55%),
-    radial-gradient(circle at 85% 90%, rgba(124, 92, 255, 0.14), transparent 50%);
-  background-size: 260px 260px, auto, auto;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke-width='1.6' stroke-linecap='round' stroke-opacity='0.16'%3E%3Cpath d='M70 60l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z' stroke='%237c5cff'/%3E%3Ccircle cx='200' cy='150' r='7' stroke='%2338bdf8'/%3E%3Cpath d='M60 200h18M69 191v18' stroke='%2322c55e'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 260px 260px;
 }
 @media (max-width: 700px) and (orientation: portrait) {
   .launcher { padding: 56px 22px 36px; }
