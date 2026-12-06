@@ -12,8 +12,8 @@ const I18N_TRANSLATIONS = {
       brand: 'Mi Portafolio'
     },
     cc: {
-      title: 'Centro de control', theme: 'Tema', dark: 'Oscuro', light: 'Claro',
-      lang: 'Idioma', langValue: 'Español', platform: 'Interfaz', open: 'Abrir el centro de control'
+      theme: 'Tema', dark: 'Oscuro', light: 'Claro',
+      lang: 'Idioma', langValue: 'Español', platform: 'Interfaz'
     },
     menu: { more: 'Más opciones' },
     platform: {
@@ -333,8 +333,8 @@ const I18N_TRANSLATIONS = {
       brand: 'My Portfolio'
     },
     cc: {
-      title: 'Control center', theme: 'Theme', dark: 'Dark', light: 'Light',
-      lang: 'Language', langValue: 'English', platform: 'Interface', open: 'Open the control center'
+      theme: 'Theme', dark: 'Dark', light: 'Light',
+      lang: 'Language', langValue: 'English', platform: 'Interface'
     },
     menu: { more: 'More options' },
     platform: {
