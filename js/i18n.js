@@ -15,6 +15,7 @@ const I18N_TRANSLATIONS = {
       title: 'Centro de control', theme: 'Tema', dark: 'Oscuro', light: 'Claro',
       lang: 'Idioma', langValue: 'Español', platform: 'Interfaz', open: 'Abrir el centro de control'
     },
+    menu: { more: 'Más opciones' },
     platform: {
       toggle: 'Cambiar interfaz Android / iOS',
       android: 'Interfaz Android',
@@ -339,6 +340,7 @@ const I18N_TRANSLATIONS = {
       title: 'Control center', theme: 'Theme', dark: 'Dark', light: 'Light',
       lang: 'Language', langValue: 'English', platform: 'Interface', open: 'Open the control center'
     },
+    menu: { more: 'More options' },
     platform: {
       toggle: 'Switch Android / iOS interface',
       android: 'Android interface',
