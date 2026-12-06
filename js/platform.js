@@ -252,6 +252,21 @@
     new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-platform'] });
   };
 
+  /* ---------- Color de la barra del navegador ---------- */
+  // El meta theme-color sigue el fondo de la barra superior según la piel y el tema,
+  // así la barra del navegador en móvil se funde con la app.
+  const syncThemeColor = () => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const dev = document.querySelector('.device');
+    if (!meta || !dev) return;
+    const c = getComputedStyle(dev).backgroundColor;
+    const m = c.match(/[\d.]+/g);
+    if (!m) return;
+    const k = c.startsWith('color(') ? 255 : 1;
+    const [r, g, b] = m.slice(0, 3).map((v) => Math.round(Number(v) * k));
+    meta.setAttribute('content', `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`);
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('platformToggle')?.addEventListener('click', togglePlatform);
 
@@ -264,5 +279,8 @@
     initSheets();
     initLargeTitle();
     initOverflowMenu();
+    syncThemeColor();
+    new MutationObserver(() => requestAnimationFrame(syncThemeColor)).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-platform'] });
+    document.addEventListener('app:screenchange', () => requestAnimationFrame(syncThemeColor));
   });
 })();

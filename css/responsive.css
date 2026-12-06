@@ -606,3 +606,23 @@ html body .home-btn,
 html body .home-hint,
 html body .device .statusbar,
 html body .launcher-battery { display: none !important; }
+
+/* Sin barra de estado simulada: nada reserva su hueco arriba */
+html body .device .appbar { margin-top: 0; }
+html body .splash,
+html body .mockapp { top: 0; }
+
+/* Zona del indicador de gestos del sistema: la barra inferior la cubre con su mismo color */
+@container device (max-width: 599px) {
+  :root:not([data-platform="ios"]) .device .tabbar { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+@container device (max-width: 839px) {
+  :root[data-platform="ios"] .device .tabbar { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+}
+/* Con riel o barra lateral no hay barra abajo: el contenido deja libre esa zona */
+@container device (min-width: 600px) {
+  :root:not([data-platform="ios"]) .device .screens { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+@container device (min-width: 840px) {
+  :root[data-platform="ios"] .device .screens { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
