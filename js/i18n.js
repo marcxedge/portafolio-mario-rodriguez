@@ -11,6 +11,14 @@ const I18N_TRANSLATIONS = {
     appbar: {
       brand: 'Mi Portafolio'
     },
+    widgets: {
+      availTitle: 'Disponible para trabajar', availMain: 'Hasta 30 h/semana', availSub: 'Valencia, España · o en remoto',
+      projectTitle: 'Proyecto destacado', projectSub: 'En Google Play y App Store'
+    },
+    push: {
+      time: 'ahora',
+      msg: '¿Hablamos? Estoy disponible hasta 30 h/semana, en Valencia o en remoto.'
+    },
     tour: {
       aria: 'Guía de la pantalla de inicio',
       next: 'Siguiente', skip: 'Saltar', done: 'Entendido',
@@ -303,6 +311,14 @@ const I18N_TRANSLATIONS = {
     },
     appbar: {
       brand: 'My Portfolio'
+    },
+    widgets: {
+      availTitle: 'Available for work', availMain: 'Up to 30 h/week', availSub: 'Valencia, Spain · or remote',
+      projectTitle: 'Featured project', projectSub: 'On Google Play and the App Store'
+    },
+    push: {
+      time: 'now',
+      msg: "Let's talk? I'm available up to 30 h/week, in Valencia or remote."
     },
     tour: {
       aria: 'Home screen guide',

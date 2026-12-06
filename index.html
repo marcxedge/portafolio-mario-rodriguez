@@ -57,6 +57,19 @@
       <span class="splash-name" data-i18n="appbar.brand">Mi Portafolio</span>
       <span class="splash-bar"><span></span></span>
     </div>
+    <!-- Notificación simulada al entrar: lleva a Contacto -->
+    <div class="push-note" id="pushNote" role="status" aria-live="polite" aria-hidden="true">
+      <button class="push-note-body" type="button" id="pushNoteOpen" data-goto="contacto">
+        <img class="push-note-ico" src="assets/img/profile.webp" alt="" aria-hidden="true">
+        <span class="push-note-text">
+          <span class="push-note-head"><strong>Mario Rodríguez</strong><span class="push-note-time" data-i18n="push.time">ahora</span></span>
+          <span class="push-note-msg" data-i18n="push.msg">¿Hablamos? Estoy disponible hasta 30 h/semana, en Valencia o en remoto.</span>
+        </span>
+      </button>
+      <button class="push-note-close" type="button" id="pushNoteClose" data-i18n-attr="aria-label:a11y.closeModal" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
     <div class="statusbar" aria-hidden="true">
       <span class="sb-time" id="sbTime"></span>
       <span class="sb-battery"><span class="bat-text">100%</span><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="20" height="10.8" rx="3"/><rect class="bat-fill" x="2.6" y="2.6" width="16" height="6.8" rx="1.5" fill="currentColor" stroke="none"/><rect x="21.6" y="4" width="2" height="4" rx="1" fill="currentColor" stroke="none"/></svg></span>
@@ -1167,6 +1180,23 @@
       </div>
       <div class="launcher-toast" id="launcherToast" role="status" aria-live="polite" data-i18n="launcher.unavailable">App no disponible</div>
       <div class="launcher-toast" id="launcherOpening" role="status" aria-live="polite" data-i18n="launcher.opening">Abriendo Mi Portafolio</div>
+      <div class="launcher-widgets">
+        <button class="widget widget--avail" type="button" data-goto="contacto">
+          <span class="widget-head"><span class="widget-dot" aria-hidden="true"></span><span data-i18n="widgets.availTitle">Disponible para trabajar</span></span>
+          <strong class="widget-main" data-i18n="widgets.availMain">Hasta 30 h/semana</strong>
+          <span class="widget-sub" data-i18n="widgets.availSub">Valencia, España · o en remoto</span>
+        </button>
+        <button class="widget widget--project" type="button" data-launch="amobile">
+          <span class="widget-head" data-i18n="widgets.projectTitle">Proyecto destacado</span>
+          <span class="widget-project">
+            <img src="assets/img/icon-amobile.webp" alt="" aria-hidden="true">
+            <span>
+              <strong class="widget-main">AMobile 7</strong>
+              <span class="widget-sub" data-i18n="widgets.projectSub">En Google Play y App Store</span>
+            </span>
+          </span>
+        </button>
+      </div>
       <div class="launcher-grid">
         <button class="app-icon" type="button" data-open-app>
           <span class="app-ico"><img src="assets/img/icon-portafolio.svg" alt=""></span>

@@ -191,6 +191,44 @@ function initLauncher() {
     setHome(false);
     setTimeout(() => initHomeHint(), BOOT_DURATION + 900);
   }
+  setTimeout(() => initPushNote(), BOOT_DURATION + 3200);
+
+  // Elementos que llevan a una pestaña del portafolio (widget y notificación):
+  // si se está en el escritorio, primero se abre la app
+  document.querySelectorAll('[data-goto]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (device.classList.contains('is-home')) openPortfolio();
+      document.querySelector(`.tab[data-tab="${el.dataset.goto}"]`)?.click();
+    });
+  });
+  // Widget de proyecto: abre la misma ficha que su icono del escritorio
+  document.querySelectorAll('[data-launch]').forEach((el) => {
+    el.addEventListener('click', () => {
+      document.querySelector(`.app-icon[data-mock="${el.dataset.launch}"]`)?.click();
+    });
+  });
+}
+
+/* Notificación simulada al entrar: una por sesión, se va sola o al cerrarla */
+const PUSH_STORAGE_KEY = 'mr-push-seen';
+function initPushNote() {
+  const note = document.getElementById('pushNote');
+  if (!note) return;
+  try { if (sessionStorage.getItem(PUSH_STORAGE_KEY) === '1') return; } catch { /* modo privado */ }
+  if (document.getElementById('tour')?.classList.contains('is-open')) return;
+
+  let timer;
+  const cerrar = () => {
+    clearTimeout(timer);
+    note.classList.remove('is-visible');
+    note.setAttribute('aria-hidden', 'true');
+  };
+  try { sessionStorage.setItem(PUSH_STORAGE_KEY, '1'); } catch { /* modo privado */ }
+  note.classList.add('is-visible');
+  note.setAttribute('aria-hidden', 'false');
+  timer = setTimeout(cerrar, 9000);
+  document.getElementById('pushNoteClose')?.addEventListener('click', cerrar, { once: true });
+  document.getElementById('pushNoteOpen')?.addEventListener('click', cerrar, { once: true });
 }
 
 function guiaForzada() {

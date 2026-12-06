@@ -130,6 +130,10 @@ Estructura DOM (simplificada), de afuera hacia adentro:
    (`localStorage`, clave `mr-home-hint-seen`).
    La **guía inicial** de 4 pasos (`initTour`) sigue en el código, pero solo con `?tour=1`: ahí
    se abre el escritorio y arranca la guía como antes.
+   Unos 3 s después llega una **notificación simulada** (`initPushNote`, `#pushNote`) que lleva a
+   Contacto; una vez por sesión (`sessionStorage`, clave `mr-push-seen`).
+   El escritorio tiene dos **widgets** (`.launcher-widgets`): disponibilidad (`data-goto="contacto"`)
+   y proyecto destacado (`data-launch="amobile"`, abre la ficha de su icono).
 4. Al tocar **Mi Portafolio** el icono hace un pulso y la app entra directa, sin aviso de
    apertura ni splash.
 
