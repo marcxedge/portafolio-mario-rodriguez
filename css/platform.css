@@ -364,7 +364,7 @@
 :root[data-platform="ios"]:not([data-theme="light"]) {
   /* pantalla negra pura: bisel grafito y fondo de página gris para que el
      dispositivo no se funda con lo que lo rodea */
-  --stage: #1C1C1E; --frame: #3A3A3C;
+  --stage: #2C2C2E; --frame: #1A1A1C;
   --bg: #000000; --bg-alt: #000000;
   --surface: #1C1C1E; --surface-2: #2C2C2E; --border: #38383A;
   --card-bg: #1C1C1E; --card-border: #38383A;
