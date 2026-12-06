@@ -195,39 +195,24 @@ usuario pidió revertirlo explícitamente.
 
 ## Flujo de trabajo de Git (MUY IMPORTANTE)
 
-> **Estado real (dic 2026)**: desde finales de octubre todo el trabajo se ha hecho y publicado
-> **directamente en `main`**. La rama `diseno-app` se quedó en `5b06788` (ancestro de `main`,
-> 35 commits por detrás) y no se ha vuelto a usar. **Pendiente que Mario confirme** si quiere
-> retomar el flujo con rama de preview (y entonces poner `diseno-app` al día con
-> `git push origin main:diseno-app`) o seguir trabajando en `main` / ramas con PR. Hasta que lo
-> confirme, no publicar a `main` sin que lo pida.
+Flujo vigente desde diciembre de 2026 (decidido por Mario):
 
-Flujo documentado originalmente:
-
-- **Rama de trabajo**: `diseno-app`. Commits normales por cada cambio/tarea completada.
-- **Rama en vivo**: `main`. Es lo que sirve GitHub Pages. **Nunca se mergea ni se publica a
-  `main` salvo que el usuario lo pida explícitamente** (frases como "súbelo al sitio en vivo",
-  "publícalo", "sube eso").
-- **Rama `diseno-original`**: punto de referencia histórico anterior al rediseño app-shell. Ya
-  no existe en el remoto.
+- **`main` es la rama en vivo**: es lo que sirve GitHub Pages. No se hacen commits directos.
+- **Cada cambio va en su propia rama y se propone con un PR contra `main`**. Mario revisa y
+  fusiona; fusionar el PR es lo que publica. **No fusionar ni empujar a `main` sin que Mario
+  lo pida explícitamente** (frases como "súbelo al sitio en vivo", "publícalo", "fusiónalo").
+- **`diseno-app` está retirada**: era la rama de preview del flujo anterior, se quedó en
+  `5b06788` (ancestro de `main`, 35 commits por detrás) y Mario pidió borrarla. Si todavía
+  aparece en el remoto, se puede borrar sin perder nada. No volver a usarla.
+- **`diseno-original`** (referencia anterior al rediseño app-shell) ya no existe en el remoto.
 - **Commits**: en español, describiendo QUÉ cambió y (cuando ayuda) por qué, en el tono que ya
-  tienen los commits existentes (ver `git log --oneline`). **No agregar la línea
-  `Co-Authored-By: Claude`** (ni otras firmas de Claude) a los commits de este repo —
-  preferencia explícita del usuario, reconfirmada en dic 2026 (algunos commits de nov 2026 la
-  llevan por error).
+  tienen los commits existentes (ver `git log --oneline`). **Sin ninguna firma de Claude**: ni
+  `Co-Authored-By: Claude` ni enlaces de sesión. Preferencia explícita del usuario,
+  reconfirmada en dic 2026 (algunos commits de nov 2026 la llevan por error).
 
-### Procedimiento para publicar al sitio en vivo (solo cuando el usuario lo pida)
+### Comprobar que un PR fusionado ya está publicado
 
 ```bash
-git status --short                      # confirmar árbol limpio
-git fetch -q origin
-git log --oneline -1 origin/main        # comparar con la rama de trabajo
-# confirmar que todo es fast-forward antes de tocar nada
-git checkout -q main
-git merge --ff-only <rama-de-trabajo>
-git push -q origin main
-
-# esperar a que GitHub Pages termine de construir:
 for i in 1 2 3 4 5 6 7 8; do
   s=$(gh api repos/marcxedge/portafolio-mario-rodriguez/pages/builds/latest --jq '.status + " " + .commit')
   echo "$s"
@@ -236,8 +221,8 @@ for i in 1 2 3 4 5 6 7 8; do
 done
 ```
 
-Si `--ff-only` falla porque las ramas divergen, **parar y avisar al usuario** — no forzar
-merges ni hacer rebase sin que lo pida.
+Si un PR tiene conflictos con `main`, fusionar `main` en la rama del PR; no forzar push ni
+hacer rebase sin que el usuario lo pida.
 
 ## Google Drive — PENDIENTE
 
@@ -393,7 +378,6 @@ de verdad en caso de duda, no este resumen.
 
 ## Pendientes y hallazgos conocidos
 
-- Confirmar el flujo de ramas (ver "Flujo de trabajo de Git").
 - Carpeta de Google Drive para respaldos (ver arriba).
 - Código y estilos heredados de las antiguas apps del stack en `app.js` / `app.css`.
 - La meta-descripción todavía menciona "Flutter, React Native, Android, iOS, Edge AI y Machine
