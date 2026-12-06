@@ -626,3 +626,39 @@ html body .mockapp { top: 0; }
 @container device (min-width: 840px) {
   :root[data-platform="ios"] .device .screens { padding-bottom: env(safe-area-inset-bottom, 0px); }
 }
+
+/* CONTACTO EN MÓVIL: mismo margen lateral que el resto de pantallas, sin panel que
+   envuelva a las tarjetas y con las acciones alineadas al borde de la tarjeta */
+@container device (max-width: 599px) {
+  html:root[data-platform] .device #contacto .app-block > .container {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    margin-inline: 0;
+    padding: 0 var(--screen-pad);
+  }
+  html:root[data-platform] .device #contacto .contact-desc { margin-bottom: var(--sp-block); }
+  html:root[data-platform] .device #contacto .contact-card { flex-wrap: wrap; column-gap: var(--sp-card); row-gap: var(--sp-row); }
+
+  /* Android: botones a todo el ancho de la tarjeta, repartidos a partes iguales */
+  :root:not([data-platform="ios"]) .device #contacto .contact-card > :is(.contact-copy, .contact-actions) {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+  :root:not([data-platform="ios"]) .device #contacto .contact-actions { display: flex; flex-wrap: nowrap; gap: var(--sp-text); }
+  :root:not([data-platform="ios"]) .device #contacto .contact-actions > .contact-copy { flex: 1 1 0; }
+  :root:not([data-platform="ios"]) .device #contacto .contact-copy { justify-content: center; min-height: 40px; }
+
+  /* iOS: lista agrupada con margen (inset grouped); los botones siguen la columna del texto */
+  :root[data-platform="ios"] .device #contacto .contact-grid { border-radius: 10px; gap: 0; background: transparent; }
+  :root[data-platform="ios"] .device #contacto .contact-card { position: relative; }
+  :root[data-platform="ios"] .device #contacto .contact-card + .contact-card::before {
+    content: ""; position: absolute; top: 0; right: 0;
+    left: calc(var(--sp-card) + 40px + var(--sp-card));
+    height: 1px; background: var(--border);
+  }
+  :root[data-platform="ios"] .device #contacto .contact-card > :is(.contact-copy, .contact-actions) {
+    margin-left: calc(40px + var(--sp-card));
+  }
+  :root[data-platform="ios"] .device #contacto .contact-actions { flex-basis: calc(100% - 40px - var(--sp-card)); justify-content: flex-start; }
+}
