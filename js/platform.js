@@ -116,10 +116,22 @@
     return s < 0.2 ? null : { h, s };
   };
 
+  const hslToRgb = (h, s, l) => {
+    const k = (n) => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    return [f(0), f(8), f(4)];
+  };
+  const relLuminance = (rgb) => {
+    const [r, g, b] = rgb.map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+
   let seed = null;
   const paint = () => {
     if (!seed) {
-      ['--accent', '--accent-2', '--accent-soft'].forEach((p) => root.style.removeProperty(p));
+      // sin app abierta vuelve el acento propio de la piel (css/platform.css)
+      ['--accent', '--accent-2', '--accent-soft', '--accent-ink', '--on-accent'].forEach((p) => root.style.removeProperty(p));
       return;
     }
     const light = root.getAttribute('data-theme') === 'light';
@@ -129,6 +141,12 @@
     root.style.setProperty('--accent', `hsl(${h} ${s}% ${l}%)`);
     root.style.setProperty('--accent-2', `hsl(${h} ${s}% ${l}%)`);
     root.style.setProperty('--accent-soft', `hsl(${h} ${s}% ${l}% / ${light ? 0.12 : 0.16})`);
+    // en claro el acento como texto va más oscuro para que se lea sobre el fondo
+    root.style.setProperty('--accent-ink', `hsl(${h} ${s}% ${light ? 34 : l}%)`);
+    // texto sobre el acento: blanco o un tono muy oscuro del mismo color, el que contraste más
+    const lum = relLuminance(hslToRgb(h, s / 100, l / 100));
+    const onDark = (lum + 0.05) / 0.05 >= 1.05 / (lum + 0.05);
+    root.style.setProperty('--on-accent', onDark ? `hsl(${h} 60% 10%)` : '#fff');
   };
 
   const applyFromIcon = (img) => {
