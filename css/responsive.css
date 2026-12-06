@@ -731,3 +731,9 @@ html body .device .app-block { padding: var(--sp-block) 0; }
 @container device (min-width: 600px) { html body .device .app-block { padding: 24px 0; } }
 html body .device #inicio .app-block:first-child { padding-top: var(--sp-block); }
 @container device (min-width: 600px) { html body .device #inicio .app-block:first-child { padding-top: 24px; } }
+
+/* Puntos de estado: siempre círculos perfectos, aunque el texto de al lado ocupe varias líneas */
+.hero-badge .dot,
+.widget-dot,
+.status-chip::before { flex: none; aspect-ratio: 1; min-width: 0; }
+.hero-badge .dot { width: 8px; height: 8px; }
