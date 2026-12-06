@@ -53,35 +53,6 @@
     toast(t(`platform.${next}`), t(`platform.${next}Sub`));
   };
 
-  /* ---------- Ripple de Material (solo en Android) ---------- */
-  const RIPPLE_SEL = [
-    '.btn', '.tab', '.icon-btn', '.appbar-menu-item', '.launcher-chip', '.app-ico', '.widget',
-    '.contact-copy', '.contact-card', '.cert-link', '.project-thumb', '.hero-featured',
-    '.gallery-nav', '.store-btn', '.push-note-body',
-  ].join(',');
-
-  const ripple = (e) => {
-    if (root.dataset.platform !== 'android') return;
-    const host = e.target.closest(RIPPLE_SEL);
-    if (!host || !host.closest('.device')) return;
-    const target = host.matches('.app-icon') ? host.querySelector('.app-ico') : host;
-    const r = target.getBoundingClientRect();
-    const size = Math.max(r.width, r.height) * 2.2;
-    const wave = document.createElement('span');
-    wave.className = 'm3-ripple';
-    wave.style.width = wave.style.height = `${size}px`;
-    wave.style.left = `${e.clientX - r.left - size / 2}px`;
-    wave.style.top = `${e.clientY - r.top - size / 2}px`;
-    if (getComputedStyle(target).position === 'static') target.style.position = 'relative';
-    target.classList.add('has-ripple');
-    target.appendChild(wave);
-    wave.addEventListener('animationend', () => wave.remove(), { once: true });
-    // respuesta háptica corta, como en Android (solo donde el navegador la ofrece)
-    if (e.pointerType !== 'mouse' && navigator.vibrate) {
-      try { navigator.vibrate(8); } catch { /* sin permiso */ }
-    }
-  };
-
   /* ---------- Color dinámico ---------- */
   const rgbToHsl = (r, g, b) => {
     r /= 255; g /= 255; b /= 255;
@@ -356,7 +327,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('platformToggle')?.addEventListener('click', togglePlatform);
-    document.addEventListener('pointerdown', ripple);
 
     document.addEventListener('mockapp:open', (e) => applyFromIcon(e.detail?.icon));
     document.addEventListener('mockapp:close', () => { seed = null; paint(); });
