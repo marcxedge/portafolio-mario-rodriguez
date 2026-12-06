@@ -476,3 +476,12 @@
 .device :is(.btn, .btn-primary, .btn-ghost, .icon-btn, #langToggle, .hero-featured, .hero-social a, .widget, .tag, .store-btn, .cert-link):hover,
 .device .hero-featured:hover .hero-featured-arrow,
 .app-icon:hover .app-ico { transform: none; }
+
+/* Seguridad de los datos / Privacidad de la app: los iconos no se encogen */
+.data-safety li .material-symbols-rounded { flex: none; width: 20px; overflow: visible; }
+
+/* Móvil: iconos de la barra de navegación inferior un poco más pequeños (24 → 22 px) */
+@container device (max-width: 599px) {
+  :root:not([data-platform="ios"]) .device .tab svg { width: 22px; height: 22px; padding: 5px 21px; }
+  :root[data-platform="ios"] .device .tab svg { width: 22px; height: 22px; }
+}
