@@ -1,9 +1,8 @@
 // ==========================================================================
-// Mario Rodríguez — Interfaz Android / iOS y color dinámico
+// Mario Rodríguez — Interfaz Android / iOS
 //  · data-platform="android" | "ios" en <html> cambia la piel del dispositivo
 //    (Material 3 o Cupertino); se guarda en localStorage.
-//  · Al abrir una app del escritorio, el acento del tema se calcula a partir
-//    de los colores de su icono, como el color dinámico de Material You.
+//  · Las apps del escritorio usan los mismos colores del portafolio.
 // ==========================================================================
 
 (() => {
@@ -52,99 +51,6 @@
     safeSet(KEY, next);
     toast(t(`platform.${next}`), t(`platform.${next}Sub`));
   };
-
-  /* ---------- Color dinámico ---------- */
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    const l = (max + min) / 2;
-    if (max === min) return [0, 0, l];
-    const d = max - min;
-    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    let h;
-    if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
-    else if (max === g) h = (b - r) / d + 2;
-    else h = (r - g) / d + 4;
-    return [h * 60, s, l];
-  };
-
-  // Tono dominante del icono: se agrupan los píxeles con color por tono y gana
-  // el grupo con más peso (saturación × cercanía a un brillo medio).
-  const seedFromImage = (img) => {
-    try {
-      const n = 48;
-      const c = document.createElement('canvas');
-      c.width = c.height = n;
-      const ctx = c.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(img, 0, 0, n, n);
-      const data = ctx.getImageData(0, 0, n, n).data;
-      const buckets = Array.from({ length: 36 }, () => ({ w: 0, h: 0, s: 0 }));
-      for (let i = 0; i < data.length; i += 4) {
-        if (data[i + 3] < 200) continue;
-        const [h, s, l] = rgbToHsl(data[i], data[i + 1], data[i + 2]);
-        if (s < 0.25 || l < 0.12 || l > 0.9) continue;
-        const w = s * (1 - Math.abs(l - 0.5));
-        const b = buckets[Math.floor(h / 10) % 36];
-        b.w += w; b.h += h * w; b.s += s * w;
-      }
-      const best = buckets.reduce((a, b) => (b.w > a.w ? b : a));
-      if (best.w < 2) return null;
-      return { h: best.h / best.w, s: best.s / best.w };
-    } catch { return null; }
-  };
-
-  const seedFromCss = (el) => {
-    if (!el) return null;
-    const m = getComputedStyle(el).backgroundColor.match(/\d+(\.\d+)?/g);
-    if (!m || (m[3] !== undefined && Number(m[3]) === 0)) return null;
-    const [h, s] = rgbToHsl(+m[0], +m[1], +m[2]);
-    return s < 0.2 ? null : { h, s };
-  };
-
-  const hslToRgb = (h, s, l) => {
-    const k = (n) => (n + h / 30) % 12;
-    const a = s * Math.min(l, 1 - l);
-    const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
-    return [f(0), f(8), f(4)];
-  };
-  const relLuminance = (rgb) => {
-    const [r, g, b] = rgb.map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-
-  let seed = null;
-  const paint = () => {
-    if (!seed) {
-      // sin app abierta vuelve el acento propio de la piel (css/platform.css)
-      ['--accent', '--accent-2', '--accent-soft', '--accent-ink', '--on-accent'].forEach((p) => root.style.removeProperty(p));
-      return;
-    }
-    const light = root.getAttribute('data-theme') === 'light';
-    const s = Math.round(Math.min(0.85, Math.max(0.5, seed.s)) * 100);
-    const h = Math.round(seed.h);
-    const l = light ? 44 : 66;
-    root.style.setProperty('--accent', `hsl(${h} ${s}% ${l}%)`);
-    root.style.setProperty('--accent-2', `hsl(${h} ${s}% ${l}%)`);
-    root.style.setProperty('--accent-soft', `hsl(${h} ${s}% ${l}% / ${light ? 0.12 : 0.16})`);
-    // en claro el acento como texto va más oscuro para que se lea sobre el fondo
-    root.style.setProperty('--accent-ink', `hsl(${h} ${s}% ${light ? 34 : l}%)`);
-    // texto sobre el acento: blanco o un tono muy oscuro del mismo color, el que contraste más
-    const lum = relLuminance(hslToRgb(h, s / 100, l / 100));
-    const onDark = (lum + 0.05) / 0.05 >= 1.05 / (lum + 0.05);
-    root.style.setProperty('--on-accent', onDark ? `hsl(${h} 60% 10%)` : '#fff');
-  };
-
-  const applyFromIcon = (img) => {
-    if (!img) { seed = null; paint(); return; }
-    const run = () => {
-      seed = seedFromImage(img) || seedFromCss(img.closest('.app-ico'));
-      paint();
-    };
-    if (img.complete && img.naturalWidth) run();
-    else img.addEventListener('load', run, { once: true });
-  };
-
 
   /* ---------- Paneles inferiores (bottom sheets) arrastrables ---------- */
   // La galería y Tecnologías se abren desde abajo; se cierran arrastrando hacia
@@ -203,9 +109,9 @@
   };
 
   /* ---------- Menú de desbordamiento de la barra superior (solo móvil) ---------- */
-  const initOverflowMenu = () => {
-    const btn = document.getElementById('appbarMore');
-    const menu = document.getElementById('appbarMenu');
+  const initOverflowMenu = (btnId, menuId) => {
+    const btn = document.getElementById(btnId);
+    const menu = document.getElementById(menuId);
     if (!btn || !menu) return;
     const refresh = () => {
       const dark = root.getAttribute('data-theme') !== 'light';
@@ -249,6 +155,7 @@
     });
     document.addEventListener('i18n:changed', refresh);
     document.addEventListener('app:screenchange', () => close());
+    document.addEventListener('mockapp:close', () => close());
     new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-platform'] });
   };
 
@@ -265,22 +172,48 @@
     const k = c.startsWith('color(') ? 255 : 1;
     const [r, g, b] = m.slice(0, 3).map((v) => Math.round(Number(v) * k));
     meta.setAttribute('content', `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`);
+    syncPageBg(dev);
+  };
+
+  // El fondo de la página es lo que el navegador pinta bajo la zona de gestos del
+  // sistema: toma el color de lo que está abajo del todo (barra inferior opaca,
+  // escritorio o app abierta) para que no quede una franja de otro color.
+  const solid = (el) => {
+    if (!el) return null;
+    const c = getComputedStyle(el).backgroundColor;
+    const m = c.match(/[\d.]+/g);
+    if (!m || (m.length > 3 && Number(m[3]) < 1)) return null;
+    return c;
+  };
+  const syncPageBg = (dev) => {
+    const shown = (sel) => {
+      const el = dev.querySelector(sel);
+      return el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden' ? el : null;
+    };
+    const mock = dev.querySelector('.mockapp.is-open');
+    const home = dev.classList.contains('is-home') ? dev.querySelector('.launcher') : null;
+    const c = solid(mock && (mock.querySelector('.mock-body') || mock))
+      || solid(mock)
+      || solid(home)
+      || (!mock && !home && solid(shown('.tabbar')))
+      || getComputedStyle(dev).backgroundColor;
+    document.documentElement.style.backgroundColor = c;
+    document.body.style.backgroundColor = c;
   };
 
   document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('platformToggle')?.addEventListener('click', togglePlatform);
 
-    document.addEventListener('mockapp:open', (e) => applyFromIcon(e.detail?.icon));
-    document.addEventListener('mockapp:close', () => { seed = null; paint(); });
-    document.querySelectorAll('[data-open-app]').forEach((b) => b.addEventListener('click', () => { seed = null; paint(); }));
-    // al cambiar de tema se recalcula el tono para que siga siendo legible
-    new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-
     initSheets();
     initLargeTitle();
-    initOverflowMenu();
+    initOverflowMenu('appbarMore', 'appbarMenu');
+    initOverflowMenu('mockMore', 'mockMenu');
     syncThemeColor();
     new MutationObserver(() => requestAnimationFrame(syncThemeColor)).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-platform'] });
     document.addEventListener('app:screenchange', () => requestAnimationFrame(syncThemeColor));
+    const dev = document.querySelector('.device');
+    if (dev) new MutationObserver(() => requestAnimationFrame(syncThemeColor)).observe(dev, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('mockapp:open', () => requestAnimationFrame(syncThemeColor));
+    document.addEventListener('mockapp:close', () => requestAnimationFrame(syncThemeColor));
   });
 })();

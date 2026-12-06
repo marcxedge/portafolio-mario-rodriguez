@@ -1255,6 +1255,26 @@
           <button class="icon-btn mock-chip" type="button" data-proxy="platformToggle"></button>
           <button class="icon-btn mock-chip" type="button" data-proxy="langToggle"></button>
           <button class="icon-btn mock-chip" type="button" data-proxy="themeToggle"></button>
+          <div class="appbar-more-wrap">
+            <button class="icon-btn appbar-more" id="mockMore" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mockMenu" data-i18n-attr="aria-label:menu.more;title:menu.more" aria-label="Más opciones" title="Más opciones">
+              <span class="material-symbols-rounded mo-android" aria-hidden="true">more_vert</span>
+              <span class="material-symbols-rounded mo-ios" aria-hidden="true">more_horiz</span>
+            </button>
+            <div class="appbar-menu" id="mockMenu" role="menu" aria-labelledby="mockMore" hidden>
+              <button class="appbar-menu-item" type="button" role="menuitem" data-menu-target="platformToggle">
+                <span class="ami-ico material-symbols-rounded" aria-hidden="true" data-menu-icon="platform">phone_android</span>
+                <span class="ami-text"><span data-i18n="cc.platform">Interfaz</span><small data-menu-state="platform">Android</small></span>
+              </button>
+              <button class="appbar-menu-item" type="button" role="menuitem" data-menu-target="langToggle">
+                <span class="ami-ico material-symbols-rounded" aria-hidden="true">translate</span>
+                <span class="ami-text"><span data-i18n="cc.lang">Idioma</span><small data-menu-state="lang">Español</small></span>
+              </button>
+              <button class="appbar-menu-item" type="button" role="menuitem" data-menu-target="themeToggle">
+                <span class="ami-ico material-symbols-rounded" aria-hidden="true" data-menu-icon="theme">dark_mode</span>
+                <span class="ami-text"><span data-i18n="cc.theme">Tema</span><small data-menu-state="theme">Oscuro</small></span>
+              </button>
+            </div>
+          </div>
         </div>
       </header>
       <div class="mock-body" id="mockBody"></div>
