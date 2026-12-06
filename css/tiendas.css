@@ -15,8 +15,11 @@
   --surface: #1E1F20; --surface-2: #282A2C; --border: #444746;
   --card-bg: #1E1F20; --card-border: #444746;
   --text: #E3E3E3; --text-dim: #C4C7C5; --text-mute: #A8ABAA;
-  --accent: #6DD58C; --accent-2: #6DD58C; --accent-ink: #6DD58C;
-  --accent-soft: rgba(109, 213, 140, 0.16); --on-accent: #00391C;
+  /* como Play Console: azul Material 3 para acciones y enlaces… */
+  --accent: #A8C7FA; --accent-2: #A8C7FA; --accent-ink: #A8C7FA;
+  --accent-soft: rgba(168, 199, 250, 0.16); --on-accent: #062E6F;
+  /* …y verde solo para chips, estados e indicadores */
+  --status: #6DD58C; --status-soft: rgba(109, 213, 140, 0.16); --on-status-soft: #6DD58C;
   --photo-bg: #282A2C; --photo-bg-flat: #282A2C;
   --stage: #2A2B2D; --frame: #0B0B0C;
 }
@@ -25,8 +28,9 @@
   --surface: #FFFFFF; --surface-2: #F1F3F4; --border: #DADCE0;
   --card-bg: #FFFFFF; --card-border: #DADCE0;
   --text: #1F1F1F; --text-dim: #5F6368; --text-mute: #5F6368;
-  --accent: #01875F; --accent-2: #01875F; --accent-ink: #01875F;
-  --accent-soft: rgba(1, 135, 95, 0.1); --on-accent: #FFFFFF;
+  --accent: #0B57D0; --accent-2: #0B57D0; --accent-ink: #0B57D0;
+  --accent-soft: #D3E3FD; --on-accent: #FFFFFF;
+  --status: #146C2E; --status-soft: #C4EED0; --on-status-soft: #0F5223;
   --photo-bg: #F1F3F4; --photo-bg-flat: #F1F3F4;
   --stage: #E3E5E8; --frame: #1F1F1F;
 }
@@ -84,14 +88,24 @@
 :root:not([data-platform="ios"]) .device .stat-num { font-size: 2rem; font-weight: 400; color: var(--text); }
 :root:not([data-platform="ios"]) .device .stat-label { order: -1; font-size: 0.8rem; font-weight: 500; color: var(--text-dim); margin-bottom: 6px; }
 
-/* Chips con contorno (filtros de Play) */
+/* Chips en verde, como las etiquetas de estado de Console */
 :root:not([data-platform="ios"]) .device .tag {
   border-radius: 8px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-dim);
+  border: 0;
+  background: var(--status-soft);
+  color: var(--on-status-soft);
   font-weight: 500;
 }
+:root:not([data-platform="ios"]) .device :is(.project-kicker, .timeline-date, .edu-date, .section-tag) { color: var(--status); }
+:root:not([data-platform="ios"]) .device .thumb-label .project-kicker,
+:root:not([data-platform="ios"]) .device .timeline-head .timeline-date,
+:root:not([data-platform="ios"]) .device .edu-date { background: var(--status-soft); color: var(--on-status-soft); }
+
+/* Indicadores (líneas de tiempo, barras de idioma) también en verde */
+:root:not([data-platform="ios"]) .device .projects-timeline-nav::after { background: var(--status); }
+:root:not([data-platform="ios"]) .device .project-thumb.is-active .thumb-dot,
+:root:not([data-platform="ios"]) .device .project-thumb:has(~ .project-thumb.is-active) .thumb-dot { background: var(--status); box-shadow: none; }
+:root:not([data-platform="ios"]) .device .lang-fill { background: var(--status); }
 
 /* ---- Ficha de tienda para cada proyecto ---- */
 :root:not([data-platform="ios"]) .device .project-card { display: flex; flex-direction: column; padding: 24px; }
