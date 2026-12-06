@@ -111,7 +111,7 @@ const I18N_TRANSLATIONS = {
     },
     skills: {
       tag: 'Stack', title: 'Competencias técnicas',
-      mobileTitle: 'Desarrollo Móvil', aiTitle: 'IA & Integración', mlMobile: 'Machine Learning Móvil', djiSdk: 'SDK DJI (Drones)',
+      mobileTitle: 'Desarrollo Móvil', aiTitle: 'IA & Integración', mlMobile: 'Machine Learning Móvil', djiSdk: 'SDK DJI (Drones)', kotlin: 'Kotlin / Kotlin Multiplataforma',
       frontendTitle: 'Frontend Web', backendTitle: 'Backend & BD', methodsTitle: 'Metodologías', toolsTitle: 'Herramientas',
       learningTitle: 'Explorando por mi cuenta',
       learningNote: 'Nivel inicial, aprendido de forma autodidacta por interés en los videojuegos y el 3D.',
@@ -432,7 +432,7 @@ const I18N_TRANSLATIONS = {
     },
     skills: {
       tag: 'Stack', title: 'Technical Skills',
-      mobileTitle: 'Mobile Development', aiTitle: 'AI & Integration', mlMobile: 'Mobile Machine Learning', djiSdk: 'DJI SDK Integration (Drones)',
+      mobileTitle: 'Mobile Development', aiTitle: 'AI & Integration', mlMobile: 'Mobile Machine Learning', djiSdk: 'DJI SDK Integration (Drones)', kotlin: 'Kotlin / Kotlin Multiplatform',
       frontendTitle: 'Frontend Web', backendTitle: 'Backend & DB', methodsTitle: 'Methodologies', toolsTitle: 'Tools',
       learningTitle: 'Exploring on my own',
       learningNote: 'Beginner level, self-taught out of interest in video games and 3D.',
