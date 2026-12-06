@@ -256,3 +256,40 @@
   :root[data-platform="ios"] .device #inicio .app-block:first-child { padding-top: 40px; }
   :root[data-platform="ios"] .device .screen .app-block:first-child { padding-top: 32px; }
 }
+
+/* ==========================================================================
+   Carrusel de capturas de las fichas: como en las tiendas, la primera captura
+   arranca alineada con el contenido (icono, título y botón), el carril se
+   desliza hasta el borde de la pantalla y las flechas van superpuestas.
+   ========================================================================== */
+.device .screen .project-gallery-wrap {
+  display: block;
+  position: relative;
+  margin: 24px calc(-1 * var(--screen-pad)) 0;
+  padding: 0;
+}
+.device .screen .project-gallery {
+  gap: 12px;
+  padding: 4px var(--screen-pad) 12px;
+  scroll-padding-inline: var(--screen-pad);
+}
+.device .screen .project-gallery-wrap > .gallery-nav {
+  position: absolute;
+  top: 38%;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.device .screen .project-gallery-wrap > .gallery-nav:active { transform: translateY(-50%); }
+.device .screen .project-gallery-wrap > .gallery-prev { left: 8px; }
+.device .screen .project-gallery-wrap > .gallery-next { right: 8px; }
+@media (hover: none) {
+  .device .screen .project-gallery-wrap > .gallery-nav { display: none; }
+}
+/* Más aire entre el botón de la ficha y las capturas */
+:root:not([data-platform="ios"]) .device .project-card .project-footer { margin: 20px 0 0; }
+@container device (max-width: 599px) {
+  :root[data-platform="ios"] .device .project-card .project-footer { margin: 16px 0 0; }
+}
