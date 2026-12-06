@@ -47,11 +47,10 @@ inferiores, escritorio con iconos, botón físico lateral), como si fuera un dis
 │   ├── CV_Mario_Rodriguez_EN.pdf   # CV en inglés — lo sirven cuando el sitio está en EN
 │   │                                #   (la fuente original de los PDF está en
 │   │                                #   Documents\CV ESPAÑA\ en la máquina de Mario)
-│   ├── doc/tesis-sl-assist.pdf      # Tesis de grado, la abre la app Mi Grado
+│   ├── doc/tesis-sl-assist.pdf      # Tesis de grado, enlazada desde la ficha de SL Assist
 │   └── img/
 │       ├── profile.webp              # Retrato
 │       ├── cv-es.webp / cv-en.webp   # Vista previa del CV (respaldo si el PDF no carga)
-│       ├── tesis-portada.webp        # Portada de la tesis (respaldo de Mi Grado)
 │       ├── icon-*.svg / icon-*.png   # Iconos de las apps del escritorio
 │       ├── logo-*.png                # Logos de empresas, universidades y certificadores
 │       ├── project/ amobile/ lift-xto/  # Capturas de SL Assist, AMobile 7 y Lift.xto
@@ -99,7 +98,7 @@ Parámetros de URL útiles:
   dispara el evento `i18n:changed`, al que varias partes de `app.js` y `main.js` están
   suscritas para re-renderizar contenido dinámico (reloj, visores, apps abiertas, etc.).
 - Desde JS se lee el diccionario con `window.I18N.get(lang, 'clave')` y se reaplica con
-  `window.I18N.apply(lang)`. Es lo que usan la guía inicial y los visores de Mi CV / Mi Grado.
+  `window.I18N.apply(lang)`. Es lo que usan la guía inicial y el visor de Mi CV.
   Código más antiguo usa el patrón `en() ? 'texto inglés' : 'texto español'` directamente;
   para contenido nuevo es preferible añadir claves al diccionario.
 
@@ -150,15 +149,13 @@ Estructura DOM (simplificada), de afuera hacia adentro:
 
 ### Apps del escritorio
 
-La rejilla tiene 6 iconos, en este orden:
+La rejilla tiene 5 iconos, en este orden:
 
 1. **Mi Portafolio** (`data-open-app`): el sitio real.
 2. **Mi CV** (`data-mock="cv"`, `cvView` en `app.js`): visor estilo Drive que ocupa el área bajo
    la barra, con interruptor ES/EN propio (cambia el idioma de todo el portafolio). Si un
    bloqueador corta el PDF, muestra la vista previa `cv-es.webp` / `cv-en.webp`.
-3. **Mi Grado** (`data-mock="tesis"`, `tesisView`): visor de `assets/doc/tesis-sl-assist.pdf`,
-   con el mismo respaldo (portada en `tesis-portada.webp`).
-4. **SL Assist**, **AMobile 7**, **Lift.xto** (`slassist`, `amobile`, `liftxto`, mapa
+3. **SL Assist**, **AMobile 7**, **Lift.xto** (`slassist`, `amobile`, `liftxto`, mapa
    `PROJECT_APPS`): cada una **clona el DOM** de su ficha en la pestaña Proyectos
    (`#project-tesis`, `#project-amobile`, `#project-liftxto`), así que nunca se desincronizan:
    para cambiar el contenido se edita solo la ficha. Al pie llevan un botón para saltar a esa
@@ -384,7 +381,7 @@ sesión de contexto. Lo que se hizo después, en orden:
 17. **Unity y Blender** como conocimientos autodidactas, visibles para candidaturas de juegos
     serios (y al frente con `?for=impacto`).
 18. **SL Assist con contexto**: caso de estudio, la tesis en PDF y la app **Mi Grado** (antes
-    "Tesis"), agrupada junto a Mi CV. Correo del coautor de la tesis.
+    "Tesis"), agrupada junto a Mi CV. Correo del coautor de la tesis. (La app Mi Grado se eliminó el 6 dic 2026 a petición de Mario.)
 19. **Logos oficiales de tecnologías** (Devicon, MIT) en Competencias y **tira de tecnologías**
     por proyecto con modal de detalle; afinada después para que los logos sean más discretos.
 20. **Teléfono de contacto** añadido al portafolio y a los CV (`55a63dd`, 28 nov 2026). Es el
