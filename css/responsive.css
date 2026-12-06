@@ -586,7 +586,8 @@ html:root .device .edu-body > * { margin: 0; }
 /* ==========================================================================
    SIN MARCO DE DISPOSITIVO
    El contenido ocupa toda la ventana como una web normal: sin bisel, sin
-   botón lateral, sin barra de estado simulada y sin animación de encendido.
+   botón lateral y sin barra de estado simulada. La animación de encendido
+   se mantiene, ahora a pantalla completa.
    Todo lo de dentro (barra superior, navegación, pieles, temas) no cambia.
    ========================================================================== */
 html body .stage { padding: 0; min-height: 100vh; min-height: 100dvh; display: block; }
@@ -603,6 +604,5 @@ html body .device {
 }
 html body .home-btn,
 html body .home-hint,
-html body .boot-screen,
 html body .device .statusbar,
 html body .launcher-battery { display: none !important; }
