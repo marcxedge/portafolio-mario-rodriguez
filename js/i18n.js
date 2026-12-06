@@ -307,6 +307,18 @@ const I18N_TRANSLATIONS = {
       copy: 'Copiar', copied: '¡Copiado!', call: 'Llamar',
       phoneLabel: 'Teléfono', locationLabel: 'Ubicación', locationValue: 'Burjassot, Valencia (España)'
     },
+    hybrid: {
+      stDone: 'Finalizado', stOngoing: 'En curso', stCompleted: 'Completado',
+      stPrototype: 'Prototipo', stDev: 'En desarrollo', stStores: 'En tiendas',
+      whatsNew: 'Novedades', dataSafety: 'Seguridad de los datos', appPrivacy: 'Privacidad de la app',
+      p1Safe1: 'El reconocimiento de señas se hace en el propio móvil, en tiempo real.',
+      p1Safe2: 'El diccionario del abecedario se consultaba en una base de datos MySQL en servidor.',
+      p2Safe1: 'Funciona sin conexión: el historial se guarda en el móvil.',
+      p2Safe2: 'Al iniciar sesión con Google o con email se sincroniza con Firebase.',
+      p3Safe1: 'Las órdenes se gestionan sin conexión y se sincronizan al volver la señal.',
+      p3Safe2: 'La lectura OCR del medidor la hace un modelo en el dispositivo.',
+      statsTitle: 'Tecnologías por área', statsNote: 'Número de tecnologías que uso en cada área.'
+    },
     common: { verMas: 'Ver más', verMenos: 'Ver menos' },
     footer: {
       rights: 'Todos los derechos reservados.'
@@ -616,6 +628,18 @@ const I18N_TRANSLATIONS = {
       emailLabel: 'Email',
       copy: 'Copy', copied: 'Copied!', call: 'Call',
       phoneLabel: 'Phone', locationLabel: 'Location', locationValue: 'Burjassot, Valencia (Spain)'
+    },
+    hybrid: {
+      stDone: 'Ended', stOngoing: 'In progress', stCompleted: 'Completed',
+      stPrototype: 'Prototype', stDev: 'In development', stStores: 'On the stores',
+      whatsNew: "What's new", dataSafety: 'Data safety', appPrivacy: 'App privacy',
+      p1Safe1: 'Sign recognition runs on the phone itself, in real time.',
+      p1Safe2: 'The alphabet dictionary was queried from a MySQL database on a server.',
+      p2Safe1: 'Works offline: your history is stored on the phone.',
+      p2Safe2: 'Signing in with Google or email syncs it with Firebase.',
+      p3Safe1: 'Work orders are handled offline and sync when the signal returns.',
+      p3Safe2: 'Meter OCR reading is done by an on-device model.',
+      statsTitle: 'Technologies by area', statsNote: 'Number of technologies I use in each area.'
     },
     common: { verMas: 'Show more', verMenos: 'Show less' },
     footer: {
