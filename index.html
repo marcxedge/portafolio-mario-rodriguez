@@ -110,6 +110,20 @@
           <a href="#experiencia" class="btn btn-ghost" data-i18n="hero.ctaSecondary">Ver trayectoria</a>
         </div>
 
+        <a href="#proyecto" class="hero-featured" data-project="project-amobile">
+          <img class="hero-featured-icon" src="assets/img/icon-amobile.webp" alt="" aria-hidden="true">
+          <span class="hero-featured-text">
+            <small data-i18n="hero.featuredKicker">Último proyecto</small>
+            <strong>AMobile 7</strong>
+            <span data-i18n="hero.featuredText">App offline con IA para equipos en campo</span>
+          </span>
+          <span class="hero-featured-stores">
+            <span class="hero-featured-store"><img src="assets/img/store/google-play.webp" alt="" aria-hidden="true">Google Play</span>
+            <span class="hero-featured-store hero-featured-store--apple"><img src="assets/img/store/apple.webp" alt="" aria-hidden="true">App Store</span>
+          </span>
+          <span class="hero-featured-arrow" aria-hidden="true">→</span>
+        </a>
+
         <div class="hero-social">
           <a href="mailto:marior8488@gmail.com" aria-label="Email" title="Email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
@@ -204,35 +218,13 @@
       <h2 class="section-title" data-reveal data-i18n="hobbies.title">Vida más allá de la pantalla</h2>
       <p class="hobbies-intro" data-reveal data-i18n="hobbies.intro">Cuando no estoy programando, me encontrarás entrenando, jugando o siguiendo el deporte —sobre todo fútbol—, metido de lleno en algún videojuego, o —por encima de todo— compartiendo tiempo de calidad con mi familia y amigos. Soy una persona muy sociable, y creo que esas conexiones importan tanto como cualquier línea de código.</p>
 
-      <div class="values-grid">
-        <div class="value-card" data-reveal>
-          <div class="value-icon">🏋️</div>
-          <h3 data-i18n="hobbies.gymTitle">Gimnasio</h3>
-          <p data-i18n="hobbies.gymText">Entrenar con constancia me mantiene enfocado, disciplinado y con la energía a tope para cada reto.</p>
-        </div>
-        <div class="value-card" data-reveal>
-          <div class="value-icon">⚽</div>
-          <h3 data-i18n="hobbies.footballTitle">Fútbol y deportes</h3>
-          <p data-i18n="hobbies.footballText">El deporte me apasiona en general, sobre todo el fútbol: lo disfruto tanto jugándolo como siguiéndolo como hincha.</p>
-        </div>
-        <div class="value-card" data-reveal>
-          <div class="value-icon">🎮</div>
-          <h3 data-i18n="hobbies.gamingTitle">Videojuegos</h3>
-          <p data-i18n="hobbies.gamingText">Mi afición de siempre, y donde aprendí a mirar el diseño de la progresión: cómo un juego te enseña, te mide y te sostiene el interés sin un manual.</p>
-        </div>
-        <div class="value-card" data-reveal>
-          <div class="value-icon">👨‍👩‍👧‍👦</div>
-          <h3 data-i18n="hobbies.familyTitle">Familia y amigos</h3>
-          <p data-i18n="hobbies.familyText">Tiempo de calidad con la gente que quiero — lo que más valoro.</p>
-        </div>
-        <div class="value-card is-featured" data-reveal>
-          <div class="value-icon">🎸</div>
-          <div class="value-body">
-            <h3 data-i18n="hobbies.musicTitle">Música</h3>
-            <p data-i18n="hobbies.musicText">La música me acompaña tanto como el código: la disfruto escuchándola y tocándola, con la guitarra y el bajo como mis instrumentos de cabecera. Escucho de todos los géneros, pero el Rock y el Metal son mi verdadera pasión.</p>
-          </div>
-        </div>
-      </div>
+      <ul class="hobby-chips" data-reveal>
+        <li class="hobby-chip" data-i18n-attr="title:hobbies.gymText"><span class="hobby-chip-ico" aria-hidden="true">🏋️</span><span data-i18n="hobbies.gymTitle">Gimnasio</span></li>
+        <li class="hobby-chip" data-i18n-attr="title:hobbies.footballText"><span class="hobby-chip-ico" aria-hidden="true">⚽</span><span data-i18n="hobbies.footballTitle">Fútbol y deportes</span></li>
+        <li class="hobby-chip" data-i18n-attr="title:hobbies.gamingText"><span class="hobby-chip-ico" aria-hidden="true">🎮</span><span data-i18n="hobbies.gamingTitle">Videojuegos</span></li>
+        <li class="hobby-chip" data-i18n-attr="title:hobbies.familyText"><span class="hobby-chip-ico" aria-hidden="true">👨‍👩‍👧‍👦</span><span data-i18n="hobbies.familyTitle">Familia y amigos</span></li>
+        <li class="hobby-chip" data-i18n-attr="title:hobbies.musicText"><span class="hobby-chip-ico" aria-hidden="true">🎸</span><span data-i18n="hobbies.musicTitle">Música</span></li>
+      </ul>
     </div></div></div>
       </div>
     </section>
@@ -254,7 +246,7 @@
             <span class="thumb-date" data-i18n="project1.date">Jul 2022</span>
           </div>
         </button>
-        <button class="project-thumb" role="tab" data-target="project-amobile" aria-selected="false">
+        <button class="project-thumb" role="tab" data-target="project-amobile" aria-selected="false" data-default>
           <img class="thumb-icon thumb-icon--padded" src="assets/img/icon-amobile.webp" alt="AMobile 7">
           <div class="thumb-dot"></div>
           <div class="thumb-label">
@@ -293,7 +285,6 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     <span class="coauthor-line">
                       <span data-i18n="project1.coauthor">En coautoría con Bryan Vélez Párraga</span>
-                      <a class="coauthor-mail" href="mailto:reynnelvelezp97@hotmail.com">reynnelvelezp97@hotmail.com</a>
                     </span>
                   </span>
                 </div>
@@ -1048,15 +1039,19 @@
       </p>
 
       <div class="contact-grid">
-        <a href="mailto:marior8488@gmail.com" class="contact-card" data-reveal>
+        <div class="contact-card contact-card--email" data-reveal>
           <div class="contact-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
           </div>
-          <div>
+          <a href="mailto:marior8488@gmail.com" class="contact-main">
             <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
             <span class="contact-value">marior8488@gmail.com</span>
-          </div>
-        </a>
+          </a>
+          <button class="contact-copy" type="button" id="copyEmail" data-email="marior8488@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyEmailLabel" data-i18n="contact.copy">Copiar</span>
+          </button>
+        </div>
 
         <a href="tel:+34612430478" class="contact-card" data-reveal>
           <div class="contact-icon">
@@ -1075,6 +1070,16 @@
           <div>
             <span class="contact-label">LinkedIn</span>
             <span class="contact-value">mario-rodríguez-cedeño</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/marcxedge" target="_blank" rel="noopener" class="contact-card" data-reveal>
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .28.18.61.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+          </div>
+          <div>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">marcxedge</span>
           </div>
         </a>
 
@@ -1191,6 +1196,9 @@
     </section>
   </div>
 
+  <button class="home-hint" type="button" id="homeHint" aria-hidden="true">
+    <span data-i18n-html="launcher.hint">Funciona como un móvil: pulsa <span class="home-hint-key" aria-hidden="true"></span> para ver el escritorio con mis apps.</span>
+  </button>
   <button class="home-btn" type="button" id="homeBtn" aria-pressed="false" data-i18n-attr="aria-label:launcher.homeButton;title:launcher.homeButton">
     <span class="home-btn-ring"></span>
   </button>

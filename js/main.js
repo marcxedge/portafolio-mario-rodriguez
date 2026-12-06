@@ -20,6 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initGalleryModal();
   initVerMas();
   initProjectNav();
+  initProjectLinks();
+  initCopyEmail();
   initTechStrips();
   initTimelineBuild();
   initAudience();
@@ -79,6 +81,43 @@ function initTimelineBuild() {
 }
 
 /* Timeline nav — clicking a thumb shows the full entry; works for all sections */
+/* Copiar el email con un toque: más rápido que abrir el cliente de correo */
+function initCopyEmail() {
+  const btn = document.getElementById('copyEmail');
+  const label = document.getElementById('copyEmailLabel');
+  if (!btn || !label) return;
+  const t = (k) => window.I18N.get(document.documentElement.lang === 'en' ? 'en' : 'es', k);
+  let timer;
+  btn.addEventListener('click', async () => {
+    const email = btn.dataset.email;
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      // Sin permiso de portapapeles: se selecciona el texto para copiarlo a mano
+      const r = document.createRange();
+      r.selectNodeContents(btn.parentElement.querySelector('.contact-value'));
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }
+    btn.classList.add('is-copied');
+    label.textContent = t('contact.copied');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      btn.classList.remove('is-copied');
+      label.textContent = t('contact.copy');
+    }, 1800);
+  });
+}
+
+/* Enlaces que abren un proyecto concreto (la tarjeta de la portada):
+   app.js cambia de pestaña y aquí se selecciona la entrada en la línea */
+function initProjectLinks() {
+  document.querySelectorAll('[data-project]').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelector(`.project-thumb[data-target="${link.dataset.project}"]`)?.click();
+    });
+  });
+}
+
 function initProjectNav() {
   document.querySelectorAll('.projects-timeline-nav').forEach(nav => {
     const thumbs = Array.from(nav.querySelectorAll('.project-thumb'));
@@ -129,7 +168,10 @@ function initProjectNav() {
       x0 = y0 = null;
     }, { passive: true });
 
-    if (thumbs[0]) activate(thumbs[0]);
+    // Se abre la entrada marcada con data-default (el proyecto más fuerte);
+    // si no hay ninguna, la primera de la línea
+    const inicial = thumbs.find(t => t.hasAttribute('data-default')) || thumbs[0];
+    if (inicial) activate(inicial);
   });
 }
 

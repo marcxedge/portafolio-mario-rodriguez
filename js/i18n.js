@@ -37,6 +37,7 @@ const I18N_TRANSLATIONS = {
       screen: 'Pantalla de inicio del dispositivo',
       app: 'Mi Portafolio', cv: 'Mi CV', tesis: 'Mi Grado',
       homeButton: 'Ir a la pantalla de inicio',
+      hint: 'Funciona como un móvil: pulsa <span class="home-hint-key" aria-hidden="true"></span> para ver el escritorio con mis apps.',
       flutter: 'Flutter',
       reactnative: 'React Native',
       android: 'Android',
@@ -58,6 +59,7 @@ const I18N_TRANSLATIONS = {
     },
     hero: {
       greeting: 'Hola, soy', role: 'Desarrollador Móvil',
+      featuredKicker: 'Último proyecto', featuredText: 'App offline con IA para equipos en campo',
       description: 'Construyo apps para Android e iOS que se publican, se usan y funcionan incluso sin internet. 4 años, 3 apps en producción para empresas de sectores como energía, tecnología y consumo masivo.',
       badge: 'Disponible para trabajar · hasta 30 h/semana (estancia por estudios) · Valencia, España',
       ctaPrimary: 'Hablemos', ctaSecondary: 'Ver trayectoria',
@@ -285,6 +287,7 @@ const I18N_TRANSLATIONS = {
       tag: 'Contacto', title: '¿Hablamos de tu próximo proyecto?',
       description: 'Autorizado para trabajar hasta 30 h/semana (estancia por estudios), en Valencia o en remoto. Escríbeme y con gusto conversamos.',
       emailLabel: 'Email',
+      copy: 'Copiar', copied: '¡Copiado!',
       phoneLabel: 'Teléfono', locationLabel: 'Ubicación', locationValue: 'Burjassot, Valencia (España)'
     },
     common: { verMas: 'Ver más', verMenos: 'Ver menos' },
@@ -327,6 +330,7 @@ const I18N_TRANSLATIONS = {
       screen: 'Device home screen',
       app: 'My Portfolio', cv: 'My CV', tesis: 'My Degree',
       homeButton: 'Go to the home screen',
+      hint: 'It works like a phone: press <span class="home-hint-key" aria-hidden="true"></span> to see the home screen with my apps.',
       flutter: 'Flutter',
       reactnative: 'React Native',
       android: 'Android',
@@ -348,6 +352,7 @@ const I18N_TRANSLATIONS = {
     },
     hero: {
       greeting: "Hi, I'm", role: 'Mobile Developer',
+      featuredKicker: 'Latest project', featuredText: 'Offline app with on-device AI for field teams',
       description: 'I build Android & iOS apps that ship, get used, and work even offline. 4 years. 3 apps in production for companies in sectors like energy, technology, and consumer goods.',
       badge: 'Available for work · up to 30 h/week (student residence permit) · Valencia, Spain',
       ctaPrimary: "Let's talk", ctaSecondary: 'View background',
@@ -575,6 +580,7 @@ const I18N_TRANSLATIONS = {
       tag: 'Contact', title: "Shall we talk about your next project?",
       description: "Authorized to work up to 30 h/week (student residence permit), in Valencia or remotely. Reach out and let's talk.",
       emailLabel: 'Email',
+      copy: 'Copy', copied: 'Copied!',
       phoneLabel: 'Phone', locationLabel: 'Location', locationValue: 'Burjassot, Valencia (Spain)'
     },
     common: { verMas: 'Show more', verMenos: 'Show less' },

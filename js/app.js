@@ -16,9 +16,10 @@ document.addEventListener('DOMContentLoaded', () => {
 /* Boot screen: plays once on the initial page load, simulating the device powering on.
    The home-screen/auto-open sequence (initLauncher) waits for BOOT_DURATION so its own
    timings stay exactly as they were before, just shifted to start once the device is "on". */
-const BOOT_ON_DELAY = 650;
-const BOOT_OFF_DELAY = 2100;
-const BOOT_DURATION = 2550; // BOOT_OFF_DELAY + the 0.45s fade-out transition in css/app.css
+// Encendido corto: el reclutador tiene que ver contenido en menos de un segundo y medio
+const BOOT_ON_DELAY = 120;
+const BOOT_OFF_DELAY = 750;
+const BOOT_DURATION = 1200; // BOOT_OFF_DELAY + the 0.45s fade-out transition in css/app.css
 function initBootScreen() {
   const boot = document.getElementById('bootScreen');
   if (!boot) return;
@@ -179,11 +180,46 @@ function initLauncher() {
   document.addEventListener('i18n:changed', syncProxies);
   syncProxies();
 
-  // Al cargar, el dispositivo muestra su escritorio; la guía llega tras el encendido
-  setHome(true);
-  // En vez de abrir el portafolio solo, se presenta el escritorio con una guía
-  // y al terminar se deja al visitante en el escritorio para que elija.
-  setTimeout(() => initTour(), BOOT_DURATION);
+  // Al cargar se entra directo en Mi Portafolio: el contenido es lo primero.
+  // El escritorio queda a un toque del botón de inicio, que se señala con un
+  // aviso breve en la primera visita. Con ?tour=1 se recupera la guía completa
+  // sobre el escritorio, como antes.
+  if (guiaForzada()) {
+    setHome(true);
+    setTimeout(() => initTour(), BOOT_DURATION);
+  } else {
+    setHome(false);
+    setTimeout(() => initHomeHint(), BOOT_DURATION + 900);
+  }
+}
+
+function guiaForzada() {
+  try { return new URLSearchParams(window.location.search).get('tour') === '1'; } catch { return false; }
+}
+
+/* Aviso único junto al botón de inicio: sustituye a la guía de cuatro pasos.
+   No bloquea nada; se va solo, al tocarlo o al pulsar el botón. */
+const HINT_STORAGE_KEY = 'mr-home-hint-seen';
+function initHomeHint() {
+  const hint = document.getElementById('homeHint');
+  const homeBtn = document.getElementById('homeBtn');
+  if (!hint || !homeBtn) return;
+  try { if (localStorage.getItem(HINT_STORAGE_KEY) === '1') return; } catch { /* modo privado */ }
+
+  let timer;
+  const cerrar = () => {
+    clearTimeout(timer);
+    hint.classList.remove('is-visible');
+    homeBtn.classList.remove('is-hinted');
+    hint.setAttribute('aria-hidden', 'true');
+    try { localStorage.setItem(HINT_STORAGE_KEY, '1'); } catch { /* modo privado */ }
+  };
+  hint.classList.add('is-visible');
+  homeBtn.classList.add('is-hinted');
+  hint.setAttribute('aria-hidden', 'false');
+  timer = setTimeout(cerrar, 7000);
+  // cualquier toque en la página lo retira: ya se ha visto
+  document.addEventListener('pointerdown', cerrar, { once: true });
 }
 
 /* Guía inicial: presenta el escritorio y cada app antes de abrir el portafolio.

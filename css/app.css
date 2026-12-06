@@ -1205,3 +1205,66 @@ body { background: #0f1528; }
 @media (min-width: 820px) {
   .cv-doc.is-fallback { overflow: auto; }
 }
+
+/* Aviso de primera visita junto al botón de inicio (sustituye a la guía larga) */
+.home-hint {
+  position: absolute;
+  top: 50%;
+  right: 54px;
+  z-index: 30;
+  max-width: 240px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface, #fff);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(8px, -50%);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
+}
+.home-hint::after {                     /* flecha hacia el botón */
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: translateY(-50%) rotate(45deg);
+}
+.home-hint.is-visible { opacity: 1; visibility: visible; transform: translate(0, -50%); }
+.home-hint-key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 0 2px;
+  vertical-align: -1px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+}
+.home-btn.is-hinted .home-btn-ring { animation: homePulse 1.4s ease-in-out infinite; }
+@keyframes homePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(77, 124, 255, 0.0); border-color: rgba(255, 255, 255, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(77, 124, 255, 0.45); border-color: #fff; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .home-hint {
+    top: auto;
+    right: auto;
+    bottom: 52px;
+    left: 50%;
+    transform: translate(-50%, 8px);
+  }
+  .home-hint.is-visible { transform: translate(-50%, 0); }
+  .home-hint::after { top: auto; bottom: -6px; right: auto; left: 50%; transform: translateX(-50%) rotate(45deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-btn.is-hinted .home-btn-ring { animation: none; border-color: #fff; }
+}
