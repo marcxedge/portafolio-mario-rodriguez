@@ -166,6 +166,14 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     const dev = document.querySelector('.device');
     if (!meta || !dev) return;
+    // mientras se ve la animación de encendido, la barra del navegador va en su negro
+    const boot = document.getElementById('bootScreen');
+    if (boot && !boot.classList.contains('is-off')) {
+      meta.setAttribute('content', '#000000');
+      document.documentElement.style.backgroundColor = '#000';
+      document.body.style.backgroundColor = '#000';
+      return;
+    }
     const c = getComputedStyle(dev).backgroundColor;
     const m = c.match(/[\d.]+/g);
     if (!m) return;
@@ -213,6 +221,8 @@
     document.addEventListener('app:screenchange', () => requestAnimationFrame(syncThemeColor));
     const dev = document.querySelector('.device');
     if (dev) new MutationObserver(() => requestAnimationFrame(syncThemeColor)).observe(dev, { attributes: true, attributeFilter: ['class'] });
+    const bootEl = document.getElementById('bootScreen');
+    if (bootEl) new MutationObserver(() => requestAnimationFrame(syncThemeColor)).observe(bootEl, { attributes: true, attributeFilter: ['class'] });
     document.addEventListener('mockapp:open', () => requestAnimationFrame(syncThemeColor));
     document.addEventListener('mockapp:close', () => requestAnimationFrame(syncThemeColor));
   });
