@@ -110,15 +110,25 @@
 }
 :root[data-platform="ios"] .device :is(.hero-title, .section-title, .launcher-time) { letter-spacing: -0.025em; }
 
-/* Barra superior: título centrado y "atrás" como chevron del color de acento */
+/* Barra superior: "atrás" como chevron del color de acento. El título solo se
+   centra cuando hay sitio (tablet/escritorio); en móvil va a la izquierda para
+   que los botones de la derecha no lo tapen. */
 :root[data-platform="ios"] .device .appbar { position: relative; }
 :root[data-platform="ios"] .device .appbar .appbar-brand {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   margin: 0;
   font-weight: 600;
-  pointer-events: none;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (min-width: 700px) {
+  :root[data-platform="ios"] .device .appbar .appbar-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
 }
 :root[data-platform="ios"] .device .appbar-actions { margin-left: auto; }
 :root[data-platform="ios"] .appbar-back,
