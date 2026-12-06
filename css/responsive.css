@@ -338,3 +338,33 @@
   :root:not([data-platform="ios"]) .device .project-footer .store-btn { width: 100%; justify-content: center; }
   :root:not([data-platform="ios"]) .device .hero-featured { max-width: none; width: 100%; }
 }
+
+/* ==========================================================================
+   SNACKBAR · Android (M3)
+   Compacto: ancho completo con 16 px a cada lado, sobre la barra de navegación.
+   Medio y expandido: 344–672 px, abajo al inicio, junto al riel.
+   ========================================================================== */
+:root:not([data-platform="ios"]) .device .platform-toast {
+  left: 16px;
+  right: 16px;
+  bottom: 96px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  white-space: normal;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.43;
+  letter-spacing: 0.25px;
+}
+@container device (min-width: 600px) {
+  :root:not([data-platform="ios"]) .device .platform-toast {
+    left: 24px;
+    right: auto;
+    bottom: 24px;
+    min-width: 344px;
+    max-width: min(672px, calc(100% - 48px));
+  }
+  :root:not([data-platform="ios"]) .device:not(.is-home) .platform-toast { left: calc(80px + 24px); }
+}
