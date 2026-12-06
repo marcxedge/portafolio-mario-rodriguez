@@ -17,8 +17,10 @@ const I18N_TRANSLATIONS = {
     },
     platform: {
       toggle: 'Cambiar interfaz Android / iOS',
-      android: 'Interfaz Android · Material 3',
-      ios: 'Interfaz iOS · Cupertino'
+      android: 'Interfaz Android',
+      ios: 'Interfaz iOS',
+      androidSub: 'Adopta el diseño de Android',
+      iosSub: 'Adopta el diseño de iOS'
     },
     widgets: {
       availTitle: 'Disponible para trabajar', availMain: 'Hasta 30 h/semana', availSub: 'Valencia, España · o en remoto',
@@ -339,8 +341,10 @@ const I18N_TRANSLATIONS = {
     },
     platform: {
       toggle: 'Switch Android / iOS interface',
-      android: 'Android interface · Material 3',
-      ios: 'iOS interface · Cupertino'
+      android: 'Android interface',
+      ios: 'iOS interface',
+      androidSub: 'Uses the Android design',
+      iosSub: 'Uses the iOS design'
     },
     widgets: {
       availTitle: 'Available for work', availMain: 'Up to 30 h/week', availSub: 'Valencia, Spain · or remote',
