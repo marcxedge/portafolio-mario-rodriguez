@@ -3,10 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Interfaz por defecto según el dispositivo, antes de pintar: iOS en iPhone, iPad y Mac; Android en el resto (Android, Windows, Linux, ChromeOS). Si el visitante ya eligió una, se respeta. -->
+<script>
+(function () {
+  var p;
+  try { p = localStorage.getItem('mr-platform'); } catch (e) {}
+  if (p !== 'ios' && p !== 'android') {
+    var n = navigator, ua = n.userAgent || '';
+    var pl = (n.userAgentData && n.userAgentData.platform) || n.platform || '';
+    var apple = /iPhone|iPad|iPod/.test(ua) || /^(Mac|iPhone|iPad|iPod|macOS)/i.test(pl) || (/Macintosh/.test(ua) && !/Android/.test(ua));
+    p = apple ? 'ios' : 'android';
+  }
+  document.documentElement.setAttribute('data-platform', p);
+})();
+</script>
 <title data-i18n="meta.title">Mario Rodríguez Cedeño · Desarrollador Móvil & Edge AI</title>
-<meta name="description" data-i18n-attr="content:meta.description" content="Portafolio de Mario Antonio Rodríguez Cedeño — Desarrollador Móvil especializado en Flutter, React Native, Android, iOS, Edge AI y Machine Learning.">
+<meta name="description" data-i18n-attr="content:meta.description" content="Portafolio de Mario Antonio Rodríguez Cedeño, desarrollador móvil. Trabajo con Flutter, React Native, Android, iOS, Edge AI y Machine Learning.">
 <link rel="canonical" href="https://marcxedge.github.io/portafolio-mario-rodriguez/">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="theme-color" content="#16171A">
 
 <!-- Iconos -->
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -19,7 +33,7 @@
 <meta property="og:site_name" content="Mario Rodríguez Cedeño · Portafolio">
 <meta property="og:url" content="https://marcxedge.github.io/portafolio-mario-rodriguez/">
 <meta property="og:title" content="Mario Rodríguez Cedeño · Desarrollador Móvil & Edge AI">
-<meta property="og:description" content="Portafolio de Mario Antonio Rodríguez Cedeño — Desarrollador Móvil especializado en Flutter, React Native, Android, iOS, Edge AI y Machine Learning.">
+<meta property="og:description" content="Portafolio de Mario Antonio Rodríguez Cedeño, desarrollador móvil. Trabajo con Flutter, React Native, Android, iOS, Edge AI y Machine Learning.">
 <meta property="og:image" content="https://marcxedge.github.io/portafolio-mario-rodriguez/assets/img/og-image.jpg">
 <meta property="og:image:secure_url" content="https://marcxedge.github.io/portafolio-mario-rodriguez/assets/img/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -31,16 +45,22 @@
 <meta name="author" content="Mario Antonio Rodríguez Cedeño">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mario Rodríguez Cedeño · Desarrollador Móvil & Edge AI">
-<meta name="twitter:description" content="Portafolio de Mario Antonio Rodríguez Cedeño — Desarrollador Móvil especializado en Flutter, React Native, Android, iOS, Edge AI y Machine Learning.">
+<meta name="twitter:description" content="Portafolio de Mario Antonio Rodríguez Cedeño, desarrollador móvil. Trabajo con Flutter, React Native, Android, iOS, Edge AI y Machine Learning.">
 <meta name="twitter:image" content="https://marcxedge.github.io/portafolio-mario-rodriguez/assets/img/og-image.jpg">
 <meta name="twitter:image:alt" content="Mario Rodríguez Cedeño, Desarrollador Móvil & Edge AI">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!-- Material Symbols: solo los iconos que usa el sitio (icon_names, en orden alfabético) -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&icon_names=build,dark_mode,database,family_restroom,fitness_center,language,light_mode,music_note,neurology,phone_android,phone_iphone,rocket_launch,satellite_alt,smartphone,sports_esports,sports_soccer,sync,translate&display=block" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/platform.css">
+<link rel="stylesheet" href="css/tiendas.css">
+<link rel="stylesheet" href="css/hibrido.css">
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -57,6 +77,42 @@
       <span class="splash-name" data-i18n="appbar.brand">Mi Portafolio</span>
       <span class="splash-bar"><span></span></span>
     </div>
+    <!-- Centro de control: se abre deslizando hacia abajo desde la barra de estado -->
+    <div class="control-center" id="controlCenter" aria-hidden="true">
+      <div class="cc-scrim" data-cc-close></div>
+      <div class="cc-panel" role="dialog" data-i18n-attr="aria-label:cc.title" aria-label="Centro de control">
+        <div class="cc-tiles">
+          <button class="cc-tile" type="button" data-cc="themeToggle">
+            <span class="cc-ico material-symbols-rounded" aria-hidden="true" data-cc-icon="theme">dark_mode</span>
+            <span class="cc-text"><strong data-i18n="cc.theme">Tema</strong><small data-cc-state="theme"></small></span>
+          </button>
+          <button class="cc-tile" type="button" data-cc="langToggle">
+            <span class="cc-ico material-symbols-rounded" aria-hidden="true">translate</span>
+            <span class="cc-text"><strong data-i18n="cc.lang">Idioma</strong><small data-cc-state="lang"></small></span>
+          </button>
+          <button class="cc-tile" type="button" data-cc="platformToggle">
+            <span class="cc-ico material-symbols-rounded" aria-hidden="true" data-cc-icon="platform">phone_android</span>
+            <span class="cc-text"><strong data-i18n="cc.platform">Interfaz</strong><small data-cc-state="platform"></small></span>
+          </button>
+        </div>
+        <span class="cc-grip" aria-hidden="true"></span>
+      </div>
+    </div>
+    <!-- Aviso al cambiar de interfaz: snackbar en Android, HUD en iOS -->
+    <div class="platform-toast" id="platformToast" role="status" aria-live="polite"></div>
+    <!-- Notificación simulada al entrar: lleva a Contacto -->
+    <div class="push-note" id="pushNote" role="status" aria-live="polite" aria-hidden="true">
+      <button class="push-note-body" type="button" id="pushNoteOpen" data-goto="contacto">
+        <img class="push-note-ico" src="assets/img/profile.webp" alt="" aria-hidden="true">
+        <span class="push-note-text">
+          <span class="push-note-head"><strong>Mario Rodríguez</strong><span class="push-note-time" data-i18n="push.time">ahora</span></span>
+          <span class="push-note-msg" data-i18n="push.msg">¿Hablamos? Estoy disponible hasta 30 h/semana, en Valencia o en remoto.</span>
+        </span>
+      </button>
+      <button class="push-note-close" type="button" id="pushNoteClose" data-i18n-attr="aria-label:a11y.closeModal" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
     <div class="statusbar" aria-hidden="true">
       <span class="sb-time" id="sbTime"></span>
       <span class="sb-battery"><span class="bat-text">100%</span><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="20" height="10.8" rx="3"/><rect class="bat-fill" x="2.6" y="2.6" width="16" height="6.8" rx="1.5" fill="currentColor" stroke="none"/><rect x="21.6" y="4" width="2" height="4" rx="1" fill="currentColor" stroke="none"/></svg></span>
@@ -67,6 +123,10 @@
       </button>
       <span class="appbar-brand" data-i18n="appbar.brand">Mi Portafolio</span>
       <div class="appbar-actions">
+        <button class="icon-btn platform-toggle" id="platformToggle" type="button" data-i18n-attr="aria-label:platform.toggle;title:platform.toggle" aria-label="Cambiar interfaz Android / iOS" title="Cambiar interfaz Android / iOS">
+          <img class="pt-android" src="assets/img/stack/android.svg" alt="">
+          <img class="pt-ios" src="assets/img/store/apple.webp" alt="">
+        </button>
         <button class="icon-btn" id="langToggle" aria-label="Change language" title="Change language">
           <span id="langToggleLabel">EN</span>
         </button>
@@ -91,14 +151,9 @@
       <div class="hero-text" data-reveal>
         <h1 class="hero-title">
           <span data-i18n="hero.greeting">Hola, soy</span> <span class="text-gradient">Mario Rodríguez</span><br>
-          <span data-i18n="hero.role">Desarrollador Móvil</span><br>
-          <span class="typed" id="typed"></span>
+          <span data-i18n="hero.role">Desarrollador Móvil</span>
         </h1>
-        <p class="hero-desc" data-i18n="hero.description">
-          Más de 4 años diseñando, desarrollando y desplegando aplicaciones nativas (Android/iOS) y
-          multiplataforma con Flutter. Especializado en integración de hardware, Edge AI (IA en el
-          dispositivo) y optimización de modelos de Machine Learning.
-        </p>
+        <p class="hero-desc" data-i18n="hero.description">Construyo apps para Android e iOS que se publican, se usan y funcionan incluso sin internet. 4 años, 3 apps en producción para empresas de sectores como energía, tecnología y consumo masivo.</p>
 
         <div class="hero-badge">
           <span class="dot"></span>
@@ -109,6 +164,19 @@
           <a href="#contacto" class="btn btn-primary"><span data-i18n="hero.ctaPrimary">Hablemos</span> <span aria-hidden="true">→</span></a>
           <a href="#experiencia" class="btn btn-ghost" data-i18n="hero.ctaSecondary">Ver trayectoria</a>
         </div>
+
+        <a href="#proyecto" class="hero-featured" data-project="project-liftxto">
+          <img class="hero-featured-icon hero-featured-icon--liftxto" src="assets/img/icon-liftxto.webp" alt="" aria-hidden="true">
+          <span class="hero-featured-text">
+            <small data-i18n="hero.featuredKicker">Proyecto destacado</small>
+            <strong>Lift.xto</strong>
+            <span data-i18n="hero.featuredText">App de gimnasio offline, con más de 1300 ejercicios</span>
+          </span>
+          <span class="hero-featured-stores">
+            <span class="hero-featured-store"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .28.18.61.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>GitHub</span>
+          </span>
+          <span class="hero-featured-arrow" aria-hidden="true">→</span>
+        </a>
 
         <div class="hero-social">
           <a href="mailto:marior8488@gmail.com" aria-label="Email" title="Email">
@@ -127,9 +195,9 @@
         <div class="photo-frame">
           <div class="photo-ring"></div>
           <img src="assets/img/profile.webp" alt="Foto de Mario Antonio Rodríguez Cedeño" data-i18n-attr="alt:hero.photoAlt" class="photo">
-          <div class="photo-chip chip-flutter">Flutter</div>
-          <div class="photo-chip chip-ai">Edge AI</div>
-          <div class="photo-chip chip-android">Android</div>
+          <div class="photo-chip chip-flutter" title="Flutter"><img src="assets/img/stack/flutter.svg" alt="Flutter"></div>
+          <div class="photo-chip chip-ios" title="iOS"><img src="assets/img/store/apple.webp" alt="iOS"></div>
+          <div class="photo-chip chip-android" title="Android"><img src="assets/img/stack/android.svg" alt="Android"></div>
         </div>
       </div>
     </div>
@@ -139,22 +207,7 @@
       <h2 class="section-title" data-reveal data-i18n="about.title">Perfil profesional</h2>
 
       <div class="about-grid">
-        <p class="about-text" data-reveal data-i18n-html="about.text">
-          Desarrollador Móvil con más de 4 años de experiencia en el diseño, desarrollo y despliegue de
-          <strong>aplicaciones nativas (Android/iOS) y multiplataforma con Flutter</strong>.
-          Especializado en integración de hardware, <strong>Edge AI</strong> (IA en el dispositivo) y
-          optimización de modelos de <strong>Machine Learning</strong>. He liderado equipos técnicos y
-          publicado más de 3 aplicaciones en producción en Google Play Console y App Store Connect para
-          clientes como <strong>CNEL, MPCEIP, EPAM y Kimberly-Clark</strong>.
-          <br><br>
-          Originario de Ecuador, actualmente cursando el Máster en Tecnologías Web, Computación en la Nube
-          y Aplicaciones Móviles en la Universitat de València (Burjassot, España).
-          <br><br>
-          Crecí jugando a videojuegos y sigo siendo jugador. De ahí me llevo algo que uso al construir
-          producto: <strong>un buen juego te enseña a jugarlo sin explicártelo</strong>, te da una señal
-          de avance y una razón para volver. Es la misma pregunta que me hago en cada app. Por ese interés
-          llevo tiempo trasteando <strong>Unity y Blender</strong> por mi cuenta, todavía a nivel inicial.
-        </p>
+        <p class="about-text" data-reveal data-i18n-html="about.text">Soy desarrollador móvil. Llevo 4 años construyendo apps para <strong>Android e iOS</strong> que se publican, se usan y funcionan incluso sin internet. He liderado equipos técnicos y he entregado apps a empresas de <strong>sectores como energía, gobierno, tecnología y consumo masivo</strong>, desde el prototipo hasta la publicación en las tiendas oficiales.<br><br>Soy de Ecuador y ahora vivo en Valencia, donde curso un Máster en tecnologías web, nube y móvil en la <strong>Universitat de València</strong>.<br><br>Crecí jugando a videojuegos y sigo siendo jugador. De ahí me llevo algo que uso al construir producto: <strong>un buen juego te enseña a jugarlo sin explicártelo</strong>, te da una señal de avance y una razón para volver. Es la misma pregunta que me hago en cada app. Por ese interés llevo tiempo trasteando <strong>Unity y Blender</strong> por mi cuenta, todavía a nivel inicial.</p>
 
         <div class="stats" data-reveal>
           <div class="stat-card">
@@ -178,61 +231,39 @@
 
       <div class="values-grid">
         <div class="value-card" data-reveal>
-          <div class="value-icon">📱</div>
+          <div class="value-icon"><span class="material-symbols-rounded" aria-hidden="true">smartphone</span></div>
           <h3 data-i18n="about.value1Title">Apps móviles</h3>
-          <p data-i18n="about.value1Text">Desarrollo de aplicaciones nativas y multiplataforma end-to-end.</p>
+          <p data-i18n="about.value1Text">Apps nativas y multiplataforma de principio a fin.</p>
         </div>
         <div class="value-card" data-reveal>
-          <div class="value-icon">🛰️</div>
+          <div class="value-icon"><span class="material-symbols-rounded" aria-hidden="true">satellite_alt</span></div>
           <h3 data-i18n="about.value2Title">Hardware & SDKs</h3>
-          <p data-i18n="about.value2Text">Integración avanzada de SDKs (DJI, sensores, dispositivos IoT).</p>
+          <p data-i18n="about.value2Text">Integración de hardware: drones, sensores e IoT.</p>
         </div>
         <div class="value-card" data-reveal>
-          <div class="value-icon">🧠</div>
+          <div class="value-icon"><span class="material-symbols-rounded" aria-hidden="true">neurology</span></div>
           <h3 data-i18n="about.value3Title">Edge AI & ML</h3>
-          <p data-i18n="about.value3Text">Machine Learning y despliegue de modelos en dispositivos móviles.</p>
+          <p data-i18n="about.value3Text">IA que corre en el móvil, sin depender de internet.</p>
         </div>
         <div class="value-card" data-reveal>
-          <div class="value-icon">🚀</div>
+          <div class="value-icon"><span class="material-symbols-rounded" aria-hidden="true">rocket_launch</span></div>
           <h3 data-i18n="about.value4Title">Despliegue</h3>
-          <p data-i18n="about.value4Text">Arquitectura y publicación en Google Play y App Store.</p>
+          <p data-i18n="about.value4Text">Publicación en Google Play y App Store.</p>
         </div>
       </div>
     </div></div></div>
 <div class="app-block"><div class="container"><div class="container">
       <p class="section-tag" data-reveal data-i18n="hobbies.tag">Fuera del código</p>
       <h2 class="section-title" data-reveal data-i18n="hobbies.title">Vida más allá de la pantalla</h2>
-      <p class="hobbies-intro" data-reveal data-i18n="hobbies.intro">Cuando no estoy programando, me encontrarás entrenando, jugando o siguiendo el deporte —sobre todo fútbol—, metido de lleno en algún videojuego, o —por encima de todo— compartiendo tiempo de calidad con mi familia y amigos. Soy una persona muy sociable, y creo que esas conexiones importan tanto como cualquier línea de código.</p>
+      <p class="hobbies-intro" data-reveal data-i18n="hobbies.intro">Cuando no estoy programando, estoy entrenando, jugando o viendo deporte (sobre todo fútbol), metido en algún videojuego o, lo que más me importa, pasando tiempo con mi familia y mis amigos. Soy muy sociable y esas conexiones me importan tanto como el código.</p>
 
-      <div class="values-grid">
-        <div class="value-card" data-reveal>
-          <div class="value-icon">🏋️</div>
-          <h3 data-i18n="hobbies.gymTitle">Gimnasio</h3>
-          <p data-i18n="hobbies.gymText">Entrenar con constancia me mantiene enfocado, disciplinado y con la energía a tope para cada reto.</p>
-        </div>
-        <div class="value-card" data-reveal>
-          <div class="value-icon">⚽</div>
-          <h3 data-i18n="hobbies.footballTitle">Fútbol y deportes</h3>
-          <p data-i18n="hobbies.footballText">El deporte me apasiona en general, sobre todo el fútbol: lo disfruto tanto jugándolo como siguiéndolo como hincha.</p>
-        </div>
-        <div class="value-card" data-reveal>
-          <div class="value-icon">🎮</div>
-          <h3 data-i18n="hobbies.gamingTitle">Videojuegos</h3>
-          <p data-i18n="hobbies.gamingText">Mi afición de siempre, y donde aprendí a mirar el diseño de la progresión: cómo un juego te enseña, te mide y te sostiene el interés sin un manual.</p>
-        </div>
-        <div class="value-card" data-reveal>
-          <div class="value-icon">👨‍👩‍👧‍👦</div>
-          <h3 data-i18n="hobbies.familyTitle">Familia y amigos</h3>
-          <p data-i18n="hobbies.familyText">Tiempo de calidad con la gente que quiero — lo que más valoro.</p>
-        </div>
-        <div class="value-card is-featured" data-reveal>
-          <div class="value-icon">🎸</div>
-          <div class="value-body">
-            <h3 data-i18n="hobbies.musicTitle">Música</h3>
-            <p data-i18n="hobbies.musicText">La música me acompaña tanto como el código: la disfruto escuchándola y tocándola, con la guitarra y el bajo como mis instrumentos de cabecera. Escucho de todos los géneros, pero el Rock y el Metal son mi verdadera pasión.</p>
-          </div>
-        </div>
-      </div>
+      <ul class="hobby-chips" data-reveal>
+        <li class="hobby-chip" data-i18n-attr="title:hobbies.gymText"><span class="hobby-chip-ico material-symbols-rounded" aria-hidden="true">fitness_center</span><span data-i18n="hobbies.gymTitle">Gimnasio</span></li>
+        <li class="hobby-chip" data-i18n-attr="title:hobbies.footballText"><span class="hobby-chip-ico material-symbols-rounded" aria-hidden="true">sports_soccer</span><span data-i18n="hobbies.footballTitle">Fútbol y deportes</span></li>
+        <li class="hobby-chip" data-i18n-attr="title:hobbies.gamingText"><span class="hobby-chip-ico material-symbols-rounded" aria-hidden="true">sports_esports</span><span data-i18n="hobbies.gamingTitle">Videojuegos</span></li>
+        <li class="hobby-chip" data-i18n-attr="title:hobbies.familyText"><span class="hobby-chip-ico material-symbols-rounded" aria-hidden="true">family_restroom</span><span data-i18n="hobbies.familyTitle">Familia y amigos</span></li>
+        <li class="hobby-chip" data-i18n-attr="title:hobbies.musicText"><span class="hobby-chip-ico material-symbols-rounded" aria-hidden="true">music_note</span><span data-i18n="hobbies.musicTitle">Música</span></li>
+      </ul>
     </div></div></div>
       </div>
     </section>
@@ -251,25 +282,25 @@
           <div class="thumb-label">
             <span class="project-kicker" data-i18n="project1.tag">Proyecto de grado</span>
             <strong class="thumb-title" data-i18n="project1.thumbTitle">SL Assist</strong>
-            <span class="thumb-date" data-i18n="project1.date">Jul 2022</span>
+            <span class="thumb-date" data-i18n="project1.date">Jul 2022 – Ago 2023</span>
           </div>
         </button>
         <button class="project-thumb" role="tab" data-target="project-amobile" aria-selected="false">
           <img class="thumb-icon thumb-icon--padded" src="assets/img/icon-amobile.webp" alt="AMobile 7">
           <div class="thumb-dot"></div>
           <div class="thumb-label">
-            <span class="project-kicker" data-i18n="project3.tag">Profesional</span>
+            <span class="project-kicker" data-i18n="project3.tag">Proyecto profesional</span>
             <strong class="thumb-title" data-i18n="project3.thumbTitle">AMobile 7</strong>
-            <span class="thumb-date" data-i18n="project3.date">Abr 2026</span>
+            <span class="thumb-date" data-i18n="project3.date">Abr 2026 – Sep 2026</span>
           </div>
         </button>
         <button class="project-thumb" role="tab" data-target="project-liftxto" aria-selected="false">
           <img class="thumb-icon" src="assets/img/icon-liftxto.webp" alt="Lift.xto">
           <div class="thumb-dot"></div>
           <div class="thumb-label">
-            <span class="project-kicker" data-i18n="project2.tag">Personal</span>
+            <span class="project-kicker" data-i18n="project2.tag">Proyecto personal</span>
             <strong class="thumb-title" data-i18n="project2.thumbTitle">Lift.xto</strong>
-            <span class="thumb-date" data-i18n="project2.date">Abr 2026</span>
+            <span class="thumb-date" data-i18n="project2.date">Abr 2026 – Presente</span>
           </div>
         </button>
       </div>
@@ -283,8 +314,9 @@
             <div class="project-header-content">
               <div class="project-header-top">
                 <span class="project-kicker" data-i18n="project1.tag">Proyecto de grado</span>
+                <span class="status-chip" data-state="prototype" data-i18n="hybrid.stPrototype">Prototipo</span>
                 <div class="project-meta">
-                  <span class="timeline-date" data-i18n="project1.date">Jul 2022 — Ago 2023</span>
+                  <span class="timeline-date" data-i18n="project1.date">Jul 2022 – Ago 2023</span>
                   <span class="project-org">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
                     <span data-i18n="project1.affiliation">Asociado con Universidad Técnica de Manabí</span>
@@ -293,12 +325,11 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     <span class="coauthor-line">
                       <span data-i18n="project1.coauthor">En coautoría con Bryan Vélez Párraga</span>
-                      <a class="coauthor-mail" href="mailto:reynnelvelezp97@hotmail.com">reynnelvelezp97@hotmail.com</a>
                     </span>
                   </span>
                 </div>
               </div>
-              <h3 data-i18n="project1.cardTitle">App de Lenguaje de Señas en Tiempo Real</h3>
+              <h3 data-i18n="project1.cardTitle">SL Assist: asistente de lenguaje de señas</h3>
               <button class="tech-strip" type="button" data-tech="tesis" aria-haspopup="dialog">
                 <span class="tech-strip-icons" aria-hidden="true"></span>
                 <span class="tech-strip-cta" data-i18n="tech.cta">Tecnologías</span>
@@ -314,47 +345,47 @@
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">01</span><img src="assets/img/project/01-inicio.webp" alt="Pantalla de inicio" loading="lazy"></div>
                 <h4 data-i18n="project1.shot1Title">Pantalla de inicio</h4>
-                <p data-i18n="project1.shot1Desc">Acceso al asistente, diccionario y cambio de idioma.</p>
+                <p data-i18n="project1.shot1Desc">Punto de entrada de la app: desde aquí se accede al asistente de reconocimiento de señas y voz, al diccionario visual del abecedario, y se puede cambiar el idioma principal.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">02</span><img src="assets/img/project/02-diccionario.webp" alt="Diccionario visual" loading="lazy"></div>
                 <h4 data-i18n="project1.shot2Title">Diccionario visual</h4>
-                <p data-i18n="project1.shot2Desc">Consulta el gesto de cualquier letra al instante.</p>
+                <p data-i18n="project1.shot2Desc">Listado alfabético navegable donde el usuario elige una letra para consultar de inmediato su gesto correspondiente en Lenguaje de Señas.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">03</span><img src="assets/img/project/03-detalle-letra.webp" alt="Gesto de una letra" loading="lazy"></div>
-                <h4 data-i18n="project1.shot3Title">Detalle de gesto</h4>
-                <p data-i18n="project1.shot3Desc">Ilustración exacta del gesto en Lenguaje de Señas.</p>
+                <h4 data-i18n="project1.shot3Title">Detalle de gesto por letra</h4>
+                <p data-i18n="project1.shot3Desc">Al seleccionar una letra del diccionario, la app despliega la ilustración exacta del gesto en Lenguaje de Señas, pensada como material de aprendizaje rápido.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">04</span><img src="assets/img/project/04-asistente.webp" alt="Asistente de comunicación" loading="lazy"></div>
                 <h4 data-i18n="project1.shot4Title">Asistente de comunicación</h4>
-                <p data-i18n="project1.shot4Desc">Escribe, habla o haz señas para comunicarte.</p>
+                <p data-i18n="project1.shot4Desc">Pantalla principal del asistente: el usuario puede escribir su propio texto, o iniciar el reconocimiento de voz o de señas, con control de entonación y velocidad.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">05</span><img src="assets/img/project/06-redaccion-mensaje.webp" alt="Redacción del mensaje" loading="lazy"></div>
                 <h4 data-i18n="project1.shot5Title">Redacción del mensaje</h4>
-                <p data-i18n="project1.shot5Desc">Escribe el mensaje que quieres comunicar.</p>
+                <p data-i18n="project1.shot5Desc">El usuario escribe libremente el mensaje que desea comunicar; ese texto es la base tanto para la síntesis de voz como para su conversión a señas.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">06</span><img src="assets/img/project/05-conversion-senas.webp" alt="Conversión a señas" loading="lazy"></div>
                 <h4 data-i18n="project1.shot6Title">Conversión a Lenguaje de Señas</h4>
-                <p data-i18n="project1.shot6Desc">Texto convertido a secuencia de gestos al instante.</p>
+                <p data-i18n="project1.shot6Desc">Un texto puede transformarse al instante en su representación gráfica en Lenguaje de Señas, mostrando la secuencia completa de gestos a comunicar.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">07</span><img src="assets/img/project/07-menu-opciones.webp" alt="Selector de modo" loading="lazy"></div>
-                <h4 data-i18n="project1.shot7Title">Selector de modo</h4>
-                <p data-i18n="project1.shot7Desc">Alterna entre voz y cámara según necesites.</p>
+                <h4 data-i18n="project1.shot7Title">Selector de modo de entrada</h4>
+                <p data-i18n="project1.shot7Desc">Menú de acceso rápido para alternar entre reconocimiento de voz y reconocimiento de señas por cámara, según la necesidad del usuario.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">08</span><img src="assets/img/project/08-reconocimiento-voz.webp" alt="Reconocimiento de voz" loading="lazy"></div>
                 <h4 data-i18n="project1.shot8Title">Reconocimiento de voz</h4>
-                <p data-i18n="project1.shot8Desc">Tu voz transcrita automáticamente a texto.</p>
+                <p data-i18n="project1.shot8Desc">Integración con los servicios de voz de Google: el habla del usuario se transcribe automáticamente a texto dentro de la conversación.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">09</span><img src="assets/img/project/09-reconocimiento-senas.webp" alt="Reconocimiento de señas" loading="lazy"></div>
-                <h4 data-i18n="project1.shot9Title">Reconocimiento de señas</h4>
-                <p data-i18n="project1.shot9Desc">La cámara reconoce señas y compone el mensaje.</p>
+                <h4 data-i18n="project1.shot9Title">Reconocimiento de señas por cámara</h4>
+                <p data-i18n="project1.shot9Desc">Modelo de Machine Learning personalizado que detecta en tiempo real los puntos clave de la mano para reconocer cada seña y componer el mensaje letra por letra.</p>
               </div>
             </div>
             <button class="gallery-nav gallery-next" data-i18n-attr="aria-label:a11y.galleryNext" aria-label="Siguiente">
@@ -364,11 +395,11 @@
 
           <div class="project-body">
             <div class="project-desc-wrap">
-              <p class="project-desc" data-i18n="project1.description">Prototipo académico desarrollado como proyecto de grado, orientado a la inclusión de personas con discapacidad auditiva.</p>
+              <p class="project-desc" data-i18n="project1.description">Prototipo académico desarrollado como proyecto de grado, orientado a la inclusión de personas con discapacidad auditiva. La idea era derribar una de sus barreras de comunicación: convertir texto y voz a lenguaje de señas en tiempo real, directo desde el móvil. Llegó a nivel de prueba de concepto funcional, no de producto publicado.</p>
               <ul class="project-points">
-                <li data-i18n="project1.point1">Convierte lo que escribes o dices a lenguaje de señas al instante.</li>
-                <li data-i18n="project1.point2">Un diccionario visual del alfabeto de señas.</li>
-                <li data-i18n="project1.point3">Reconoce señas con la cámara y las convierte en texto.</li>
+                <li data-i18n="project1.point1">Convierte lo que escribes o dices a lenguaje de señas al instante, directo en el móvil.</li>
+                <li data-i18n="project1.point2">Un diccionario visual del alfabeto de señas para aprender y consultar en cualquier momento.</li>
+                <li data-i18n="project1.point3">Reconoce con la cámara las señas que haces y las convierte en texto, así la comunicación va en ambas direcciones.</li>
               </ul>
 
               <div class="case-study">
@@ -408,6 +439,20 @@
             </div>
           </div>
 
+          <div class="store-extra">
+            <section class="whats-new">
+              <h4 data-i18n="hybrid.whatsNew">Novedades</h4>
+              <p class="whats-new-date" data-i18n="project1.date"></p>
+              <p data-i18n="project1.point1"></p>
+            </section>
+            <section class="data-safety">
+              <h4><span class="ds-android" data-i18n="hybrid.dataSafety">Seguridad de los datos</span><span class="ds-ios" data-i18n="hybrid.appPrivacy">Privacidad de la app</span></h4>
+              <ul>
+                <li><span class="material-symbols-rounded" aria-hidden="true">smartphone</span><span data-i18n="hybrid.p1Safe1"></span></li>
+                <li><span class="material-symbols-rounded" aria-hidden="true">sync</span><span data-i18n="hybrid.p1Safe2"></span></li>
+              </ul>
+            </section>
+          </div>
           <div class="project-footer">
             <a class="cert-link" href="assets/doc/tesis-sl-assist.pdf" target="_blank" rel="noopener">
               <span data-i18n="project1.docLink">Ver el trabajo de titulación (99 págs.)</span>
@@ -427,15 +472,16 @@
             <div class="project-header-content">
               <div class="project-header-top">
                 <span class="project-kicker" data-i18n="project3.tag">Proyecto profesional</span>
+                <span class="status-chip" data-state="stores" data-i18n="hybrid.stStores">En tiendas</span>
                 <div class="project-meta">
-                  <span class="timeline-date" data-i18n="project3.date">Abr 2026 — Sep 2026</span>
+                  <span class="timeline-date" data-i18n="project3.date">Abr 2026 – Sep 2026</span>
                   <span class="project-org">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
                     <span data-i18n="project3.affiliation">Altura S.A. · Líder de Equipo Móvil / Desarrollador Móvil</span>
                   </span>
                 </div>
               </div>
-              <h3 data-i18n="project3.cardTitle">AMobile 7 — App para Equipos en Campo</h3>
+              <h3 data-i18n="project3.cardTitle">AMobile 7: app para equipos en campo</h3>
               <button class="tech-strip" type="button" data-tech="amobile" aria-haspopup="dialog">
                 <span class="tech-strip-icons" aria-hidden="true"></span>
                 <span class="tech-strip-cta" data-i18n="tech.cta">Tecnologías</span>
@@ -455,7 +501,7 @@
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">02</span><img src="assets/img/amobile/02-gaia-consultas.webp" alt="Consultas rápidas de GAIA en AMobile 7" loading="lazy"></div>
-                <h4 data-i18n="project3.shot2Title">Consultas rápidas de GAIA</h4>
+                <h4 data-i18n="project3.shot2Title">GAIA: consultas rápidas</h4>
                 <p data-i18n="project3.shot2Desc">Asistente integrado: pendientes, sincronización y tareas del día en lenguaje natural.</p>
               </div>
               <div class="gallery-item">
@@ -491,11 +537,11 @@
 
           <div class="project-body">
             <div class="project-desc-wrap">
-              <p class="project-desc" data-i18n="project3.description">El reto era que los equipos en campo pudieran trabajar sin cobertura.</p>
+              <p class="project-desc" data-i18n="project3.description">El reto era que los equipos en campo pudieran trabajar en zonas sin cobertura. En AMobile 7 las órdenes llegan al móvil, se gestionan sin internet y los resultados se sincronizan solos al volver la señal.</p>
               <ul class="project-points">
-                <li data-i18n="project3.point1">Los equipos trabajan igual con o sin internet.</li>
-                <li data-i18n="project3.point2">La cámara del móvil se convierte en herramienta de trabajo.</li>
-                <li data-i18n="project3.point3">Un asistente de IA en el bolsillo.</li>
+                <li data-i18n="project3.point1">Funciona igual con o sin internet. Lo pendiente se sincroniza al recuperar la señal.</li>
+                <li data-i18n="project3.point2">Con la cámara del móvil se lee texto, se identifican objetos y se ubica en el mapa sin salir de la app.</li>
+                <li data-i18n="project3.point3">Incluye GAIA, un asistente de IA que responde preguntas sobre las tareas del día.</li>
               </ul>
               <button class="btn-ver-mas" type="button">
                 <span class="ver-mas-label" data-i18n="common.verMas">Ver más</span>
@@ -510,6 +556,20 @@
             </div>
           </div>
 
+          <div class="store-extra">
+            <section class="whats-new">
+              <h4 data-i18n="hybrid.whatsNew">Novedades</h4>
+              <p class="whats-new-date" data-i18n="project3.date"></p>
+              <p data-i18n="project3.point1"></p>
+            </section>
+            <section class="data-safety">
+              <h4><span class="ds-android" data-i18n="hybrid.dataSafety">Seguridad de los datos</span><span class="ds-ios" data-i18n="hybrid.appPrivacy">Privacidad de la app</span></h4>
+              <ul>
+                <li><span class="material-symbols-rounded" aria-hidden="true">smartphone</span><span data-i18n="hybrid.p3Safe1"></span></li>
+                <li><span class="material-symbols-rounded" aria-hidden="true">sync</span><span data-i18n="hybrid.p3Safe2"></span></li>
+              </ul>
+            </section>
+          </div>
           <div class="project-footer">
             <div class="store-links">
               <a class="store-btn" href="https://play.google.com/store/apps/details?id=system.altura.amobile.flt&amp;pcampaignid=web_share" target="_blank" rel="noopener">
@@ -541,15 +601,16 @@
             <div class="project-header-content">
               <div class="project-header-top">
                 <span class="project-kicker" data-i18n="project2.tag">Proyecto personal</span>
+                <span class="status-chip" data-state="dev" data-i18n="hybrid.stDev">En desarrollo</span>
                 <div class="project-meta">
-                  <span class="timeline-date" data-i18n="project2.date">Abr 2026 — Presente</span>
+                  <span class="timeline-date" data-i18n="project2.date">Abr 2026 – Presente</span>
                   <span class="project-org">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .28.18.61.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
                     <span data-i18n="project2.affiliation">Proyecto personal, publicado en GitHub</span>
                   </span>
                 </div>
               </div>
-              <h3 data-i18n="project2.cardTitle">Lift.xto — App de Seguimiento de Gimnasio</h3>
+              <h3 data-i18n="project2.cardTitle">Lift.xto: app de seguimiento de gimnasio</h3>
               <button class="tech-strip" type="button" data-tech="liftxto" aria-haspopup="dialog">
                 <span class="tech-strip-icons" aria-hidden="true"></span>
                 <span class="tech-strip-cta" data-i18n="tech.cta">Tecnologías</span>
@@ -565,72 +626,72 @@
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">01</span><img src="assets/img/lift-xto/login.webp" alt="Inicio de sesión de Lift.xto" loading="lazy"></div>
                 <h4 data-i18n="project2.shot1Title">Inicio de sesión</h4>
-                <p data-i18n="project2.shot1Desc">Login con Google o email/contraseña.</p>
+                <p data-i18n="project2.shot1Desc">Login con Google o con email y contraseña (con opción de mostrarla u ocultarla). Activa la sincronización con Firebase y el acceso desde varios dispositivos.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">02</span><img src="assets/img/lift-xto/perfil_configuracion.webp" alt="Perfil de Lift.xto" loading="lazy"></div>
                 <h4 data-i18n="project2.shot2Title">Perfil obligatorio</h4>
-                <p data-i18n="project2.shot2Desc">Configura tu perfil antes de empezar.</p>
+                <p data-i18n="project2.shot2Desc">La primera vez que inicias sesión, la app pide nombre, apellido, estatura y fecha de nacimiento antes de dejarte entrar. La edad se calcula sola a partir de la fecha.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">03</span><img src="assets/img/lift-xto/rutina_semanal.webp" alt="Rutina semanal de Lift.xto" loading="lazy"></div>
                 <h4 data-i18n="project2.shot3Title">Rutina semanal + racha</h4>
-                <p data-i18n="project2.shot3Desc">Los 7 días de la semana y tu racha activa.</p>
+                <p data-i18n="project2.shot3Desc">Vista principal con los 7 días de la semana, el día actual destacado y la racha de días seguidos entrenados según lo programado. Los días libres no la cortan.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">04</span><img src="assets/img/lift-xto/dia_ejercicios.webp" alt="Ejercicios del día" loading="lazy"></div>
                 <h4 data-i18n="project2.shot4Title">Ejercicios del día</h4>
-                <p data-i18n="project2.shot4Desc">Listado con series y repeticiones objetivo.</p>
+                <p data-i18n="project2.shot4Desc">Listado de ejercicios de un día puntual, con series/repeticiones objetivo y el grupo muscular elegido manualmente al crear cada ejercicio.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">05</span><img src="assets/img/lift-xto/detalle_ejercicio.webp" alt="Detalle y progresión" loading="lazy"></div>
                 <h4 data-i18n="project2.shot5Title">Detalle y progresión</h4>
-                <p data-i18n="project2.shot5Desc">Historial y récord personal del ejercicio.</p>
+                <p data-i18n="project2.shot5Desc">Historial de sesiones, récord personal (PR) y gráfico de evolución del peso levantado a lo largo del tiempo para ese ejercicio.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">06</span><img src="assets/img/lift-xto/progreso_volumen.webp" alt="Volumen y 1RM" loading="lazy"></div>
                 <h4 data-i18n="project2.shot6Title">Volumen y 1RM estimado</h4>
-                <p data-i18n="project2.shot6Desc">Revela progreso real cuando el peso no sube.</p>
+                <p data-i18n="project2.shot6Desc">El mismo gráfico admite cambiar la métrica a volumen total o 1RM estimado (fórmula de Epley). Así se ve el progreso aunque el peso se mantenga y suban las repeticiones.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">07</span><img src="assets/img/lift-xto/progreso_prs.webp" alt="Récords personales" loading="lazy"></div>
                 <h4 data-i18n="project2.shot7Title">Resumen de progreso</h4>
-                <p data-i18n="project2.shot7Desc">Récords personales por ejercicio.</p>
+                <p data-i18n="project2.shot7Desc">Récords personales por ejercicio, actualizados al momento gracias a la arquitectura reactiva (Repository + Observer), sin recargar la app.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">08</span><img src="assets/img/lift-xto/mapa_muscular.webp" alt="Mapa muscular" loading="lazy"></div>
                 <h4 data-i18n="project2.shot8Title">Mapa muscular</h4>
-                <p data-i18n="project2.shot8Desc">Volumen entrenado por grupo muscular.</p>
+                <p data-i18n="project2.shot8Desc">Visualización del volumen entrenado por grupo muscular en los últimos días, calculado a partir de la categorización elegida en cada ejercicio.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">09</span><img src="assets/img/lift-xto/catalogo_busqueda.webp" alt="Catálogo de ejercicios" loading="lazy"></div>
                 <h4 data-i18n="project2.shot9Title">Catálogo de ejercicios</h4>
-                <p data-i18n="project2.shot9Desc">Búsqueda y filtro por músculo.</p>
+                <p data-i18n="project2.shot9Desc">Búsqueda y filtro por músculo sobre un catálogo de referencia de ~1300 ejercicios, con nombre traducido a español y miniatura de la técnica.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">10</span><img src="assets/img/lift-xto/catalogo_detalle.webp" alt="Ficha del ejercicio" loading="lazy"></div>
                 <h4 data-i18n="project2.shot10Title">Ficha del ejercicio</h4>
-                <p data-i18n="project2.shot10Desc">GIF de técnica e instrucciones.</p>
+                <p data-i18n="project2.shot10Desc">Cada ejercicio del catálogo trae un GIF animado de la técnica correcta e instrucciones numeradas en español. También sirve para precargar el nombre y el músculo al crear un ejercicio propio.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">11</span><img src="assets/img/lift-xto/cuerpo.webp" alt="Perfil y peso" loading="lazy"></div>
                 <h4 data-i18n="project2.shot11Title">Perfil, peso e IMC</h4>
-                <p data-i18n="project2.shot11Desc">Seguimiento de peso y composición corporal.</p>
+                <p data-i18n="project2.shot11Desc">Pantalla unificada de perfil, peso corporal e Índice de Masa Corporal, con escala visual y rango de peso saludable recomendado para tu estatura.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">12</span><img src="assets/img/lift-xto/medidas_corporales.webp" alt="Medidas corporales" loading="lazy"></div>
                 <h4 data-i18n="project2.shot12Title">Medidas corporales</h4>
-                <p data-i18n="project2.shot12Desc">Evolución de medidas por zona.</p>
+                <p data-i18n="project2.shot12Desc">Cintura, pecho, cadera, bíceps, muslo, pantorrilla y cuello, con gráfico de evolución por zona. Complementa el peso y el IMC con una composición corporal aproximada.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">13</span><img src="assets/img/lift-xto/sugerencia_progresion.webp" alt="Sugerencia de progresión" loading="lazy"></div>
                 <h4 data-i18n="project2.shot13Title">Sugerencia de progresión</h4>
-                <p data-i18n="project2.shot13Desc">La app te dice cuándo subir de peso.</p>
+                <p data-i18n="project2.shot13Desc">Al registrar una sesión, la app sugiere el peso/reps de la próxima según si llegaste al techo o el piso de tu rango objetivo. Es autorregulación simple a partir de tu propio historial.</p>
               </div>
               <div class="gallery-item">
                 <div class="gallery-shot"><span class="gallery-index">14</span><img src="assets/img/lift-xto/resumen_wrapped.webp" alt="Resumen compartible" loading="lazy"></div>
                 <h4 data-i18n="project2.shot14Title">Tu resumen, compartible</h4>
-                <p data-i18n="project2.shot14Desc">Récords y totales en una tarjeta.</p>
+                <p data-i18n="project2.shot14Desc">Kg totales levantados, racha máxima histórica, músculo más trabajado y PRs destacados en una tarjeta que se comparte como imagen con un toque.</p>
               </div>
             </div>
             <button class="gallery-nav gallery-next" data-i18n-attr="aria-label:a11y.galleryNext" aria-label="Siguiente">
@@ -640,11 +701,11 @@
 
           <div class="project-body">
             <div class="project-desc-wrap">
-              <p class="project-desc" data-i18n="project2.description">Nació de mi propia frustración con las apps de gym existentes.</p>
+              <p class="project-desc" data-i18n="project2.description">La hice porque las apps de gimnasio que probaba eran demasiado complicadas o perdían todo sin internet.</p>
               <ul class="project-points">
-                <li data-i18n="project2.point1">Nunca pierdes tu historial.</li>
-                <li data-i18n="project2.point2">Más de 1300 ejercicios con animaciones.</li>
-                <li data-i18n="project2.point3">La app te dice cuándo subir de peso.</li>
+                <li data-i18n="project2.point1">Funciona sin internet y sincroniza el historial cuando vuelve la conexión.</li>
+                <li data-i18n="project2.point2">Más de 1300 ejercicios, cada uno con una animación de la técnica.</li>
+                <li data-i18n="project2.point3">Según tu historial, sugiere cuándo subir de peso y avisa si llevas tiempo sin progresar.</li>
               </ul>
               <button class="btn-ver-mas" type="button">
                 <span class="ver-mas-label" data-i18n="common.verMas">Ver más</span>
@@ -659,6 +720,20 @@
             </div>
           </div>
 
+          <div class="store-extra">
+            <section class="whats-new">
+              <h4 data-i18n="hybrid.whatsNew">Novedades</h4>
+              <p class="whats-new-date" data-i18n="project2.date"></p>
+              <p data-i18n="project2.point1"></p>
+            </section>
+            <section class="data-safety">
+              <h4><span class="ds-android" data-i18n="hybrid.dataSafety">Seguridad de los datos</span><span class="ds-ios" data-i18n="hybrid.appPrivacy">Privacidad de la app</span></h4>
+              <ul>
+                <li><span class="material-symbols-rounded" aria-hidden="true">smartphone</span><span data-i18n="hybrid.p2Safe1"></span></li>
+                <li><span class="material-symbols-rounded" aria-hidden="true">sync</span><span data-i18n="hybrid.p2Safe2"></span></li>
+              </ul>
+            </section>
+          </div>
           <div class="project-footer">
             <a class="cert-link" href="https://github.com/marcxedge/lift_xto" target="_blank" rel="noopener">
               <span data-i18n="project2.repoLink">Ver repositorio</span>
@@ -720,14 +795,15 @@
               <img src="assets/img/logo-altura.webp" alt="Logo de Altura S.A.">
             </div>
             <div>
-              <span class="timeline-date" data-i18n="experience.job4Date">Oct 2020 — Nov 2022</span>
+              <span class="timeline-date" data-i18n="experience.job4Date">Oct 2020 – Nov 2022</span>
+              <span class="status-chip" data-state="done" data-i18n="hybrid.stDone">Finalizado</span>
               <h3 data-i18n="experience.job4Title">Especialista de Investigación y Desarrollo (I+D)</h3>
               <p class="timeline-company" data-i18n="experience.job4Company">Altura S.A. · Manta, Manabí, Ecuador</p>
             </div>
           </div>
           <ul>
-            <li data-i18n="experience.job4Bullet1">Investigué e implementé nuevas tecnologías, arquitecturas y metodologías para el desarrollo de aplicaciones.</li>
-            <li data-i18n="experience.job4Bullet2">Elaboré pruebas de concepto (PoC) y documentación técnica para fundamentar decisiones de arquitectura.</li>
+            <li data-i18n="experience.job4Bullet1">Investigaba tecnologías nuevas y tomaba decisiones de arquitectura.</li>
+            <li data-i18n="experience.job4Bullet2">Hacía prototipos y documentación técnica que servían de base a los proyectos.</li>
           </ul>
         </div>
       </div>
@@ -739,14 +815,15 @@
               <img src="assets/img/logo-pardux.webp" alt="Logo de Pardux">
             </div>
             <div>
-              <span class="timeline-date" data-i18n="experience.job3Date">Abr 2023 — Mar 2024</span>
+              <span class="timeline-date" data-i18n="experience.job3Date">Abr 2023 – Mar 2024</span>
+              <span class="status-chip" data-state="done" data-i18n="hybrid.stDone">Finalizado</span>
               <h3 data-i18n="experience.job3Title">Desarrollador Frontend</h3>
               <p class="timeline-company" data-i18n="experience.job3Company">Pardux · Quito, Pichincha, Ecuador</p>
             </div>
           </div>
           <ul>
-            <li data-i18n="experience.job3Bullet1">Maqueté y mantuve interfaces de usuario (UI) para aplicaciones web responsivas y escalables (HTML5, CSS, JavaScript).</li>
-            <li data-i18n="experience.job3Bullet2">Garanticé la compatibilidad cross-browser y el diseño responsive en múltiples resoluciones.</li>
+            <li data-i18n="experience.job3Bullet1">Desarrollé y mantuve interfaces web responsivas.</li>
+            <li data-i18n="experience.job3Bullet2">Las adapté para que funcionaran en cualquier pantalla y navegador.</li>
           </ul>
         </div>
       </div>
@@ -758,14 +835,15 @@
               <img src="assets/img/logo-altura.webp" alt="Logo de Altura S.A.">
             </div>
             <div>
-              <span class="timeline-date" data-i18n="experience.job2Date">Abr 2024 — Sep 2026</span>
+              <span class="timeline-date" data-i18n="experience.job2Date">Abr 2024 – Sep 2026</span>
+              <span class="status-chip" data-state="done" data-i18n="hybrid.stDone">Finalizado</span>
               <h3 data-i18n="experience.job2Title">Desarrollador Móvil</h3>
               <p class="timeline-company" data-i18n="experience.job2Company">Altura S.A. · Manta, Manabí, Ecuador</p>
             </div>
           </div>
           <ul>
-            <li data-i18n="experience.job2Bullet1">Desarrollé y publiqué más de 3 aplicaciones en producción, nativas (Android/iOS) y multiplataforma con Flutter, para clientes como CNEL, MPCEIP, EPAM y Kimberly-Clark.</li>
-            <li data-i18n="experience.job2Bullet2">Gestioné despliegues y lanzamientos (code signing, aprovisionamiento) en Google Play Console y App Store Connect.</li>
+            <li data-i18n="experience.job2Bullet1">Publiqué 3+ apps en Google Play y App Store para empresas de energía, sector público, tecnología y consumo masivo.</li>
+            <li data-i18n="experience.job2Bullet2">Me encargué del ciclo de publicación completo en ambas tiendas.</li>
           </ul>
         </div>
       </div>
@@ -777,15 +855,16 @@
               <img src="assets/img/logo-altura.webp" alt="Logo de Altura S.A.">
             </div>
             <div>
-              <span class="timeline-date" data-i18n="experience.job1Date">Mar 2025 — Sep 2026</span>
+              <span class="timeline-date" data-i18n="experience.job1Date">Mar 2025 – Sep 2026</span>
+              <span class="status-chip" data-state="done" data-i18n="hybrid.stDone">Finalizado</span>
               <h3 data-i18n="experience.job1Title">Líder de Equipo Móvil</h3>
               <p class="timeline-company" data-i18n="experience.job1Company">Altura S.A. · Manta, Manabí, Ecuador</p>
             </div>
           </div>
           <ul>
-            <li data-i18n="experience.job1Bullet1">Lideré un equipo en la arquitectura y el desarrollo end-to-end de aplicaciones móviles.</li>
-            <li data-i18n="experience.job1Bullet2">Integré SDKs de DJI para el control y la automatización de drones.</li>
-            <li data-i18n="experience.job1Bullet3">Desplegué modelos de ML on-device (reconocimiento facial y OCR - Reconocimiento Óptico de Caracteres) en tiempo real, reduciendo la dependencia de conexión.</li>
+            <li data-i18n="experience.job1Bullet1">Lideré el equipo que construyó la app de principio a fin: arquitectura, código y publicación.</li>
+            <li data-i18n="experience.job1Bullet2">Conecté drones reales a una app móvil (SDK de DJI).</li>
+            <li data-i18n="experience.job1Bullet3">Metí IA en el dispositivo: reconocimiento facial y lectura de texto, sin necesitar internet.</li>
           </ul>
         </div>
       </div>
@@ -820,7 +899,8 @@
             <img src="assets/img/logo-utm.webp" alt="Escudo de la Universidad Técnica de Manabí">
           </div>
           <div class="edu-body">
-            <span class="edu-date" data-i18n="education.degreeDate">Oct 2015 — Ago 2023</span>
+            <span class="edu-date" data-i18n="education.degreeDate">Oct 2015 – Ago 2023</span>
+            <span class="status-chip" data-state="done" data-i18n="hybrid.stCompleted">Completado</span>
             <h3 data-i18n="education.degreeTitle">Grado en Ingeniería en Sistemas Informáticos</h3>
             <p data-i18n="education.degreePlace">Universidad Técnica de Manabí · Portoviejo, Ecuador</p>
             <p class="edu-note" data-i18n="education.degreeNote">Proyecto de titulación: app móvil colaborativa de comunicación aumentada para inclusión auditiva (Android SDK en Java, Firebase Cloud, Machine Learning).</p>
@@ -834,7 +914,8 @@
             <img src="assets/img/logo-uv.webp" alt="Escudo de la Universitat de València">
           </div>
           <div class="edu-body">
-            <span class="edu-date" data-i18n="education.masterDate">Sep 2026 — Jul 2027 (en curso)</span>
+            <span class="edu-date" data-i18n="education.masterDate">Sep 2026 – Jul 2027 (en curso)</span>
+            <span class="status-chip" data-state="ongoing" data-i18n="hybrid.stOngoing">En curso</span>
             <h3 data-i18n="education.masterTitle">Máster Universitario en Tecnologías Web, Computación en la Nube y Aplicaciones Móviles</h3>
             <p data-i18n="education.masterPlace">Universitat de València · Valencia, España</p>
             <p class="edu-note" data-i18n="education.masterNote">Áreas: Tecnologías Web, Computación en la Nube, Desarrollo de Aplicaciones Móviles.</p>
@@ -853,7 +934,8 @@
         <div class="volunteer-content">
           <h3 data-i18n="volunteering.role">Aspirante</h3>
           <p class="volunteer-org">JCI Ecuador</p>
-          <span class="timeline-date" data-i18n="volunteering.date">May 2022 — Oct 2023 · 1 año 6 meses</span>
+          <span class="timeline-date" data-i18n="volunteering.date">May 2022 – Oct 2023 · 1 año 6 meses</span>
+          <span class="status-chip" data-state="done" data-i18n="hybrid.stDone">Finalizado</span>
         </div>
       </div>
     </div></div></div>
@@ -865,66 +947,74 @@
       <p class="section-tag" data-reveal data-i18n="certifications.tag">Credenciales</p>
       <h2 class="section-title" data-reveal data-i18n="certifications.title">Certificaciones</h2>
 
-      <div class="cert-timeline">
-        <div class="cert-card" data-reveal>
-          <div class="cert-icon cert-icon-platzi"><img src="assets/img/logo-platzi.webp" alt="Logo de Platzi"></div>
-          <h3 data-i18n="certifications.cert1Title">Curso de Flutter</h3>
-          <p data-i18n="certifications.cert1Meta">Platzi · feb 2023</p>
-          <a class="cert-link" href="https://platzi.com/p/marior8488/curso/1386-flutter/diploma/detalle/" target="_blank" rel="noopener">
-            <span data-i18n="certifications.showCredential">Mostrar credencial</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-          </a>
+      <div class="cert-scroller">
+        <button class="gallery-nav cert-nav cert-prev" type="button" data-i18n-attr="aria-label:a11y.galleryPrev" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="cert-timeline">
+          <div class="cert-card" data-reveal>
+            <div class="cert-icon cert-icon-platzi"><img src="assets/img/logo-platzi.webp" alt="Logo de Platzi"></div>
+            <h3 data-i18n="certifications.cert1Title">Curso de Flutter</h3>
+            <p data-i18n="certifications.cert1Meta">Platzi · feb 2023</p>
+            <a class="cert-link" href="https://platzi.com/p/marior8488/curso/1386-flutter/diploma/detalle/" target="_blank" rel="noopener">
+              <span data-i18n="certifications.showCredential">Mostrar credencial</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </div>
+          <div class="cert-card" data-reveal>
+            <div class="cert-icon cert-icon-platzi"><img src="assets/img/logo-platzi.webp" alt="Logo de Platzi"></div>
+            <h3 data-i18n="certifications.cert2Title">Curso de Bases Técnicas de Android</h3>
+            <p data-i18n="certifications.cert2Meta">Platzi · mar 2023</p>
+            <a class="cert-link" href="https://platzi.com/p/marior8488/curso/1264-tecnico-android/diploma/detalle/" target="_blank" rel="noopener">
+              <span data-i18n="certifications.showCredential">Mostrar credencial</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </div>
+          <div class="cert-card" data-reveal>
+            <div class="cert-icon cert-icon-platzi"><img src="assets/img/logo-platzi.webp" alt="Logo de Platzi"></div>
+            <h3 data-i18n="certifications.cert3Title">Curso de Diseño de Interfaces con Android Studio</h3>
+            <p data-i18n="certifications.cert3Meta">Platzi · mar 2023</p>
+            <a class="cert-link" href="https://platzi.com/p/marior8488/curso/1825-interfaces-android/diploma/detalle/" target="_blank" rel="noopener">
+              <span data-i18n="certifications.showCredential">Mostrar credencial</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </div>
+          <div class="cert-card" data-reveal>
+            <div class="cert-icon cert-icon-samsung"><img src="assets/img/logo-samsung.webp" alt="Logo de Samsung"></div>
+            <h3 data-i18n="certifications.cert6Title">Samsung Knox Associate</h3>
+            <p data-i18n="certifications.cert6Meta">Samsung · ago 2024</p>
+            <a class="cert-link" href="https://www.credly.com/badges/76de2272-f3a6-4fcb-8916-1176877b961a/linked_in_profile" target="_blank" rel="noopener">
+              <span data-i18n="certifications.showCredential">Mostrar credencial</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </div>
+          <div class="cert-card" data-reveal>
+            <div class="cert-icon cert-icon-samsung"><img src="assets/img/logo-samsung.webp" alt="Logo de Samsung"></div>
+            <h3 data-i18n="certifications.cert7Title">Samsung Knox Professional</h3>
+            <p data-i18n="certifications.cert7Meta">Samsung · sep 2024</p>
+            <a class="cert-link" href="https://www.credly.com/badges/6e21e23b-07ae-43e7-bd4c-51c84db1bb3d/linked_in_profile" target="_blank" rel="noopener">
+              <span data-i18n="certifications.showCredential">Mostrar credencial</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </div>
+          <div class="cert-card" data-reveal>
+            <div class="cert-icon cert-icon-android"><img src="assets/img/logo-android.webp" alt="Logo de Android"></div>
+            <h3 data-i18n="certifications.cert4Title">Android Enterprise Associate</h3>
+            <p data-i18n="certifications.cert4Meta">Android · sep 2024</p>
+          </div>
+          <div class="cert-card" data-reveal>
+            <div class="cert-icon cert-icon-android"><img src="assets/img/logo-android.webp" alt="Logo de Android"></div>
+            <h3 data-i18n="certifications.cert5Title">Android Enterprise Professional</h3>
+            <p data-i18n="certifications.cert5Meta">Android · dic 2024</p>
+            <a class="cert-link" href="https://androidenterprise.exceedlms.com/student/award/w1sjNy6Vce2t9cTuU3igLTtN" target="_blank" rel="noopener">
+              <span data-i18n="certifications.showCredential">Mostrar credencial</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </div>
         </div>
-        <div class="cert-card" data-reveal>
-          <div class="cert-icon cert-icon-platzi"><img src="assets/img/logo-platzi.webp" alt="Logo de Platzi"></div>
-          <h3 data-i18n="certifications.cert2Title">Curso de Bases Técnicas de Android</h3>
-          <p data-i18n="certifications.cert2Meta">Platzi · mar 2023</p>
-          <a class="cert-link" href="https://platzi.com/p/marior8488/curso/1264-tecnico-android/diploma/detalle/" target="_blank" rel="noopener">
-            <span data-i18n="certifications.showCredential">Mostrar credencial</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-          </a>
-        </div>
-        <div class="cert-card" data-reveal>
-          <div class="cert-icon cert-icon-platzi"><img src="assets/img/logo-platzi.webp" alt="Logo de Platzi"></div>
-          <h3 data-i18n="certifications.cert3Title">Curso de Diseño de Interfaces con Android Studio</h3>
-          <p data-i18n="certifications.cert3Meta">Platzi · mar 2023</p>
-          <a class="cert-link" href="https://platzi.com/p/marior8488/curso/1825-interfaces-android/diploma/detalle/" target="_blank" rel="noopener">
-            <span data-i18n="certifications.showCredential">Mostrar credencial</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-          </a>
-        </div>
-        <div class="cert-card" data-reveal>
-          <div class="cert-icon cert-icon-samsung"><img src="assets/img/logo-samsung.webp" alt="Logo de Samsung"></div>
-          <h3 data-i18n="certifications.cert6Title">Samsung Knox Associate</h3>
-          <p data-i18n="certifications.cert6Meta">Samsung · ago 2024</p>
-          <a class="cert-link" href="https://www.credly.com/badges/76de2272-f3a6-4fcb-8916-1176877b961a/linked_in_profile" target="_blank" rel="noopener">
-            <span data-i18n="certifications.showCredential">Mostrar credencial</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-          </a>
-        </div>
-        <div class="cert-card" data-reveal>
-          <div class="cert-icon cert-icon-samsung"><img src="assets/img/logo-samsung.webp" alt="Logo de Samsung"></div>
-          <h3 data-i18n="certifications.cert7Title">Samsung Knox Professional</h3>
-          <p data-i18n="certifications.cert7Meta">Samsung · sep 2024</p>
-          <a class="cert-link" href="https://www.credly.com/badges/6e21e23b-07ae-43e7-bd4c-51c84db1bb3d/linked_in_profile" target="_blank" rel="noopener">
-            <span data-i18n="certifications.showCredential">Mostrar credencial</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-          </a>
-        </div>
-        <div class="cert-card" data-reveal>
-          <div class="cert-icon cert-icon-android"><img src="assets/img/logo-android.webp" alt="Logo de Android"></div>
-          <h3 data-i18n="certifications.cert4Title">Android Enterprise Associate</h3>
-          <p data-i18n="certifications.cert4Meta">Android · sep 2024</p>
-        </div>
-        <div class="cert-card" data-reveal>
-          <div class="cert-icon cert-icon-android"><img src="assets/img/logo-android.webp" alt="Logo de Android"></div>
-          <h3 data-i18n="certifications.cert5Title">Android Enterprise Professional</h3>
-          <p data-i18n="certifications.cert5Meta">Android · dic 2024</p>
-          <a class="cert-link" href="https://androidenterprise.exceedlms.com/student/award/w1sjNy6Vce2t9cTuU3igLTtN" target="_blank" rel="noopener">
-            <span data-i18n="certifications.showCredential">Mostrar credencial</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-          </a>
-        </div>
+        <button class="gallery-nav cert-nav cert-next" type="button" data-i18n-attr="aria-label:a11y.galleryNext" aria-label="Siguiente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
       </div>
     </div></div></div>
 <div class="app-block"><div class="container"><div class="container">
@@ -950,7 +1040,7 @@
 
       <div class="skills-grid">
         <div class="skill-card" data-reveal>
-          <h3><span class="skill-emoji">📱</span> <span data-i18n="skills.mobileTitle">Desarrollo Móvil</span></h3>
+          <h3><span class="skill-emoji material-symbols-rounded" aria-hidden="true">smartphone</span> <span data-i18n="skills.mobileTitle">Desarrollo Móvil</span></h3>
           <div class="tags">
             <span class="tag tag-logo"><img class="tag-ico" src="assets/img/stack/flutter.svg" alt="" aria-hidden="true" loading="lazy">Flutter (Dart)</span>
             <span class="tag tag-logo"><img class="tag-ico" src="assets/img/stack/reactnative.svg" alt="" aria-hidden="true" loading="lazy">React Native</span>
@@ -960,7 +1050,7 @@
         </div>
 
         <div class="skill-card" data-reveal>
-          <h3><span class="skill-emoji">🧠</span> <span data-i18n="skills.aiTitle">IA & Integración</span></h3>
+          <h3><span class="skill-emoji material-symbols-rounded" aria-hidden="true">neurology</span> <span data-i18n="skills.aiTitle">IA & Integración</span></h3>
           <div class="tags">
             <span class="tag" data-i18n="skills.mlMobile">Machine Learning Móvil</span>
             <span class="tag tag-logo"><img class="tag-ico" src="assets/img/stack/tensorflow.svg" alt="" aria-hidden="true" loading="lazy">TensorFlow Lite (TFLite)</span>
@@ -970,7 +1060,7 @@
         </div>
 
         <div class="skill-card" data-reveal>
-          <h3><span class="skill-emoji">🌐</span> <span data-i18n="skills.frontendTitle">Frontend Web</span></h3>
+          <h3><span class="skill-emoji material-symbols-rounded" aria-hidden="true">language</span> <span data-i18n="skills.frontendTitle">Frontend Web</span></h3>
           <div class="tags">
             <span class="tag tag-logo"><img class="tag-ico" src="assets/img/stack/html5.svg" alt="" aria-hidden="true" loading="lazy">HTML5</span>
             <span class="tag tag-logo"><img class="tag-ico" src="assets/img/stack/css3.svg" alt="" aria-hidden="true" loading="lazy">CSS</span>
@@ -982,7 +1072,7 @@
         </div>
 
         <div class="skill-card" data-reveal>
-          <h3><span class="skill-emoji">🗄️</span> <span data-i18n="skills.backendTitle">Backend & BD</span></h3>
+          <h3><span class="skill-emoji material-symbols-rounded" aria-hidden="true">database</span> <span data-i18n="skills.backendTitle">Backend & BD</span></h3>
           <div class="tags">
             <span class="tag tag-logo"><img class="tag-ico" src="assets/img/stack/java.svg" alt="" aria-hidden="true" loading="lazy">Java</span>
             <span class="tag tag-logo"><img class="tag-ico" src="assets/img/stack/php.svg" alt="" aria-hidden="true" loading="lazy">PHP</span>
@@ -994,7 +1084,7 @@
         </div>
 
         <div class="skill-card" data-reveal>
-          <h3><span class="skill-emoji">🔁</span> <span data-i18n="skills.methodsTitle">Metodologías</span></h3>
+          <h3><span class="skill-emoji material-symbols-rounded" aria-hidden="true">sync</span> <span data-i18n="skills.methodsTitle">Metodologías</span></h3>
           <div class="tags">
             <span class="tag">Scrum</span>
             <span class="tag">Kanban</span>
@@ -1002,7 +1092,7 @@
         </div>
 
         <div class="skill-card" data-reveal>
-          <h3><span class="skill-emoji">🎮</span> <span data-i18n="skills.learningTitle">Explorando por mi cuenta</span></h3>
+          <h3><span class="skill-emoji material-symbols-rounded" aria-hidden="true">sports_esports</span> <span data-i18n="skills.learningTitle">Explorando por mi cuenta</span></h3>
           <div class="tags">
             <span class="tag tag-logo"><img class="tag-ico" src="assets/img/stack/unity.svg" alt="" aria-hidden="true" loading="lazy">Unity</span>
             <span class="tag tag-logo"><img class="tag-ico" src="assets/img/stack/blender.svg" alt="" aria-hidden="true" loading="lazy">Blender</span>
@@ -1011,7 +1101,7 @@
         </div>
 
         <div class="skill-card" data-reveal>
-          <h3><span class="skill-emoji">🛠️</span> <span data-i18n="skills.toolsTitle">Herramientas</span></h3>
+          <h3><span class="skill-emoji material-symbols-rounded" aria-hidden="true">build</span> <span data-i18n="skills.toolsTitle">Herramientas</span></h3>
           <div class="tags">
             <span class="tag tag-logo"><img class="tag-ico" src="assets/img/stack/git.svg" alt="" aria-hidden="true" loading="lazy">Git</span>
             <span class="tag tag-logo"><img class="tag-ico" src="assets/img/stack/vscode.svg" alt="" aria-hidden="true" loading="lazy">Visual Studio Code</span>
@@ -1042,31 +1132,42 @@
 <div class="app-block"><div class="container"><div class="container">
       <p class="section-tag" data-reveal data-i18n="contact.tag">Contacto</p>
       <h2 class="section-title" data-reveal data-i18n="contact.title">¿Hablamos de tu próximo proyecto?</h2>
-      <p class="contact-desc" data-reveal data-i18n="contact.description">
-        Autorizado para trabajar hasta 30 h/semana (estancia por estudios), en Valencia o en remoto.
-        Escríbeme y con gusto conversamos.
-      </p>
+      <p class="contact-desc" data-reveal data-i18n="contact.description">Puedo trabajar hasta 30 h/semana (estancia por estudios), en Valencia o en remoto. Escríbeme y lo hablamos.</p>
 
       <div class="contact-grid">
-        <a href="mailto:marior8488@gmail.com" class="contact-card" data-reveal>
+        <div class="contact-card contact-card--email" data-reveal>
           <div class="contact-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
           </div>
-          <div>
+          <a href="mailto:marior8488@gmail.com" class="contact-main">
             <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
             <span class="contact-value">marior8488@gmail.com</span>
-          </div>
-        </a>
+          </a>
+          <button class="contact-copy" type="button" id="copyEmail" data-email="marior8488@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyEmailLabel" data-i18n="contact.copy">Copiar</span>
+          </button>
+        </div>
 
-        <a href="tel:+34612430478" class="contact-card" data-reveal>
+        <div class="contact-card contact-card--wide" data-reveal>
           <div class="contact-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.26-1.26a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </div>
-          <div>
+          <a href="tel:+34612430478" class="contact-main">
             <span class="contact-label" data-i18n="contact.phoneLabel">Teléfono</span>
             <span class="contact-value">+34 612 430 478</span>
+          </a>
+          <div class="contact-actions">
+            <a class="contact-copy contact-wa" href="https://wa.me/34612430478" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.71 5.8.71 12.06c0 2 .52 3.95 1.52 5.67L.62 23.6l6.01-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a class="contact-copy" href="tel:+34612430478">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span data-i18n="contact.call">Llamar</span>
+            </a>
           </div>
-        </a>
+        </div>
 
         <a href="https://www.linkedin.com/in/mario-rodríguez-cedeño/" target="_blank" rel="noopener" class="contact-card" data-reveal>
           <div class="contact-icon">
@@ -1078,7 +1179,17 @@
           </div>
         </a>
 
-        <div class="contact-card" data-reveal>
+        <a href="https://github.com/marcxedge" target="_blank" rel="noopener" class="contact-card" data-reveal>
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .28.18.61.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+          </div>
+          <div>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">marcxedge</span>
+          </div>
+        </a>
+
+        <div class="contact-card contact-card--wide" data-reveal>
           <div class="contact-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
@@ -1141,6 +1252,7 @@
         </button>
         <span class="mock-title" id="mockTitle"></span>
         <div class="mock-actions">
+          <button class="icon-btn mock-chip" type="button" data-proxy="platformToggle"></button>
           <button class="icon-btn mock-chip" type="button" data-proxy="langToggle"></button>
           <button class="icon-btn mock-chip" type="button" data-proxy="themeToggle"></button>
         </div>
@@ -1157,11 +1269,29 @@
       <div class="launcher-time" id="launcherTime"></div>
       <div class="launcher-date" id="launcherDate"></div>
       <div class="launcher-tools">
+        <button class="launcher-chip" type="button" data-proxy="platformToggle"></button>
         <button class="launcher-chip" type="button" data-proxy="langToggle"></button>
         <button class="launcher-chip" type="button" data-proxy="themeToggle"></button>
       </div>
       <div class="launcher-toast" id="launcherToast" role="status" aria-live="polite" data-i18n="launcher.unavailable">App no disponible</div>
       <div class="launcher-toast" id="launcherOpening" role="status" aria-live="polite" data-i18n="launcher.opening">Abriendo Mi Portafolio</div>
+      <div class="launcher-widgets">
+        <button class="widget widget--avail" type="button" data-goto="contacto">
+          <span class="widget-head"><span class="widget-dot" aria-hidden="true"></span><span data-i18n="widgets.availTitle">Disponible para trabajar</span></span>
+          <strong class="widget-main" data-i18n="widgets.availMain">Hasta 30 h/semana</strong>
+          <span class="widget-sub" data-i18n="widgets.availSub">Valencia, España · o en remoto</span>
+        </button>
+        <button class="widget widget--project" type="button" data-launch="liftxto">
+          <span class="widget-head" data-i18n="widgets.projectTitle">Proyecto destacado</span>
+          <span class="widget-project">
+            <img class="widget-ico--liftxto" src="assets/img/icon-liftxto.webp" alt="" aria-hidden="true">
+            <span>
+              <strong class="widget-main">Lift.xto</strong>
+              <span class="widget-sub" data-i18n="widgets.projectSub">App de gimnasio · código en GitHub</span>
+            </span>
+          </span>
+        </button>
+      </div>
       <div class="launcher-grid">
         <button class="app-icon" type="button" data-open-app>
           <span class="app-ico"><img src="assets/img/icon-portafolio.svg" alt=""></span>
@@ -1191,6 +1321,9 @@
     </section>
   </div>
 
+  <button class="home-hint" type="button" id="homeHint" aria-hidden="true">
+    <span data-i18n-html="launcher.hint">Funciona como un móvil: pulsa <span class="home-hint-key" aria-hidden="true"></span> para ver el escritorio con mis apps.</span>
+  </button>
   <button class="home-btn" type="button" id="homeBtn" aria-pressed="false" data-i18n-attr="aria-label:launcher.homeButton;title:launcher.homeButton">
     <span class="home-btn-ring"></span>
   </button>
@@ -1241,5 +1374,7 @@
 <script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 <script src="js/app.js"></script>
+<script src="js/platform.js"></script>
+<script src="js/hibrido.js"></script>
 </body>
 </html>

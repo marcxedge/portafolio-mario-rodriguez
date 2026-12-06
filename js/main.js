@@ -17,9 +17,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initSmoothAnchors();
   initGalleryScroll();
+  initCertScroll();
   initGalleryModal();
   initVerMas();
   initProjectNav();
+  initProjectLinks();
+  initCopyEmail();
   initTechStrips();
   initTimelineBuild();
   initAudience();
@@ -79,6 +82,43 @@ function initTimelineBuild() {
 }
 
 /* Timeline nav — clicking a thumb shows the full entry; works for all sections */
+/* Copiar el email con un toque: más rápido que abrir el cliente de correo */
+function initCopyEmail() {
+  const btn = document.getElementById('copyEmail');
+  const label = document.getElementById('copyEmailLabel');
+  if (!btn || !label) return;
+  const t = (k) => window.I18N.get(document.documentElement.lang === 'en' ? 'en' : 'es', k);
+  let timer;
+  btn.addEventListener('click', async () => {
+    const email = btn.dataset.email;
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      // Sin permiso de portapapeles: se selecciona el texto para copiarlo a mano
+      const r = document.createRange();
+      r.selectNodeContents(btn.parentElement.querySelector('.contact-value'));
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }
+    btn.classList.add('is-copied');
+    label.textContent = t('contact.copied');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      btn.classList.remove('is-copied');
+      label.textContent = t('contact.copy');
+    }, 1800);
+  });
+}
+
+/* Enlaces que abren un proyecto concreto (la tarjeta de la portada):
+   app.js cambia de pestaña y aquí se selecciona la entrada en la línea */
+function initProjectLinks() {
+  document.querySelectorAll('[data-project]').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelector(`.project-thumb[data-target="${link.dataset.project}"]`)?.click();
+    });
+  });
+}
+
 function initProjectNav() {
   document.querySelectorAll('.projects-timeline-nav').forEach(nav => {
     const thumbs = Array.from(nav.querySelectorAll('.project-thumb'));
@@ -129,7 +169,10 @@ function initProjectNav() {
       x0 = y0 = null;
     }, { passive: true });
 
-    if (thumbs[0]) activate(thumbs[0]);
+    // Las líneas van de lo más antiguo a lo más reciente: el indicador arranca
+    // siempre en la última entrada, que es lo primero que interesa ver
+    const inicial = thumbs.at(-1);
+    if (inicial) activate(inicial);
   });
 }
 
@@ -181,6 +224,63 @@ function initGalleryScroll() {
       if (atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' });
       else track.scrollBy({ left: step(), behavior: 'smooth' });
     });
+  });
+}
+
+/* Carril de certificaciones: en escritorio no hay gesto táctil ni barra de
+   desplazamiento, así que se añaden flechas y arrastre con el ratón */
+function initCertScroll() {
+  document.querySelectorAll('.cert-scroller').forEach((wrap) => {
+    const track = wrap.querySelector('.cert-timeline');
+    const prev = wrap.querySelector('.cert-prev');
+    const next = wrap.querySelector('.cert-next');
+    if (!track) return;
+
+    const max = () => track.scrollWidth - track.clientWidth;
+    const update = () => {
+      const scrollable = max() > 4;
+      wrap.classList.toggle('is-scrollable', scrollable);
+      prev?.toggleAttribute('disabled', !scrollable || track.scrollLeft <= 4);
+      next?.toggleAttribute('disabled', !scrollable || track.scrollLeft >= max() - 4);
+    };
+    const step = () => Math.max(track.clientWidth * 0.8, 200);
+    prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    document.addEventListener('app:screenchange', () => requestAnimationFrame(update));
+    update();
+
+    // Arrastrar con el ratón, como en el móvil con el dedo
+    let x0 = 0, left0 = 0, dragging = false, moved = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      e.stopPropagation();               // el arrastre vertical de la pantalla no debe intervenir
+      dragging = true; moved = false;
+      x0 = e.clientX; left0 = track.scrollLeft;
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 4) {
+        moved = true;
+        track.classList.add('is-dragging');
+        try { track.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+      }
+      if (moved) { e.preventDefault(); track.scrollLeft = left0 - dx; }
+    });
+    const end = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('is-dragging');
+      if (moved) {
+        const swallow = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+        document.addEventListener('click', swallow, { capture: true, once: true });
+      }
+      try { track.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
   });
 }
 

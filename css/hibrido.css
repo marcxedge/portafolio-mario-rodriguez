@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Híbrido tienda + consola
+   Inicio y Proyectos son la cara pública de la tienda; Trayectoria,
+   Competencias y Contacto son la consola de desarrollador.
+   Android: Play Store + Play Console. iOS: App Store + App Store Connect.
+   Sin logos ni marcas; los estados son etiquetas que salen de fechas reales.
+   ========================================================================== */
+
+/* ---------- Fondos: tienda blanca, consola gris con tarjetas ---------- */
+:root:not([data-platform="ios"])[data-theme="light"] { --console-bg: #F8F9FA; --store-bg: #FFFFFF; }
+:root:not([data-platform="ios"]):not([data-theme="light"]) { --console-bg: #131314; --store-bg: #131314; }
+:root[data-platform="ios"][data-theme="light"] { --console-bg: #F2F2F7; --store-bg: #FFFFFF; }
+:root[data-platform="ios"]:not([data-theme="light"]) { --console-bg: #000000; --store-bg: #000000; }
+
+.device { background: var(--store-bg, var(--bg)); }
+.device :is(#experiencia, #habilidades, #contacto) { background: var(--console-bg, var(--bg)); }
+.device :is(#inicio, #proyecto) { background: var(--store-bg, var(--bg)); }
+
+/* ---------- Estados (chips de Console / puntos de Connect) ---------- */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin: 6px 0 4px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.status-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+/* Android: chip tonal; verde para lo terminado, azul para lo que sigue */
+:root:not([data-platform="ios"]) .status-chip { background: var(--status-soft); color: var(--on-status-soft); }
+:root:not([data-platform="ios"]) .status-chip:is([data-state="ongoing"], [data-state="dev"]) { background: var(--accent-soft); color: var(--accent-ink); }
+:root:not([data-platform="ios"]) .status-chip[data-state="prototype"] { background: var(--surface-2); color: var(--text-dim); }
+
+/* iOS: texto gris con punto de color, como la lista "Mis apps" */
+:root[data-platform="ios"] .status-chip { padding: 0; background: none; color: var(--text-dim); font-weight: 500; }
+:root[data-platform="ios"] .status-chip::before { background: #34C759; }
+:root[data-platform="ios"] .status-chip:is([data-state="ongoing"], [data-state="dev"])::before { background: #FF9F0A; }
+:root[data-platform="ios"] .status-chip[data-state="prototype"]::before { background: var(--text-mute); }
+
+/* En la cabecera de la ficha el estado va en su propia línea */
+:root:not([data-platform="ios"]) .device .project-header-content .status-chip { order: 2; flex-basis: auto; margin: 4px 0 0; }
+:root:not([data-platform="ios"]) .device .project-header-content .project-org { order: 2; }
+:root:not([data-platform="ios"]) .device .project-header-content .status-chip { order: 4; }
+@media (max-width: 560px) {
+  :root:not([data-platform="ios"]) .device .project-header-content .status-chip { grid-column: 1 / -1; grid-row: 5; }
+}
+
+/* ---------- Novedades + seguridad de los datos ---------- */
+.store-extra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+  order: 5;
+}
+.store-extra h4 { font-size: 1.05rem; margin-bottom: 8px; }
+.whats-new-date { color: var(--text-dim); font-size: 0.82rem; margin-bottom: 6px; }
+.whats-new p:last-child { color: var(--text); font-size: 0.92rem; line-height: 1.55; }
+.data-safety ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.data-safety li { display: flex; align-items: flex-start; gap: 12px; color: var(--text-dim); font-size: 0.88rem; line-height: 1.5; }
+.data-safety .material-symbols-rounded { font-size: 20px; color: var(--text-dim); }
+.ds-ios { display: none; }
+:root[data-platform="ios"] .ds-ios { display: inline; }
+:root[data-platform="ios"] .ds-android { display: none; }
+
+/* Android: la seguridad de los datos va en tarjeta con borde, como en Play */
+:root:not([data-platform="ios"]) .data-safety { padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; }
+:root:not([data-platform="ios"]) .store-extra h4 { font-weight: 500; }
+
+/* iOS: bloques sobre fondo gris redondeado, como en la ficha del App Store */
+:root[data-platform="ios"] .store-extra > section { padding: 18px 20px; border-radius: 16px; background: var(--console-bg); }
+:root[data-platform="ios"][data-theme="dark"] .store-extra > section,
+:root[data-platform="ios"]:not([data-theme="light"]) .store-extra > section { background: var(--surface); }
+:root[data-platform="ios"] .store-extra h4 { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+
+/* ---------- Banner de novedades (la tarjeta del proyecto destacado) ---------- */
+:root:not([data-platform="ios"]) .device .hero-featured {
+  border: 0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: linear-gradient(100deg, #C4EED0 0%, #C2E7FF 100%);
+  color: #1F1F1F;
+  box-shadow: none;
+}
+:root:not([data-platform="ios"]):not([data-theme="light"]) .device .hero-featured {
+  background: linear-gradient(100deg, #0F5223 0%, #004A77 100%);
+  color: #E3E3E3;
+}
+:root:not([data-platform="ios"]) .device .hero-featured :is(small, .hero-featured-text span, .hero-featured-store, .hero-featured-arrow) { color: inherit; opacity: 0.85; }
+
+/* iOS: tarjeta grande estilo "Hoy" */
+:root[data-platform="ios"] .device .hero-featured {
+  border: 0;
+  border-radius: 20px;
+  padding: 18px 20px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.28);
+}
+:root[data-platform="ios"][data-theme="light"] .device .hero-featured { background: #FFFFFF; }
+:root[data-platform="ios"] .device .hero-featured small { color: var(--text-dim); letter-spacing: 0.05em; }
+:root[data-platform="ios"] .device .hero-featured .hero-featured-icon { width: 60px; height: 60px; border-radius: 23%; }
+
+/* ---------- Competencias: tarjeta de estadísticas ---------- */
+.skill-stats {
+  margin-bottom: 22px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.skill-stats header { margin-bottom: 14px; }
+.skill-stats h3 { font-size: 1.05rem; font-weight: 500; }
+.skill-stats header p { color: var(--text-dim); font-size: 0.82rem; margin-top: 2px; }
+.skill-stats ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.skill-stats li { display: grid; grid-template-columns: minmax(0, min(40%, 200px)) 1fr 28px; align-items: center; gap: 12px; font-size: 0.85rem; }
+.ss-name { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ss-bar { height: 10px; border-radius: 0 4px 4px 0; background: var(--surface-2); overflow: hidden; }
+.ss-bar > span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
+.ss-num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-dim); font-weight: 600; }
+
+/* iOS: lista agrupada con barras finas (Analytics) */
+:root[data-platform="ios"] .skill-stats { border: 0; padding: 4px 0; }
+:root[data-platform="ios"] .skill-stats header { padding: 14px 18px 4px; margin-bottom: 4px; }
+:root[data-platform="ios"] .skill-stats h3 { font-weight: 700; }
+:root[data-platform="ios"] .skill-stats ul { gap: 0; }
+:root[data-platform="ios"] .skill-stats li { padding: 11px 18px; border-top: 0.5px solid var(--border); }
+:root[data-platform="ios"] .ss-bar { height: 4px; border-radius: 2px; }
+:root[data-platform="ios"] .ss-bar > span { border-radius: 2px; }
+
+/* Consola: tarjetas de competencias blancas sobre gris */
+.device #habilidades .skill-card,
+.device #contacto .contact-card { background: var(--surface); }
+

@@ -69,9 +69,20 @@ python -m http.server 8080
 # luego abrir http://localhost:8080/
 ```
 
+Interfaz Android / iOS y color dinámico (`js/platform.js` + `css/platform.css`):
+- `data-platform="android" | "ios"` en `<html>` cambia la piel del dispositivo: Material 3
+  (píldora tras el icono de la pestaña activa, ripple, iconos redondos, FAB cuadrado) o
+  Cupertino (título centrado, tab bar translúcida, botones de esquina redondeada, squircles,
+  barra indicadora de inicio). Se elige con el botón del logo (`#platformToggle`, también en el
+  escritorio y en las apps) y se guarda en `localStorage` (`mr-platform`); la primera vez se
+  detecta por el navegador (Apple → iOS, resto → Android).
+- Al abrir una app del escritorio (`mockapp:open`, lo emite `app.js`) el acento se calcula a
+  partir del color dominante de su icono y se ajusta al tema; al cerrarla vuelve al azul.
+  `--accent` está registrado con `@property` para que la transición sea suave.
+
 Parámetros de URL útiles:
-- `?tour=1` fuerza la guía inicial aunque ya se haya visto (se guarda en `localStorage`,
-  clave `mr-tour-seen`).
+- `?tour=1` abre en el escritorio con la guía inicial de 4 pasos (sin el parámetro se entra
+  directo en Mi Portafolio y la guía no aparece).
 - `?for=impacto` (o `?for=impact`) activa la adaptación por candidatura (ver abajo).
 
 ## Sistema de traducción (i18n)
@@ -122,13 +133,18 @@ Estructura DOM (simplificada), de afuera hacia adentro:
 ### Secuencia al cargar la página
 
 1. **Boot screen** (`initBootScreen` en `app.js`): pantalla negra con un punto que se enciende
-   y luego se desvanece. Dura `BOOT_DURATION` (~2.55s, constantes `BOOT_ON_DELAY` /
+   y luego se desvanece. Dura `BOOT_DURATION` (~1.2s, constantes `BOOT_ON_DELAY` /
    `BOOT_OFF_DELAY` al inicio de `app.js`).
-2. El dispositivo queda en el **escritorio** (ya no abre el portafolio solo).
-3. Tras el encendido arranca la **guía inicial** (`initTour`) si es la primera visita: 4 pasos
-   (bienvenida → Mi Portafolio → apps de proyectos → botón de inicio). El foco se calcula sobre
-   los elementos reales, así que sigue al diseño aunque cambie la rejilla. Al terminar, el
-   visitante se queda en el escritorio para elegir.
+2. El dispositivo entra **directo en Mi Portafolio**: el reclutador ve contenido en ~1 s.
+3. En la primera visita aparece un **aviso único** (`initHomeHint`, `#homeHint`) junto al botón
+   de inicio, que además late. Se retira solo a los 7 s o con cualquier toque
+   (`localStorage`, clave `mr-home-hint-seen`).
+   La **guía inicial** de 4 pasos (`initTour`) sigue en el código, pero solo con `?tour=1`: ahí
+   se abre el escritorio y arranca la guía como antes.
+   Unos 3 s después llega una **notificación simulada** (`initPushNote`, `#pushNote`) que lleva a
+   Contacto; una vez por sesión (`sessionStorage`, clave `mr-push-seen`).
+   El escritorio tiene dos **widgets** (`.launcher-widgets`): disponibilidad (`data-goto="contacto"`)
+   y proyecto destacado Lift.xto (`data-launch="liftxto"`, abre la ficha de su icono).
 4. Al tocar **Mi Portafolio** el icono hace un pulso y la app entra directa, sin aviso de
    apertura ni splash.
 

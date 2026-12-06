@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Propuesta "tiendas": cada piel toma el lenguaje de la tienda de su sistema.
+   · Android → Google Play / Play Console: Material 3, verde Play, fichas de
+     tienda con botón ancho, chips con contorno y paneles con tarjetas de borde
+     fino; en tablet la navegación pasa a un riel lateral.
+   · iOS → App Store / App Store Connect: tipografía del sistema, títulos
+     grandes, azul de enlace, botón píldora "VER", tarjetas grandes y listas
+     agrupadas.
+   Solo inspiración: sin logos ni marcas de Google o Apple.
+   ========================================================================== */
+
+/* ---------- Paletas ---------- */
+:root:not([data-platform="ios"]):not([data-theme="light"]) {
+  --bg: #131314; --bg-alt: #131314;
+  --surface: #1E1F20; --surface-2: #282A2C; --border: #444746;
+  --card-bg: #1E1F20; --card-border: #444746;
+  --text: #E3E3E3; --text-dim: #C4C7C5; --text-mute: #A8ABAA;
+  /* como Play Console: azul Material 3 para acciones y enlaces… */
+  --accent: #A8C7FA; --accent-2: #A8C7FA; --accent-ink: #A8C7FA;
+  --accent-soft: rgba(168, 199, 250, 0.16); --on-accent: #062E6F;
+  /* …y verde solo para chips, estados e indicadores */
+  --status: #6DD58C; --status-soft: rgba(109, 213, 140, 0.16); --on-status-soft: #6DD58C;
+  --photo-bg: #282A2C; --photo-bg-flat: #282A2C;
+  --stage: #2A2B2D; --frame: #0B0B0C;
+}
+:root:not([data-platform="ios"])[data-theme="light"] {
+  --bg: #FFFFFF; --bg-alt: #FFFFFF;
+  --surface: #FFFFFF; --surface-2: #F1F3F4; --border: #DADCE0;
+  --card-bg: #FFFFFF; --card-border: #DADCE0;
+  --text: #1F1F1F; --text-dim: #5F6368; --text-mute: #5F6368;
+  --accent: #0B57D0; --accent-2: #0B57D0; --accent-ink: #0B57D0;
+  --accent-soft: #D3E3FD; --on-accent: #FFFFFF;
+  --status: #146C2E; --status-soft: #C4EED0; --on-status-soft: #0F5223;
+  --photo-bg: #F1F3F4; --photo-bg-flat: #F1F3F4;
+  --stage: #E3E5E8; --frame: #1F1F1F;
+}
+:root[data-platform="ios"]:not([data-theme="light"]) {
+  --bg: #000000; --bg-alt: #000000;
+  --surface: #1C1C1E; --surface-2: #2C2C2E; --border: #38383A;
+  --card-bg: #1C1C1E; --card-border: #38383A;
+  --text: #F5F5F7; --text-dim: #A1A1A6; --text-mute: #A1A1A6;
+  --accent: #0071E3; --accent-2: #0071E3; --accent-ink: #2997FF;
+  --accent-soft: rgba(41, 151, 255, 0.16); --on-accent: #FFFFFF;
+  --photo-bg: #1C1C1E; --photo-bg-flat: #1C1C1E;
+  --stage: #2C2C2E; --frame: #1A1A1C;
+}
+:root[data-platform="ios"][data-theme="light"] {
+  --bg: #F5F5F7; --bg-alt: #F5F5F7;
+  --surface: #FFFFFF; --surface-2: #E8E8ED; --border: #D2D2D7;
+  --card-bg: #FFFFFF; --card-border: #D2D2D7;
+  --text: #1D1D1F; --text-dim: #6E6E73; --text-mute: #6E6E73;
+  --accent: #0071E3; --accent-2: #0071E3; --accent-ink: #0066CC;
+  --accent-soft: rgba(0, 113, 227, 0.1); --on-accent: #FFFFFF;
+  --photo-bg: #E8E8ED; --photo-bg-flat: #E8E8ED;
+  --stage: #D2D2D7; --frame: #1D1D1F;
+}
+
+/* ==========================================================================
+   ANDROID · Google Play / Play Console
+   ========================================================================== */
+:root:not([data-platform="ios"]) .device,
+:root:not([data-platform="ios"]) .device :is(h1, h2, h3, h4, button, input) {
+  font-family: "Roboto", system-ui, sans-serif;
+}
+
+/* Títulos de sección: sin raya decorativa, peso normal como en Console */
+:root:not([data-platform="ios"]) .device .section-title { font-weight: 400; letter-spacing: 0; padding-bottom: 0; margin-bottom: 28px; }
+:root:not([data-platform="ios"]) .device .section-title::after { display: none; }
+:root:not([data-platform="ios"]) .device .section-tag { letter-spacing: 0.02em; text-transform: none; font-size: 0.86rem; font-weight: 500; }
+:root:not([data-platform="ios"]) .device .hero-title { font-weight: 500; letter-spacing: -0.01em; }
+
+/* Botones: píldoras Material 3; el principal relleno verde Play */
+:root:not([data-platform="ios"]) .device :is(.btn, .btn-sm) { border-radius: 999px; font-weight: 500; letter-spacing: 0.01em; }
+:root:not([data-platform="ios"]) .device .btn-outline,
+:root:not([data-platform="ios"]) .device .btn-ghost { border: 1px solid var(--border); background: transparent; color: var(--accent-ink); }
+
+/* Tarjetas tipo Console: superficie con borde fino, esquinas 12 px, sin sombras */
+:root:not([data-platform="ios"]) .device :is(.stat-card, .value-card, .timeline-card, .skill-card, .edu-card, .cert-card, .contact-card, .volunteer-card, .project-card, .hero-featured) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+:root:not([data-platform="ios"]) .device :is(.stat-card, .value-card, .skill-card, .edu-card, .cert-card, .timeline-card):hover { transform: none; border-color: var(--text-mute); }
+
+/* Tarjetas de métricas de Console: número grande arriba a la izquierda */
+:root:not([data-platform="ios"]) .device .stat-card { text-align: left; align-items: flex-start; padding: 18px 20px; }
+:root:not([data-platform="ios"]) .device .stat-num { font-size: 2rem; font-weight: 400; color: var(--text); }
+:root:not([data-platform="ios"]) .device .stat-label { order: -1; font-size: 0.8rem; font-weight: 500; color: var(--text-dim); margin-bottom: 6px; }
+
+/* Chips en verde, como las etiquetas de estado de Console */
+:root:not([data-platform="ios"]) .device .tag {
+  border-radius: 8px;
+  border: 0;
+  background: var(--status-soft);
+  color: var(--on-status-soft);
+  font-weight: 500;
+}
+:root:not([data-platform="ios"]) .device :is(.project-kicker, .timeline-date, .edu-date, .section-tag) { color: var(--status); }
+:root:not([data-platform="ios"]) .device .thumb-label .project-kicker,
+:root:not([data-platform="ios"]) .device .timeline-head .timeline-date,
+:root:not([data-platform="ios"]) .device .edu-date { background: var(--status-soft); color: var(--on-status-soft); }
+
+/* Indicadores (líneas de tiempo, barras de idioma) también en verde */
+:root:not([data-platform="ios"]) .device .projects-timeline-nav::after { background: var(--status); }
+:root:not([data-platform="ios"]) .device .project-thumb.is-active .thumb-dot,
+:root:not([data-platform="ios"]) .device .project-thumb:has(~ .project-thumb.is-active) .thumb-dot { background: var(--status); box-shadow: none; }
+:root:not([data-platform="ios"]) .device .lang-fill { background: var(--status); }
+
+/* ---- Ficha de tienda para cada proyecto ---- */
+:root:not([data-platform="ios"]) .device .project-card { display: flex; flex-direction: column; padding: 24px; }
+:root:not([data-platform="ios"]) .device .project-card .project-header { order: 1; align-items: flex-start; gap: 20px; }
+:root:not([data-platform="ios"]) .device .project-card .project-footer { order: 2; margin: 18px 0 6px; padding: 0; border: 0; }
+:root:not([data-platform="ios"]) .device .project-card .project-gallery-wrap { order: 3; }
+:root:not([data-platform="ios"]) .device .project-card .project-body { order: 4; }
+:root:not([data-platform="ios"]) .device .project-card .case-block,
+:root:not([data-platform="ios"]) .device .project-card > :not(.project-header, .project-footer, .project-gallery-wrap, .project-body) { order: 5; }
+:root:not([data-platform="ios"]) .device .project-app-icon { width: 72px; height: 72px; border-radius: 20%; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+
+/* Cabecera: título, "desarrollador" en verde y fila de datos con separadores */
+:root:not([data-platform="ios"]) .device .project-header-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 4px;
+  min-width: 0;
+}
+:root:not([data-platform="ios"]) .device .project-header-top,
+:root:not([data-platform="ios"]) .device .project-header-content .project-meta { display: contents; }
+:root:not([data-platform="ios"]) .device .project-header-content h3 { order: 1; flex: 1 0 100%; font-size: 1.5rem; font-weight: 400; margin: 0; }
+:root:not([data-platform="ios"]) .device .project-header-content .project-org { order: 2; flex: 1 0 100%; color: var(--accent-ink); font-weight: 500; font-size: 0.9rem; }
+:root:not([data-platform="ios"]) .device .project-header-content .project-kicker,
+:root:not([data-platform="ios"]) .device .project-header-content .timeline-date,
+:root:not([data-platform="ios"]) .device .project-header-content .tech-strip {
+  order: 3;
+  white-space: nowrap;
+  margin: 10px 0 0;
+  padding: 2px 16px;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root:not([data-platform="ios"]) .device .project-header-content .project-kicker { border-left: 0; padding-left: 0; }
+
+/* Botón ancho de la ficha ("Instalar" en Play): aquí el enlace principal */
+:root:not([data-platform="ios"]) .device .project-footer .cert-link {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 500;
+}
+:root:not([data-platform="ios"]) .device .project-footer .store-links { gap: 10px; }
+
+/* Bloque "Acerca de este proyecto" con título propio, como en la ficha */
+:root:not([data-platform="ios"]) .device .project-body::before {
+  content: "Acerca de este proyecto";
+  display: block;
+  margin: 8px 0 10px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text);
+}
+:root:lang(en):not([data-platform="ios"]) .device .project-body::before { content: "About this project"; }
+:root:not([data-platform="ios"]) .device .gallery-shot { border-radius: 12px; }
+
+/* Línea de tiempo de proyectos: lista de apps tipo Play */
+:root:not([data-platform="ios"]) .device .project-thumb .thumb-icon { border-radius: 20%; }
+
+/* ==========================================================================
+   iOS · App Store / App Store Connect
+   ========================================================================== */
+:root[data-platform="ios"] .device .section-title {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding-bottom: 0;
+  margin-bottom: 24px;
+}
+:root[data-platform="ios"] .device .section-title::after { display: none; }
+:root[data-platform="ios"] .device .section-tag { color: var(--text-dim); letter-spacing: 0.04em; font-size: 0.78rem; }
+:root[data-platform="ios"] .device .hero-title { font-weight: 700; letter-spacing: -0.03em; }
+
+/* Botones: píldoras; los secundarios grises con texto azul, como "VER" */
+:root[data-platform="ios"] .device :is(.btn, .btn-sm) { border-radius: 999px; font-weight: 600; }
+:root[data-platform="ios"] .device .btn-outline,
+:root[data-platform="ios"] .device .btn-ghost { border: 0; background: var(--surface-2); color: var(--accent-ink); }
+
+/* Listas agrupadas (Connect / Ajustes): tarjetas blancas sobre gris, radio 12 */
+:root[data-platform="ios"] .device :is(.stat-card, .value-card, .timeline-card, .skill-card, .edu-card, .cert-card, .contact-card, .volunteer-card, .hero-featured) {
+  background: var(--surface);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+:root[data-platform="ios"] .device :is(.stat-card, .value-card, .skill-card, .edu-card, .cert-card, .timeline-card):hover { transform: none; }
+:root[data-platform="ios"] .device .stat-num { font-weight: 700; letter-spacing: -0.02em; }
+:root[data-platform="ios"] .device .tag { border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text-dim); font-weight: 500; }
+
+/* Contacto como lista agrupada: filas unidas con separador fino */
+:root[data-platform="ios"] .device .contact-grid,
+:root[data-platform="ios"] .device .contact-cards { gap: 1px; background: var(--border); border-radius: 12px; overflow: hidden; }
+:root[data-platform="ios"] .device .contact-grid .contact-card,
+:root[data-platform="ios"] .device .contact-cards .contact-card { border-radius: 0; }
+
+/* ---- Proyecto como tarjeta grande de "Hoy" + ficha de App Store ---- */
+:root[data-platform="ios"] .device .project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35);
+}
+:root[data-platform="ios"] .device .project-card .project-header { order: 1; position: relative; align-items: center; gap: 16px; padding-right: 96px; }
+:root[data-platform="ios"] .device .project-card .project-gallery-wrap { order: 2; }
+:root[data-platform="ios"] .device .project-card .project-body { order: 3; }
+:root[data-platform="ios"] .device .project-card .project-footer { order: 4; }
+:root[data-platform="ios"] .device .project-app-icon { width: 76px; height: 76px; border-radius: 23%; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+:root[data-platform="ios"] .device .project-header-content { display: flex; flex-direction: column; gap: 2px; }
+:root[data-platform="ios"] .device .project-header-top { order: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+:root[data-platform="ios"] .device .project-header-content h3 { order: 1; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+:root[data-platform="ios"] .device .project-header-content .tech-strip { order: 3; align-self: flex-start; margin-top: 6px; }
+:root[data-platform="ios"] .device .project-header-content .project-kicker {
+  padding: 0; border: 0; background: none;
+  color: var(--text-dim); font-size: 0.85rem; font-weight: 400; letter-spacing: 0; text-transform: none;
+}
+:root[data-platform="ios"] .device .project-header-content .project-meta { gap: 8px; }
+:root[data-platform="ios"] .device .project-header-content .timeline-date {
+  padding: 0; border: 0; background: none; color: var(--text-dim); font-size: 0.78rem; font-weight: 400;
+}
+
+/* El enlace principal se vuelve la píldora "VER" a la derecha del título */
+:root[data-platform="ios"] .device .project-card .project-footer {
+  position: absolute;
+  top: 44px; right: 22px;
+  margin: 0; padding: 0; border: 0;
+}
+:root[data-platform="ios"] .device .project-footer .cert-link {
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+:root[data-platform="ios"] .device .project-footer .cert-link svg { display: none; }
+:root[data-platform="ios"] .device .project-footer .store-links { flex-direction: column; align-items: flex-end; }
+:root[data-platform="ios"] .device .gallery-shot { border-radius: 18px; }
+:root[data-platform="ios"] .device .project-thumb .thumb-icon { border-radius: 23%; }
+
+/* Títulos grandes: el de la barra se reduce y cada sección lleva el suyo */
+:root[data-platform="ios"] .device .timeline-card h3,
+:root[data-platform="ios"] .device .skill-card h3 { font-weight: 600; }
+
+/* ---- Móvil: cabeceras de ficha más compactas ---- */
+@media (max-width: 560px) {
+  /* icono, título y desarrollador arriba; la fila de datos ocupa todo el ancho */
+  :root:not([data-platform="ios"]) .device .project-card .project-header {
+    display: grid;
+    grid-template-columns: 56px auto minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+  }
+  :root:not([data-platform="ios"]) .device .project-header-content { display: contents; }
+  :root:not([data-platform="ios"]) .device .project-header .project-app-icon { grid-column: 1; grid-row: 1 / 3; align-self: start; }
+  :root:not([data-platform="ios"]) .device .project-header-content h3 { grid-column: 2 / -1; grid-row: 1; }
+  :root:not([data-platform="ios"]) .device .project-header-content .project-org { grid-column: 2 / -1; grid-row: 2; }
+  :root:not([data-platform="ios"]) .device .project-header-content .project-kicker { grid-column: 1 / 3; grid-row: 3; }
+  :root:not([data-platform="ios"]) .device .project-header-content .timeline-date { grid-column: 3; grid-row: 3; }
+  :root:not([data-platform="ios"]) .device .project-header-content .tech-strip { grid-column: 1 / -1; grid-row: 4; justify-self: start; border-left: 0; padding-left: 0; }
+  :root:not([data-platform="ios"]) .device .project-header-content :is(h3, .project-org) { min-width: 0; }
+  :root:not([data-platform="ios"]) .device .project-app-icon { width: 56px; height: 56px; }
+  :root:not([data-platform="ios"]) .device .project-header-content h3 { font-size: 1.2rem; }
+  :root:not([data-platform="ios"]) .device .project-header-content :is(.project-kicker, .timeline-date, .tech-strip) { padding: 2px 10px; font-size: 0.72rem; }
+
+  :root[data-platform="ios"] .device .project-card .project-header { flex-direction: row; align-items: flex-start; padding-right: 0; gap: 14px; }
+  :root[data-platform="ios"] .device .project-app-icon { width: 64px; height: 64px; }
+  :root[data-platform="ios"] .device .project-header-content h3 { font-size: 1.1rem; }
+  :root[data-platform="ios"] .device .project-card .project-footer { position: static; order: 2; margin: 14px 0 4px; }
+  :root[data-platform="ios"] .device .project-card .project-gallery-wrap { order: 3; }
+  :root[data-platform="ios"] .device .project-footer .store-links { flex-direction: row; flex-wrap: wrap; align-items: center; }
+}
+
+/* Contacto: sin panel tintado; en Android una tarjeta de Console, en iOS directo sobre el fondo */
+:root:not([data-platform="ios"]) .device #contacto .app-block > .container { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+:root[data-platform="ios"] .device #contacto .app-block > .container { background: transparent; }
+:root[data-platform="ios"] .device .section-title { line-height: 1.12; }

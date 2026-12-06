@@ -16,9 +16,10 @@ document.addEventListener('DOMContentLoaded', () => {
 /* Boot screen: plays once on the initial page load, simulating the device powering on.
    The home-screen/auto-open sequence (initLauncher) waits for BOOT_DURATION so its own
    timings stay exactly as they were before, just shifted to start once the device is "on". */
-const BOOT_ON_DELAY = 650;
-const BOOT_OFF_DELAY = 2100;
-const BOOT_DURATION = 2550; // BOOT_OFF_DELAY + the 0.45s fade-out transition in css/app.css
+// Encendido corto: el reclutador tiene que ver contenido en menos de un segundo y medio
+const BOOT_ON_DELAY = 120;
+const BOOT_OFF_DELAY = 750;
+const BOOT_DURATION = 1200; // BOOT_OFF_DELAY + the 0.45s fade-out transition in css/app.css
 function initBootScreen() {
   const boot = document.getElementById('bootScreen');
   if (!boot) return;
@@ -179,11 +180,84 @@ function initLauncher() {
   document.addEventListener('i18n:changed', syncProxies);
   syncProxies();
 
-  // Al cargar, el dispositivo muestra su escritorio; la guía llega tras el encendido
-  setHome(true);
-  // En vez de abrir el portafolio solo, se presenta el escritorio con una guía
-  // y al terminar se deja al visitante en el escritorio para que elija.
-  setTimeout(() => initTour(), BOOT_DURATION);
+  // Al cargar se entra directo en Mi Portafolio: el contenido es lo primero.
+  // El escritorio queda a un toque del botón de inicio, que se señala con un
+  // aviso breve en la primera visita. Con ?tour=1 se recupera la guía completa
+  // sobre el escritorio, como antes.
+  if (guiaForzada()) {
+    setHome(true);
+    setTimeout(() => initTour(), BOOT_DURATION);
+  } else {
+    setHome(false);
+    setTimeout(() => initHomeHint(), BOOT_DURATION + 900);
+  }
+  setTimeout(() => initPushNote(), BOOT_DURATION + 3200);
+
+  // Elementos que llevan a una pestaña del portafolio (widget y notificación):
+  // si se está en el escritorio, primero se abre la app
+  document.querySelectorAll('[data-goto]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (device.classList.contains('is-home')) openPortfolio();
+      document.querySelector(`.tab[data-tab="${el.dataset.goto}"]`)?.click();
+    });
+  });
+  // Widget de proyecto: abre la misma ficha que su icono del escritorio
+  document.querySelectorAll('[data-launch]').forEach((el) => {
+    el.addEventListener('click', () => {
+      document.querySelector(`.app-icon[data-mock="${el.dataset.launch}"]`)?.click();
+    });
+  });
+}
+
+/* Notificación simulada al entrar: una por sesión, se va sola o al cerrarla */
+const PUSH_STORAGE_KEY = 'mr-push-seen';
+function initPushNote() {
+  const note = document.getElementById('pushNote');
+  if (!note) return;
+  try { if (sessionStorage.getItem(PUSH_STORAGE_KEY) === '1') return; } catch { /* modo privado */ }
+  if (document.getElementById('tour')?.classList.contains('is-open')) return;
+
+  let timer;
+  const cerrar = () => {
+    clearTimeout(timer);
+    note.classList.remove('is-visible');
+    note.setAttribute('aria-hidden', 'true');
+  };
+  try { sessionStorage.setItem(PUSH_STORAGE_KEY, '1'); } catch { /* modo privado */ }
+  note.classList.add('is-visible');
+  note.setAttribute('aria-hidden', 'false');
+  timer = setTimeout(cerrar, 9000);
+  document.getElementById('pushNoteClose')?.addEventListener('click', cerrar, { once: true });
+  document.getElementById('pushNoteOpen')?.addEventListener('click', cerrar, { once: true });
+}
+
+function guiaForzada() {
+  try { return new URLSearchParams(window.location.search).get('tour') === '1'; } catch { return false; }
+}
+
+/* Aviso único junto al botón de inicio: sustituye a la guía de cuatro pasos.
+   No bloquea nada; se va solo, al tocarlo o al pulsar el botón. */
+const HINT_STORAGE_KEY = 'mr-home-hint-seen';
+function initHomeHint() {
+  const hint = document.getElementById('homeHint');
+  const homeBtn = document.getElementById('homeBtn');
+  if (!hint || !homeBtn) return;
+  try { if (localStorage.getItem(HINT_STORAGE_KEY) === '1') return; } catch { /* modo privado */ }
+
+  let timer;
+  const cerrar = () => {
+    clearTimeout(timer);
+    hint.classList.remove('is-visible');
+    homeBtn.classList.remove('is-hinted');
+    hint.setAttribute('aria-hidden', 'true');
+    try { localStorage.setItem(HINT_STORAGE_KEY, '1'); } catch { /* modo privado */ }
+  };
+  hint.classList.add('is-visible');
+  homeBtn.classList.add('is-hinted');
+  hint.setAttribute('aria-hidden', 'false');
+  timer = setTimeout(cerrar, 7000);
+  // cualquier toque en la página lo retira: ya se ha visto
+  document.addEventListener('pointerdown', cerrar, { once: true });
 }
 
 /* Guía inicial: presenta el escritorio y cada app antes de abrir el portafolio.
@@ -814,6 +888,7 @@ function initMockApps() {
     // back button returns to the home screen
     document.querySelector('.device')?.classList.add('is-home');
     document.getElementById('homeBtn')?.setAttribute('aria-pressed', 'true');
+    document.dispatchEvent(new CustomEvent('mockapp:close'));
   };
 
   const open = (key) => {
@@ -829,6 +904,8 @@ function initMockApps() {
     body.className = 'mock-body';
     body.innerHTML = '';
     cleanup = views[key](body) || null;
+    // aviso para el color dinámico: el acento se toma del icono de la app abierta
+    document.dispatchEvent(new CustomEvent('mockapp:open', { detail: { key, icon: btn.querySelector('.app-ico img') } }));
     wrap.classList.add('is-open');
     wrap.setAttribute('aria-hidden', 'false');
     // the sample app takes over the screen, so the home screen is hidden under it

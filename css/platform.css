@@ -1,0 +1,392 @@
+/* ==========================================================================
+   Interfaz Android (Material 3) / iOS (Cupertino)
+   El atributo data-platform de <html> lo pone js/platform.js.
+   ========================================================================== */
+
+/* El acento cambia con suavidad cuando lo recalcula el color dinámico */
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #3b82f6; }
+@property --accent-soft { syntax: '<color>'; inherits: true; initial-value: rgba(59, 130, 246, 0.12); }
+:root { transition: --accent 0.6s ease, --accent-soft 0.6s ease; }
+
+/* ---------- Botón para cambiar de interfaz ---------- */
+.platform-toggle img { width: 18px; height: 18px; object-fit: contain; }
+.platform-toggle .pt-ios { filter: invert(1); }
+:root[data-theme="light"] .platform-toggle .pt-ios { filter: none; }
+:root[data-platform="ios"] .platform-toggle .pt-android,
+:root:not([data-platform="ios"]) .platform-toggle .pt-ios { display: none; }
+.launcher-chip img, .mock-chip img { width: 18px; height: 18px; object-fit: contain; }
+.launcher-chip .pt-ios, .mock-chip .pt-ios { filter: invert(1); }
+:root[data-theme="light"] .launcher-chip .pt-ios,
+:root[data-theme="light"] .mock-chip .pt-ios { filter: none; }
+:root[data-platform="ios"] :is(.launcher-chip, .mock-chip) .pt-android,
+:root:not([data-platform="ios"]) :is(.launcher-chip, .mock-chip) .pt-ios { display: none; }
+
+/* ---------- Aviso al cambiar ---------- */
+.platform-toast {
+  position: absolute;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+.platform-toast.is-visible { opacity: 1; visibility: visible; }
+/* Android: snackbar de Material 3, abajo a la izquierda */
+:root:not([data-platform="ios"]) .platform-toast {
+  left: 16px;
+  bottom: 92px;
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: #322f35;
+  color: #f5eff7;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateY(10px);
+}
+:root:not([data-platform="ios"]) .platform-toast.is-visible { transform: none; }
+/* iOS: HUD translúcido arriba, centrado */
+:root[data-platform="ios"] .platform-toast {
+  top: 44px;
+  left: 50%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  color: var(--text);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  transform: translate(-50%, -10px) scale(0.96);
+}
+:root[data-platform="ios"] .platform-toast.is-visible { transform: translate(-50%, 0) scale(1); }
+
+/* ==========================================================================
+   ANDROID · Material 3
+   ========================================================================== */
+/* Barra de navegación: indicador en píldora solo detrás del icono */
+:root[data-platform="android"] .device .tab,
+:root[data-platform="android"] .device .tab.is-active { background: none; color: var(--text-mute); }
+:root[data-platform="android"] .device .tab svg {
+  box-sizing: content-box;
+  width: 22px;
+  height: 22px;
+  padding: 4px 18px;
+  border-radius: 16px;
+  transition: background 0.25s, color 0.25s;
+}
+:root[data-platform="android"] .device .tab.is-active svg { background: var(--accent-soft); color: var(--accent-ink); }
+:root[data-platform="android"] .device .tab.is-active span { color: var(--text); font-weight: 700; }
+
+/* Iconos del escritorio redondos, como los iconos adaptativos de Pixel */
+:root[data-platform="android"] .app-ico { border-radius: 50%; }
+/* FAB de Material 3: cuadrado redondeado */
+:root[data-platform="android"] .to-top { border-radius: 16px; }
+
+/* Ripple */
+/* la posición la pone platform.js solo si el elemento no está ya posicionado,
+   para no romper botones absolutos como las flechas del carrusel */
+.has-ripple { overflow: hidden; isolation: isolate; }
+.m3-ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.18;
+  transform: scale(0);
+  pointer-events: none;
+  animation: m3Ripple 0.55s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+.btn-primary .m3-ripple { background: #fff; opacity: 0.3; }
+@keyframes m3Ripple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* ==========================================================================
+   iOS · Cupertino
+   ========================================================================== */
+:root[data-platform="ios"] body,
+:root[data-platform="ios"] .device,
+:root[data-platform="ios"] .device :is(h1, h2, h3, h4, button, input) {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-platform="ios"] .device :is(.hero-title, .section-title, .launcher-time) { letter-spacing: -0.025em; }
+
+/* Barra superior: "atrás" como chevron del color de acento. El título solo se
+   centra cuando hay sitio (tablet/escritorio); en móvil va a la izquierda para
+   que los botones de la derecha no lo tapen. */
+:root[data-platform="ios"] .device .appbar { position: relative; }
+:root[data-platform="ios"] .device .appbar .appbar-brand {
+  margin: 0;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (min-width: 700px) {
+  :root[data-platform="ios"] .device .appbar .appbar-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+}
+:root[data-platform="ios"] .device .appbar-actions { margin-left: auto; }
+:root[data-platform="ios"] .appbar-back,
+:root[data-platform="ios"] .mock-back {
+  border: 0 !important;
+  background: none !important;
+  color: var(--accent-ink) !important;
+  box-shadow: none !important;
+}
+:root[data-platform="ios"] .appbar-back svg,
+:root[data-platform="ios"] .mock-back svg { width: 24px; height: 24px; stroke-width: 2.6; }
+
+/* Tab bar translúcida, sin píldora: el activo solo cambia al color de acento */
+:root[data-platform="ios"] .device .tabbar {
+  background: color-mix(in srgb, var(--bg-alt, var(--surface)) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-top: 0.5px solid var(--border);
+}
+:root[data-platform="ios"] .device .tab,
+:root[data-platform="ios"] .device .tab.is-active { background: none; }
+:root[data-platform="ios"] .device .tab { color: var(--text-mute); font-weight: 500; }
+:root[data-platform="ios"] .device .tab.is-active { color: var(--accent-ink); }
+
+/* Botones: rectángulo redondeado; el secundario, teñido */
+:root[data-platform="ios"] .device .btn { border-radius: 12px; }
+:root[data-platform="ios"] .device .btn-ghost {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+:root[data-platform="ios"] .device .btn:hover { transform: none; }
+
+/* Iconos con forma de "squircle" */
+:root[data-platform="ios"] .app-ico { border-radius: 23%; }
+
+/* Pulsación: atenuado en lugar de ripple */
+:root[data-platform="ios"] .device :is(button, a, .app-icon):active { opacity: 0.55; transition: opacity 0s; }
+
+/* Botón de inicio: barra indicadora en lugar de botón redondo */
+:root[data-platform="ios"] .home-btn {
+  background: transparent;
+  box-shadow: none;
+}
+:root[data-platform="ios"] .home-btn-ring {
+  width: 5px;
+  height: 28px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.7);
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  :root[data-platform="ios"] .home-btn-ring { width: 36px; height: 5px; }
+}
+
+/* Notificación al entrar: estilo de iOS, más redonda y translúcida */
+:root[data-platform="ios"] .push-note { border-radius: 24px; border-color: transparent; }
+
+/* ==========================================================================
+   Paneles inferiores (bottom sheets): galería y Tecnologías
+   ========================================================================== */
+.gallery-modal.is-sheet { align-items: flex-end; padding: 0; }
+.gallery-modal.is-sheet .gallery-modal-dialog {
+  max-height: 86vh;
+  overflow-y: auto;
+  padding-top: 34px;
+  border-radius: 28px 28px 0 0;
+  border-bottom: 0;
+  transform: translateY(100%);
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+  touch-action: pan-y;
+}
+.gallery-modal.is-sheet.is-open .gallery-modal-dialog { transform: translateY(0); }
+.gallery-modal.is-sheet .gallery-modal-dialog.is-dragging { transition: none; user-select: none; }
+.sheet-grip {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: var(--text-mute);
+  opacity: 0.5;
+  cursor: grab;
+}
+.gallery-modal.is-sheet .gallery-modal-close { top: 14px; }
+:root[data-platform="ios"] .gallery-modal.is-sheet .gallery-modal-dialog { border-radius: 14px 14px 0 0; }
+:root[data-platform="ios"] .sheet-grip { width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; }
+
+/* ==========================================================================
+   Título grande que se encoge al hacer scroll (--collapse va de 0 a 1)
+   ========================================================================== */
+.device { --collapse: 0; }
+.device .appbar .appbar-brand {
+  font-size: calc(1rem + (1 - var(--collapse)) * 0.55rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  transition: font-size 0.12s linear;
+}
+.device .appbar {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--border) calc(var(--collapse) * 100%), transparent);
+}
+:root[data-platform="ios"] .device .appbar .appbar-brand { font-weight: calc(800 - var(--collapse) * 200); }
+@media (max-width: 700px) and (orientation: portrait) {
+  .device .appbar .appbar-brand { font-size: calc(0.9rem + (1 - var(--collapse)) * 0.35rem); }
+}
+
+/* ==========================================================================
+   Centro de control
+   ========================================================================== */
+.cc-handle { cursor: pointer; }
+.control-center {
+  position: absolute;
+  inset: 0;
+  z-index: 38;
+  visibility: hidden;
+  pointer-events: none;
+}
+.control-center.is-open { visibility: visible; pointer-events: auto; }
+.cc-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.control-center.is-open .cc-scrim { opacity: 1; }
+.cc-panel {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(520px, calc(100% - 24px));
+  margin-left: calc(min(520px, calc(100% - 24px)) / -2);
+  padding: 40px 16px 26px;
+  border-radius: 0 0 28px 28px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  transform: translateY(-105%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.control-center.is-open .cc-panel { transform: translateY(0); }
+.control-center.is-dragging .cc-panel { transition: none; }
+.cc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cc-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cc-ico { font-size: 22px; color: var(--accent-ink); flex-shrink: 0; }
+.cc-text { display: flex; flex-direction: column; min-width: 0; }
+.cc-text strong { font-size: 0.84rem; }
+.cc-text small { font-size: 0.74rem; color: var(--text-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-grip {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: var(--text-mute);
+  opacity: 0.5;
+}
+/* Android: ajustes rápidos, el primer azulejo con el acento como "activo" */
+:root[data-platform="android"] .cc-tile:first-child { background: var(--accent); color: var(--on-accent); }
+:root[data-platform="android"] .cc-tile:first-child .cc-ico,
+:root[data-platform="android"] .cc-tile:first-child small { color: rgba(255, 255, 255, 0.85); }
+/* iOS: panel translúcido y azulejos con icono en círculo */
+:root[data-platform="ios"] .cc-panel {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border-radius: 0 0 32px 32px;
+}
+:root[data-platform="ios"] .cc-tile {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface-2) 75%, transparent);
+}
+:root[data-platform="ios"] .cc-ico {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:root[data-platform="ios"] .cc-text { align-items: center; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .cc-tile { flex-direction: column; align-items: flex-start; padding: 12px; }
+  :root[data-platform="ios"] .cc-tile { align-items: center; }
+}
+
+/* ==========================================================================
+   Paleta por piel y tema. Un solo acento plano, sin degradados.
+   Android: grafito con verde Android. iOS: los grises y el azul del sistema.
+   --accent es el relleno; --accent-ink el acento usado como texto (en claro va
+   un punto más oscuro para que se lea bien); --on-accent el texto sobre el relleno.
+   El color dinámico de cada app (js/platform.js) pisa estas variables mientras
+   la app está abierta y las suelta al cerrarla.
+   ========================================================================== */
+:root:not([data-platform="ios"]):not([data-theme="light"]) {
+  --stage: #2A2C30; --frame: #050506;
+  --bg: #16171A; --bg-alt: #16171A;
+  --surface: #202226; --surface-2: #2A2C31; --border: #33363B;
+  --card-bg: #202226; --card-border: #33363B;
+  --text: #ECEAE4; --text-dim: #9A9C9F; --text-mute: #9A9C9F;
+  --accent: #3DDC84; --accent-2: #3DDC84; --accent-ink: #3DDC84;
+  --accent-soft: rgba(61, 220, 132, 0.14); --on-accent: #0B2415;
+  --photo-bg: #202226; --photo-bg-flat: #202226;
+}
+:root:not([data-platform="ios"])[data-theme="light"] {
+  --stage: #DEDBD2; --frame: #1B1C1E;
+  --bg: #F4F2EC; --bg-alt: #F4F2EC;
+  --surface: #FFFFFF; --surface-2: #ECE9E1; --border: #E0DDD4;
+  --card-bg: #FFFFFF; --card-border: #E0DDD4;
+  --text: #1B1C1E; --text-dim: #5F6166; --text-mute: #5F6166;
+  --accent: #1E8E4E; --accent-2: #1E8E4E; --accent-ink: #187540;
+  --accent-soft: rgba(30, 142, 78, 0.12); --on-accent: #FFFFFF;
+  --photo-bg: #ECE9E1; --photo-bg-flat: #ECE9E1;
+}
+:root[data-platform="ios"]:not([data-theme="light"]) {
+  /* pantalla negra pura: bisel grafito y fondo de página gris para que el
+     dispositivo no se funda con lo que lo rodea */
+  --stage: #2C2C2E; --frame: #1A1A1C;
+  --bg: #000000; --bg-alt: #000000;
+  --surface: #1C1C1E; --surface-2: #2C2C2E; --border: #38383A;
+  --card-bg: #1C1C1E; --card-border: #38383A;
+  --text: #F5F5F7; --text-dim: #8E8E93; --text-mute: #8E8E93;
+  --accent: #0A84FF; --accent-2: #0A84FF; --accent-ink: #0A84FF;
+  --accent-soft: rgba(10, 132, 255, 0.18); --on-accent: #FFFFFF;
+  --photo-bg: #1C1C1E; --photo-bg-flat: #1C1C1E;
+}
+:root[data-platform="ios"][data-theme="light"] {
+  --stage: #D8D8DE; --frame: #1D1D1F;
+  --bg: #F2F2F7; --bg-alt: #F2F2F7;
+  --surface: #FFFFFF; --surface-2: #E5E5EA; --border: #D1D1D6;
+  --card-bg: #FFFFFF; --card-border: #D1D1D6;
+  --text: #1D1D1F; --text-dim: #6E6E73; --text-mute: #6E6E73;
+  --accent: #007AFF; --accent-2: #007AFF; --accent-ink: #0062CC;
+  --accent-soft: rgba(0, 122, 255, 0.12); --on-accent: #FFFFFF;
+  --photo-bg: #E5E5EA; --photo-bg-flat: #E5E5EA;
+}
+
+/* Canto del dispositivo: una línea fina que separa el bisel del fondo */
+:root:not([data-theme="light"]) .device {
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
