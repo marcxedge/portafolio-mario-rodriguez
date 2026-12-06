@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initSmoothAnchors();
   initGalleryScroll();
+  initCertScroll();
   initGalleryModal();
   initVerMas();
   initProjectNav();
@@ -223,6 +224,63 @@ function initGalleryScroll() {
       if (atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' });
       else track.scrollBy({ left: step(), behavior: 'smooth' });
     });
+  });
+}
+
+/* Carril de certificaciones: en escritorio no hay gesto táctil ni barra de
+   desplazamiento, así que se añaden flechas y arrastre con el ratón */
+function initCertScroll() {
+  document.querySelectorAll('.cert-scroller').forEach((wrap) => {
+    const track = wrap.querySelector('.cert-timeline');
+    const prev = wrap.querySelector('.cert-prev');
+    const next = wrap.querySelector('.cert-next');
+    if (!track) return;
+
+    const max = () => track.scrollWidth - track.clientWidth;
+    const update = () => {
+      const scrollable = max() > 4;
+      wrap.classList.toggle('is-scrollable', scrollable);
+      prev?.toggleAttribute('disabled', !scrollable || track.scrollLeft <= 4);
+      next?.toggleAttribute('disabled', !scrollable || track.scrollLeft >= max() - 4);
+    };
+    const step = () => Math.max(track.clientWidth * 0.8, 200);
+    prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    document.addEventListener('app:screenchange', () => requestAnimationFrame(update));
+    update();
+
+    // Arrastrar con el ratón, como en el móvil con el dedo
+    let x0 = 0, left0 = 0, dragging = false, moved = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      e.stopPropagation();               // el arrastre vertical de la pantalla no debe intervenir
+      dragging = true; moved = false;
+      x0 = e.clientX; left0 = track.scrollLeft;
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 4) {
+        moved = true;
+        track.classList.add('is-dragging');
+        try { track.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+      }
+      if (moved) { e.preventDefault(); track.scrollLeft = left0 - dx; }
+    });
+    const end = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('is-dragging');
+      if (moved) {
+        const swallow = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+        document.addEventListener('click', swallow, { capture: true, once: true });
+      }
+      try { track.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
   });
 }
 
