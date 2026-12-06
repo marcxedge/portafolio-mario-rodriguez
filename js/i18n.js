@@ -11,6 +11,10 @@ const I18N_TRANSLATIONS = {
     appbar: {
       brand: 'Mi Portafolio'
     },
+    cc: {
+      title: 'Centro de control', theme: 'Tema', dark: 'Oscuro', light: 'Claro',
+      lang: 'Idioma', langValue: 'Español', platform: 'Interfaz', open: 'Abrir el centro de control'
+    },
     platform: {
       toggle: 'Cambiar interfaz Android / iOS',
       android: 'Interfaz Android · Material 3',
@@ -316,6 +320,10 @@ const I18N_TRANSLATIONS = {
     },
     appbar: {
       brand: 'My Portfolio'
+    },
+    cc: {
+      title: 'Control center', theme: 'Theme', dark: 'Dark', light: 'Light',
+      lang: 'Language', langValue: 'English', platform: 'Interface', open: 'Open the control center'
     },
     platform: {
       toggle: 'Switch Android / iOS interface',

@@ -176,3 +176,149 @@
 
 /* Notificación al entrar: estilo de iOS, más redonda y translúcida */
 :root[data-platform="ios"] .push-note { border-radius: 24px; border-color: transparent; }
+
+/* ==========================================================================
+   Paneles inferiores (bottom sheets): galería y Tecnologías
+   ========================================================================== */
+.gallery-modal.is-sheet { align-items: flex-end; padding: 0; }
+.gallery-modal.is-sheet .gallery-modal-dialog {
+  max-height: 86vh;
+  overflow-y: auto;
+  padding-top: 34px;
+  border-radius: 28px 28px 0 0;
+  border-bottom: 0;
+  transform: translateY(100%);
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+  touch-action: pan-y;
+}
+.gallery-modal.is-sheet.is-open .gallery-modal-dialog { transform: translateY(0); }
+.gallery-modal.is-sheet .gallery-modal-dialog.is-dragging { transition: none; user-select: none; }
+.sheet-grip {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: var(--text-mute);
+  opacity: 0.5;
+  cursor: grab;
+}
+.gallery-modal.is-sheet .gallery-modal-close { top: 14px; }
+:root[data-platform="ios"] .gallery-modal.is-sheet .gallery-modal-dialog { border-radius: 14px 14px 0 0; }
+:root[data-platform="ios"] .sheet-grip { width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; }
+
+/* ==========================================================================
+   Título grande que se encoge al hacer scroll (--collapse va de 0 a 1)
+   ========================================================================== */
+.device { --collapse: 0; }
+.device .appbar .appbar-brand {
+  font-size: calc(1rem + (1 - var(--collapse)) * 0.55rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  transition: font-size 0.12s linear;
+}
+.device .appbar {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--border) calc(var(--collapse) * 100%), transparent);
+}
+:root[data-platform="ios"] .device .appbar .appbar-brand { font-weight: calc(800 - var(--collapse) * 200); }
+@media (max-width: 700px) and (orientation: portrait) {
+  .device .appbar .appbar-brand { font-size: calc(0.9rem + (1 - var(--collapse)) * 0.35rem); }
+}
+
+/* ==========================================================================
+   Centro de control
+   ========================================================================== */
+.cc-handle { cursor: pointer; }
+.control-center {
+  position: absolute;
+  inset: 0;
+  z-index: 38;
+  visibility: hidden;
+  pointer-events: none;
+}
+.control-center.is-open { visibility: visible; pointer-events: auto; }
+.cc-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.control-center.is-open .cc-scrim { opacity: 1; }
+.cc-panel {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(520px, calc(100% - 24px));
+  margin-left: calc(min(520px, calc(100% - 24px)) / -2);
+  padding: 40px 16px 26px;
+  border-radius: 0 0 28px 28px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  transform: translateY(-105%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.control-center.is-open .cc-panel { transform: translateY(0); }
+.control-center.is-dragging .cc-panel { transition: none; }
+.cc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cc-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cc-ico { font-size: 22px; color: var(--accent); flex-shrink: 0; }
+.cc-text { display: flex; flex-direction: column; min-width: 0; }
+.cc-text strong { font-size: 0.84rem; }
+.cc-text small { font-size: 0.74rem; color: var(--text-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-grip {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: var(--text-mute);
+  opacity: 0.5;
+}
+/* Android: ajustes rápidos, el primer azulejo con el acento como "activo" */
+:root[data-platform="android"] .cc-tile:first-child { background: var(--accent); color: #fff; }
+:root[data-platform="android"] .cc-tile:first-child .cc-ico,
+:root[data-platform="android"] .cc-tile:first-child small { color: rgba(255, 255, 255, 0.85); }
+/* iOS: panel translúcido y azulejos con icono en círculo */
+:root[data-platform="ios"] .cc-panel {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border-radius: 0 0 32px 32px;
+}
+:root[data-platform="ios"] .cc-tile {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface-2) 75%, transparent);
+}
+:root[data-platform="ios"] .cc-ico {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+:root[data-platform="ios"] .cc-text { align-items: center; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .cc-tile { flex-direction: column; align-items: flex-start; padding: 12px; }
+  :root[data-platform="ios"] .cc-tile { align-items: center; }
+}
