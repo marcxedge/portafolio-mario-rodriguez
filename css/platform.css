@@ -225,8 +225,7 @@
    Android: grafito con verde Android. iOS: los grises y el azul del sistema.
    --accent es el relleno; --accent-ink el acento usado como texto (en claro va
    un punto más oscuro para que se lea bien); --on-accent el texto sobre el relleno.
-   El color dinámico de cada app (js/platform.js) pisa estas variables mientras
-   la app está abierta y las suelta al cerrarla.
+   Las apps del escritorio usan estas mismas variables.
    ========================================================================== */
 :root:not([data-platform="ios"]):not([data-theme="light"]) {
   --stage: #2A2C30; --frame: #050506;

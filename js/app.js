@@ -862,8 +862,7 @@ function initMockApps() {
     body.className = 'mock-body';
     body.innerHTML = '';
     cleanup = views[key](body) || null;
-    // aviso para el color dinámico: el acento se toma del icono de la app abierta
-    document.dispatchEvent(new CustomEvent('mockapp:open', { detail: { key, icon: btn.querySelector('.app-ico img') } }));
+    document.dispatchEvent(new CustomEvent('mockapp:open', { detail: { key } }));
     wrap.classList.add('is-open');
     wrap.setAttribute('aria-hidden', 'false');
     // the sample app takes over the screen, so the home screen is hidden under it

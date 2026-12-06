@@ -382,7 +382,7 @@
    (⋮ en Android, menú M3; ··· en iOS, menú desplegable). Desde 600 no cambia.
    ========================================================================== */
 .appbar-more-wrap { position: relative; display: none; }
-.appbar-menu[hidden] { display: none; }
+.appbar-menu[hidden], .device .appbar-menu[hidden] { display: none; }
 .device .appbar-more .material-symbols-rounded { font-size: 24px; line-height: 1; }
 :root:not([data-platform="ios"]) .device .appbar-more .mo-ios,
 :root[data-platform="ios"] .device .appbar-more .mo-android { display: none; }
@@ -575,10 +575,10 @@
 .device .languages > h3 + .lang-row { margin-top: var(--sp-text); }
 /* Mismo relleno en todas las tarjetas: 16 en móvil, 24 desde 600 */
 html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card, .hero-featured),
-:root:not([data-platform="ios"]) .device .skill-stats { padding: var(--sp-card); }
+:root:not([data-platform="ios"]) .device .skill-stats { padding: var(--pad-card); }
 @container device (min-width: 600px) {
   html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card),
-  :root:not([data-platform="ios"]) .device .skill-stats { padding: var(--sp-block); }
+  :root:not([data-platform="ios"]) .device .skill-stats { padding: var(--pad-card-lg); }
 }
 .device .edu-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-text); }
 html:root .device .edu-body > * { margin: 0; }
@@ -638,7 +638,7 @@ html body .mockapp { top: 0; }
     padding: 0 var(--screen-pad);
   }
   html:root[data-platform] .device #contacto .contact-desc { margin-bottom: var(--sp-block); }
-  html:root[data-platform] .device #contacto .contact-card { flex-wrap: wrap; column-gap: var(--sp-card); row-gap: var(--sp-row); }
+  html:root[data-platform] .device #contacto .contact-card { flex-wrap: wrap; column-gap: var(--pad-card); row-gap: var(--sp-row); }
 
   /* Android: botones a todo el ancho de la tarjeta, repartidos a partes iguales */
   :root:not([data-platform="ios"]) .device #contacto .contact-card > :is(.contact-copy, .contact-actions) {
@@ -654,11 +654,80 @@ html body .mockapp { top: 0; }
   :root[data-platform="ios"] .device #contacto .contact-card { position: relative; }
   :root[data-platform="ios"] .device #contacto .contact-card + .contact-card::before {
     content: ""; position: absolute; top: 0; right: 0;
-    left: calc(var(--sp-card) + 40px + var(--sp-card));
+    left: calc(var(--pad-card) + 40px + var(--pad-card));
     height: 1px; background: var(--border);
   }
   :root[data-platform="ios"] .device #contacto .contact-card > :is(.contact-copy, .contact-actions) {
-    margin-left: calc(40px + var(--sp-card));
+    margin-left: calc(40px + var(--pad-card));
   }
-  :root[data-platform="ios"] .device #contacto .contact-actions { flex-basis: calc(100% - 40px - var(--sp-card)); justify-content: flex-start; }
+  :root[data-platform="ios"] .device #contacto .contact-actions { flex-basis: calc(100% - 40px - var(--pad-card)); justify-content: flex-start; }
 }
+
+/* FICHA DE PROYECTO EN MÓVIL: con dos líneas de "desarrollador" (asociado y coautoría)
+   cada una ocupa su fila; antes compartían la misma y el texto se montaba */
+@media (max-width: 560px) {
+  :root:not([data-platform="ios"]) .device .project-header-content .project-org + .project-org { grid-row: 3; }
+  :root:not([data-platform="ios"]) .device .project-header .project-app-icon { grid-row: 1 / 4; }
+  :root:not([data-platform="ios"]) .device .project-header-content .project-kicker { grid-row: 4; }
+  :root:not([data-platform="ios"]) .device .project-header-content .timeline-date { grid-row: 4; }
+  :root:not([data-platform="ios"]) .device .project-header-content .tech-strip { grid-row: 5; }
+  :root:not([data-platform="ios"]) .device .project-header-content .status-chip { grid-row: 6; }
+  :root:not([data-platform="ios"]) .device .project-card .project-header { row-gap: var(--sp-meta); }
+}
+
+/* APPS DEL ESCRITORIO: la app ocupa la pantalla, así que la ficha no lleva panel
+   propio; el contenido usa el margen común de la pantalla y la escala de espacios */
+.device .mockapp { --screen-pad: 16px; }
+@container device (min-width: 600px) { .device .mockapp { --screen-pad: 24px; } }
+@container device (min-width: 840px) { .device .mockapp { --screen-pad: 32px; } }
+html:root[data-platform] .device .mock-project .project-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--sp-card) var(--screen-pad) var(--sp-block);
+}
+html:root[data-platform] .device .mockapp .mock-bar { padding: var(--sp-text) var(--screen-pad); gap: var(--sp-row); }
+html:root[data-platform] .device .mock-body:not(.mock-project):not(.mock-drive) { padding: var(--sp-card) var(--screen-pad) var(--sp-block); }
+
+/* En móvil la barra de la app sigue el mismo patrón que la del portafolio:
+   título y menú de más opciones (interfaz, idioma y tema) */
+.mock-actions .appbar-more-wrap { display: none; }
+@container device (max-width: 599px) {
+  .device .mock-actions > .mock-chip { display: none; }
+  .device .mock-actions .appbar-more-wrap { display: block; }
+  /* mismas medidas que la barra del portafolio en móvil */
+  html:root[data-platform] .device .mockapp .mock-bar { padding-inline: 12px; gap: 4px; }
+  .device .mock-actions .appbar-more { border-color: transparent; background: transparent; }
+}
+
+/* ESCRITORIO DE APPS: fondo liso (sin símbolos decorativos) y los tres botones
+   del mismo tamaño; el de tema ya no suma el hueco del icono oculto */
+html body .device .launcher { background-image: none; }
+.launcher-chip { position: relative; }
+html body .device .launcher-tools { top: calc(20px + env(safe-area-inset-top, 0px)); }
+.launcher-chip:has(.icon-sun) { width: 44px; padding: 0; }
+.launcher-chip :is(.icon-sun, .icon-moon) { position: absolute; transition: opacity 0.25s, transform 0.4s; }
+
+/* ==========================================================================
+   ESPACIADO MÁS COMPACTO (vertical)
+   La escala baja un escalón para que todo quede más junto, igual en todas partes:
+   bloques 16 · tarjetas 12 · filas 8 · rótulo/título/texto 6 · subtítulo 4.
+   El relleno de las tarjetas no cambia (16 en móvil, 24 desde 600).
+   ========================================================================== */
+.device { --sp-block: 16px; --sp-card: 12px; --sp-row: 8px; --sp-text: 6px; --sp-meta: 4px; --pad-card: 16px; --pad-card-lg: 24px; }
+html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card, .hero-featured) { padding: var(--pad-card); }
+@container device (min-width: 600px) {
+  html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card) { padding: var(--pad-card-lg); }
+}
+
+/* Aire encima de la barra superior, en todas las pieles y tamaños */
+html:root[data-platform] body .device .appbar,
+html:root[data-platform] body .device .mockapp .mock-bar { padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
+html:root:not([data-platform="ios"]) body .device .mockapp .mock-bar { padding-bottom: 12px; }
+html:root[data-platform="ios"] body .device .mockapp .mock-bar { padding-bottom: 8px; }
+/* Entre secciones: 16 arriba y abajo en móvil (32 entre una y otra), 24 desde 600 */
+html body .device .app-block { padding: var(--sp-block) 0; }
+@container device (min-width: 600px) { html body .device .app-block { padding: 24px 0; } }
+html body .device #inicio .app-block:first-child { padding-top: var(--sp-block); }
+@container device (min-width: 600px) { html body .device #inicio .app-block:first-child { padding-top: 24px; } }
