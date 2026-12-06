@@ -298,3 +298,29 @@
 .device #inicio .hero { padding-top: 0; }
 /* Contacto en iOS va sin panel: sin relleno extra, el título queda a la misma altura */
 :root[data-platform="ios"] .device #contacto .app-block > .container { padding: 0; border: 0; }
+
+/* ==========================================================================
+   Inicio: proporciones del hero
+   Rejilla 7/5 con separación fija; la foto se centra en su columna (no se
+   pega al borde) y se alinea con el bloque de texto. Los iconos flotantes
+   tienen sitio dentro de la columna.
+   ========================================================================== */
+@container screens (min-width: 720px) {
+  .device .hero-inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(32px, 5cqi, 64px);
+    align-items: center;
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+  .device .hero-visual { justify-content: center; }
+  .device .photo-frame {
+    width: clamp(220px, 28cqi, 320px);
+    margin-inline: auto;
+  }
+  .device .hero-desc { max-width: 60ch; }
+}
+/* Todas las secciones comparten el mismo ancho máximo que el hero, así el
+   texto de "Sobre mí" y los demás bloques arrancan en la misma línea */
+.device .screen .container:not(.container .container) { max-width: 1200px; margin-inline: auto; }
+.device .screen .hero-inner { max-width: 1200px; margin-inline: auto; }
