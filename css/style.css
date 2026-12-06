@@ -1556,13 +1556,13 @@ img { max-width: 100%; display: block; }
 }
 
 /* Thumbs del timeline: el fondo se elige por el archivo, sin tocar el HTML */
-.thumb-icon--padded[src$="logo-altura.png"]  { background: var(--logo-altura); }
-.thumb-icon--padded[src$="logo-pardux.png"]  { background: var(--logo-pardux); }
-.thumb-icon--padded[src$="logo-utm.png"]     { background: var(--logo-utm); }
-.thumb-icon--padded[src$="logo-uv.png"]      { background: var(--logo-uv); }
-.thumb-icon--padded[src$="logo-jci.png"]     { background: var(--logo-jci); }
-.thumb-icon--padded[src$="icon-tesis.png"]   { background: var(--logo-app); }
-.thumb-icon--padded[src$="icon-amobile.png"] { background: var(--logo-app); }
+.thumb-icon--padded[src$="logo-altura.webp"]  { background: var(--logo-altura); }
+.thumb-icon--padded[src$="logo-pardux.webp"]  { background: var(--logo-pardux); }
+.thumb-icon--padded[src$="logo-utm.webp"]     { background: var(--logo-utm); }
+.thumb-icon--padded[src$="logo-uv.webp"]      { background: var(--logo-uv); }
+.thumb-icon--padded[src$="logo-jci.webp"]     { background: var(--logo-jci); }
+.thumb-icon--padded[src$="icon-tesis.webp"]   { background: var(--logo-app); }
+.thumb-icon--padded[src$="icon-amobile.webp"] { background: var(--logo-app); }
 
 /* ===== Texto introductorio de cada timeline ===== */
 .timeline-intro {
@@ -1643,8 +1643,8 @@ img { max-width: 100%; display: block; }
 
 /* Lift.xto: el PNG tiene las esquinas transparentes, así que sin fondo propio
    asomaría el color de la superficie bajo el icono. */
-.thumb-icon[src$="icon-liftxto.png"],
-.project-app-icon[src$="icon-liftxto.png"] { background: var(--logo-liftxto); }
+.thumb-icon[src$="icon-liftxto.webp"],
+.project-app-icon[src$="icon-liftxto.webp"] { background: var(--logo-liftxto); }
 
 /* Idiomas pasa a bloque propio: ya no comparte rejilla con competencias blandas */
 .skills-bottom:has(> :only-child) { grid-template-columns: 1fr; }
