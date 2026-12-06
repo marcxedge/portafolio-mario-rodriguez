@@ -737,3 +737,8 @@ html body .device #inicio .app-block:first-child { padding-top: var(--sp-block);
 .widget-dot,
 .status-chip::before { flex: none; aspect-ratio: 1; min-width: 0; }
 .hero-badge .dot { width: 8px; height: 8px; }
+
+/* Encendido: la página entera (también la franja de gestos del navegador) va en negro
+   desde el primer pintado, antes incluso de que cargue el JavaScript */
+html:has(#bootScreen:not(.is-off)),
+html:has(#bootScreen:not(.is-off)) body { background-color: #000 !important; }
