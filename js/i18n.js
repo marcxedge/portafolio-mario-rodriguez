@@ -49,13 +49,9 @@ const I18N_TRANSLATIONS = {
       open: 'Abrir',
       download: 'Descargar'
     },
-    tesis: {
-      meta: 'PDF · 99 páginas · Universidad Técnica de Manabí, 2023',
-      openFull: 'Abrir el documento completo'
-    },
     launcher: {
       screen: 'Pantalla de inicio del dispositivo',
-      app: 'Mi Portafolio', cv: 'Mi CV', tesis: 'Mi Grado',
+      app: 'Mi Portafolio', cv: 'Mi CV',
       homeButton: 'Ir a la pantalla de inicio',
       hint: 'Funciona como un móvil: pulsa <span class="home-hint-key" aria-hidden="true"></span> para ver el escritorio con mis apps.',
       flutter: 'Flutter',
@@ -374,13 +370,9 @@ const I18N_TRANSLATIONS = {
       open: 'Open',
       download: 'Download'
     },
-    tesis: {
-      meta: 'PDF · 99 pages · Universidad Técnica de Manabí, 2023',
-      openFull: 'Open the full document'
-    },
     launcher: {
       screen: 'Device home screen',
-      app: 'My Portfolio', cv: 'My CV', tesis: 'My Degree',
+      app: 'My Portfolio', cv: 'My CV',
       homeButton: 'Go to the home screen',
       hint: 'It works like a phone: press <span class="home-hint-key" aria-hidden="true"></span> to see the home screen with my apps.',
       flutter: 'Flutter',

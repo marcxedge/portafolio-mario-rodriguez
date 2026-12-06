@@ -13,7 +13,6 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
   - **Mi Portafolio**: el sitio en sí, con cinco pestañas (Inicio, Proyectos, Trayectoria,
     Competencias, Contacto).
   - **Mi CV**: visor del CV en PDF (ES/EN) con vista previa de respaldo si el PDF no carga.
-  - **Mi Grado**: visor de la tesis de grado en PDF.
   - **SL Assist**, **AMobile 7** y **Lift.xto**: abren la ficha de cada proyecto.
 - Entra **directo en Mi Portafolio**; en la primera visita, un aviso señala el botón de inicio que lleva al escritorio. La guía de 4 pasos sigue disponible con `?tour=1`.
 - **Idioma ES/EN** y **tema claro/oscuro**, desde la barra superior o el escritorio.
@@ -33,7 +32,7 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
 │   └── app.js             # Interacciones del dispositivo: encendido, escritorio, guía, apps, pestañas
 ├── assets/
 │   ├── CV_Mario_Rodriguez_ES.pdf / _EN.pdf   # CV que sirven "Descargar CV" y Mi CV
-│   ├── doc/tesis-sl-assist.pdf               # Tesis que abre Mi Grado
+│   ├── doc/tesis-sl-assist.pdf               # Tesis de grado (enlace en el proyecto SL Assist)
 │   └── img/                                  # Retrato, iconos, capturas de proyectos, logos
 │       └── stack/                            # Logos de tecnologías (Devicon, licencia MIT)
 ├── README.md
