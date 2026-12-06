@@ -427,7 +427,7 @@ img { max-width: 100%; display: block; }
   box-shadow: var(--shadow);
   animation: bob 5s ease-in-out infinite;
 }
-.chip-flutter { top: 6%; left: -14%; animation-delay: 0s; }
+.chip-web { top: 6%; left: -14%; animation-delay: 0s; }
 .chip-ios { bottom: 12%; right: -12%; animation-delay: 1.2s; }
 .chip-android { bottom: -4%; left: 8%; animation-delay: 2.4s; }
 @keyframes bob {

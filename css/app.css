@@ -97,7 +97,7 @@ body { background: var(--bg); }
 .screen .hero-visual { order: -1; }
 .screen .photo-frame { width: min(210px, 56vw); }
 .screen .photo-chip { font-size: 0.68rem; padding: 6px 10px; }
-.screen .chip-flutter { left: -10%; }
+.screen .chip-web { left: -10%; }
 .screen .chip-ios { right: -10%; }
 .screen .chip-android { left: 4%; }
 
