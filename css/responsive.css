@@ -324,3 +324,17 @@
    texto de "Sobre mí" y los demás bloques arrancan en la misma línea */
 .device .screen .container:not(.container .container) { max-width: 1200px; margin-inline: auto; }
 .device .screen .hero-inner { max-width: 1200px; margin-inline: auto; }
+
+/* ==========================================================================
+   Android en móvil (compacto): botones principales a todo el ancho, como el
+   botón "Instalar" de la ficha de Play. En tablet/escritorio vuelven a su
+   ancho natural. iOS mantiene las cápsulas de la App Store.
+   ========================================================================== */
+@container device (max-width: 599px) {
+  :root:not([data-platform="ios"]) .device .hero-cta { flex-direction: column; align-items: stretch; gap: 8px; }
+  :root:not([data-platform="ios"]) .device .hero-cta .btn { width: 100%; justify-content: center; }
+  :root:not([data-platform="ios"]) .device .project-footer .cert-link { max-width: none; width: 100%; }
+  :root:not([data-platform="ios"]) .device .project-footer .store-links { flex-direction: column; align-items: stretch; width: 100%; }
+  :root:not([data-platform="ios"]) .device .project-footer .store-btn { width: 100%; justify-content: center; }
+  :root:not([data-platform="ios"]) .device .hero-featured { max-width: none; width: 100%; }
+}
