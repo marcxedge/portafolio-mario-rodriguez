@@ -168,9 +168,9 @@ function initProjectNav() {
       x0 = y0 = null;
     }, { passive: true });
 
-    // Se abre la entrada marcada con data-default (el proyecto más fuerte);
-    // si no hay ninguna, la primera de la línea
-    const inicial = thumbs.find(t => t.hasAttribute('data-default')) || thumbs[0];
+    // Las líneas van de lo más antiguo a lo más reciente: el indicador arranca
+    // siempre en la última entrada, que es lo primero que interesa ver
+    const inicial = thumbs.at(-1);
     if (inicial) activate(inicial);
   });
 }

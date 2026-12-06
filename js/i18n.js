@@ -59,7 +59,7 @@ const I18N_TRANSLATIONS = {
     },
     hero: {
       greeting: 'Hola, soy', role: 'Desarrollador Móvil',
-      featuredKicker: 'Último proyecto', featuredText: 'App offline con IA para equipos en campo',
+      featuredKicker: 'Proyecto destacado', featuredText: 'App offline con IA para equipos en campo',
       description: 'Construyo apps para Android e iOS que se publican, se usan y funcionan incluso sin internet. 4 años, 3 apps en producción para empresas de sectores como energía, tecnología y consumo masivo.',
       badge: 'Disponible para trabajar · hasta 30 h/semana (estancia por estudios) · Valencia, España',
       ctaPrimary: 'Hablemos', ctaSecondary: 'Ver trayectoria',
@@ -352,7 +352,7 @@ const I18N_TRANSLATIONS = {
     },
     hero: {
       greeting: "Hi, I'm", role: 'Mobile Developer',
-      featuredKicker: 'Latest project', featuredText: 'Offline app with on-device AI for field teams',
+      featuredKicker: 'Featured project', featuredText: 'Offline app with on-device AI for field teams',
       description: 'I build Android & iOS apps that ship, get used, and work even offline. 4 years. 3 apps in production for companies in sectors like energy, technology, and consumer goods.',
       badge: 'Available for work · up to 30 h/week (student residence permit) · Valencia, Spain',
       ctaPrimary: "Let's talk", ctaSecondary: 'View background',
