@@ -37,12 +37,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <!-- Material Symbols: solo los iconos que usa el sitio (icon_names, en orden alfabético) -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&icon_names=build,database,family_restroom,fitness_center,language,music_note,neurology,rocket_launch,satellite_alt,smartphone,sports_esports,sports_soccer,sync&display=block" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/platform.css">
 </head>
 <body>
 
@@ -59,6 +60,8 @@
       <span class="splash-name" data-i18n="appbar.brand">Mi Portafolio</span>
       <span class="splash-bar"><span></span></span>
     </div>
+    <!-- Aviso al cambiar de interfaz: snackbar en Android, HUD en iOS -->
+    <div class="platform-toast" id="platformToast" role="status" aria-live="polite"></div>
     <!-- Notificación simulada al entrar: lleva a Contacto -->
     <div class="push-note" id="pushNote" role="status" aria-live="polite" aria-hidden="true">
       <button class="push-note-body" type="button" id="pushNoteOpen" data-goto="contacto">
@@ -82,6 +85,10 @@
       </button>
       <span class="appbar-brand" data-i18n="appbar.brand">Mi Portafolio</span>
       <div class="appbar-actions">
+        <button class="icon-btn platform-toggle" id="platformToggle" type="button" data-i18n-attr="aria-label:platform.toggle;title:platform.toggle" aria-label="Cambiar interfaz Android / iOS" title="Cambiar interfaz Android / iOS">
+          <img class="pt-android" src="assets/img/stack/android.svg" alt="">
+          <img class="pt-ios" src="assets/img/store/apple.webp" alt="">
+        </button>
         <button class="icon-btn" id="langToggle" aria-label="Change language" title="Change language">
           <span id="langToggleLabel">EN</span>
         </button>
@@ -1177,6 +1184,7 @@
         </button>
         <span class="mock-title" id="mockTitle"></span>
         <div class="mock-actions">
+          <button class="icon-btn mock-chip" type="button" data-proxy="platformToggle"></button>
           <button class="icon-btn mock-chip" type="button" data-proxy="langToggle"></button>
           <button class="icon-btn mock-chip" type="button" data-proxy="themeToggle"></button>
         </div>
@@ -1193,6 +1201,7 @@
       <div class="launcher-time" id="launcherTime"></div>
       <div class="launcher-date" id="launcherDate"></div>
       <div class="launcher-tools">
+        <button class="launcher-chip" type="button" data-proxy="platformToggle"></button>
         <button class="launcher-chip" type="button" data-proxy="langToggle"></button>
         <button class="launcher-chip" type="button" data-proxy="themeToggle"></button>
       </div>
@@ -1297,5 +1306,6 @@
 <script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 <script src="js/app.js"></script>
+<script src="js/platform.js"></script>
 </body>
 </html>

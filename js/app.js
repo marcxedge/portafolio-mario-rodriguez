@@ -888,6 +888,7 @@ function initMockApps() {
     // back button returns to the home screen
     document.querySelector('.device')?.classList.add('is-home');
     document.getElementById('homeBtn')?.setAttribute('aria-pressed', 'true');
+    document.dispatchEvent(new CustomEvent('mockapp:close'));
   };
 
   const open = (key) => {
@@ -903,6 +904,8 @@ function initMockApps() {
     body.className = 'mock-body';
     body.innerHTML = '';
     cleanup = views[key](body) || null;
+    // aviso para el color dinámico: el acento se toma del icono de la app abierta
+    document.dispatchEvent(new CustomEvent('mockapp:open', { detail: { key, icon: btn.querySelector('.app-ico img') } }));
     wrap.classList.add('is-open');
     wrap.setAttribute('aria-hidden', 'false');
     // the sample app takes over the screen, so the home screen is hidden under it

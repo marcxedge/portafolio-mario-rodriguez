@@ -11,6 +11,11 @@ const I18N_TRANSLATIONS = {
     appbar: {
       brand: 'Mi Portafolio'
     },
+    platform: {
+      toggle: 'Cambiar interfaz Android / iOS',
+      android: 'Interfaz Android · Material 3',
+      ios: 'Interfaz iOS · Cupertino'
+    },
     widgets: {
       availTitle: 'Disponible para trabajar', availMain: 'Hasta 30 h/semana', availSub: 'Valencia, España · o en remoto',
       projectTitle: 'Proyecto destacado', projectSub: 'App de gimnasio · código en GitHub'
@@ -311,6 +316,11 @@ const I18N_TRANSLATIONS = {
     },
     appbar: {
       brand: 'My Portfolio'
+    },
+    platform: {
+      toggle: 'Switch Android / iOS interface',
+      android: 'Android interface · Material 3',
+      ios: 'iOS interface · Cupertino'
     },
     widgets: {
       availTitle: 'Available for work', availMain: 'Up to 30 h/week', availSub: 'Valencia, Spain · or remote',

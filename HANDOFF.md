@@ -69,6 +69,17 @@ python -m http.server 8080
 # luego abrir http://localhost:8080/
 ```
 
+Interfaz Android / iOS y color dinámico (`js/platform.js` + `css/platform.css`):
+- `data-platform="android" | "ios"` en `<html>` cambia la piel del dispositivo: Material 3
+  (píldora tras el icono de la pestaña activa, ripple, iconos redondos, FAB cuadrado) o
+  Cupertino (título centrado, tab bar translúcida, botones de esquina redondeada, squircles,
+  barra indicadora de inicio). Se elige con el botón del logo (`#platformToggle`, también en el
+  escritorio y en las apps) y se guarda en `localStorage` (`mr-platform`); la primera vez se
+  detecta por el navegador (Apple → iOS, resto → Android).
+- Al abrir una app del escritorio (`mockapp:open`, lo emite `app.js`) el acento se calcula a
+  partir del color dominante de su icono y se ajusta al tema; al cerrarla vuelve al azul.
+  `--accent` está registrado con `@property` para que la transición sea suave.
+
 Parámetros de URL útiles:
 - `?tour=1` abre en el escritorio con la guía inicial de 4 pasos (sin el parámetro se entra
   directo en Mi Portafolio y la guía no aparece).
