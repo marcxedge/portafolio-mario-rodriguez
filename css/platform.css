@@ -342,6 +342,7 @@
    la app está abierta y las suelta al cerrarla.
    ========================================================================== */
 :root:not([data-platform="ios"]):not([data-theme="light"]) {
+  --stage: #2A2C30; --frame: #050506;
   --bg: #16171A; --bg-alt: #16171A;
   --surface: #202226; --surface-2: #2A2C31; --border: #33363B;
   --card-bg: #202226; --card-border: #33363B;
@@ -351,6 +352,7 @@
   --photo-bg: #202226; --photo-bg-flat: #202226;
 }
 :root:not([data-platform="ios"])[data-theme="light"] {
+  --stage: #DEDBD2; --frame: #1B1C1E;
   --bg: #F4F2EC; --bg-alt: #F4F2EC;
   --surface: #FFFFFF; --surface-2: #ECE9E1; --border: #E0DDD4;
   --card-bg: #FFFFFF; --card-border: #E0DDD4;
@@ -360,6 +362,9 @@
   --photo-bg: #ECE9E1; --photo-bg-flat: #ECE9E1;
 }
 :root[data-platform="ios"]:not([data-theme="light"]) {
+  /* pantalla negra pura: bisel grafito y fondo de página gris para que el
+     dispositivo no se funda con lo que lo rodea */
+  --stage: #1C1C1E; --frame: #3A3A3C;
   --bg: #000000; --bg-alt: #000000;
   --surface: #1C1C1E; --surface-2: #2C2C2E; --border: #38383A;
   --card-bg: #1C1C1E; --card-border: #38383A;
@@ -369,6 +374,7 @@
   --photo-bg: #1C1C1E; --photo-bg-flat: #1C1C1E;
 }
 :root[data-platform="ios"][data-theme="light"] {
+  --stage: #D8D8DE; --frame: #1D1D1F;
   --bg: #F2F2F7; --bg-alt: #F2F2F7;
   --surface: #FFFFFF; --surface-2: #E5E5EA; --border: #D1D1D6;
   --card-bg: #FFFFFF; --card-border: #D1D1D6;
@@ -376,4 +382,9 @@
   --accent: #007AFF; --accent-2: #007AFF; --accent-ink: #0062CC;
   --accent-soft: rgba(0, 122, 255, 0.12); --on-accent: #FFFFFF;
   --photo-bg: #E5E5EA; --photo-bg-flat: #E5E5EA;
+}
+
+/* Canto del dispositivo: una línea fina que separa el bisel del fondo */
+:root:not([data-theme="light"]) .device {
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.14);
 }

@@ -4,7 +4,7 @@
 
 html, body { overflow: hidden; }
 body { background: var(--bg); }
-:root[data-theme="light"] body { background: color-mix(in srgb, var(--bg) 93%, #000); }
+:root[data-theme="light"] body { background: var(--stage, color-mix(in srgb, var(--bg) 93%, #000)); }
 
 .stage {
   min-height: 100vh;
@@ -464,7 +464,7 @@ body { background: var(--bg); }
   --accent-2: #7c5cff;
   --accent-soft: rgba(56, 189, 248, 0.14);
 }
-:root:not([data-theme="light"]) body { background: var(--bg); }
+:root:not([data-theme="light"]) body { background: var(--stage, var(--bg)); }
 .device { border-color: var(--frame); }
 .home-btn { background: #1c1d20; }
 
