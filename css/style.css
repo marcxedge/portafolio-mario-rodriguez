@@ -1778,3 +1778,10 @@ img[src$="profile.webp"] { background: var(--photo-bg-flat); }
   .cert-nav { display: none; }
   .cert-timeline { cursor: auto; }
 }
+
+/* Competencias técnicas: contenido centrado solo en vertical (alineado a la izquierda) */
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
