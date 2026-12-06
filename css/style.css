@@ -1785,3 +1785,19 @@ img[src$="profile.webp"] { background: var(--photo-bg-flat); }
   flex-direction: column;
   justify-content: center;
 }
+
+/* Teléfono y ubicación a todo el ancho; el teléfono abre WhatsApp o llamada */
+.contact-card--wide { grid-column: 1 / -1; }
+.contact-actions { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+a.contact-copy { text-decoration: none; }
+.contact-wa:hover { border-color: #25d366; color: #25d366; background: rgba(37, 211, 102, 0.1); }
+:root[data-theme="light"] .contact-wa:hover { color: #128c4a; }
+/* En pantallas estrechas los botones bajan a su propia fila, bajo el dato */
+@media (max-width: 560px) {
+  .contact-card:has(.contact-copy) { flex-wrap: wrap; row-gap: 12px; }
+  .contact-card:has(.contact-copy) .contact-main { flex: 1 1 calc(100% - 64px); }
+  .contact-card > .contact-copy,
+  .contact-actions { flex-basis: 100%; justify-content: flex-start; }
+  .contact-card > .contact-copy { flex-basis: auto; margin-left: 60px; }
+  .contact-actions { margin-left: 60px; flex-basis: calc(100% - 60px); }
+}
