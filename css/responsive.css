@@ -368,3 +368,10 @@
   }
   :root:not([data-platform="ios"]) .device:not(.is-home) .platform-toast { left: calc(80px + 24px); }
 }
+
+/* Aviso al cambiar de interfaz: título y una línea descriptiva */
+.platform-toast { flex-direction: column; align-items: flex-start; gap: 2px; }
+.platform-toast .platform-toast-title { font-weight: 600; }
+.platform-toast .platform-toast-sub { font-weight: 400; opacity: 0.8; font-size: 0.8125rem; }
+:root[data-platform="ios"] .platform-toast { display: flex; align-items: center; text-align: center; border-radius: 18px; padding: 10px 20px; }
+:root:not([data-platform="ios"]) .device .platform-toast { align-items: flex-start; justify-content: center; }

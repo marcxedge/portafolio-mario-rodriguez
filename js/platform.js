@@ -25,10 +25,20 @@
   }
 
   let toastTimer;
-  const toast = (text) => {
+  const toast = (title, sub) => {
     const el = document.getElementById('platformToast');
     if (!el) return;
-    el.textContent = text;
+    el.textContent = '';
+    const strong = document.createElement('strong');
+    strong.className = 'platform-toast-title';
+    strong.textContent = title;
+    el.append(strong);
+    if (sub) {
+      const small = document.createElement('span');
+      small.className = 'platform-toast-sub';
+      small.textContent = sub;
+      el.append(small);
+    }
     el.classList.remove('is-visible');
     void el.offsetWidth;
     el.classList.add('is-visible');
@@ -40,7 +50,7 @@
     const next = root.dataset.platform === 'ios' ? 'android' : 'ios';
     root.dataset.platform = next;
     safeSet(KEY, next);
-    toast(t(`platform.${next}`));
+    toast(t(`platform.${next}`), t(`platform.${next}Sub`));
   };
 
   /* ---------- Ripple de Material (solo en Android) ---------- */
