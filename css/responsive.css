@@ -485,3 +485,8 @@
   :root:not([data-platform="ios"]) .device .tab svg { width: 22px; height: 22px; padding: 5px 21px; }
   :root[data-platform="ios"] .device .tab svg { width: 22px; height: 22px; }
 }
+
+/* iOS en móvil: la barra de estado toma el mismo fondo que la barra superior (blanco en claro), con texto oscuro */
+@container device (max-width: 599px) {
+  :root[data-platform="ios"] .device:not(.is-home) .statusbar { background: var(--screen-bg); color: var(--text); }
+}
