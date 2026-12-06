@@ -3,6 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Interfaz por defecto según el dispositivo, antes de pintar: iOS en iPhone, iPad y Mac; Android en el resto (Android, Windows, Linux, ChromeOS). Si el visitante ya eligió una, se respeta. -->
+<script>
+(function () {
+  var p;
+  try { p = localStorage.getItem('mr-platform'); } catch (e) {}
+  if (p !== 'ios' && p !== 'android') {
+    var n = navigator, ua = n.userAgent || '';
+    var pl = (n.userAgentData && n.userAgentData.platform) || n.platform || '';
+    var apple = /iPhone|iPad|iPod/.test(ua) || /^(Mac|iPhone|iPad|iPod|macOS)/i.test(pl) || (/Macintosh/.test(ua) && !/Android/.test(ua));
+    p = apple ? 'ios' : 'android';
+  }
+  document.documentElement.setAttribute('data-platform', p);
+})();
+</script>
 <title data-i18n="meta.title">Mario Rodríguez Cedeño · Desarrollador Móvil & Edge AI</title>
 <meta name="description" data-i18n-attr="content:meta.description" content="Portafolio de Mario Antonio Rodríguez Cedeño, desarrollador móvil. Trabajo con Flutter, React Native, Android, iOS, Edge AI y Machine Learning.">
 <link rel="canonical" href="https://marcxedge.github.io/portafolio-mario-rodriguez/">

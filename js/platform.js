@@ -16,9 +16,13 @@
   const t = (k) => (window.I18N ? window.I18N.get(lang(), k) : '');
 
   /* ---------- Plataforma ---------- */
+  // El script del <head> ya fijó la interfaz (elección guardada o dispositivo).
+  // Esto queda como respaldo por si no se ejecutó.
   const detect = () => (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? 'ios' : 'android');
-  const stored = safeGet(KEY);
-  root.dataset.platform = stored === 'ios' || stored === 'android' ? stored : detect();
+  if (root.dataset.platform !== 'ios' && root.dataset.platform !== 'android') {
+    const stored = safeGet(KEY);
+    root.dataset.platform = stored === 'ios' || stored === 'android' ? stored : detect();
+  }
 
   let toastTimer;
   const toast = (text) => {
