@@ -167,16 +167,18 @@
 
 /* ≥ 840: barra lateral de iPad (240 px, filas de 44, icono 22, texto 15) */
 @container device (min-width: 840px) {
-  :root[data-platform="ios"] .device .appbar { position: relative; z-index: 4; }
+  /* Como en iPadOS: la barra lateral ocupa toda la altura y la barra de
+     navegación solo cubre la columna de contenido */
+  :root[data-platform="ios"] .device .appbar { margin-left: 240px; }
   :root[data-platform="ios"] .device .tabbar {
     position: absolute;
     left: 0; top: 0; bottom: 0;
-    z-index: 3;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     gap: 2px;
     width: 240px;
-    padding: 104px 12px 16px;
+    padding: 52px 12px 16px;
     border-top: 0;
     border-right: 0.5px solid var(--border);
     background: color-mix(in srgb, var(--surface) 72%, transparent);
@@ -213,4 +215,44 @@
   .device .hero-featured { margin-inline: auto; }
   .device .hero-visual { order: -1; }
   .device .photo-frame { margin-inline: auto; width: min(240px, 70%); }
+}
+
+/* ==========================================================================
+   iOS · barra de navegación y título grande
+   ========================================================================== */
+/* Barra del mismo color que la pantalla activa (blanca en tienda, gris agrupado
+   en consola) y separador fino que solo aparece al desplazar, como en iOS */
+.device { --screen-bg: var(--store-bg, var(--bg)); }
+.device:has(:is(#experiencia, #habilidades, #contacto).is-active) { --screen-bg: var(--console-bg, var(--bg)); }
+:root[data-platform="ios"] .device { background: var(--screen-bg); }
+:root[data-platform="ios"] .device .appbar {
+  position: relative;
+  z-index: 4;
+  min-height: 52px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: color-mix(in srgb, var(--screen-bg) 85%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom: 0.5px solid color-mix(in srgb, var(--border) calc(var(--collapse, 0) * 100%), transparent);
+  transition: background-color 0.3s;
+}
+/* Barra lateral con el gris agrupado de iPadOS, opaca y coherente en ambos temas */
+:root[data-platform="ios"][data-theme="light"] { --sidebar-bg: #F2F2F7; }
+:root[data-platform="ios"]:not([data-theme="light"]) { --sidebar-bg: #1C1C1E; }
+@container device (min-width: 840px) {
+  :root[data-platform="ios"] .device .tabbar {
+    background: var(--sidebar-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-right: 0.5px solid var(--border);
+  }
+  :root[data-platform="ios"] .device .tab { color: var(--text); }
+}
+/* Bajo la barra, el primer título respira como un "large title" (≈ 16 px + interlineado) */
+:root[data-platform="ios"] .device #inicio .app-block:first-child { padding-top: 32px; }
+:root[data-platform="ios"] .device .screen .app-block:first-child { padding-top: 24px; }
+@container device (min-width: 600px) {
+  :root[data-platform="ios"] .device #inicio .app-block:first-child { padding-top: 40px; }
+  :root[data-platform="ios"] .device .screen .app-block:first-child { padding-top: 32px; }
 }

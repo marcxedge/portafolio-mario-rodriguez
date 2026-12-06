@@ -58,6 +58,7 @@
     wave.style.width = wave.style.height = `${size}px`;
     wave.style.left = `${e.clientX - r.left - size / 2}px`;
     wave.style.top = `${e.clientY - r.top - size / 2}px`;
+    if (getComputedStyle(target).position === 'static') target.style.position = 'relative';
     target.classList.add('has-ripple');
     target.appendChild(wave);
     wave.addEventListener('animationend', () => wave.remove(), { once: true });

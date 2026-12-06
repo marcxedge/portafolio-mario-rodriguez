@@ -84,7 +84,9 @@
 :root[data-platform="android"] .to-top { border-radius: 16px; }
 
 /* Ripple */
-.has-ripple { position: relative; overflow: hidden; isolation: isolate; }
+/* la posición la pone platform.js solo si el elemento no está ya posicionado,
+   para no romper botones absolutos como las flechas del carrusel */
+.has-ripple { overflow: hidden; isolation: isolate; }
 .m3-ripple {
   position: absolute;
   z-index: -1;

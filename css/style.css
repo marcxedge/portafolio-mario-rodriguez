@@ -1753,11 +1753,11 @@ img[src$="profile.webp"] { background: var(--photo-bg-flat); }
 }
 .cert-prev { left: -8px; }
 .cert-next { right: -8px; }
-/* Dentro del dispositivo hay margen lateral: las flechas van ahí, sin tapar tarjetas */
-@media (min-width: 700px) {
-  .device .cert-prev { left: -46px; }
-  .device .cert-next { right: -46px; }
-}
+/* Dentro del dispositivo las flechas montan sobre el borde del carril, como en
+   los carruseles de las tiendas, y no se mueven al pulsarlas */
+.device .cert-prev { left: -12px; }
+.device .cert-next { right: -12px; }
+.cert-nav:active { transform: translateY(-50%); }
 .cert-scroller.is-scrollable .cert-nav { opacity: 1; visibility: visible; }
 .cert-scroller.is-scrollable .cert-nav:disabled { opacity: 0; visibility: hidden; }
 .cert-timeline { cursor: grab; }
