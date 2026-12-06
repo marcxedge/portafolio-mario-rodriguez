@@ -133,7 +133,7 @@ Estructura DOM (simplificada), de afuera hacia adentro:
    Unos 3 s después llega una **notificación simulada** (`initPushNote`, `#pushNote`) que lleva a
    Contacto; una vez por sesión (`sessionStorage`, clave `mr-push-seen`).
    El escritorio tiene dos **widgets** (`.launcher-widgets`): disponibilidad (`data-goto="contacto"`)
-   y proyecto destacado (`data-launch="amobile"`, abre la ficha de su icono).
+   y proyecto destacado Lift.xto (`data-launch="liftxto"`, abre la ficha de su icono).
 4. Al tocar **Mi Portafolio** el icono hace un pulso y la app entra directa, sin aviso de
    apertura ni splash.
 

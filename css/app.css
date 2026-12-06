@@ -1372,3 +1372,4 @@ body { background: #0f1528; }
 @media (prefers-reduced-motion: reduce) {
   .push-note { transition: opacity 0.2s; transform: translate(-50%, 0); }
 }
+.widget-project img.widget-ico--liftxto { background: var(--logo-liftxto); padding: 0; }

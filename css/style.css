@@ -1746,3 +1746,5 @@ img[src$="profile.webp"] { background: var(--photo-bg-flat); }
   justify-content: center;
   text-align: center;
 }
+.hero-featured-store svg { width: 14px; height: 14px; }
+.hero-featured-icon--liftxto { background: var(--logo-liftxto); padding: 0; }

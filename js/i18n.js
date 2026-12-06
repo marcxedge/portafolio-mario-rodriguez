@@ -13,7 +13,7 @@ const I18N_TRANSLATIONS = {
     },
     widgets: {
       availTitle: 'Disponible para trabajar', availMain: 'Hasta 30 h/semana', availSub: 'Valencia, España · o en remoto',
-      projectTitle: 'Proyecto destacado', projectSub: 'En Google Play y App Store'
+      projectTitle: 'Proyecto destacado', projectSub: 'App de gimnasio · código en GitHub'
     },
     push: {
       time: 'ahora',
@@ -67,7 +67,7 @@ const I18N_TRANSLATIONS = {
     },
     hero: {
       greeting: 'Hola, soy', role: 'Desarrollador Móvil',
-      featuredKicker: 'Proyecto destacado', featuredText: 'App offline con IA para equipos en campo',
+      featuredKicker: 'Proyecto destacado', featuredText: 'App de gimnasio offline, con más de 1300 ejercicios',
       description: 'Construyo apps para Android e iOS que se publican, se usan y funcionan incluso sin internet. 4 años, 3 apps en producción para empresas de sectores como energía, tecnología y consumo masivo.',
       badge: 'Disponible para trabajar · hasta 30 h/semana (estancia por estudios) · Valencia, España',
       ctaPrimary: 'Hablemos', ctaSecondary: 'Ver trayectoria',
@@ -314,7 +314,7 @@ const I18N_TRANSLATIONS = {
     },
     widgets: {
       availTitle: 'Available for work', availMain: 'Up to 30 h/week', availSub: 'Valencia, Spain · or remote',
-      projectTitle: 'Featured project', projectSub: 'On Google Play and the App Store'
+      projectTitle: 'Featured project', projectSub: 'Gym app · code on GitHub'
     },
     push: {
       time: 'now',
@@ -368,7 +368,7 @@ const I18N_TRANSLATIONS = {
     },
     hero: {
       greeting: "Hi, I'm", role: 'Mobile Developer',
-      featuredKicker: 'Featured project', featuredText: 'Offline app with on-device AI for field teams',
+      featuredKicker: 'Featured project', featuredText: 'Offline gym app with 1300+ exercises',
       description: 'I build Android & iOS apps that ship, get used, and work even offline. 4 years. 3 apps in production for companies in sectors like energy, technology, and consumer goods.',
       badge: 'Available for work · up to 30 h/week (student residence permit) · Valencia, Spain',
       ctaPrimary: "Let's talk", ctaSecondary: 'View background',
