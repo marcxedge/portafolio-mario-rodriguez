@@ -249,12 +249,14 @@
   }
   :root[data-platform="ios"] .device .tab { color: var(--text); }
 }
-/* Bajo la barra, el primer título respira como un "large title" (≈ 16 px + interlineado) */
-:root[data-platform="ios"] .device #inicio .app-block:first-child { padding-top: 32px; }
-:root[data-platform="ios"] .device .screen .app-block:first-child { padding-top: 24px; }
+/* Bajo la barra, el primer título de cada pantalla respira igual en todas
+   las secciones y en ambas pieles: 32 px en compacto, 40 px en el resto */
+.device .screen .app-block:first-child,
+.device #inicio .app-block:first-child { padding-top: 32px; }
+.device #inicio .hero-inner { margin-top: 0; }
 @container device (min-width: 600px) {
-  :root[data-platform="ios"] .device #inicio .app-block:first-child { padding-top: 40px; }
-  :root[data-platform="ios"] .device .screen .app-block:first-child { padding-top: 32px; }
+  .device .screen .app-block:first-child,
+  .device #inicio .app-block:first-child { padding-top: 40px; }
 }
 
 /* ==========================================================================
@@ -293,3 +295,6 @@
 @container device (max-width: 599px) {
   :root[data-platform="ios"] .device .project-card .project-footer { margin: 16px 0 0; }
 }
+.device #inicio .hero { padding-top: 0; }
+/* Contacto en iOS va sin panel: sin relleno extra, el título queda a la misma altura */
+:root[data-platform="ios"] .device #contacto .app-block > .container { padding: 0; border: 0; }
