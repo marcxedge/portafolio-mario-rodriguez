@@ -1,0 +1,402 @@
+// ==========================================================================
+// Mario Rodríguez — Guía del escritorio
+// En la primera visita llega una notificación mía que ofrece explicar cada
+// app. Se queda en pantalla hasta que se responde ("Sí, explícame" abre la
+// conversación, "Ahora no" la quita) o se entra por cuenta propia en una app.
+// Desde ese momento se guarda en localStorage y no vuelve a salir en ese
+// navegador. Para verla otra vez: ?guia=c (o ?guia=a / ?guia=b, las otras
+// dos opciones que se probaron: conversación directa y consejos por icono).
+// ==========================================================================
+
+(() => {
+  let forzada = null;
+  try {
+    const v = new URLSearchParams(location.search).get('guia');
+    if (v === 'a' || v === 'b' || v === 'c') forzada = v;
+  } catch { /* sin parámetro */ }
+
+  const STORAGE_KEY = 'mr-guia-vista';
+  const marcarVista = () => { try { localStorage.setItem(STORAGE_KEY, '1'); } catch { /* modo privado */ } };
+  const yaVista = () => { try { return localStorage.getItem(STORAGE_KEY) === '1'; } catch { return false; } };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const en = () => document.documentElement.lang === 'en';
+
+  const TXT = {
+    es: {
+      nombre: 'Mario Rodríguez',
+      sub: 'Te explico cada app',
+      ahora: 'ahora',
+      cerrar: 'Cerrar guía',
+      abrirGuia: 'Abrir guía',
+      app: 'Guía',
+      buscar: 'Pregúntame sobre mis apps',
+      hola: 'Hola, soy Mario. Monté mi portafolio como si fuera un móvil, porque es lo que desarrollo cada día.',
+      pregunta: 'Cada icono es una app. ¿Cuál quieres que te explique?',
+      otra: '¿Te cuento otra?',
+      explorar: 'Lo exploro yo',
+      fin: 'Perfecto. Desde cualquier app, la flecha de arriba a la izquierda te devuelve a este escritorio.',
+      abrir: 'Abrir',
+      saltar: 'Saltar',
+      siguiente: 'Siguiente',
+      entendido: 'Entendido',
+      de: 'de',
+      notaMsg: 'Hola, soy Mario. ¿Te explico qué hay en cada app?',
+      notaSi: 'Sí, explícame',
+      notaNo: 'Ahora no',
+      introTitulo: 'Mi escritorio',
+      widgetsTitulo: 'Widgets',
+      widgets: 'Arriba tienes mi disponibilidad y mi último proyecto. Tócalos para ir al detalle.',
+      finTitulo: 'Volver aquí',
+      apps: {
+        portafolio: { q: '¿Qué hay en Mi Portafolio?', a: 'Es la app principal: mi perfil, mi trayectoria, los proyectos, mis aptitudes y cómo contactarme.' },
+        cv: { q: '¿Y Mi CV?', a: 'Mi currículum en PDF, en español o en inglés. Puedes verlo aquí mismo o descargarlo.' },
+        slassist: { q: '¿Qué es SL Assist?', a: 'Mi proyecto de grado: un prototipo para Android que convierte texto y voz a lenguaje de señas en tiempo real.' },
+        amobile: { q: '¿Qué es AMobile 7?', a: 'La app para equipos en campo en la que trabajé en Altura S.A. Funciona sin cobertura y sincroniza sola al volver la señal.' },
+        liftxto: { q: '¿Qué es Lift.xto?', a: 'Mi proyecto personal más reciente: una app de gimnasio hecha en Flutter que funciona sin internet. El código está en GitHub.' },
+      },
+    },
+    en: {
+      nombre: 'Mario Rodríguez',
+      sub: 'I will walk you through each app',
+      ahora: 'now',
+      cerrar: 'Close guide',
+      abrirGuia: 'Open guide',
+      app: 'Guide',
+      buscar: 'Ask me about my apps',
+      hola: 'Hi, I am Mario. I built my portfolio as a phone, because that is what I develop every day.',
+      pregunta: 'Each icon is an app. Which one should I explain?',
+      otra: 'Want to hear about another one?',
+      explorar: 'I will explore',
+      fin: 'Great. From any app, the arrow at the top left brings you back to this home screen.',
+      abrir: 'Open',
+      saltar: 'Skip',
+      siguiente: 'Next',
+      entendido: 'Got it',
+      de: 'of',
+      notaMsg: 'Hi, I am Mario. Want me to explain what is in each app?',
+      notaSi: 'Yes, show me',
+      notaNo: 'Not now',
+      introTitulo: 'My home screen',
+      widgetsTitulo: 'Widgets',
+      widgets: 'At the top you have my availability and my latest project. Tap them to see the details.',
+      finTitulo: 'Coming back here',
+      apps: {
+        portafolio: { q: 'What is in My Portfolio?', a: 'The main app: my profile, background, projects, skills and how to contact me.' },
+        cv: { q: 'And My CV?', a: 'My resume as a PDF, in Spanish or English. You can view it right here or download it.' },
+        slassist: { q: 'What is SL Assist?', a: 'My degree project: an Android prototype that turns text and speech into sign language in real time.' },
+        amobile: { q: 'What is AMobile 7?', a: 'The field team app I worked on at Altura S.A. It works without coverage and syncs on its own when the signal returns.' },
+        liftxto: { q: 'What is Lift.xto?', a: 'My most recent personal project: a gym app built in Flutter that works offline. The code is on GitHub.' },
+      },
+    },
+  };
+  const T = () => TXT[en() ? 'en' : 'es'];
+
+  // Cada app con su icono real del escritorio
+  const APPS = [
+    { key: 'portafolio', sel: '[data-open-app]', nombre: () => (en() ? 'My Portfolio' : 'Mi Portafolio') },
+    { key: 'cv', sel: '[data-mock="cv"]', nombre: () => (en() ? 'My CV' : 'Mi CV') },
+    { key: 'slassist', sel: '[data-mock="slassist"]', nombre: () => 'SL Assist' },
+    { key: 'amobile', sel: '[data-mock="amobile"]', nombre: () => 'AMobile 7' },
+    { key: 'liftxto', sel: '[data-mock="liftxto"]', nombre: () => 'Lift.xto' },
+  ];
+  const icono = (app) => document.querySelector(app.sel);
+  const imgDe = (app) => icono(app)?.querySelector('img')?.getAttribute('src') || '';
+  const avatar = 'assets/img/profile.webp';
+
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const icon = (name) => {
+    const s = el('span', 'material-symbols-rounded', name);
+    s.setAttribute('aria-hidden', 'true');
+    return s;
+  };
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduce.matches ? 0 : ms));
+
+  const marcarIcono = (app) => {
+    document.querySelectorAll('.guia-foco').forEach((n) => n.classList.remove('guia-foco'));
+    if (app) icono(app)?.classList.add('guia-foco');
+  };
+
+  /* ---------- Opciones A y C: conversación ---------- */
+  let chatAbierto = null;
+  function abrirChat() {
+    if (chatAbierto) return;
+    const device = document.querySelector('.device');
+    const t = T();
+    const chat = el('section', 'guia-chat');
+    chat.setAttribute('role', 'dialog');
+    chat.setAttribute('aria-label', t.sub);
+
+    const head = el('header', 'guia-chat-head');
+    const av = el('img', 'guia-chat-av'); av.src = avatar; av.alt = '';
+    const who = el('div', 'guia-chat-who');
+    who.append(el('strong', null, t.nombre), el('span', null, t.sub));
+    const x = el('button', 'guia-x'); x.type = 'button'; x.setAttribute('aria-label', t.cerrar); x.append(icon('close'));
+    head.append(av, who, x);
+
+    const log = el('div', 'guia-chat-log');
+    log.setAttribute('aria-live', 'polite');
+    const replies = el('div', 'guia-chat-replies');
+    chat.append(head, log, replies);
+    device.append(chat);
+    chatAbierto = chat;
+    // la notificación de contacto no compite con la conversación
+    document.getElementById('pushNoteClose')?.click();
+    requestAnimationFrame(() => chat.classList.add('is-open'));
+
+    const preguntadas = new Set();
+    let cerrado = false;
+    const cerrar = () => {
+      if (cerrado) return;
+      cerrado = true;
+      marcarVista();
+      marcarIcono(null);
+      chatAbierto = null;
+      chat.classList.remove('is-open');
+      setTimeout(() => chat.remove(), 400);
+    };
+    x.addEventListener('click', cerrar);
+    document.addEventListener('keydown', function onKey(e) {
+      if (e.key === 'Escape') { cerrar(); document.removeEventListener('keydown', onKey); }
+    });
+    // abrir cualquier app desde el escritorio también cierra la guía
+    device.querySelectorAll('[data-open-app], [data-mock], [data-goto], [data-launch]').forEach((b) => {
+      b.addEventListener('click', () => { if (!chat.contains(b)) cerrar(); });
+    });
+
+    const bajar = () => { log.scrollTop = log.scrollHeight; };
+    const escribe = async () => {
+      const dots = el('div', 'guia-msg guia-msg--in guia-typing');
+      dots.append(el('span'), el('span'), el('span'));
+      dots.setAttribute('aria-hidden', 'true');
+      log.append(dots); bajar();
+      await wait(700);
+      dots.remove();
+    };
+    const dice = async (texto, extra) => {
+      await escribe();
+      if (cerrado) return;
+      const m = el('div', 'guia-msg guia-msg--in', texto);
+      log.append(m);
+      if (extra) log.append(extra);
+      bajar();
+    };
+    const tarjetaApp = (app) => {
+      const card = el('div', 'guia-appcard');
+      const img = el('img'); img.src = imgDe(app); img.alt = '';
+      const ico = el('span', `app-ico guia-appcard-ico${icono(app)?.querySelector('.app-ico-shot') ? ' app-ico-shot' : ''}`);
+      const logo = icono(app)?.querySelector('.app-ico')?.dataset.logo;
+      if (logo) ico.dataset.logo = logo;
+      ico.append(img);
+      const name = el('strong', null, app.nombre());
+      const open = el('button', 'guia-appcard-open', T().abrir); open.type = 'button';
+      open.addEventListener('click', () => { cerrar(); icono(app)?.click(); });
+      card.append(ico, name, open);
+      return card;
+    };
+    const ponerRespuestas = () => {
+      replies.textContent = '';
+      APPS.filter((a) => !preguntadas.has(a.key)).forEach((app) => {
+        const b = el('button', 'guia-chip', app.nombre()); b.type = 'button';
+        b.addEventListener('click', () => preguntar(app));
+        replies.append(b);
+      });
+      const fin = el('button', 'guia-chip guia-chip--fin', T().explorar); fin.type = 'button';
+      fin.addEventListener('click', terminar);
+      replies.append(fin);
+      bajar();
+    };
+    const yo = (texto) => { log.append(el('div', 'guia-msg guia-msg--out', texto)); bajar(); };
+    const preguntar = async (app) => {
+      replies.textContent = '';
+      preguntadas.add(app.key);
+      yo(T().apps[app.key].q);
+      marcarIcono(app);
+      await dice(T().apps[app.key].a, tarjetaApp(app));
+      if (cerrado) return;
+      if (preguntadas.size < APPS.length) await dice(T().otra);
+      ponerRespuestas();
+    };
+    const terminar = async () => {
+      replies.textContent = '';
+      yo(T().explorar);
+      marcarIcono(null);
+      await dice(T().fin);
+      await wait(2400);
+      cerrar();
+    };
+
+    (async () => {
+      await wait(300);
+      await dice(t.hola);
+      await dice(t.pregunta);
+      if (!cerrado) ponerRespuestas();
+    })();
+  }
+
+  /* ---------- Opción C: notificación que inicia la conversación ---------- */
+  function notificacion() {
+    const device = document.querySelector('.device');
+    const t = T();
+    const n = el('div', 'guia-nota');
+    n.setAttribute('role', 'status');
+    const body = el('div', 'guia-nota-body');
+    const av = el('img', 'guia-nota-av'); av.src = avatar; av.alt = '';
+    const txt = el('div', 'guia-nota-txt');
+    const h = el('div', 'guia-nota-head');
+    h.append(el('strong', null, t.nombre), el('span', null, t.ahora));
+    txt.append(h, el('p', null, t.notaMsg));
+    body.append(av, txt);
+    const acts = el('div', 'guia-nota-acts');
+    const si = el('button', 'guia-nota-btn', t.notaSi); si.type = 'button';
+    const no = el('button', 'guia-nota-btn', t.notaNo); no.type = 'button';
+    acts.append(si, no);
+    n.append(body, acts);
+    device.append(n);
+    requestAnimationFrame(() => n.classList.add('is-visible'));
+
+    let quitada = false;
+    const quitar = () => {
+      if (quitada) return;
+      quitada = true;
+      n.classList.remove('is-visible');
+      setTimeout(() => n.remove(), 400);
+    };
+    si.addEventListener('click', () => { quitar(); setTimeout(abrirChat, 250); });
+    no.addEventListener('click', () => { marcarVista(); quitar(); });
+    // No se cierra sola: se queda hasta que se responde o se entra en una app
+    // por cuenta propia. Entonces se da por vista y no vuelve a salir.
+    device.querySelectorAll('[data-open-app], [data-mock], [data-goto], [data-launch]').forEach((b) => {
+      b.addEventListener('click', () => { if (quitada) return; marcarVista(); quitar(); });
+    });
+  }
+
+  /* ---------- Opción B: consejos anclados a cada icono ---------- */
+  function consejos() {
+    const device = document.querySelector('.device');
+    const t0 = T();
+    const pasos = [
+      { titulo: () => T().introTitulo, texto: () => `${T().hola} ${T().pregunta.split('.')[0]}.`, sel: null },
+      { titulo: () => T().widgetsTitulo, texto: () => T().widgets, sel: '.launcher-widgets' },
+      ...APPS.map((app) => ({ titulo: app.nombre, texto: () => T().apps[app.key].a, sel: app.sel })),
+      { titulo: () => T().finTitulo, texto: () => T().fin.replace(/^[^.]*\.\s*/, ''), sel: null },
+    ];
+    let i = 0;
+
+    const capa = el('div', 'guia-coach');
+    const spot = el('div', 'guia-coach-spot');
+    const tip = el('div', 'guia-tip');
+    tip.setAttribute('role', 'dialog');
+    tip.setAttribute('aria-live', 'polite');
+    const arrow = el('span', 'guia-tip-arrow');
+    const cont = el('span', 'guia-tip-count');
+    const titulo = el('strong', 'guia-tip-title');
+    const texto = el('p', 'guia-tip-text');
+    const x = el('button', 'guia-x guia-tip-x'); x.type = 'button'; x.setAttribute('aria-label', t0.cerrar); x.append(icon('close'));
+    const acts = el('div', 'guia-tip-acts');
+    const skip = el('button', 'guia-tip-btn guia-tip-skip'); skip.type = 'button';
+    const next = el('button', 'guia-tip-btn guia-tip-next'); next.type = 'button';
+    acts.append(skip, next);
+    tip.append(arrow, x, cont, titulo, texto, acts);
+    capa.append(spot, tip);
+    device.append(capa);
+
+    const render = () => {
+      const p = pasos[i];
+      cont.textContent = `${i + 1} ${T().de} ${pasos.length}`;
+      titulo.textContent = p.titulo();
+      texto.textContent = p.texto();
+      skip.textContent = T().saltar;
+      skip.hidden = i === pasos.length - 1;
+      next.textContent = i === pasos.length - 1 ? T().entendido : T().siguiente;
+
+      const target = p.sel && document.querySelector(p.sel);
+      const r = target?.getBoundingClientRect();
+      const W = window.innerWidth, H = window.innerHeight;
+      tip.style.maxWidth = `${Math.min(320, W - 32)}px`;
+      if (!r || !r.width) {
+        capa.classList.remove('has-target');
+        spot.style.cssText = `top:${H / 2}px;left:${W / 2}px;width:0;height:0;`;
+        tip.style.left = `${(W - tip.offsetWidth) / 2}px`;
+        tip.style.top = `${(H - tip.offsetHeight) / 2}px`;
+        tip.dataset.side = 'none';
+        return;
+      }
+      capa.classList.add('has-target');
+      const pad = 8;
+      spot.style.cssText = `top:${r.top - pad}px;left:${r.left - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px;`;
+      const tw = tip.offsetWidth, th = tip.offsetHeight, gap = 18;
+      const arriba = r.top - pad - gap - th > 12;
+      const abajo = r.bottom + pad + gap + th < H - 12;
+      const side = arriba && !(abajo && r.top < H / 2) ? 'top' : 'bottom';
+      const cx = r.left + r.width / 2;
+      const left = Math.max(16, Math.min(W - tw - 16, cx - tw / 2));
+      tip.style.left = `${left}px`;
+      tip.style.top = side === 'top' ? `${r.top - pad - gap - th}px` : `${r.bottom + pad + gap}px`;
+      tip.dataset.side = side;
+      arrow.style.left = `${Math.max(20, Math.min(tw - 20, cx - left))}px`;
+    };
+
+    const terminar = () => {
+      marcarVista();
+      capa.classList.remove('is-open');
+      window.removeEventListener('resize', render);
+      document.removeEventListener('i18n:changed', render);
+      document.removeEventListener('keydown', onKey);
+      setTimeout(() => capa.remove(), 400);
+    };
+    const avanzar = () => { if (i < pasos.length - 1) { i += 1; render(); } else terminar(); };
+    const onKey = (e) => {
+      if (e.key === 'Escape') terminar();
+      else if (e.key === 'ArrowRight' || e.key === 'Enter') avanzar();
+      else if (e.key === 'ArrowLeft' && i > 0) { i -= 1; render(); }
+    };
+    next.addEventListener('click', avanzar);
+    skip.addEventListener('click', terminar);
+    x.addEventListener('click', terminar);
+    window.addEventListener('resize', render);
+    document.addEventListener('i18n:changed', render);
+    document.addEventListener('keydown', onKey);
+
+    render();
+    requestAnimationFrame(() => { render(); capa.classList.add('is-open'); });
+  }
+
+  /* Acceso permanente: icono en las barras y app "Guía" en el escritorio.
+     Abre la conversación aunque la notificación ya se haya descartado. */
+  const accesos = () => document.querySelectorAll('[data-guia-open]');
+  const rotular = () => {
+    accesos().forEach((b) => { b.setAttribute('aria-label', T().abrirGuia); b.title = T().abrirGuia; });
+    document.querySelectorAll('[data-guia-label]').forEach((n) => { n.textContent = T().app; });
+    document.querySelectorAll('[data-guia-search]').forEach((n) => { n.textContent = T().buscar; });
+  };
+  const initAccesos = () => {
+    rotular();
+    document.addEventListener('i18n:changed', rotular);
+    accesos().forEach((b) => b.addEventListener('click', () => {
+      // si la notificación sigue arriba, se retira: ya se ha elegido ver la guía
+      document.querySelector('.guia-nota .guia-nota-btn')?.closest('.guia-nota')?.classList.remove('is-visible');
+      marcarVista();
+      if (b.classList.contains('app-icon')) {
+        b.classList.remove('is-tapped'); void b.offsetWidth; b.classList.add('is-tapped');
+        setTimeout(() => b.classList.remove('is-tapped'), 450);
+      }
+      abrirChat();
+    }));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAccesos);
+  else initAccesos();
+
+  window.GUIA = {
+    pendiente: () => !!forzada || !yaVista(),
+    start() {
+      if (forzada === 'a') abrirChat();
+      else if (forzada === 'b') consejos();
+      else notificacion();
+    },
+  };
+})();

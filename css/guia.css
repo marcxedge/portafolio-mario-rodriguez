@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Guía del escritorio: notificación que abre una conversación (?guia=c)
+   Las opciones A y B siguen disponibles con ?guia=a / ?guia=b
+   A y C: conversación tipo mensajería (Google Mensajes en Android, Mensajes en iOS)
+   B: consejos anclados (tooltip enriquecido M3 / popover de TipKit en iOS)
+   ========================================================================== */
+
+/* Icono que se está explicando: anillo de foco sobre el icono real */
+.device .app-icon.guia-foco .app-ico { outline: 3px solid var(--accent); outline-offset: 4px; }
+.device .app-icon .app-ico { transition: outline-color 0.2s; }
+
+.guia-x {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; flex-shrink: 0;
+  border: 0; border-radius: 50%;
+  background: none; color: var(--text-mute);
+  cursor: pointer;
+}
+.guia-x:hover { background: var(--surface-2); color: var(--text); }
+.guia-x .material-symbols-rounded { font-size: 22px; }
+
+/* ---------- Conversación (A y C) ---------- */
+.guia-chat {
+  position: fixed;
+  z-index: 70;
+  left: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column;
+  max-height: min(64vh, 560px);
+  background: var(--surface);
+  border-top-left-radius: 28px; border-top-right-radius: 28px;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.18);
+  transform: translateY(105%);
+  transition: transform 0.4s var(--ease);
+}
+.guia-chat.is-open { transform: none; }
+@media (min-width: 840px) {
+  .guia-chat {
+    left: auto; right: 24px; bottom: 24px;
+    width: 380px;
+    max-height: min(70vh, 600px);
+    border-radius: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+    transform: translateY(24px); opacity: 0; visibility: hidden;
+    transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), visibility 0.35s;
+  }
+  .guia-chat.is-open { transform: none; opacity: 1; visibility: visible; }
+}
+.guia-chat-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 8px 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.guia-chat-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+.guia-chat-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.guia-chat-who strong { font-size: 1rem; }
+.guia-chat-who span { font-size: 0.8rem; color: var(--text-mute); }
+
+.guia-chat-log {
+  flex: 1; min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 16px;
+}
+.guia-msg {
+  max-width: 82%;
+  padding: 10px 14px;
+  font-size: 0.92rem; line-height: 1.45;
+  border-radius: 20px;
+}
+.guia-msg--in { align-self: flex-start; background: var(--surface-2); color: var(--text); border-bottom-left-radius: 6px; }
+.guia-msg--out { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 6px; margin-top: 8px; }
+.guia-typing { display: inline-flex; gap: 4px; padding: 14px 16px; }
+.guia-typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--text-mute); opacity: 0.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .guia-msg { animation: guiaIn 0.25s var(--ease) both; }
+  .guia-typing span { animation: guiaDot 1s infinite ease-in-out; }
+  .guia-typing span:nth-child(2) { animation-delay: 0.15s; }
+  .guia-typing span:nth-child(3) { animation-delay: 0.3s; }
+}
+@keyframes guiaIn { from { opacity: 0; translate: 0 6px; } }
+@keyframes guiaDot { 50% { opacity: 1; translate: 0 -3px; } }
+
+/* Tarjeta de la app explicada, con su botón para abrirla */
+.guia-appcard {
+  align-self: flex-start;
+  display: flex; align-items: center; gap: 12px;
+  width: min(82%, 300px);
+  padding: 10px 10px 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.guia-appcard .guia-appcard-ico { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
+.guia-appcard .guia-appcard-ico img { width: 100%; height: 100%; object-fit: contain; }
+.guia-appcard strong { flex: 1; font-size: 0.9rem; }
+.guia-appcard-open {
+  border: 0; border-radius: 999px;
+  padding: 8px 16px; min-height: 36px;
+  background: var(--accent); color: var(--on-accent);
+  font: inherit; font-size: 0.82rem; font-weight: 600;
+  cursor: pointer;
+}
+
+/* Respuestas rápidas: chips de sugerencia M3 / botones cápsula en iOS */
+.guia-chat-replies {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 0 16px 16px;
+}
+.guia-chat-replies:empty { display: none; }
+.guia-chip {
+  min-height: 32px;
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent-ink);
+  font: inherit; font-size: 0.85rem; font-weight: 500;
+  cursor: pointer;
+}
+.guia-chip:hover { background: var(--accent-soft); }
+.guia-chip--fin { color: var(--text-mute); }
+
+/* iOS: burbujas de Mensajes y botones cápsula tintados */
+:root[data-platform="ios"] .guia-chat { border-top-left-radius: 14px; border-top-right-radius: 14px; }
+@media (min-width: 840px) { :root[data-platform="ios"] .guia-chat { border-radius: 14px; } }
+:root[data-platform="ios"] .guia-chat-head { flex-direction: row; padding: 10px 8px 10px 16px; background: var(--surface-2); border-top-left-radius: inherit; border-top-right-radius: inherit; }
+:root[data-platform="ios"] .guia-msg { border-radius: 18px; }
+:root[data-platform="ios"] .guia-msg--in { background: #E9E9EB; color: #000; border-bottom-left-radius: 18px; }
+:root[data-platform="ios"][data-theme="dark"] .guia-msg--in { background: #26252A; color: #fff; }
+:root[data-platform="ios"] .guia-msg--out { background: #007AFF; color: #fff; border-bottom-right-radius: 18px; }
+:root[data-platform="ios"] .guia-chip { border: 0; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+:root[data-platform="ios"] .guia-chip--fin { background: var(--surface-2); color: var(--text); }
+:root[data-platform="ios"] .guia-appcard { border-radius: 14px; }
+:root[data-platform="ios"] .guia-appcard-open { background: var(--surface-2); color: var(--accent-ink); font-weight: 700; }
+
+/* ---------- Notificación (C) ---------- */
+.guia-nota {
+  position: fixed;
+  z-index: 70;
+  top: 12px; left: 50%;
+  width: min(420px, calc(100% - 24px));
+  border-radius: 24px;
+  background: var(--surface-2);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+  opacity: 0; visibility: hidden;
+  transform: translate(-50%, -24px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0.35s;
+}
+.guia-nota.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.guia-nota-body { display: flex; gap: 12px; padding: 16px 16px 8px; }
+.guia-nota-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.guia-nota-txt { min-width: 0; }
+.guia-nota-head { display: flex; gap: 8px; align-items: baseline; }
+.guia-nota-head strong { font-size: 0.9rem; }
+.guia-nota-head span { font-size: 0.76rem; color: var(--text-mute); }
+.guia-nota-txt p { margin: 2px 0 0; font-size: 0.9rem; line-height: 1.4; color: var(--text); }
+/* Android: acciones de la notificación como botones de texto */
+.guia-nota-acts { display: flex; gap: 4px; padding: 0 12px 10px 64px; }
+.guia-nota-btn {
+  min-height: 40px; padding: 0 12px;
+  border: 0; border-radius: 999px;
+  background: none; color: var(--accent-ink);
+  font: inherit; font-size: 0.86rem; font-weight: 600;
+  cursor: pointer;
+}
+.guia-nota-btn:hover { background: var(--accent-soft); }
+/* iOS: banner con material translúcido y acciones en lista, como al expandirla */
+:root[data-platform="ios"] .guia-nota { background: none; box-shadow: none; display: flex; flex-direction: column; gap: 8px; }
+:root[data-platform="ios"] .guia-nota-body,
+:root[data-platform="ios"] .guia-nota-acts {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+:root[data-platform="ios"] .guia-nota-body { border-radius: 22px; padding: 14px; }
+:root[data-platform="ios"] .guia-nota-av { border-radius: 10px; }
+:root[data-platform="ios"] .guia-nota-acts { flex-direction: column; gap: 0; padding: 0; border-radius: 14px; overflow: hidden; }
+:root[data-platform="ios"] .guia-nota-btn { border-radius: 0; min-height: 44px; text-align: left; padding: 0 16px; color: var(--text); font-weight: 400; }
+:root[data-platform="ios"] .guia-nota-btn + .guia-nota-btn { border-top: 0.5px solid var(--border); }
+
+/* ---------- Consejos anclados (B) ---------- */
+.guia-coach { position: fixed; inset: 0; z-index: 70; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+.guia-coach.is-open { opacity: 1; visibility: visible; }
+.guia-coach-spot {
+  position: fixed;
+  border-radius: 24px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  transition: top 0.4s var(--ease), left 0.4s var(--ease), width 0.4s var(--ease), height 0.4s var(--ease);
+  pointer-events: none;
+}
+.guia-tip {
+  position: fixed;
+  width: max-content;
+  padding: 12px 16px 8px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: top 0.4s var(--ease), left 0.4s var(--ease);
+}
+.guia-tip-arrow { display: none; }
+.guia-tip-x { display: none; }
+.guia-tip-count { display: block; font-size: 0.74rem; font-weight: 600; color: var(--text-mute); margin-bottom: 4px; }
+.guia-tip-title { display: block; font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+.guia-tip-text { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--text-dim); }
+.guia-tip-acts { display: flex; justify-content: flex-end; gap: 4px; margin-top: 8px; }
+.guia-tip-btn {
+  min-height: 40px; padding: 0 12px;
+  border: 0; border-radius: 999px;
+  background: none; color: var(--accent-ink);
+  font: inherit; font-size: 0.86rem; font-weight: 600;
+  cursor: pointer;
+}
+.guia-tip-btn:hover { background: var(--accent-soft); }
+.guia-tip-skip { margin-right: auto; color: var(--text-mute); }
+/* iOS: popover de TipKit con flecha, cierre arriba a la derecha y acción en azul */
+:root[data-platform="ios"] .guia-tip { padding: 14px 44px 10px 16px; border-radius: 14px; background: var(--surface); }
+:root[data-platform="ios"] .guia-tip-x { display: inline-flex; position: absolute; top: 4px; right: 4px; width: 36px; height: 36px; }
+:root[data-platform="ios"] .guia-tip-x .material-symbols-rounded { font-size: 18px; }
+:root[data-platform="ios"] .guia-tip-title { font-size: 1rem; }
+:root[data-platform="ios"] .guia-tip-acts { justify-content: flex-start; margin-left: -12px; }
+:root[data-platform="ios"] .guia-tip-skip { display: none; }
+:root[data-platform="ios"] .guia-tip-btn { font-weight: 400; color: var(--accent-ink); }
+:root[data-platform="ios"] .guia-tip-arrow {
+  display: block; position: absolute;
+  width: 14px; height: 14px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+:root[data-platform="ios"] .guia-tip[data-side="top"] .guia-tip-arrow { bottom: -7px; }
+:root[data-platform="ios"] .guia-tip[data-side="bottom"] .guia-tip-arrow { top: -7px; }
+:root[data-platform="ios"] .guia-tip[data-side="none"] .guia-tip-arrow { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .guia-chat, .guia-nota, .guia-coach-spot, .guia-tip { transition: none; }
+}
+
+/* ---------- Acceso permanente a la guía ---------- */
+/* Icono en las barras (portafolio y apps): mismo tamaño que el resto de botones */
+.device .guia-open { display: inline-flex; align-items: center; justify-content: center; }
+.device .guia-open .material-symbols-rounded { font-size: 22px; line-height: 1; }
+:root:not([data-platform="ios"]) .device :is(.guia-open, .app-ico--guia) .mo-ios,
+:root[data-platform="ios"] .device :is(.guia-open, .app-ico--guia) .mo-android { display: none; }
+:root[data-platform="ios"] .device .guia-open { color: var(--accent-ink); }
+
+/* App "Guía" en el escritorio: color plano de acento, sin degradado */
+.device .app-ico--guia { background: var(--accent); color: var(--on-accent); }
+.device .app-ico--guia .material-symbols-rounded { font-size: clamp(28px, 46%, 40px); font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 40; }
+/* Sin borde ni fondo, como el botón de más opciones; el fondo sale al pasar el ratón */
+html body .device :is(.appbar-actions, .mock-actions) .guia-open { border-color: transparent; background: transparent; }
+html body .device :is(.appbar-actions, .mock-actions) .guia-open:hover { background: var(--surface-2); }
