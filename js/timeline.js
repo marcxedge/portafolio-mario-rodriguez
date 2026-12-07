@@ -79,12 +79,13 @@
     // Lleva la fila al borde superior de la pantalla tras abrirla
     const verFila = (i) => {
       const row = ctrl.fila(i);
-      const sc = row?.closest('.screen-scroll');
-      if (!sc) return;
+      if (!row) return;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       requestAnimationFrame(() => {
-        const top = row.getBoundingClientRect().top - sc.getBoundingClientRect().top - 12;
-        if (top < 0 || top > sc.clientHeight * 0.4) sc.scrollBy({ top, behavior: reduce ? 'auto' : 'smooth' });
+        // el documento es el que desplaza; la barra superior fija tapa su altura
+        const bar = document.querySelector('.device .appbar')?.offsetHeight || 0;
+        const top = row.getBoundingClientRect().top - bar - 12;
+        if (top < 0 || top > (window.innerHeight - bar) * 0.4) window.scrollBy({ top, behavior: reduce ? 'auto' : 'smooth' });
       });
     };
 
