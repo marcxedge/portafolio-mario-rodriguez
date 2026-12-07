@@ -142,11 +142,15 @@
     log.setAttribute('aria-live', 'polite');
     const replies = el('div', 'guia-chat-replies');
     chat.append(head, log, replies);
-    device.append(chat);
+    // Capa oscura detrás (scrim): la atención va al chat; tocarla lo cierra
+    const scrim = el('div', 'guia-scrim');
+    scrim.setAttribute('aria-hidden', 'true');
+    device.append(scrim, chat);
+    chat.setAttribute('aria-modal', 'true');
     chatAbierto = chat;
     // la notificación de contacto no compite con la conversación
     document.getElementById('pushNoteClose')?.click();
-    requestAnimationFrame(() => chat.classList.add('is-open'));
+    requestAnimationFrame(() => { chat.classList.add('is-open'); scrim.classList.add('is-open'); });
 
     const preguntadas = new Set();
     let cerrado = false;
@@ -157,9 +161,11 @@
       marcarIcono(null);
       chatAbierto = null;
       chat.classList.remove('is-open');
-      setTimeout(() => chat.remove(), 400);
+      scrim.classList.remove('is-open');
+      setTimeout(() => { chat.remove(); scrim.remove(); }, 400);
     };
     x.addEventListener('click', cerrar);
+    scrim.addEventListener('click', cerrar);
     document.addEventListener('keydown', function onKey(e) {
       if (e.key === 'Escape') { cerrar(); document.removeEventListener('keydown', onKey); }
     });
