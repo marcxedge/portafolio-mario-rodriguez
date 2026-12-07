@@ -200,3 +200,8 @@ html[data-platform="ios"] body .device .launcher .widget { padding: 14px; }
   html[data-platform="ios"] body .device .launcher .widget .widget-sub { font-size: 0.72rem; }
   html[data-platform="ios"] body .device .launcher .widget .widget-head { font-size: 0.58rem; }
 }
+
+/* Android con riel: el contenido no lleva esquina redondeada junto al riel.
+   Rail y contenido tienen el mismo fondo, y al cambiar de tema la esquina
+   dejaba ver un triángulo del color anterior. */
+:root:not([data-platform="ios"]) body .device .screens { border-top-left-radius: 0; }
