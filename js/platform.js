@@ -68,13 +68,9 @@
     const device = document.querySelector('.device');
     if (!device) return;
     const set = (top) => device.style.setProperty('--collapse', Math.min(1, Math.max(0, top / 72)).toFixed(3));
-    document.querySelectorAll('.screen-scroll').forEach((sc) => {
-      sc.addEventListener('scroll', () => set(sc.scrollTop), { passive: true });
-    });
-    document.addEventListener('app:screenchange', () => {
-      const sc = document.querySelector('.screen.is-active .screen-scroll');
-      set(sc ? sc.scrollTop : 0);
-    });
+    // el desplazamiento es del documento, como en cualquier web
+    window.addEventListener('scroll', () => set(window.scrollY), { passive: true });
+    document.addEventListener('app:screenchange', () => set(window.scrollY));
     set(0);
   };
 

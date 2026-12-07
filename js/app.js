@@ -9,7 +9,17 @@ document.addEventListener('DOMContentLoaded', () => {
   initToTop();
   initStatusBar();
   initMockApps();
+  initAppbarHeight();
 });
+
+/* Altura real de la barra superior fija, para lo que tiene que quedar debajo */
+function initAppbarHeight() {
+  const bar = document.querySelector('.device .appbar');
+  if (!bar || !('ResizeObserver' in window)) return;
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--appbar-h', `${bar.offsetHeight}px`);
+  }).observe(bar);
+}
 
 /* Boot screen: plays once on the initial page load, simulating the device powering on.
    The home-screen/auto-open sequence (initLauncher) waits for BOOT_DURATION so its own
@@ -46,7 +56,7 @@ function initStatusBar() {
 function initToTop() {
   const btn = document.getElementById('toTop');
   if (!btn) return;
-  const activeScroll = () => document.querySelector('.screen.is-active .screen-scroll');
+  const activeScroll = () => document.scrollingElement;
 
   const update = () => {
     const el = activeScroll();
@@ -406,7 +416,7 @@ function initAppTabs() {
       t.setAttribute('aria-selected', String(active));
     });
 
-    if (reset) target.querySelector('.screen-scroll').scrollTop = 0;
+    if (reset) window.scrollTo(0, 0);
     if (updateHash) {
       try { history.replaceState(history.state, '', `#${id}`); } catch { /* ignore */ }
     }

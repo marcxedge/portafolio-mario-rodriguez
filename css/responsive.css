@@ -787,3 +787,40 @@ html:root[data-platform] body .device .appbar .appbar-brand { margin-left: 0; }
 
 /* Portada: menos espacio bajo "Hola, soy…" (título → texto 8 px) */
 html body .device .hero-text > .hero-title + .hero-desc { margin-top: 8px; }
+
+/* ==========================================================================
+   DESPLAZAMIENTO DEL DOCUMENTO
+   La página se desplaza como una web normal: el scroll es del documento y no
+   de un contenedor interno, así el navegador móvil recupera sus gestos nativos
+   (deslizar hacia abajo para recargar, ocultar la barra de direcciones).
+   La barra superior y la de navegación quedan fijas con sticky; las capas
+   que cubren la pantalla pasan a position: fixed (el marco ocupa la ventana).
+   ========================================================================== */
+html, body { overflow: visible; }
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+html body .stage { min-height: 100vh; min-height: 100dvh; }
+html body .device-wrap { height: auto; min-height: 100vh; min-height: 100dvh; }
+html body .device { height: auto; min-height: 100vh; min-height: 100dvh; overflow: clip; }
+
+.device .appbar { position: sticky !important; top: 0; z-index: 6; }
+.device .screens { flex: 1 0 auto; overflow: clip; }
+.device .screen:not(.is-active) { overflow: clip; }
+.device .screen.is-active { position: relative; inset: auto; }
+.device .screen-scroll { height: auto; overflow: visible; }
+
+/* Barra inferior (compacta): pegada al borde de la ventana */
+.device .tabbar { position: sticky !important; bottom: 0; z-index: 6; }
+/* Riel de Android y barra lateral de iPad: fijas a la altura de la ventana */
+@container device (min-width: 600px) {
+  :root:not([data-platform="ios"]) .device .tabbar { position: fixed !important; }
+}
+@container device (min-width: 840px) {
+  :root[data-platform="ios"] .device .tabbar { position: fixed !important; }
+}
+
+/* Capas a pantalla completa y avisos flotantes: relativos a la ventana */
+.device :is(.boot-screen, .splash, .launcher, .mockapp, .tour, .push-note, .platform-toast, .to-top) { position: fixed; }
+
+/* La lista de la línea de tiempo se queda bajo la barra superior */
+.device .tl-split .tl-list { top: calc(var(--appbar-h, 64px) + 16px); }
