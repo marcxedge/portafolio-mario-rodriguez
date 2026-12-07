@@ -250,3 +250,18 @@
 /* Sin borde ni fondo, como el botón de más opciones; el fondo sale al pasar el ratón */
 html body .device :is(.appbar-actions, .mock-actions) .guia-open { border-color: transparent; background: transparent; }
 html body .device :is(.appbar-actions, .mock-actions) .guia-open:hover { background: var(--surface-2); }
+
+/* Scrim detrás del chat: oscurece el resto mientras está abierto (M3 32 % de
+   negro; iOS algo más suave). Tocarlo cierra el chat, como una hoja modal. */
+.guia-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 69;
+  background: rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+.guia-scrim.is-open { opacity: 1; }
+:root[data-platform="ios"] .guia-scrim { background: rgba(0, 0, 0, 0.25); }
+:root[data-theme="dark"] .guia-scrim { background: rgba(0, 0, 0, 0.5); }
+@media (prefers-reduced-motion: reduce) { .guia-scrim { transition: none; } }
