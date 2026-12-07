@@ -529,7 +529,7 @@ function initMockApps() {
 
     // el idioma se elige en la barrita del visor, así que el chip de la barra
     // de la app sobra mientras Mi CV está abierta
-    const chipIdioma = document.querySelector('.mock-bar [data-proxy="langToggle"]');
+    const chipIdioma = document.querySelector('.mock-bar .seg[data-seg="lang"]');
     if (chipIdioma) chipIdioma.style.display = 'none';
 
     /* Red de seguridad: un bloqueador de contenido puede cortar el PDF y dejar
