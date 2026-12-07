@@ -10,7 +10,7 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
 ## Qué hay dentro
 
 - **Escritorio (launcher)** con seis apps:
-  - **Mi Portafolio**: el sitio en sí, con cinco pestañas (Inicio, Proyectos, Trayectoria,
+  - **Mi Portafolio**: el sitio en sí, con cinco pestañas (Inicio, Trayectoria, Proyectos,
     Competencias, Contacto).
   - **Mi CV**: visor del CV en PDF (ES/EN) con vista previa de respaldo si el PDF no carga.
   - **SL Assist**, **AMobile 7** y **Lift.xto**: abren la ficha de cada proyecto.
