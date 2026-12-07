@@ -777,3 +777,10 @@ html:root[data-platform] .device .mock-project .project-card { padding-top: var(
 html:root[data-platform] body .device .appbar .appbar-back,
 html:root[data-platform] body .device .mockapp .mock-back { margin-right: 8px; }
 html:root[data-platform] body .device .appbar .appbar-brand { margin-left: 0; }
+
+/* Portada en móvil: menos aire encima y debajo de la foto, proporcional: 8 arriba y, como los iconos flotantes sobresalen unos 20 px por abajo, 28 hasta el título */
+@container device (max-width: 599px) {
+  html body .device #inicio .app-block:first-child { padding-top: 8px; }
+  html body .device .hero-inner { gap: 28px; }
+  html body .device .hero-visual { margin-bottom: 0; }
+}
