@@ -8,7 +8,8 @@
 
 /* Los botones de icono originales siguen existiendo, pero ya no se ven */
 .device .appbar-actions > :is(#platformToggle, #langToggle, #themeToggle),
-.device .mock-actions > .mock-chip { display: none !important; }
+.device .mock-actions > .mock-chip,
+.device .launcher-tools > .launcher-chip { display: none !important; }
 
 .seg-group { display: flex; align-items: center; gap: 8px; }
 @container device (max-width: 599px) {
@@ -46,7 +47,7 @@
 .seg-opt .seg-apple { filter: invert(1); }
 :root[data-theme="light"] .seg-opt .seg-apple { filter: none; }
 .seg-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; position: relative; z-index: 1; }
-.seg-opt:not(.is-on) img { opacity: 0.55; }
+.seg-opt:not(.is-on, .is-active) img { opacity: 0.55; }
 
 /* ---------- Android · botón segmentado M3 ---------- */
 :root:not([data-platform="ios"]) .seg {
@@ -58,7 +59,7 @@
 :root:not([data-platform="ios"]) .seg-opt + .seg-opt { border-left: 1px solid color-mix(in srgb, var(--text) 38%, transparent); }
 :root:not([data-platform="ios"]) .seg-opt { min-width: 44px; }
 :root:not([data-platform="ios"]) .seg-opt:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
-:root:not([data-platform="ios"]) .seg-opt.is-on { background: var(--accent-soft); color: var(--accent-ink); }
+:root:not([data-platform="ios"]) .seg-opt:is(.is-on, .is-active) { background: var(--accent-soft); color: var(--accent-ink); }
 
 /* ---------- iOS · control segmentado ---------- */
 :root[data-platform="ios"] .seg {
@@ -77,12 +78,12 @@
   font-weight: 500;
   letter-spacing: 0;
 }
-:root[data-platform="ios"] .seg-opt.is-on {
+:root[data-platform="ios"] .seg-opt:is(.is-on, .is-active) {
   background: #636366;
   font-weight: 600;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
 }
-:root[data-platform="ios"][data-theme="light"] .seg-opt.is-on { background: #FFFFFF; }
+:root[data-platform="ios"][data-theme="light"] .seg-opt:is(.is-on, .is-active) { background: #FFFFFF; }
 
 /* ---------- Filas del menú de más opciones (móvil) ---------- */
 .device .appbar-menu { min-width: 288px; max-width: calc(100vw - 24px); }
@@ -111,3 +112,11 @@
     pointer-events: auto;
   }
 }
+
+/* Android: sin pista ni relleno propios (el visor de Mi CV traía los suyos) */
+:root:not([data-platform="ios"]) .seg { padding: 0; gap: 0; background: none; }
+:root:not([data-platform="ios"]) .seg-opt { border-radius: 0; }
+.seg.cv-langs .seg-opt { padding: 0 12px; }
+
+/* Escritorio (launcher): siempre visibles, también en móvil */
+.device .launcher-tools .seg-group { display: flex; }

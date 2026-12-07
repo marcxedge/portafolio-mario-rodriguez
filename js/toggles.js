@@ -110,6 +110,10 @@
     const mock = document.querySelector('.mock-bar .mock-actions');
     if (mock) mock.insertBefore(grupo(), mock.querySelector('.appbar-more-wrap'));
 
+    // Escritorio (launcher): los mismos interruptores en lugar de los chips
+    const tools = document.querySelector('.launcher-tools');
+    if (tools) tools.appendChild(grupo());
+
     // Menús de más opciones (móvil): cada fila lleva su interruptor
     document.querySelectorAll('.appbar-menu [data-menu-target]').forEach((item) => {
       const clave = Object.keys(AJUSTES).find((k) => AJUSTES[k].src === item.dataset.menuTarget);
