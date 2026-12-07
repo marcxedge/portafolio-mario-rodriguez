@@ -742,3 +742,8 @@ html body .device #inicio .app-block:first-child { padding-top: var(--sp-block);
    desde el primer pintado, antes incluso de que cargue el JavaScript */
 html:has(#bootScreen:not(.is-off)),
 html:has(#bootScreen:not(.is-off)) body { background-color: #000 !important; }
+
+/* Icono flotante de desarrollo web junto a la foto: globo con cursor, en el color del texto */
+.photo-chip.chip-web { color: var(--text); }
+.photo-chip .chip-web-ico { width: 30px; height: 30px; }
+.screen .photo-chip .chip-web-ico { width: 26px; height: 26px; }
