@@ -1,0 +1,108 @@
+/* ==========================================================================
+   ANIMACIONES (js/anim.js añade data-anim a <html>)
+   · Cambio de pantalla nativo: Android "fade through" de M3, iOS fundido.
+   · Barra de navegación: píldora M3 que se abre desde el centro (Android),
+     "bounce" del icono como SF Symbols (iOS).
+   · Entrada escalonada de los bloques visibles al abrir cada pantalla y al
+     terminar la pantalla de carga.
+   · Barras que se llenan, acordeón que crece en altura y selector deslizante
+     del control segmentado de iOS.
+   Nada de gestos: solo responde a toques y clics. Con "reducir movimiento"
+   del sistema no se anima nada.
+   ========================================================================== */
+
+:root {
+  --m3-emph-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ios-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- Cambio de pantalla ---------- */
+  /* Android: "fade through" de Material (entra con fundido y escala 92 → 100 %) */
+  :root[data-anim]:not([data-platform="ios"]) .screen.is-active.anim-in {
+    animation: anim-fade-through 300ms var(--m3-emph-decel) both;
+    transform-origin: 50% 30vh;
+  }
+  @keyframes anim-fade-through {
+    0%, 20% { opacity: 0; transform: scale(0.92); }
+    100% { opacity: 1; transform: none; }
+  }
+  /* iOS: fundido cruzado corto, como al cambiar de pestaña en una app nativa */
+  :root[data-anim][data-platform="ios"] .screen.is-active.anim-in {
+    animation: anim-ios-fade 220ms var(--ios-ease) both;
+  }
+  @keyframes anim-ios-fade { from { opacity: 0; } }
+
+  /* Durante la pantalla de carga la app espera oculta (js/anim.js) */
+  :root.anim-pre .screen.is-active { opacity: 0; }
+
+  /* ---------- Barra de navegación ---------- */
+  /* Android: el indicador activo (píldora de color plano) se expande desde el centro */
+  :root[data-anim]:not([data-platform="ios"]) .device .tab.is-active svg {
+    background-color: transparent;
+    background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    animation: anim-ind-in 350ms var(--m3-emph-decel);
+  }
+  @keyframes anim-ind-in { from { background-size: 0% 100%; } }
+  /* iOS: el icono seleccionado hace el "bounce" de SF Symbols */
+  :root[data-anim][data-platform="ios"] .device .tab.is-active svg {
+    animation: anim-sf-bounce 420ms var(--ios-ease);
+  }
+  @keyframes anim-sf-bounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.82); }
+    65% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  /* ---------- Entrada escalonada ---------- */
+  /* filter/translate porque app.css fija opacity y transform con !important */
+  :root[data-anim] .anim-stagger {
+    animation: anim-rise 420ms var(--m3-emph-decel) both;
+    animation-delay: calc(var(--i, 0) * 45ms + 60ms);
+  }
+  :root[data-anim][data-platform="ios"] .anim-stagger { animation-timing-function: var(--ios-ease); }
+  @keyframes anim-rise {
+    from { filter: opacity(0); translate: 0 14px; }
+    to { filter: none; translate: none; }
+  }
+
+  /* ---------- Barras de idiomas y de tecnologías ---------- */
+  :root[data-anim] .anim-fill {
+    transform-origin: left center;
+    animation: anim-fill 700ms var(--m3-emph-decel) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 200ms);
+  }
+  @keyframes anim-fill { from { scale: 0 1; } }
+
+  /* ---------- Acordeón de las líneas de tiempo: el detalle crece en altura ---------- */
+  :root[data-anim] { interpolate-size: allow-keywords; }
+  :root[data-anim] .tl-list.is-accordion:not(.is-closed) > .project-entry.is-active {
+    overflow: clip;
+    transition: height 320ms var(--m3-emph-decel), padding 320ms var(--m3-emph-decel);
+  }
+  @starting-style {
+    :root[data-anim] .tl-list.is-accordion:not(.is-closed) > .project-entry.is-active {
+      height: 0; padding-block: 0;
+    }
+  }
+  :root[data-anim] .tl-list.is-accordion .tl-go { transition: transform 300ms var(--m3-emph-decel), color .2s; }
+
+  /* ---------- iOS: el selector del control segmentado se desliza ---------- */
+  :root[data-platform="ios"][data-anim] .seg.has-thumb { position: relative; isolation: isolate; }
+  :root[data-platform="ios"][data-anim] .seg.has-thumb .seg-opt:is(.is-on, .is-active) { background: transparent !important; box-shadow: none !important; }
+  .seg-thumb { display: none; }
+  :root[data-platform="ios"][data-anim] .seg-thumb {
+    display: block; position: absolute; z-index: -1; top: 2px; bottom: 2px; left: 0;
+    border-radius: 7px; background: #636366;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 0.12), 0 3px 1px rgb(0 0 0 / 0.04);
+    transition: translate 300ms var(--ios-ease), width 300ms var(--ios-ease);
+  }
+  /* modo claro: la misma superficie que el segmento activo en css/claro.css */
+  :root[data-platform="ios"][data-theme="light"] .seg-thumb { background: var(--card-bg); }
+  .seg-thumb.no-anim { transition: none !important; }
+}
