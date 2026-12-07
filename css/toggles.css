@@ -120,3 +120,8 @@
 
 /* Escritorio (launcher): siempre visibles, también en móvil */
 .device .launcher-tools .seg-group { display: flex; }
+
+/* Botón de descarga del CV en la barra: icono de descarga y "CV" */
+.device .appbar .cv-download { display: inline-flex; align-items: center; gap: 6px; }
+.device .appbar .cv-download svg { width: 18px; height: 18px; flex-shrink: 0; }
+:root:not([data-platform="ios"]) .device .appbar .cv-download { padding-left: 12px; padding-right: 16px; }
