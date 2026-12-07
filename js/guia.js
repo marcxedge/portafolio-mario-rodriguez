@@ -24,9 +24,11 @@
   const TXT = {
     es: {
       nombre: 'Mario Rodríguez',
-      sub: 'Guía del escritorio',
+      sub: 'Te explico cada app',
       ahora: 'ahora',
       cerrar: 'Cerrar guía',
+      abrirGuia: 'Abrir guía',
+      app: 'Guía',
       hola: 'Hola, soy Mario. Monté mi portafolio como si fuera un móvil, porque es lo que desarrollo cada día.',
       pregunta: 'Cada icono es una app. ¿Cuál quieres que te explique?',
       otra: '¿Te cuento otra?',
@@ -54,9 +56,11 @@
     },
     en: {
       nombre: 'Mario Rodríguez',
-      sub: 'Home screen guide',
+      sub: 'I will walk you through each app',
       ahora: 'now',
       cerrar: 'Close guide',
+      abrirGuia: 'Open guide',
+      app: 'Guide',
       hola: 'Hi, I am Mario. I built my portfolio as a phone, because that is what I develop every day.',
       pregunta: 'Each icon is an app. Which one should I explain?',
       otra: 'Want to hear about another one?',
@@ -116,7 +120,9 @@
   };
 
   /* ---------- Opciones A y C: conversación ---------- */
+  let chatAbierto = null;
   function abrirChat() {
+    if (chatAbierto) return;
     const device = document.querySelector('.device');
     const t = T();
     const chat = el('section', 'guia-chat');
@@ -135,6 +141,9 @@
     const replies = el('div', 'guia-chat-replies');
     chat.append(head, log, replies);
     device.append(chat);
+    chatAbierto = chat;
+    // la notificación de contacto no compite con la conversación
+    document.getElementById('pushNoteClose')?.click();
     requestAnimationFrame(() => chat.classList.add('is-open'));
 
     const preguntadas = new Set();
@@ -144,6 +153,7 @@
       cerrado = true;
       marcarVista();
       marcarIcono(null);
+      chatAbierto = null;
       chat.classList.remove('is-open');
       setTimeout(() => chat.remove(), 400);
     };
@@ -353,6 +363,30 @@
     render();
     requestAnimationFrame(() => { render(); capa.classList.add('is-open'); });
   }
+
+  /* Acceso permanente: icono en las barras y app "Guía" en el escritorio.
+     Abre la conversación aunque la notificación ya se haya descartado. */
+  const accesos = () => document.querySelectorAll('[data-guia-open]');
+  const rotular = () => {
+    accesos().forEach((b) => { b.setAttribute('aria-label', T().abrirGuia); b.title = T().abrirGuia; });
+    document.querySelectorAll('[data-guia-label]').forEach((n) => { n.textContent = T().app; });
+  };
+  const initAccesos = () => {
+    rotular();
+    document.addEventListener('i18n:changed', rotular);
+    accesos().forEach((b) => b.addEventListener('click', () => {
+      // si la notificación sigue arriba, se retira: ya se ha elegido ver la guía
+      document.querySelector('.guia-nota .guia-nota-btn')?.closest('.guia-nota')?.classList.remove('is-visible');
+      marcarVista();
+      if (b.classList.contains('app-icon')) {
+        b.classList.remove('is-tapped'); void b.offsetWidth; b.classList.add('is-tapped');
+        setTimeout(() => b.classList.remove('is-tapped'), 450);
+      }
+      abrirChat();
+    }));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAccesos);
+  else initAccesos();
 
   window.GUIA = {
     pendiente: () => !!forzada || !yaVista(),

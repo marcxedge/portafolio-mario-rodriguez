@@ -235,3 +235,18 @@
 @media (prefers-reduced-motion: reduce) {
   .guia-chat, .guia-nota, .guia-coach-spot, .guia-tip { transition: none; }
 }
+
+/* ---------- Acceso permanente a la guía ---------- */
+/* Icono en las barras (portafolio y apps): mismo tamaño que el resto de botones */
+.device .guia-open { display: inline-flex; align-items: center; justify-content: center; }
+.device .guia-open .material-symbols-rounded { font-size: 22px; line-height: 1; }
+:root:not([data-platform="ios"]) .device :is(.guia-open, .app-ico--guia) .mo-ios,
+:root[data-platform="ios"] .device :is(.guia-open, .app-ico--guia) .mo-android { display: none; }
+:root[data-platform="ios"] .device .guia-open { color: var(--accent-ink); }
+
+/* App "Guía" en el escritorio: color plano de acento, sin degradado */
+.device .app-ico--guia { background: var(--accent); color: var(--on-accent); }
+.device .app-ico--guia .material-symbols-rounded { font-size: clamp(28px, 46%, 40px); font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 40; }
+/* Sin borde ni fondo, como el botón de más opciones; el fondo sale al pasar el ratón */
+html body .device :is(.appbar-actions, .mock-actions) .guia-open { border-color: transparent; background: transparent; }
+html body .device :is(.appbar-actions, .mock-actions) .guia-open:hover { background: var(--surface-2); }

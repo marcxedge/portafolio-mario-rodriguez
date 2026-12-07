@@ -224,6 +224,7 @@ function initPushNote() {
   if (!note) return;
   try { if (sessionStorage.getItem(PUSH_STORAGE_KEY) === '1') return; } catch { /* modo privado */ }
   if (document.getElementById('tour')?.classList.contains('is-open')) return;
+  if (document.querySelector('.guia-chat')) return;   // la guía está abierta
 
   let timer;
   const cerrar = () => {
