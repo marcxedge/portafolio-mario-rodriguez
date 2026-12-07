@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Prototipo: modo claro más suave (solo se activa con ?claro=a|b|c).
+   A · Grises de sistema: fondo gris (M3 surface / iOS systemGroupedBackground),
+       tarjetas blancas encima. Colores de marca intactos.
+   B · Superficies tonales: no queda blanco puro; fondo y tarjetas en tonos
+       grises muy suaves, bordes casi invisibles. Colores de marca intactos.
+   C · Atenuado: B un punto más oscuro, texto menos negro y azul/verde con
+       menos saturación (mismo tono, contraste AA).
+   ========================================================================== */
+
+/* ---------- A · Grises de sistema ---------- */
+:root[data-claro="a"]:not([data-platform="ios"])[data-theme="light"] {
+  --bg: #F1F3F4; --bg-alt: #F1F3F4;
+  --store-bg: #F1F3F4; --console-bg: #ECEEF1;
+  --surface: #FFFFFF; --surface-2: #E6E8EB; --border: #DADCE0;
+  --card-bg: #FFFFFF; --card-border: #DFE1E5;
+  --photo-bg: #E6E8EB; --photo-bg-flat: #E6E8EB;
+  --stage: #D9DCE0;
+}
+:root[data-claro="a"][data-platform="ios"][data-theme="light"] {
+  --bg: #F2F2F7; --bg-alt: #F2F2F7;
+  --store-bg: #F2F2F7; --console-bg: #F2F2F7;
+  --surface: #FFFFFF; --surface-2: #E5E5EA; --border: #D1D1D6;
+  --card-bg: #FFFFFF; --card-border: #E5E5EA;
+  --sidebar-bg: #EBEBF0;
+  --stage: #D1D1D6;
+}
+
+/* ---------- B · Superficies tonales ---------- */
+:root[data-claro="b"]:not([data-platform="ios"])[data-theme="light"] {
+  --bg: #EEF1F5; --bg-alt: #EEF1F5;
+  --store-bg: #EEF1F5; --console-bg: #E9EDF2;
+  --surface: #F7F9FB; --surface-2: #E2E7EE; --border: #D6DCE4;
+  --card-bg: #F7F9FB; --card-border: #E3E8EE;
+  --accent-soft: #D6E2F7;
+  --status-soft: #CDE8D5;
+  --photo-bg: #E2E7EE; --photo-bg-flat: #E2E7EE;
+  --stage: #D5DAE1;
+}
+:root[data-claro="b"][data-platform="ios"][data-theme="light"] {
+  --bg: #ECECF1; --bg-alt: #ECECF1;
+  --store-bg: #ECECF1; --console-bg: #ECECF1;
+  --surface: #F7F7FA; --surface-2: #E1E1E7; --border: #D1D1D6;
+  --card-bg: #F7F7FA; --card-border: #E3E3E8;
+  --sidebar-bg: #E5E5EB;
+  --photo-bg: #E1E1E7; --photo-bg-flat: #E1E1E7;
+  --stage: #CFCFD6;
+}
+
+/* ---------- C · Atenuado ---------- */
+:root[data-claro="c"]:not([data-platform="ios"])[data-theme="light"] {
+  --bg: #E7EAEE; --bg-alt: #E7EAEE;
+  --store-bg: #E7EAEE; --console-bg: #E3E6EA;
+  --surface: #F1F3F6; --surface-2: #DADFE5; --border: #CDD3DA;
+  --card-bg: #F1F3F6; --card-border: #DCE1E7;
+  --text: #2B2D30; --text-dim: #5C6066; --text-mute: #5C6066;
+  --accent: #2F5DAE; --accent-2: #2F5DAE; --accent-ink: #2B56A2;
+  --accent-soft: #D5DEEE; --on-accent: #FFFFFF;
+  --status: #2E6B40; --status-soft: #D2E4D7; --on-status-soft: #24553A;
+  --photo-bg: #DADFE5; --photo-bg-flat: #DADFE5;
+  --stage: #CDD2D8;
+}
+:root[data-claro="c"][data-platform="ios"][data-theme="light"] {
+  --bg: #E6E6EB; --bg-alt: #E6E6EB;
+  --store-bg: #E6E6EB; --console-bg: #E6E6EB;
+  --surface: #F2F2F5; --surface-2: #DADADF; --border: #CACACF;
+  --card-bg: #F2F2F5; --card-border: #DCDCE1;
+  --text: #2A2A2D; --text-dim: #66666B; --text-mute: #66666B;
+  --accent: #2A6FC4; --accent-2: #2A6FC4; --accent-ink: #2560AA;
+  --accent-soft: rgba(42, 111, 196, 0.12); --on-accent: #FFFFFF;
+  --sidebar-bg: #DEDEE3;
+  --photo-bg: #DADADF; --photo-bg-flat: #DADADF;
+  --stage: #C9C9CF;
+}
+
+/* Elementos con blanco fijo en claro: siguen a las tarjetas */
+:root[data-claro][data-platform="ios"][data-theme="light"] .device .hero-featured { background: var(--card-bg); }
+/* C: el banner del destacado también baja de saturación */
+:root[data-claro="c"]:not([data-platform="ios"])[data-theme="light"] .device .hero-featured {
+  background: linear-gradient(100deg, #D3E4D8 0%, #D3E0EC 100%);
+}

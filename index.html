@@ -15,6 +15,9 @@
     p = apple ? 'ios' : 'android';
   }
   document.documentElement.setAttribute('data-platform', p);
+  // Prototipo del modo claro suave: ?claro=a|b|c (sin parámetro, el actual)
+  var c = (location.search.match(/[?&]claro=([abc])/) || [])[1];
+  if (c) document.documentElement.setAttribute('data-claro', c);
 })();
 </script>
 <title data-i18n="meta.title">Mario Rodríguez Cedeño · Desarrollador Móvil & Edge AI</title>
@@ -62,6 +65,7 @@
 <link rel="stylesheet" href="css/hibrido.css?v=47">
 <link rel="stylesheet" href="css/responsive.css?v=47">
 <link rel="stylesheet" href="css/timeline.css?v=47">
+<link rel="stylesheet" href="css/claro.css?v=47">
 </head>
 <body>
 
