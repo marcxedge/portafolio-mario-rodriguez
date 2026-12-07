@@ -1,0 +1,80 @@
+/* Timelines como lista "historial de versiones" (js/timeline.js).
+   Android: lista M3 con indicador tonal azul y estados en verde.
+   iOS: lista agrupada inset como App Store Connect. */
+.projects-timeline-nav:has(+ .tl-list) { display: none !important; }
+
+.tl-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.tl-row {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 12px 8px 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s;
+}
+.tl-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 16px; }
+.tl-row + .tl-row::before { content: ""; position: absolute; top: 0; left: 82px; right: 0; height: 1px; background: var(--border); }
+.tl-row:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+
+/* Riel vertical que une las etapas */
+.tl-rail { position: relative; align-self: stretch; margin-block: -8px; width: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.tl-rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: var(--border); }
+.tl-row:first-child .tl-rail::before { top: 50%; }
+.tl-row:last-child .tl-rail::before { bottom: 50%; }
+.tl-row:only-child .tl-rail::before { display: none; }
+.tl-node { position: relative; display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text-mute); transition: background-color .2s, border-color .2s, box-shadow .2s; }
+.tl-row.is-on .tl-node { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+
+.tl-icon { width: 36px; height: 36px; flex-shrink: 0; border-radius: 22%; object-fit: cover; background: var(--surface-2); }
+.tl-icon.is-padded { object-fit: contain; padding: 4px; background: var(--logo-app, #fff); }
+
+.tl-txt { flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px; }
+.tl-txt strong { font-size: 0.9rem; font-weight: 600; line-height: 1.25; color: var(--text); }
+.tl-txt small { display: flex; flex-wrap: wrap; margin-left: -12px; font-size: 0.74rem; line-height: 1.35; color: var(--text-dim); }
+.tl-date, .tl-dur { white-space: nowrap; }
+.tl-date { margin-left: 12px; }
+.tl-dur { color: var(--text-mute); }
+/* El punto separador queda fuera de vista si la duración baja a otra línea */
+.tl-dur::before { content: "·"; display: inline-block; width: 12px; text-align: center; }
+
+.tl-row .status-chip { margin: 0; flex-shrink: 0; font-size: 0.68rem; padding: 2px 8px; }
+.tl-go { font-size: 20px; color: var(--text-mute); flex-shrink: 0; margin-left: -4px; transition: transform .2s, color .2s; }
+.tl-row.is-on .tl-go { color: var(--accent-ink); }
+
+/* Android (Play Console): indicador tonal en la fila activa */
+:root:not([data-platform="ios"]) .tl-row.is-on { background: var(--accent-soft); }
+:root:not([data-platform="ios"]) .tl-row.is-on .tl-txt strong { color: var(--accent-ink); }
+:root:not([data-platform="ios"]) .tl-row.is-on + .tl-row::before,
+:root:not([data-platform="ios"]) .tl-row.is-on::before { opacity: 0; }
+
+/* iOS (App Store Connect): lista agrupada sin borde, selección gris del sistema */
+:root[data-platform="ios"] .tl-list { border: 0; border-radius: 12px; }
+:root[data-platform="ios"] .tl-row.is-on { background: var(--surface-2); }
+:root[data-platform="ios"] .tl-row .status-chip { padding: 0; font-size: 0.72rem; }
+:root[data-platform="ios"] .tl-row:focus-visible { border-radius: 12px; }
+
+/* Pantallas pequeñas: el estado pasa a ser solo un punto de color para ganar espacio */
+@container device (max-width: 380px) {
+  .tl-row .status-chip { font-size: 0; gap: 0; padding: 0; background: none; }
+  .tl-row .status-chip::before { width: 8px; height: 8px; }
+}
+@container device (min-width: 600px) {
+  .tl-list { max-width: 720px; }
+  .tl-row { min-height: 60px; padding-inline: 10px 16px; }
+  .tl-icon { width: 40px; height: 40px; }
+  .tl-row + .tl-row::before { left: 88px; }
+}
+@media (prefers-reduced-motion: reduce) { .tl-row, .tl-node, .tl-go { transition: none; } }
