@@ -780,7 +780,7 @@ html:root[data-platform] body .device .appbar .appbar-brand { margin-left: 0; }
 
 /* Portada en móvil: menos aire encima y debajo de la foto, proporcional: 8 arriba y, como los iconos flotantes sobresalen unos 20 px por abajo, 28 hasta el título */
 @container device (max-width: 599px) {
-  html body .device #inicio .app-block:first-child { padding-top: 2px; }
+  html body .device #inicio .app-block:first-child { padding-top: 4px; }
   html body .device .hero-inner { gap: 28px; }
   html body .device .hero-visual { margin-bottom: 0; }
 }
