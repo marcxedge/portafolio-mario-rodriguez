@@ -65,7 +65,7 @@ const I18N_TRANSLATIONS = {
     nav: {
       home: 'Inicio', about: 'Sobre mí', experience: 'Trayectoria', skills: 'Aptitudes',
       project: 'Proyectos', certifications: 'Certificaciones', volunteering: 'Voluntariado',
-      contact: 'Contacto', downloadCV: 'Descargar CV'
+      contact: 'Contacto', downloadCV: 'Descargar CV', cvShort: 'Mi CV'
     },
     a11y: {
       toggleTheme: 'Cambiar tema', scrollDown: 'Desplazarse hacia abajo', openMenu: 'Abrir menú',
@@ -386,7 +386,7 @@ const I18N_TRANSLATIONS = {
     nav: {
       home: 'Home', about: 'About', experience: 'Background', skills: 'Skills',
       project: 'Projects', certifications: 'Certifications', volunteering: 'Volunteering',
-      contact: 'Contact', downloadCV: 'Download CV'
+      contact: 'Contact', downloadCV: 'Download CV', cvShort: 'My CV'
     },
     a11y: {
       toggleTheme: 'Switch theme', scrollDown: 'Scroll down', openMenu: 'Open menu',
