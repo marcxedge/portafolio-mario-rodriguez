@@ -188,22 +188,18 @@ function initLauncher() {
   document.addEventListener('i18n:changed', syncProxies);
   syncProxies();
 
-  // Al cargar se entra directo en Mi Portafolio: el contenido es lo primero.
-  // El escritorio queda a un toque del botón de inicio, que se señala con un
-  // aviso breve en la primera visita. Con ?tour=1 se recupera la guía completa
-  // sobre el escritorio, como antes.
-  if (window.GUIA?.variante) {
-    // Prototipo de guía: se arranca en el escritorio y la guía empieza tras la carga
-    setHome(true);
-    setTimeout(() => window.GUIA.start(), BOOT_DURATION + 300);
-  } else if (guiaForzada()) {
-    setHome(true);
+  // Al cargar se entra en el escritorio, como al desbloquear un móvil.
+  // En la primera visita llega la notificación de la guía (js/guia.js), que se
+  // queda hasta que se responde o se entra en una app. Con ?tour=1 se recupera
+  // la guía antigua de cuatro pasos.
+  setHome(true);
+  if (guiaForzada()) {
     setTimeout(() => initTour(), BOOT_DURATION);
+  } else if (window.GUIA?.pendiente()) {
+    setTimeout(() => window.GUIA.start(), BOOT_DURATION + 300);
   } else {
-    setHome(false);
-    setTimeout(() => initHomeHint(), BOOT_DURATION + 900);
+    setTimeout(() => initPushNote(), BOOT_DURATION + 3200);
   }
-  if (!window.GUIA?.variante) setTimeout(() => initPushNote(), BOOT_DURATION + 3200);
 
   // Elementos que llevan a una pestaña del portafolio (widget y notificación):
   // si se está en el escritorio, primero se abre la app

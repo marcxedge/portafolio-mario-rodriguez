@@ -1,21 +1,23 @@
 // ==========================================================================
-// Mario Rodríguez — Guía del escritorio (PROTOTIPO, tres opciones)
-//  ?guia=a  Conversación: hoja inferior tipo chat con respuestas rápidas
-//  ?guia=b  Consejos anclados a cada icono (tooltip M3 / popover de iOS)
-//  ?guia=c  Notificación que, al aceptarla, abre la conversación de la A
-// Con cualquiera de las tres el sitio arranca en el escritorio. La guía se
-// guarda como vista en localStorage; con el parámetro se fuerza siempre.
+// Mario Rodríguez — Guía del escritorio
+// En la primera visita llega una notificación mía que ofrece explicar cada
+// app. Se queda en pantalla hasta que se responde ("Sí, explícame" abre la
+// conversación, "Ahora no" la quita) o se entra por cuenta propia en una app.
+// Desde ese momento se guarda en localStorage y no vuelve a salir en ese
+// navegador. Para verla otra vez: ?guia=c (o ?guia=a / ?guia=b, las otras
+// dos opciones que se probaron: conversación directa y consejos por icono).
 // ==========================================================================
 
 (() => {
-  let variante = null;
+  let forzada = null;
   try {
     const v = new URLSearchParams(location.search).get('guia');
-    if (v === 'a' || v === 'b' || v === 'c') variante = v;
+    if (v === 'a' || v === 'b' || v === 'c') forzada = v;
   } catch { /* sin parámetro */ }
 
   const STORAGE_KEY = 'mr-guia-vista';
   const marcarVista = () => { try { localStorage.setItem(STORAGE_KEY, '1'); } catch { /* modo privado */ } };
+  const yaVista = () => { try { return localStorage.getItem(STORAGE_KEY) === '1'; } catch { return false; } };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const en = () => document.documentElement.lang === 'en';
 
@@ -245,16 +247,20 @@
     device.append(n);
     requestAnimationFrame(() => n.classList.add('is-visible'));
 
-    let timer;
+    let quitada = false;
     const quitar = () => {
-      clearTimeout(timer);
+      if (quitada) return;
+      quitada = true;
       n.classList.remove('is-visible');
       setTimeout(() => n.remove(), 400);
     };
     si.addEventListener('click', () => { quitar(); setTimeout(abrirChat, 250); });
     no.addEventListener('click', () => { marcarVista(); quitar(); });
-    // si nadie la toca se va sola, como una notificación de verdad, y no se repite
-    timer = setTimeout(() => { marcarVista(); quitar(); }, 12000);
+    // No se cierra sola: se queda hasta que se responde o se entra en una app
+    // por cuenta propia. Entonces se da por vista y no vuelve a salir.
+    device.querySelectorAll('[data-open-app], [data-mock], [data-goto], [data-launch]').forEach((b) => {
+      b.addEventListener('click', () => { if (quitada) return; marcarVista(); quitar(); });
+    });
   }
 
   /* ---------- Opción B: consejos anclados a cada icono ---------- */
@@ -349,11 +355,11 @@
   }
 
   window.GUIA = {
-    variante,
+    pendiente: () => !!forzada || !yaVista(),
     start() {
-      if (variante === 'a') abrirChat();
-      else if (variante === 'b') consejos();
-      else if (variante === 'c') notificacion();
+      if (forzada === 'a') abrirChat();
+      else if (forzada === 'b') consejos();
+      else notificacion();
     },
   };
 })();

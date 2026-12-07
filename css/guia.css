@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Guía del escritorio (PROTOTIPO): ?guia=a | b | c
+   Guía del escritorio: notificación que abre una conversación (?guia=c)
+   Las opciones A y B siguen disponibles con ?guia=a / ?guia=b
    A y C: conversación tipo mensajería (Google Mensajes en Android, Mensajes en iOS)
    B: consejos anclados (tooltip enriquecido M3 / popover de TipKit en iOS)
    ========================================================================== */
