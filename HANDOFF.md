@@ -117,7 +117,7 @@ Estructura DOM (simplificada), de afuera hacia adentro:
         .appbar                  → volver al escritorio + marca + idioma/tema + Descargar CV
         .screens                  → las 5 secciones, cada una con su .screen-scroll interno:
                                      #inicio, #proyecto, #experiencia, #habilidades, #contacto
-        .tabbar                   → Inicio · Proyectos · Trayectoria · Competencias · Contacto
+        .tabbar                   → Inicio · Trayectoria · Proyectos · Competencias · Contacto
         .to-top                   → botón de volver arriba dentro de la pantalla activa
         .tour (#tour)             → guía inicial (foco + tarjeta con pasos)
         .mockapp (#mockApp)       → pantalla donde se abren las apps del escritorio
