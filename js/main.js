@@ -153,22 +153,6 @@ function initProjectNav() {
       else if (e.key === 'End') { e.preventDefault(); activate(thumbs.at(-1)); thumbs.at(-1).focus(); }
     });
 
-    // Deslizar sobre la entrada abierta pasa a la anterior o la siguiente
-    let x0 = null, y0 = null;
-    container.addEventListener('touchstart', (e) => {
-      // la galería ya se desplaza en horizontal: ahí el gesto no es nuestro
-      if (e.touches.length !== 1 || e.target.closest('.project-gallery-wrap, .cert-timeline')) return;
-      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
-    }, { passive: true });
-    container.addEventListener('touchend', (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      const dy = e.changedTouches[0].clientY - y0;
-      // solo gestos claramente horizontales, para no robarle el scroll vertical
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.8) step(dx < 0 ? 1 : -1);
-      x0 = y0 = null;
-    }, { passive: true });
-
     // Las líneas van de lo más antiguo a lo más reciente: el indicador arranca
     // siempre en la última entrada, que es lo primero que interesa ver
     const inicial = thumbs.at(-1);
@@ -228,7 +212,7 @@ function initGalleryScroll() {
 }
 
 /* Carril de certificaciones: en escritorio no hay gesto táctil ni barra de
-   desplazamiento, así que se añaden flechas y arrastre con el ratón */
+   desplazamiento, así que se añaden flechas */
 function initCertScroll() {
   document.querySelectorAll('.cert-scroller').forEach((wrap) => {
     const track = wrap.querySelector('.cert-timeline');
@@ -250,37 +234,6 @@ function initCertScroll() {
     window.addEventListener('resize', update);
     document.addEventListener('app:screenchange', () => requestAnimationFrame(update));
     update();
-
-    // Arrastrar con el ratón, como en el móvil con el dedo
-    let x0 = 0, left0 = 0, dragging = false, moved = false;
-    track.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      e.stopPropagation();               // el arrastre vertical de la pantalla no debe intervenir
-      dragging = true; moved = false;
-      x0 = e.clientX; left0 = track.scrollLeft;
-    });
-    track.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - x0;
-      if (!moved && Math.abs(dx) > 4) {
-        moved = true;
-        track.classList.add('is-dragging');
-        try { track.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-      }
-      if (moved) { e.preventDefault(); track.scrollLeft = left0 - dx; }
-    });
-    const end = (e) => {
-      if (!dragging) return;
-      dragging = false;
-      track.classList.remove('is-dragging');
-      if (moved) {
-        const swallow = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
-        document.addEventListener('click', swallow, { capture: true, once: true });
-      }
-      try { track.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
-    };
-    track.addEventListener('pointerup', end);
-    track.addEventListener('pointercancel', end);
   });
 }
 

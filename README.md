@@ -17,7 +17,7 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
 - Entra **directo en Mi Portafolio**; en la primera visita, un aviso señala el botón de inicio que lleva al escritorio. La guía de 4 pasos sigue disponible con `?tour=1`.
 - **Idioma ES/EN** y **tema claro/oscuro**, desde la barra superior o el escritorio.
 - **Adaptación por candidatura**: con `?for=impacto` SL Assist y Unity/Blender pasan al frente.
-- Gestos de móvil dentro del marco: arrastre para desplazar y tirar hacia abajo para recargar.
+- Desplazamiento normal de una web (rueda, barra o dedo), sin gestos propios ni cursor de mano.
 
 ## Estructura
 
