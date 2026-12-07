@@ -240,8 +240,8 @@
 /* Icono en las barras (portafolio y apps): mismo tamaño que el resto de botones */
 .device .guia-open { display: inline-flex; align-items: center; justify-content: center; }
 .device .guia-open .material-symbols-rounded { font-size: 22px; line-height: 1; }
-:root:not([data-platform="ios"]) .device :is(.guia-open, .app-ico--guia) .mo-ios,
-:root[data-platform="ios"] .device :is(.guia-open, .app-ico--guia) .mo-android { display: none; }
+:root:not([data-platform="ios"]) .device :is(.guia-open, .app-ico--guia, .launcher-search) .mo-ios,
+:root[data-platform="ios"] .device :is(.guia-open, .app-ico--guia, .launcher-search) .mo-android { display: none; }
 :root[data-platform="ios"] .device .guia-open { color: var(--accent-ink); }
 
 /* App "Guía" en el escritorio: color plano de acento, sin degradado */
