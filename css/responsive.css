@@ -824,3 +824,10 @@ html body .device { height: auto; min-height: 100vh; min-height: 100dvh; overflo
 
 /* La lista de la línea de tiempo se queda bajo la barra superior */
 .device .tl-split .tl-list { top: calc(var(--appbar-h, 64px) + 16px); }
+
+/* Android en tablet y escritorio: los botones de tienda de la ficha también
+   ocupan todo el ancho, como "Ver repositorio", repartidos a partes iguales */
+@container device (min-width: 600px) {
+  :root:not([data-platform="ios"]) .device .project-footer .store-links { display: flex; flex-wrap: nowrap; width: 100%; }
+  :root:not([data-platform="ios"]) .device .project-footer .store-btn { flex: 1 1 0; justify-content: center; }
+}
