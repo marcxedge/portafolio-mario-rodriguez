@@ -192,3 +192,8 @@ html[data-platform] body .device .launcher .widget-project img { width: 32px; he
 html:not([data-platform="ios"]) body .device .launcher .widget-project img { border-radius: 50%; }
 html[data-platform] body .device .launcher .widget-project > span { min-width: 0; gap: 0; }
 html[data-platform="ios"] body .device .launcher .launcher-widgets { margin-top: 12px; }
+
+/* En el escritorio no existe el portafolio de debajo: sin barra superior, sin
+   pantallas y sin barra de navegación. Así la página no tiene nada que
+   desplazar y al deslizar no asoma el menú inferior del portafolio. */
+html body .device.is-home > :is(.appbar, .screens, .tabbar) { display: none !important; }

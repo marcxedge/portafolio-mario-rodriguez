@@ -82,7 +82,7 @@
     const refresh = () => {
       const dark = root.getAttribute('data-theme') !== 'light';
       const ios = root.dataset.platform === 'ios';
-      menu.querySelector('[data-menu-state="platform"]').textContent = ios ? 'iOS' : 'Android';
+      menu.querySelector('[data-menu-state="platform"]').textContent = ios ? 'Apple' : 'Android';
       menu.querySelector('[data-menu-icon="platform"]').textContent = ios ? 'phone_iphone' : 'phone_android';
       menu.querySelector('[data-menu-state="lang"]').textContent = t('cc.langValue');
       menu.querySelector('[data-menu-state="theme"]').textContent = t(dark ? 'cc.dark' : 'cc.light');
