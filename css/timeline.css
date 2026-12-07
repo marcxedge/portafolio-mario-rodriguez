@@ -48,7 +48,7 @@
 .tl-txt { flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px; }
 .tl-txt strong { font-size: 0.9rem; font-weight: 600; line-height: 1.25; color: var(--text); }
 .tl-txt small { display: flex; flex-wrap: wrap; margin-left: -12px; font-size: 0.74rem; line-height: 1.35; color: var(--text-dim); }
-.tl-date, .tl-dur { white-space: nowrap; }
+.tl-dur { white-space: nowrap; }
 .tl-date { margin-left: 12px; }
 .tl-dur { color: var(--text-mute); }
 /* El punto separador queda fuera de vista si la duración baja a otra línea */
@@ -65,13 +65,15 @@
 /* iOS (App Store Connect): lista agrupada sin borde, selección gris del sistema */
 :root[data-platform="ios"] .tl-list { border: 0; border-radius: 12px; }
 :root[data-platform="ios"] .tl-row.is-on { background: var(--surface-2); }
-:root[data-platform="ios"] .tl-row .status-chip { padding: 0; font-size: 0.72rem; }
+:root[data-platform="ios"] .tl-row .status-chip { padding: 0; font-size: 0.72rem; gap: 6px; }
+/* iOS: aire entre el estado y la flecha */
+:root[data-platform="ios"] .tl-row .status-chip + .tl-go { margin-left: 6px; }
 :root[data-platform="ios"] .tl-row:focus-visible { border-radius: 12px; }
 
 /* Pantallas pequeñas: el estado pasa a ser solo un punto de color para ganar espacio */
 @container device (max-width: 380px) {
-  .tl-row .status-chip { font-size: 0; gap: 0; padding: 0; background: none; }
-  .tl-row .status-chip::before { width: 8px; height: 8px; }
+  :root:not([data-platform="ios"]) .tl-row .status-chip { font-size: 0; gap: 0; padding: 0; background: none; }
+  :root:not([data-platform="ios"]) .tl-row .status-chip::before { width: 8px; height: 8px; }
 }
 @container device (min-width: 600px) {
   .tl-row { min-height: 60px; padding-inline: 10px 16px; }

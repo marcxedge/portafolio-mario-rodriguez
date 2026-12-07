@@ -107,7 +107,7 @@
             <img class="tl-icon${img.classList.contains('thumb-icon--padded') ? ' is-padded' : ''}" src="${img.getAttribute('src')}" alt="">
             <span class="tl-txt">
               <strong>${esc(ctrl.titulo(i))}</strong>
-              <small><span class="tl-date">${esc(fecha)}</span>${dur ? `<span class="tl-dur">${dur}</span>` : ''}</small>
+              <small><span class="tl-date">${esc(fecha).replace(/([A-Za-zé]{3,}\.?) (\d{4})/g, '$1\u00a0$2')}</span>${dur ? `<span class="tl-dur">${dur}</span>` : ''}</small>
             </span>
             ${chip ? `<span class="status-chip" data-state="${chip.dataset.state}">${esc(chip.textContent.trim())}</span>` : ''}
             <span class="tl-go material-symbols-rounded" aria-hidden="true"></span>
