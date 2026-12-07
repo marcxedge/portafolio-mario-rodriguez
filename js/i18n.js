@@ -25,7 +25,7 @@ const I18N_TRANSLATIONS = {
     },
     widgets: {
       availTitle: 'Disponible para trabajar', availMain: 'Hasta 30 h/semana', availSub: 'Valencia, España · o en remoto',
-      projectTitle: 'Proyecto destacado', projectSub: 'App de gimnasio · código en GitHub'
+      projectTitle: 'Último proyecto', projectSub: 'App de gimnasio · código en GitHub'
     },
     push: {
       time: 'ahora',
@@ -346,7 +346,7 @@ const I18N_TRANSLATIONS = {
     },
     widgets: {
       availTitle: 'Available for work', availMain: 'Up to 30 h/week', availSub: 'Valencia, Spain · or remote',
-      projectTitle: 'Featured project', projectSub: 'Gym app · code on GitHub'
+      projectTitle: 'Latest project', projectSub: 'Gym app · code on GitHub'
     },
     push: {
       time: 'now',
