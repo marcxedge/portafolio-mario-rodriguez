@@ -767,8 +767,8 @@ html body .device .app-block { padding: 8px 0; }
 
 /* La primera sección de cada pantalla arranca pegada a la barra superior, solo con
    el espacio normal de sección (8 en móvil, 12 desde 600); la portada conserva su aire */
-html body .device .screen:not(#inicio) .app-block:first-child { padding-top: 8px; }
-@container device (min-width: 600px) { html body .device .screen:not(#inicio) .app-block:first-child { padding-top: 12px; } }
+html body .device .screen:not(#inicio) .app-block:first-child { padding-top: 10px; }
+@container device (min-width: 600px) { html body .device .screen:not(#inicio) .app-block:first-child { padding-top: 14px; } }
 
 /* Apps del escritorio: algo más de aire entre la barra y la cabecera de la ficha */
 html:root[data-platform] .device .mock-project .project-card { padding-top: var(--pad-card-lg); }
@@ -780,7 +780,7 @@ html:root[data-platform] body .device .appbar .appbar-brand { margin-left: 0; }
 
 /* Portada en móvil: menos aire encima y debajo de la foto, proporcional: 8 arriba y, como los iconos flotantes sobresalen unos 20 px por abajo, 28 hasta el título */
 @container device (max-width: 599px) {
-  html body .device #inicio .app-block:first-child { padding-top: 0; }
+  html body .device #inicio .app-block:first-child { padding-top: 2px; }
   html body .device .hero-inner { gap: 28px; }
   html body .device .hero-visual { margin-bottom: 0; }
 }
