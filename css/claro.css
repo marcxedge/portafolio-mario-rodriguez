@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Modo claro suave: superficies tonales (opción B elegida por Mario).
+   Sin blanco puro: fondo y tarjetas en grises muy suaves y bordes casi
+   invisibles, como las superficies de M3 y los fondos agrupados de iOS.
+   Los colores de marca (azul y verde de Play Console, azul de App Store)
+   no cambian. Va al final para ganar a tiendas.css e hibrido.css.
+   ========================================================================== */
+:root:not([data-platform="ios"])[data-theme="light"] {
+  --bg: #EEF1F5; --bg-alt: #EEF1F5;
+  --store-bg: #EEF1F5; --console-bg: #E9EDF2;
+  --surface: #F7F9FB; --surface-2: #E2E7EE; --border: #D6DCE4;
+  --card-bg: #F7F9FB; --card-border: #E3E8EE;
+  --accent-soft: #D6E2F7;
+  --status-soft: #CDE8D5;
+  --photo-bg: #E2E7EE; --photo-bg-flat: #E2E7EE;
+  --stage: #D5DAE1;
+}
+:root[data-platform="ios"][data-theme="light"] {
+  --bg: #ECECF1; --bg-alt: #ECECF1;
+  --store-bg: #ECECF1; --console-bg: #ECECF1;
+  --surface: #F7F7FA; --surface-2: #E1E1E7; --border: #D1D1D6;
+  --card-bg: #F7F7FA; --card-border: #E3E3E8;
+  --sidebar-bg: #E5E5EB;
+  --photo-bg: #E1E1E7; --photo-bg-flat: #E1E1E7;
+  --stage: #CFCFD6;
+}
+
+/* Elementos con blanco fijo en claro: siguen a las tarjetas */
+:root[data-platform="ios"][data-theme="light"] .device .hero-featured,
+:root[data-platform="ios"][data-theme="light"] .seg-opt.is-on { background: var(--card-bg); }
