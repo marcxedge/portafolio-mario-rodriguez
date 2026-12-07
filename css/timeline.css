@@ -1,12 +1,15 @@
-/* Timelines como lista "historial de versiones" (js/timeline.js).
+/* Timelines como lista "historial de versiones" con vista lista-detalle (js/timeline.js).
    Android: lista M3 con indicador tonal azul y estados en verde.
    iOS: lista agrupada inset como App Store Connect. */
-.projects-timeline-nav:has(+ .tl-list) { display: none !important; }
+.projects-timeline-nav:has(+ .tl-split) { display: none !important; }
+/* Las entradas se muestran en el panel derecho (ancho) o en la pantalla de detalle (móvil) */
+.tl-split ~ .project-entry { display: none !important; }
+.tl-split { margin: 0 0 24px; }
+.tl-pane:empty { display: none; }
 
 .tl-list {
   display: flex;
   flex-direction: column;
-  margin: 0 0 24px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -51,7 +54,7 @@
 .tl-dur::before { content: "·"; display: inline-block; width: 12px; text-align: center; }
 
 .tl-row .status-chip { margin: 0; flex-shrink: 0; font-size: 0.68rem; padding: 2px 8px; }
-.tl-go { font-size: 20px; color: var(--text-mute); flex-shrink: 0; margin-left: -4px; transition: transform .2s, color .2s; }
+.tl-go { font-size: 20px; color: var(--text-mute); flex-shrink: 0; margin-left: -4px; transition: color .2s; }
 .tl-row.is-on .tl-go { color: var(--accent-ink); }
 
 /* Android (Play Console): indicador tonal en la fila activa */
@@ -76,4 +79,75 @@
   .tl-icon { width: 40px; height: 40px; }
   .tl-row + .tl-row::before { left: 88px; }
 }
-@media (prefers-reduced-motion: reduce) { .tl-row, .tl-node, .tl-go { transition: none; } }
+
+/* ---------- Lista y detalle lado a lado (≥ 840 px) ---------- */
+@container device (min-width: 840px) {
+  .tl-split { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .tl-split .tl-list { position: sticky; top: 16px; }
+  .tl-split .tl-row .status-chip { display: none; }
+  .tl-pane { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; min-height: 100%; }
+  :root[data-platform="ios"] .tl-pane { border: 0; border-radius: 12px; }
+  .tl-pane > .project-entry { display: block !important; margin: 0; animation: tl-pane-in .28s cubic-bezier(.2, .8, .2, 1); }
+  .tl-pane :is(.timeline-card, .edu-card, .project-card) { background: none; border: 0; box-shadow: none; padding: 0; }
+  /* iOS: en el panel no cabe el botón flotando a la derecha del título; va debajo */
+  :root[data-platform="ios"] .device .tl-pane .project-card .project-header { padding-right: 0; }
+  :root[data-platform="ios"] .device .tl-pane .project-card .project-footer { position: static; order: 2; top: auto; right: auto; margin: 14px 0 4px; }
+  :root[data-platform="ios"] .device .tl-pane .project-footer .store-links { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  :root[data-platform="ios"] .device .tl-pane .project-card .project-gallery-wrap { order: 3; }
+}
+@keyframes tl-pane-in { from { opacity: 0; transform: translateX(8px); } }
+
+/* ---------- Pantalla de detalle (< 840 px) ---------- */
+.tl-detail { position: fixed; inset: 0; z-index: 1500; }
+.tl-detail[hidden] { display: none; }
+.tl-detail-panel {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  background: var(--screen-bg, var(--bg)); color: var(--text);
+  transform: translateX(100%); transition: transform .32s cubic-bezier(.2, .8, .2, 1);
+}
+.tl-detail.is-open .tl-detail-panel { transform: none; }
+.tl-detail-bar {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  min-height: 64px; padding: env(safe-area-inset-top) 12px 0 4px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.tl-detail-back {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 2px;
+  min-width: 48px; height: 48px; padding: 0 12px; border-radius: 24px; color: var(--text);
+  font: inherit; -webkit-tap-highlight-color: transparent;
+}
+.tl-detail-back .material-symbols-rounded { font-size: 24px; }
+.tl-detail-back:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.tl-detail-back:focus-visible, .tl-detail-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tl-detail-backlbl:empty { display: none; }
+.tl-detail-title { flex: 1; min-width: 0; font-size: 1.1rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-detail-pos { font-size: .78rem; color: var(--text-mute); font-variant-numeric: tabular-nums; padding-right: 4px; }
+.tl-detail-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px 16px 24px; }
+.tl-detail-body > .project-entry { display: block !important; margin: 0; }
+.tl-detail-body :is(.timeline-card, .edu-card) { background: none; border: 0; box-shadow: none; padding: 0; }
+.tl-detail-nav {
+  display: flex; gap: 8px; flex-shrink: 0;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: var(--surface); border-top: 1px solid var(--border);
+}
+.tl-detail-nav button {
+  all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-width: 0; min-height: 48px;
+  display: flex; align-items: center; gap: 4px; padding: 0 12px; border-radius: 24px;
+  font: inherit; font-size: .86rem; font-weight: 600; color: var(--accent-ink); -webkit-tap-highlight-color: transparent;
+}
+.tl-detail-nav button[hidden] { display: flex; visibility: hidden; }
+.tl-detail-nav .tl-detail-next { justify-content: flex-end; }
+.tl-detail-nav button:hover { background: var(--accent-soft); }
+.tl-detail-nav .material-symbols-rounded { font-size: 22px; flex-shrink: 0; }
+.tl-detail-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* iOS: barra translúcida, título centrado y Atrás en azul con el nombre de la pantalla */
+:root[data-platform="ios"] .tl-detail-bar { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); min-height: 52px; }
+:root[data-platform="ios"] .tl-detail-back { color: var(--accent); padding: 0 8px 0 2px; font-size: 1rem; }
+:root[data-platform="ios"] .tl-detail-back .material-symbols-rounded { font-size: 30px; margin-right: -4px; }
+:root[data-platform="ios"] .tl-detail-title { position: absolute; left: 30%; right: 30%; text-align: center; font-size: 1rem; font-weight: 600; }
+:root[data-platform="ios"] .tl-detail-pos { margin-left: auto; }
+:root[data-platform="ios"] .tl-detail-nav { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+:root[data-platform="ios"] .tl-detail-nav button { color: var(--accent); font-weight: 400; }
+:root[data-platform="ios"] .tl-detail-nav button:hover { background: none; opacity: .7; }
+:root[data-platform="ios"] .tl-detail-bar { position: relative; }
+@media (prefers-reduced-motion: reduce) { .tl-row, .tl-node, .tl-go, .tl-detail-panel { transition: none; } .tl-pane > .project-entry { animation: none; } }
