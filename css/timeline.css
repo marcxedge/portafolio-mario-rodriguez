@@ -83,7 +83,8 @@
 /* ---------- Lista y detalle lado a lado (≥ 840 px) ---------- */
 @container device (min-width: 840px) {
   .tl-split { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
-  .tl-split .tl-list { position: sticky; top: 16px; }
+  /* bajo la barra superior fija (el documento es el que desplaza) */
+  .tl-split .tl-list { position: sticky; top: 84px; }
   .tl-split .tl-row .status-chip { display: none; }
   .tl-pane { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; min-height: 100%; }
   :root[data-platform="ios"] .tl-pane { border: 0; border-radius: 12px; }

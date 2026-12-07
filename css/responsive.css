@@ -133,7 +133,7 @@
   }
   :root:not([data-platform="ios"]) .device .tab { width: 80px; }
   :root:not([data-platform="ios"]) .device .tab svg { padding: 4px 16px; }
-  :root:not([data-platform="ios"]) .device .screens { margin-left: 80px; border-top-left-radius: 16px; overflow: hidden; }
+  :root:not([data-platform="ios"]) .device .screens { margin-left: 80px; border-top-left-radius: 16px; overflow: clip; }
   :root:not([data-platform="ios"]) .device .to-top { right: 24px; }
 }
 

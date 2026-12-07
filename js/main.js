@@ -560,13 +560,13 @@ function initAudience() {
 
   document.documentElement.dataset.audience = 'impacto';
 
-  // SL Assist primero en la línea de proyectos, y abierto por defecto
+  // SL Assist primero en la línea de proyectos. Abierta por defecto queda
+  // siempre la entrada más reciente (Lift.xto), como en el resto del sitio.
   const nav = document.querySelector('#proyecto .projects-timeline-nav');
   const tesis = nav?.querySelector('[data-target="project-tesis"]');
   if (nav && tesis) {
     nav.prepend(tesis);
     nav.querySelectorAll('.project-thumb').forEach((t, i) => t.style.setProperty('--i', i));
-    tesis.click();
   }
 
   // Unity y Blender al frente de Competencias: es lo que mira un estudio de
