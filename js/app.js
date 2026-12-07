@@ -192,14 +192,18 @@ function initLauncher() {
   // El escritorio queda a un toque del botón de inicio, que se señala con un
   // aviso breve en la primera visita. Con ?tour=1 se recupera la guía completa
   // sobre el escritorio, como antes.
-  if (guiaForzada()) {
+  if (window.GUIA?.variante) {
+    // Prototipo de guía: se arranca en el escritorio y la guía empieza tras la carga
+    setHome(true);
+    setTimeout(() => window.GUIA.start(), BOOT_DURATION + 300);
+  } else if (guiaForzada()) {
     setHome(true);
     setTimeout(() => initTour(), BOOT_DURATION);
   } else {
     setHome(false);
     setTimeout(() => initHomeHint(), BOOT_DURATION + 900);
   }
-  setTimeout(() => initPushNote(), BOOT_DURATION + 3200);
+  if (!window.GUIA?.variante) setTimeout(() => initPushNote(), BOOT_DURATION + 3200);
 
   // Elementos que llevan a una pestaña del portafolio (widget y notificación):
   // si se está en el escritorio, primero se abre la app
