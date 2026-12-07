@@ -79,3 +79,6 @@
 :root[data-claro="c"]:not([data-platform="ios"])[data-theme="light"] .device .hero-featured {
   background: linear-gradient(100deg, #D3E4D8 0%, #D3E0EC 100%);
 }
+/* B y C: el segmento activo de iOS tampoco queda en blanco puro */
+:root[data-claro="b"][data-platform="ios"][data-theme="light"] .seg-opt.is-on,
+:root[data-claro="c"][data-platform="ios"][data-theme="light"] .seg-opt.is-on { background: var(--card-bg); }
