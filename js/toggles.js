@@ -1,0 +1,130 @@
+// ==========================================================================
+// Interruptores de interfaz, idioma y tema
+// Cada ajuste es un control de dos posiciones con el estilo de la plataforma:
+// botón segmentado de Material 3 en Android y control segmentado en iOS.
+// En web van en la barra superior (y en la de las apps del escritorio); en
+// móvil, dentro del menú de más opciones. Los botones originales siguen
+// siendo la fuente de verdad: el control solo los pulsa y refleja su estado.
+// ==========================================================================
+(() => {
+  const root = document.documentElement;
+  const lang = () => (root.lang === 'en' ? 'en' : 'es');
+  const t = (k) => (window.I18N ? window.I18N.get(lang(), k) : '');
+  const SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const LUNA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  const AJUSTES = {
+    platform: {
+      src: 'platformToggle',
+      titulo: 'cc.platform',
+      valor: () => (root.dataset.platform === 'ios' ? 'ios' : 'android'),
+      opciones: [
+        { v: 'android', html: '<img src="assets/img/stack/android.svg" alt="">', nombre: () => 'Android' },
+        { v: 'ios', html: '<img class="seg-apple" src="assets/img/store/apple.webp" alt="">', nombre: () => 'iOS' },
+      ],
+    },
+    lang: {
+      src: 'langToggle',
+      titulo: 'cc.lang',
+      valor: lang,
+      opciones: [
+        { v: 'es', html: 'ES', nombre: () => 'Español' },
+        { v: 'en', html: 'EN', nombre: () => 'English' },
+      ],
+    },
+    theme: {
+      src: 'themeToggle',
+      titulo: 'cc.theme',
+      valor: () => (root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'),
+      opciones: [
+        { v: 'light', html: SOL, nombre: () => t('cc.light') },
+        { v: 'dark', html: LUNA, nombre: () => t('cc.dark') },
+      ],
+    },
+  };
+
+  // Se pulsa el botón original con un clic que no sube por el documento, para
+  // que el menú de más opciones no lo tome como un clic fuera y se cierre
+  const pulsar = (id) => document.getElementById(id)?.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true }));
+
+  const crear = (clave) => {
+    const a = AJUSTES[clave];
+    const seg = document.createElement('div');
+    seg.className = 'seg';
+    seg.dataset.seg = clave;
+    seg.setAttribute('role', 'radiogroup');
+    a.opciones.forEach((o) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'seg-opt';
+      b.dataset.v = o.v;
+      b.setAttribute('role', 'radio');
+      b.innerHTML = o.html;
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();          // el menú de más opciones sigue abierto
+        if (a.valor() !== o.v) pulsar(a.src);
+      });
+      seg.appendChild(b);
+    });
+    // flechas para moverse entre las dos opciones, como en un grupo de radio
+    seg.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      pulsar(a.src);
+      requestAnimationFrame(() => seg.querySelector('[aria-checked="true"]')?.focus());
+    });
+    return seg;
+  };
+
+  const sincronizar = () => {
+    document.querySelectorAll('.seg[data-seg]').forEach((seg) => {
+      const a = AJUSTES[seg.dataset.seg];
+      const actual = a.valor();
+      seg.setAttribute('aria-label', t(a.titulo));
+      seg.querySelectorAll('.seg-opt').forEach((b) => {
+        const o = a.opciones.find((x) => x.v === b.dataset.v);
+        const on = o.v === actual;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-checked', String(on));
+        b.tabIndex = on ? 0 : -1;
+        b.setAttribute('aria-label', o.nombre());
+        b.title = o.nombre();
+      });
+    });
+  };
+
+  const grupo = () => {
+    const g = document.createElement('div');
+    g.className = 'seg-group';
+    ['platform', 'lang', 'theme'].forEach((k) => g.appendChild(crear(k)));
+    return g;
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Barra superior del portafolio (web)
+    const acciones = document.querySelector('.appbar .appbar-actions');
+    if (acciones) acciones.insertBefore(grupo(), acciones.querySelector('#cvDownload'));
+
+    // Barra de las apps del escritorio (web)
+    const mock = document.querySelector('.mock-bar .mock-actions');
+    if (mock) mock.insertBefore(grupo(), mock.querySelector('.appbar-more-wrap'));
+
+    // Menús de más opciones (móvil): cada fila lleva su interruptor
+    document.querySelectorAll('.appbar-menu [data-menu-target]').forEach((item) => {
+      const clave = Object.keys(AJUSTES).find((k) => AJUSTES[k].src === item.dataset.menuTarget);
+      if (!clave) return;
+      const fila = document.createElement('div');
+      fila.className = 'appbar-menu-item has-seg';
+      fila.setAttribute('role', 'group');
+      fila.tabIndex = -1;
+      while (item.firstChild) fila.appendChild(item.firstChild);
+      fila.appendChild(crear(clave));
+      item.replaceWith(fila);
+    });
+
+    sincronizar();
+    new MutationObserver(sincronizar).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-platform', 'lang'] });
+    document.addEventListener('i18n:changed', sincronizar);
+  });
+})();

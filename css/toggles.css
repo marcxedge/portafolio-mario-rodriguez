@@ -1,0 +1,113 @@
+/* ==========================================================================
+   INTERRUPTORES DE INTERFAZ, IDIOMA Y TEMA (js/toggles.js)
+   Android: botón segmentado de Material 3 (contorno, esquinas completas,
+   segmento activo en secondary container).
+   iOS: control segmentado (pista gris, segmento activo en blanco elevado).
+   Web: en la barra superior. Móvil (<600): dentro del menú de más opciones.
+   ========================================================================== */
+
+/* Los botones de icono originales siguen existiendo, pero ya no se ven */
+.device .appbar-actions > :is(#platformToggle, #langToggle, #themeToggle),
+.device .mock-actions > .mock-chip { display: none !important; }
+
+.seg-group { display: flex; align-items: center; gap: 8px; }
+@container device (max-width: 599px) {
+  .device :is(.appbar-actions, .mock-actions) > .seg-group { display: none; }
+}
+
+.seg {
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+.seg-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  padding: 0 10px;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-family: 'Roboto', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.seg-opt svg { width: 18px; height: 18px; }
+.seg-opt img { width: 18px; height: 18px; object-fit: contain; }
+.seg-opt .seg-apple { filter: invert(1); }
+:root[data-theme="light"] .seg-opt .seg-apple { filter: none; }
+.seg-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; position: relative; z-index: 1; }
+.seg-opt:not(.is-on) img { opacity: 0.55; }
+
+/* ---------- Android · botón segmentado M3 ---------- */
+:root:not([data-platform="ios"]) .seg {
+  height: 40px;
+  border: 1px solid color-mix(in srgb, var(--text) 38%, transparent);
+  border-radius: 999px;
+  overflow: hidden;
+}
+:root:not([data-platform="ios"]) .seg-opt + .seg-opt { border-left: 1px solid color-mix(in srgb, var(--text) 38%, transparent); }
+:root:not([data-platform="ios"]) .seg-opt { min-width: 44px; }
+:root:not([data-platform="ios"]) .seg-opt:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+:root:not([data-platform="ios"]) .seg-opt.is-on { background: var(--accent-soft); color: var(--accent-ink); }
+
+/* ---------- iOS · control segmentado ---------- */
+:root[data-platform="ios"] .seg {
+  height: 32px;
+  padding: 2px;
+  border-radius: 9px;
+  background: rgba(118, 118, 128, 0.24);
+}
+:root[data-platform="ios"][data-theme="light"] .seg { background: rgba(118, 118, 128, 0.12); }
+:root[data-platform="ios"] .seg-opt {
+  min-width: 38px;
+  border-radius: 7px;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+:root[data-platform="ios"] .seg-opt.is-on {
+  background: #636366;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+}
+:root[data-platform="ios"][data-theme="light"] .seg-opt.is-on { background: #FFFFFF; }
+
+/* ---------- Filas del menú de más opciones (móvil) ---------- */
+.device .appbar-menu { min-width: 288px; max-width: calc(100vw - 24px); }
+.device .appbar-menu-item.has-seg { cursor: default; gap: 12px; }
+.device .appbar-menu-item.has-seg .ami-text small { display: none; }
+.device .appbar-menu-item.has-seg:focus { outline: none; }
+:root:not([data-platform="ios"]) .device .appbar-menu-item.has-seg:hover { background: none; }
+/* iOS: icono a la izquierda, texto y el control al final de la fila */
+:root[data-platform="ios"] .device .appbar-menu-item.has-seg { flex-direction: row; }
+:root[data-platform="ios"] .device .appbar-menu-item.has-seg:active { background: none; }
+:root:not([data-platform="ios"]) .device .appbar-menu .seg { height: 36px; }
+
+/* Tablet (600–839): segmentos más estrechos para que quepan con el título */
+@container device (max-width: 839px) {
+  .device .appbar .seg-group, .device .mock-bar .seg-group { gap: 6px; }
+  .device .appbar .seg-opt, .device .mock-bar .seg-opt { min-width: 34px !important; padding: 0 6px; }
+}
+
+/* iOS: con los controles en la barra el título solo se centra cuando hay
+   sitio de verdad; si no, va a la izquierda para que no se monten */
+@container device (max-width: 1239px) {
+  :root[data-platform="ios"] .device .appbar .appbar-brand {
+    position: static;
+    left: auto;
+    transform: none;
+    pointer-events: auto;
+  }
+}
