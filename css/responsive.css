@@ -759,3 +759,8 @@ html:has(#bootScreen:not(.is-off)) body { background-color: #000 !important; }
   }
   html:root:not([data-platform="ios"]) body .device .tabbar .tab { gap: 2px; }
 }
+
+/* Aún más compacto entre secciones (Mario, dic 2026): 8 arriba y abajo de cada sección
+   en móvil (16 entre una y otra) y 12 desde 600 (24 entre una y otra) */
+html body .device .app-block { padding: 8px 0; }
+@container device (min-width: 600px) { html body .device .app-block { padding: 12px 0; } }
