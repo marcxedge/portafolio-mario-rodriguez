@@ -705,7 +705,7 @@ html:root[data-platform] .device .mock-body:not(.mock-project):not(.mock-drive) 
    del mismo tamaño; el de tema ya no suma el hueco del icono oculto */
 html body .device .launcher { background-image: none; }
 .launcher-chip { position: relative; }
-html body .device .launcher-tools { top: calc(12px + env(safe-area-inset-top, 0px)); }
+html body .device .launcher-tools { top: calc(6px + env(safe-area-inset-top, 0px)); }
 .launcher-chip:has(.icon-sun) { width: 44px; padding: 0; }
 .launcher-chip :is(.icon-sun, .icon-moon) { position: absolute; transition: opacity 0.25s, transform 0.4s; }
 
@@ -723,7 +723,7 @@ html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill
 
 /* Aire encima de la barra superior, en todas las pieles y tamaños */
 html:root[data-platform] body .device .appbar,
-html:root[data-platform] body .device .mockapp .mock-bar { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+html:root[data-platform] body .device .mockapp .mock-bar { padding-top: calc(6px + env(safe-area-inset-top, 0px)); }
 html:root:not([data-platform="ios"]) body .device .mockapp .mock-bar { padding-bottom: 12px; }
 html:root[data-platform="ios"] body .device .mockapp .mock-bar { padding-bottom: 8px; }
 /* Entre secciones: 16 arriba y abajo en móvil (32 entre una y otra), 24 desde 600 */
@@ -764,3 +764,16 @@ html:has(#bootScreen:not(.is-off)) body { background-color: #000 !important; }
    en móvil (16 entre una y otra) y 12 desde 600 (24 entre una y otra) */
 html body .device .app-block { padding: 8px 0; }
 @container device (min-width: 600px) { html body .device .app-block { padding: 12px 0; } }
+
+/* La primera sección de cada pantalla arranca pegada a la barra superior, solo con
+   el espacio normal de sección (8 en móvil, 12 desde 600); la portada conserva su aire */
+html body .device .screen:not(#inicio) .app-block:first-child { padding-top: 8px; }
+@container device (min-width: 600px) { html body .device .screen:not(#inicio) .app-block:first-child { padding-top: 12px; } }
+
+/* Apps del escritorio: algo más de aire entre la barra y la cabecera de la ficha */
+html:root[data-platform] .device .mock-project .project-card { padding-top: var(--pad-card-lg); }
+
+/* Flecha atrás y título: 12 px de separación en la barra del portafolio y en la de las apps */
+html:root[data-platform] body .device .appbar .appbar-back,
+html:root[data-platform] body .device .mockapp .mock-back { margin-right: 8px; }
+html:root[data-platform] body .device .appbar .appbar-brand { margin-left: 0; }
