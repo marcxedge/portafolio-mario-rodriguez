@@ -258,6 +258,9 @@ html body .device :is(.appbar-actions, .mock-actions) .guia-open:hover { backgro
   inset: 0;
   z-index: 69;
   background: rgba(0, 0, 0, 0.32);
+  /* el mismo desenfoque que el fondo del visor de imágenes de los proyectos */
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   opacity: 0;
   transition: opacity 0.3s var(--ease);
 }
