@@ -63,7 +63,7 @@ const I18N_TRANSLATIONS = {
       opening: 'Abriendo Mi Portafolio'
     },
     nav: {
-      home: 'Inicio', about: 'Sobre mí', experience: 'Trayectoria', skills: 'Competencias',
+      home: 'Inicio', about: 'Sobre mí', experience: 'Trayectoria', skills: 'Aptitudes',
       project: 'Proyectos', certifications: 'Certificaciones', volunteering: 'Voluntariado',
       contact: 'Contacto', downloadCV: 'Descargar CV'
     },
@@ -110,12 +110,12 @@ const I18N_TRANSLATIONS = {
       job4ThumbTitle: 'Especialista I+D'
     },
     skills: {
-      tag: 'Stack', title: 'Competencias técnicas',
+      tag: 'Stack', title: 'Aptitudes técnicas',
       mobileTitle: 'Desarrollo Móvil', aiTitle: 'IA & Integración', mlMobile: 'Machine Learning Móvil', djiSdk: 'SDK DJI (Drones)', kotlin: 'Kotlin / Kotlin Multiplataforma',
       frontendTitle: 'Frontend Web', backendTitle: 'Backend & BD', methodsTitle: 'Metodologías', toolsTitle: 'Herramientas',
       learningTitle: 'Explorando por mi cuenta',
       learningNote: 'Nivel inicial, aprendido de forma autodidacta por interés en los videojuegos y el 3D.',
-      softTitle: 'Competencias blandas', soft1: 'Liderazgo', soft2: 'Resolución de problemas', soft3: 'Aprendizaje continuo', soft4: 'Proactividad',
+      softTitle: 'Aptitudes blandas', soft1: 'Liderazgo', soft2: 'Resolución de problemas', soft3: 'Aprendizaje continuo', soft4: 'Proactividad',
       langTag: 'Comunicación', langTitle: 'Idiomas', langSpanish: 'Español', langNative: 'Nativo',
       langEnglish: 'Inglés'
     },
@@ -384,7 +384,7 @@ const I18N_TRANSLATIONS = {
       opening: 'Opening My Portfolio'
     },
     nav: {
-      home: 'Home', about: 'About', experience: 'Background', skills: 'Expertise',
+      home: 'Home', about: 'About', experience: 'Background', skills: 'Skills',
       project: 'Projects', certifications: 'Certifications', volunteering: 'Volunteering',
       contact: 'Contact', downloadCV: 'Download CV'
     },
