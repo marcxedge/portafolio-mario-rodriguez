@@ -512,9 +512,9 @@ function initMockApps() {
     el.classList.add('mock-drive');
     el.innerHTML = `
       <div class="cv-bar">
-        <div class="cv-langs" role="group">
-          <button type="button" class="cv-lang" data-cv-lang="es">ES</button>
-          <button type="button" class="cv-lang" data-cv-lang="en">EN</button>
+        <div class="cv-langs seg" role="group">
+          <button type="button" class="cv-lang seg-opt" data-cv-lang="es">ES</button>
+          <button type="button" class="cv-lang seg-opt" data-cv-lang="en">EN</button>
         </div>
         <a class="cv-dl" data-cv-dl download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
