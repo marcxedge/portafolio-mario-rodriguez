@@ -747,3 +747,15 @@ html:has(#bootScreen:not(.is-off)) body { background-color: #000 !important; }
 .photo-chip.chip-web { color: var(--text); }
 .photo-chip .chip-web-ico { width: 30px; height: 30px; }
 .screen .photo-chip .chip-web-ico { width: 26px; height: 26px; }
+
+/* Android móvil: barra de navegación más compacta (unos 64 px), con la píldora
+   y las etiquetas igual de legibles y la zona de gestos respetada */
+@container device (max-width: 599px) {
+  html:root:not([data-platform="ios"]) body .device .tabbar {
+    min-height: 0;
+    height: auto;
+    padding-top: 6px;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  html:root:not([data-platform="ios"]) body .device .tabbar .tab { gap: 2px; }
+}
