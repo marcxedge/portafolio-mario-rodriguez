@@ -17,11 +17,11 @@ const I18N_TRANSLATIONS = {
     },
     menu: { more: 'Más opciones' },
     platform: {
-      toggle: 'Cambiar interfaz Android / iOS',
+      toggle: 'Cambiar interfaz Android / Apple',
       android: 'Interfaz Android',
-      ios: 'Interfaz iOS',
+      ios: 'Interfaz Apple',
       androidSub: 'Adopta el diseño de Android',
-      iosSub: 'Adopta el diseño de iOS'
+      iosSub: 'Adopta el diseño de Apple'
     },
     widgets: {
       availTitle: 'Disponible para trabajar', availMain: 'Hasta 30 h/semana', availSub: 'Valencia, España · o en remoto',
@@ -338,11 +338,11 @@ const I18N_TRANSLATIONS = {
     },
     menu: { more: 'More options' },
     platform: {
-      toggle: 'Switch Android / iOS interface',
+      toggle: 'Switch Android / Apple interface',
       android: 'Android interface',
-      ios: 'iOS interface',
+      ios: 'Apple interface',
       androidSub: 'Uses the Android design',
-      iosSub: 'Uses the iOS design'
+      iosSub: 'Uses the Apple design'
     },
     widgets: {
       availTitle: 'Available for work', availMain: 'Up to 30 h/week', availSub: 'Valencia, Spain · or remote',

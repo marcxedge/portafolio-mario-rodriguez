@@ -20,7 +20,7 @@
       valor: () => (root.dataset.platform === 'ios' ? 'ios' : 'android'),
       opciones: [
         { v: 'android', html: '<img src="assets/img/stack/android.svg" alt="">', nombre: () => 'Android' },
-        { v: 'ios', html: '<img class="seg-apple" src="assets/img/store/apple.webp" alt="">', nombre: () => 'iOS' },
+        { v: 'ios', html: '<img class="seg-apple" src="assets/img/store/apple.webp" alt="">', nombre: () => 'Apple' },
       ],
     },
     lang: {
