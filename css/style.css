@@ -1759,9 +1759,6 @@ img[src$="profile.webp"] { background: var(--photo-bg-flat); }
 .cert-nav:active { transform: translateY(-50%); }
 .cert-scroller.is-scrollable .cert-nav { opacity: 1; visibility: visible; }
 .cert-scroller.is-scrollable .cert-nav:disabled { opacity: 0; visibility: hidden; }
-.cert-timeline { cursor: grab; }
-.cert-timeline.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.cert-timeline.is-dragging * { pointer-events: none; }
 /* En pantallas táctiles el dedo basta: sin flechas */
 @media (hover: none) {
   .cert-nav { display: none; }

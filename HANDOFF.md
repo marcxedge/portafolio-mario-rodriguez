@@ -31,7 +31,7 @@ inferiores, escritorio con iconos, botón físico lateral), como si fuera un dis
 │   │                     #   timelines, galerías, tiras de tecnologías, modales
 │   └── app.css           # Estilos del "app-shell": marco del dispositivo, barra de estado,
 │                          #   barra de apps, tabbar, escritorio, guía inicial, apps del
-│                          #   escritorio (visores de PDF, fichas de proyecto), tirar para recargar
+│                          #   escritorio (visores de PDF, fichas de proyecto)
 ├── js/
 │   ├── i18n.js            # Diccionario de traducciones ES/EN + motor de aplicación
 │   │                       #   (data-i18n, data-i18n-html, data-i18n-attr) + I18N_CV_PATHS
@@ -40,8 +40,7 @@ inferiores, escritorio con iconos, botón físico lateral), como si fuera un dis
 │   │                         #   galerías y lightbox, "Ver más", tiras de tecnologías y su
 │   │                         #   modal (TECH_PROYECTOS/TECH_LOGOS/TECH_NOMBRES), ?for=impacto
 │   └── app.js                 # Interacciones del APP-SHELL: encendido, escritorio, guía
-│                               #   inicial, pestañas, apps del escritorio, arrastre para
-│                               #   desplazar, tirar para recargar, barra de estado
+│                               #   inicial, pestañas, apps del escritorio, barra de estado
 ├── assets/
 │   ├── CV_Mario_Rodriguez_ES.pdf   # CV en español — "Descargar CV" y Mi CV lo sirven en ES
 │   ├── CV_Mario_Rodriguez_EN.pdf   # CV en inglés — lo sirven cuando el sitio está en EN
@@ -121,7 +120,6 @@ Estructura DOM (simplificada), de afuera hacia adentro:
         .tabbar                   → Inicio · Proyectos · Trayectoria · Competencias · Contacto
         .to-top                   → botón de volver arriba dentro de la pantalla activa
         .tour (#tour)             → guía inicial (foco + tarjeta con pasos)
-        .pull-refresh             → indicador de "tirar para recargar"
         .mockapp (#mockApp)       → pantalla donde se abren las apps del escritorio
         .launcher (#launcher)     → escritorio: reloj, fecha, chips de idioma/tema, iconos
     .home-btn (#homeBtn)        → botón físico lateral (derecha en desktop/tablet, abajo en
@@ -185,13 +183,12 @@ Proyectos, sube la tarjeta de Unity/Blender al frente de Competencias y cambia a
 por variantes declaradas en `i18n.js` (p. ej. `projectsSection.introImpact`). Sin parámetro, el
 sitio se comporta como siempre.
 
-### Gestos dentro del marco
+### Desplazamiento dentro del marco
 
-- **Arrastre para desplazar** (`initDragScroll`) en `.screen-scroll` y `.mock-body`. Solo
-  captura el puntero cuando hay un arrastre real (>4px), para no romper los clics.
-- **Tirar para recargar** (`initPullToRefresh`): como el documento no desplaza (todo el scroll
-  vive en `.screen-scroll`), el gesto nativo del navegador móvil no funciona; se reimplementó
-  dentro del marco (umbral 72px).
+- Sin gestos propios (dic 2026): se quitaron el arrastre con cursor de mano, tirar para
+  recargar, deslizar entre entradas de proyectos y arrastrar los paneles inferiores para
+  cerrarlos. Todo se desplaza como una web normal (rueda, barra, teclado o dedo); el carril
+  de certificaciones conserva sus flechas en escritorio.
 - Márgenes laterales unificados con la variable CSS `--screen-pad`.
 
 ### Nota sobre los bordes redondeados del marco
@@ -305,7 +302,7 @@ perder tiempo re-descubriéndolas:
 El rediseño "app-shell" (marco de dispositivo simulado) ya estaba en marcha antes de esta
 sesión de contexto. Lo que se hizo después, en orden:
 
-1. **Scroll por arrastre con el mouse** en `.screen-scroll`/`.mock-body`, simulando un gesto
+1. **Scroll por arrastre con el mouse** (retirado en dic 2026) en `.screen-scroll`/`.mock-body`, simulando un gesto
    táctil. Se exploró (y se descartó) una función de selección de texto automática con
    Mayús+arrastre; la versión final es arrastre simple sin ninguna validación ni excepción.
 2. **Fix crítico de `setPointerCapture`**: capturar el puntero en cada `pointerdown` rompía
@@ -375,7 +372,7 @@ sesión de contexto. Lo que se hizo después, en orden:
     progreso y panel; poco después **se retiró entera** (archivo, estilos y textos). De ella solo
     sobrevive `?for=impacto`, movido a `main.js`. En el mismo cambio se unificaron márgenes
     (`--screen-pad`) y se actualizó el retrato.
-15. **Tirar para recargar** reimplementado dentro del marco.
+15. **Tirar para recargar** reimplementado dentro del marco (retirado en dic 2026).
 16. **Mi CV** (nov 2026): nueva app con visor estilo Drive, respaldo con imagen si el PDF no
     llega, y CV actualizados. El icono de Mi Portafolio pasó de la foto a un maletín SVG.
 17. **Unity y Blender** como conocimientos autodidactas, visibles para candidaturas de juegos

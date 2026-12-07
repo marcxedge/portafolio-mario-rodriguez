@@ -52,44 +52,14 @@
     toast(t(`platform.${next}`), t(`platform.${next}Sub`));
   };
 
-  /* ---------- Paneles inferiores (bottom sheets) arrastrables ---------- */
-  // La galería y Tecnologías se abren desde abajo; se cierran arrastrando hacia
-  // abajo desde el asa o desde la parte superior del panel.
+  /* ---------- Paneles inferiores (bottom sheets) ---------- */
+  // La galería y Tecnologías se abren desde abajo y se cierran con su botón.
   const initSheets = () => {
     document.querySelectorAll('.gallery-modal').forEach((modal) => {
       const sheet = modal.querySelector('.gallery-modal-dialog');
       const closeBtn = modal.querySelector('.gallery-modal-close');
       if (!sheet || !closeBtn) return;
       modal.classList.add('is-sheet');
-      const grip = document.createElement('span');
-      grip.className = 'sheet-grip';
-      grip.setAttribute('aria-hidden', 'true');
-      sheet.prepend(grip);
-
-      let y0 = null, dy = 0, t0 = 0, id = null;
-      sheet.addEventListener('pointerdown', (e) => {
-        const r = sheet.getBoundingClientRect();
-        const onTop = e.clientY - r.top < 56 || e.target === grip;
-        if (!onTop || sheet.scrollTop > 0 || e.target.closest('button, a')) return;
-        y0 = e.clientY; dy = 0; t0 = performance.now(); id = e.pointerId;
-        sheet.classList.add('is-dragging');
-      });
-      sheet.addEventListener('pointermove', (e) => {
-        if (y0 === null || e.pointerId !== id) return;
-        dy = Math.max(0, e.clientY - y0);
-        if (dy > 4) { try { sheet.setPointerCapture(id); } catch { /* ignore */ } }
-        sheet.style.transform = `translateY(${dy}px)`;
-      });
-      const end = () => {
-        if (y0 === null) return;
-        const fast = dy / Math.max(1, performance.now() - t0) > 0.6;
-        sheet.classList.remove('is-dragging');
-        sheet.style.transform = '';
-        if (dy > 110 || (fast && dy > 30)) closeBtn.click();
-        y0 = null; id = null;
-      };
-      sheet.addEventListener('pointerup', end);
-      sheet.addEventListener('pointercancel', end);
     });
   };
 
