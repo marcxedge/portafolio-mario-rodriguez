@@ -1,8 +1,8 @@
 /* Timelines como lista tipo "historial de versiones" con vista lista-detalle
    (Play Console / App Store Connect).
    · Pantallas anchas (≥ 840 px): lista a la izquierda y detalle a la derecha.
-   · Pantallas estrechas: al tocar una fila se abre una pantalla de detalle con
-     botón Atrás y paso a la etapa anterior o siguiente.
+   · Pantallas estrechas (móvil): acordeón; el detalle se despliega bajo su fila
+     y la entrada más reciente aparece abierta por defecto.
    Se construye a partir de la barra original (.projects-timeline-nav), que queda
    oculta y sigue mandando sobre qué entrada está activa. */
 (function () {
@@ -11,7 +11,6 @@
   const now = new Date();
   const nowM = now.getFullYear() * 12 + now.getMonth();
   const esEn = () => document.documentElement.lang === 'en';
-  const esIos = () => document.documentElement.dataset.platform === 'ios';
   const ancho = () => (document.querySelector('.device')?.clientWidth || innerWidth);
 
   const rango = (txt) => {
@@ -28,84 +27,6 @@
     return [a ? `${a} ${ya}` : '', m ? `${m} ${ym}` : ''].filter(Boolean).join(' ');
   };
   const esc = (s) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-  /* ---------- Pantalla de detalle (móvil), una para toda la página ---------- */
-  const vista = document.createElement('div');
-  vista.className = 'tl-detail';
-  vista.hidden = true;
-  vista.innerHTML = `
-    <section class="tl-detail-panel" role="dialog" aria-modal="true" aria-labelledby="tlDetailTitle">
-      <header class="tl-detail-bar">
-        <button type="button" class="tl-detail-back"><span class="material-symbols-rounded" aria-hidden="true"></span><span class="tl-detail-backlbl"></span></button>
-        <strong class="tl-detail-title" id="tlDetailTitle"></strong>
-        <span class="tl-detail-pos"></span>
-      </header>
-      <div class="tl-detail-body"></div>
-      <footer class="tl-detail-nav">
-        <button type="button" class="tl-detail-prev"><span class="material-symbols-rounded" aria-hidden="true">chevron_left</span><span class="tl-detail-lbl"></span></button>
-        <button type="button" class="tl-detail-next"><span class="tl-detail-lbl"></span><span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></button>
-      </footer>
-    </section>`;
-  const body = vista.querySelector('.tl-detail-body');
-  let actual = null;           // { ctrl, i } de la entrada abierta en la vista
-  let conHistorial = false;    // si abrir la vista añadió una entrada al historial
-
-  const cerrarVista = ({ desdeHistorial = false } = {}) => {
-    if (!actual) return;
-    const { ctrl, i } = actual;
-    actual = null;
-    vista.classList.remove('is-open');
-    setTimeout(() => { if (!actual) { vista.hidden = true; ctrl.devolver(); } }, 320);
-    ctrl.fila(i)?.focus({ preventScroll: true });
-    if (conHistorial && !desdeHistorial) { conHistorial = false; history.back(); }
-    conHistorial = false;
-  };
-
-  const pintarVista = () => {
-    if (!actual) return;
-    const { ctrl, i } = actual;
-    const en = esEn();
-    const back = vista.querySelector('.tl-detail-back');
-    back.querySelector('.material-symbols-rounded').textContent = esIos() ? 'chevron_left' : 'arrow_back';
-    // iOS: el botón Atrás lleva el nombre de la pantalla anterior
-    vista.querySelector('.tl-detail-backlbl').textContent = esIos() ? (document.querySelector('.tab.is-active .tab-label, .tab.is-active span:last-child')?.textContent.trim() || (en ? 'Back' : 'Atrás')) : '';
-    back.setAttribute('aria-label', en ? 'Back' : 'Atrás');
-    vista.querySelector('.tl-detail-title').textContent = ctrl.titulo(i);
-    const k = ctrl.orden.indexOf(i);
-    vista.querySelector('.tl-detail-pos').textContent = `${k + 1} / ${ctrl.orden.length}`;
-    [['.tl-detail-prev', ctrl.orden[k - 1], en ? 'Previous' : 'Anterior'], ['.tl-detail-next', ctrl.orden[k + 1], en ? 'Next' : 'Siguiente']].forEach(([sel, j, aria]) => {
-      const b = vista.querySelector(sel);
-      b.hidden = j === undefined;
-      if (j === undefined) return;
-      b.dataset.i = j;
-      b.querySelector('.tl-detail-lbl').textContent = ctrl.titulo(j);
-      b.setAttribute('aria-label', `${aria}: ${ctrl.titulo(j)}`);
-    });
-  };
-
-  const abrirVista = (ctrl, i) => {
-    const yaAbierta = !!actual;
-    if (actual) actual.ctrl.devolver();
-    actual = { ctrl, i };
-    ctrl.activar(i);
-    body.replaceChildren(ctrl.entradas[i]);
-    body.scrollTop = 0;
-    pintarVista();
-    vista.hidden = false;
-    requestAnimationFrame(() => vista.classList.add('is-open'));
-    if (!yaAbierta) {
-      // El botón Atrás del sistema (Android) cierra el detalle en vez de salir del sitio
-      try { history.pushState({ tlDetail: 1 }, ''); conHistorial = true; } catch { conHistorial = false; }
-      vista.querySelector('.tl-detail-back').focus({ preventScroll: true });
-    }
-  };
-
-  vista.querySelector('.tl-detail-back').addEventListener('click', () => cerrarVista());
-  vista.querySelectorAll('.tl-detail-prev, .tl-detail-next').forEach(b =>
-    b.addEventListener('click', () => actual && abrirVista(actual.ctrl, +b.dataset.i)));
-  addEventListener('popstate', () => { if (actual) cerrarVista({ desdeHistorial: true }); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && actual) cerrarVista(); });
-  document.addEventListener('app:screenchange', () => { if (actual) cerrarVista(); });
 
   /* ---------- Cada timeline ---------- */
   const montar = (nav) => {
@@ -127,8 +48,8 @@
     nav.after(split);
 
     let interno = false;
+    let cerrado = false;                                    // acordeón: fila activa plegada
     const ctrl = {
-      entradas,
       orden: thumbs.map((_, i) => i).reverse(),           // lo más reciente primero
       titulo: (i) => thumbs[i].querySelector('.thumb-title').textContent.trim(),
       fila: (i) => list.querySelector(`.tl-row[data-i="${i}"]`),
@@ -138,18 +59,38 @@
     const activo = () => thumbs.findIndex(t => t.classList.contains('is-active'));
     const ancha = () => ancho() >= ANCHO;
 
-    // En pantalla ancha el detalle de la entrada activa vive en el panel derecho
-    const pintarPanel = () => {
-      if (!ancha()) { if (pane.firstChild) { pane.replaceChildren(); ctrl.devolver(); } return; }
-      if (actual?.ctrl === ctrl) cerrarVista();
+    // Ancha: el detalle de la entrada activa vive en el panel derecho.
+    // Estrecha: se despliega justo debajo de su fila, dentro de la lista.
+    const colocar = () => {
       const i = activo();
-      if (i < 0 || pane.firstChild === entradas[i]) return;
-      ctrl.devolver();
-      pane.replaceChildren(entradas[i]);
+      const e = entradas[i];
+      list.classList.toggle('is-accordion', !ancha());
+      list.classList.toggle('is-closed', !ancha() && cerrado);
+      if (i < 0 || !e) return;
+      if (ancha()) {
+        if (pane.firstChild !== e) { ctrl.devolver(); pane.replaceChildren(e); }
+      } else {
+        const row = ctrl.fila(i);
+        if (pane.firstChild) pane.replaceChildren();
+        if (row && row.nextElementSibling !== e) { ctrl.devolver(); row.after(e); }
+      }
+    };
+
+    // Lleva la fila al borde superior de la pantalla tras abrirla
+    const verFila = (i) => {
+      const row = ctrl.fila(i);
+      const sc = row?.closest('.screen-scroll');
+      if (!sc) return;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() => {
+        const top = row.getBoundingClientRect().top - sc.getBoundingClientRect().top - 12;
+        if (top < 0 || top > sc.clientHeight * 0.4) sc.scrollBy({ top, behavior: reduce ? 'auto' : 'smooth' });
+      });
     };
 
     const pintar = () => {
       const en = esEn();
+      ctrl.devolver();
       list.setAttribute('aria-label', nav.getAttribute('aria-label') || '');
       list.innerHTML = ctrl.orden.map((i) => {
         const t = thumbs[i];
@@ -168,27 +109,34 @@
               <small><span class="tl-date">${esc(fecha)}</span>${dur ? `<span class="tl-dur">${dur}</span>` : ''}</small>
             </span>
             ${chip ? `<span class="status-chip" data-state="${chip.dataset.state}">${esc(chip.textContent.trim())}</span>` : ''}
-            <span class="tl-go material-symbols-rounded" aria-hidden="true">chevron_right</span>
+            <span class="tl-go material-symbols-rounded" aria-hidden="true"></span>
           </button>`;
       }).join('');
       sync();
-      if (actual?.ctrl === ctrl) pintarVista();
     };
 
     const sync = () => {
       const a = activo();
+      const acordeon = !ancha();
+      list.setAttribute('role', acordeon ? 'list' : 'tablist');
       list.querySelectorAll('.tl-row').forEach(r => {
         const on = +r.dataset.i === a;
         r.classList.toggle('is-on', on);
-        r.setAttribute('aria-selected', String(on));
-        r.tabIndex = on || (a < 0 && r === list.firstElementChild) ? 0 : -1;
+        r.setAttribute('role', acordeon ? 'button' : 'tab');
+        if (acordeon) { r.removeAttribute('aria-selected'); r.setAttribute('aria-expanded', String(on && !cerrado)); }
+        else { r.removeAttribute('aria-expanded'); r.setAttribute('aria-selected', String(on)); }
+        r.tabIndex = on || (a < 0 && r === list.querySelector('.tl-row')) ? 0 : -1;
+        r.querySelector('.tl-go').textContent = acordeon ? 'expand_more' : 'chevron_right';
       });
-      pintarPanel();
+      colocar();
     };
 
     const elegir = (i) => {
-      if (ancha()) ctrl.activar(i);
-      else abrirVista(ctrl, i);
+      if (ancha()) { cerrado = false; ctrl.activar(i); return; }
+      // Acordeón: tocar la fila abierta la pliega; tocar otra la abre
+      cerrado = i === activo() ? !cerrado : false;
+      ctrl.activar(i);
+      if (!cerrado) verFila(i);
     };
     list.addEventListener('click', (e) => {
       const row = e.target.closest('.tl-row');
@@ -208,21 +156,21 @@
     });
 
     // Enlaces externos que eligen una entrada (p. ej. la tarjeta destacada de Inicio):
-    // en móvil abren directamente su pantalla de detalle
+    // la dejan abierta y, en móvil, la llevan a la vista
     thumbs.forEach((t, i) => t.addEventListener('click', () => {
       if (interno) return;
-      requestAnimationFrame(() => { sync(); if (!ancha() && document.getElementById(t.dataset.target)?.closest('.screen.is-active')) abrirVista(ctrl, i); });
+      cerrado = false;
+      requestAnimationFrame(() => { sync(); if (!ancha() && list.closest('.screen.is-active')) verFila(i); });
     }));
 
     new MutationObserver(sync).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
     document.addEventListener('i18n:changed', pintar);
-    const ro = new ResizeObserver(() => pintarPanel());
+    const ro = new ResizeObserver(() => sync());
     ro.observe(document.querySelector('.device') || document.documentElement);
     pintar();
   };
 
   const init = () => {
-    document.body.appendChild(vista);
     document.querySelectorAll('.projects-timeline-nav').forEach(montar);
   };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
