@@ -117,7 +117,7 @@ Estructura DOM (simplificada), de afuera hacia adentro:
         .appbar                  → volver al escritorio + marca + idioma/tema + Descargar CV
         .screens                  → las 5 secciones, cada una con su .screen-scroll interno:
                                      #inicio, #proyecto, #experiencia, #habilidades, #contacto
-        .tabbar                   → Inicio · Trayectoria · Proyectos · Competencias · Contacto
+        .tabbar                   → Inicio · Trayectoria · Proyectos · Aptitudes · Contacto
         .to-top                   → botón de volver arriba dentro de la pantalla activa
         .tour (#tour)             → guía inicial (foco + tarjeta con pasos)
         .mockapp (#mockApp)       → pantalla donde se abren las apps del escritorio
@@ -172,7 +172,7 @@ pero ningún icono las abre. Se pueden borrar en una limpieza.
   (datos en `TECH_PROYECTOS` de `main.js`). SL Assist incluye el caso de estudio, la tesis y el
   contacto del coautor.
 - **Trayectoria**: experiencia y formación con el mismo patrón de timeline.
-- **Competencias**: habilidades con logos oficiales (Devicon), certificaciones, idiomas,
+- **Aptitudes** (antes Competencias): habilidades con logos oficiales (Devicon), certificaciones, idiomas,
   Unity/Blender como conocimientos autodidactas.
 - **Contacto**: correo, teléfono (`+34 612 430 478`) y LinkedIn.
 
