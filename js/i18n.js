@@ -75,7 +75,7 @@ const I18N_TRANSLATIONS = {
     },
     hero: {
       greeting: 'Hola, soy', role: 'Desarrollador Móvil',
-      featuredKicker: 'Proyecto destacado', featuredText: 'App de gimnasio offline, con más de 1300 ejercicios',
+      featuredKicker: 'Último proyecto', featuredText: 'App de gimnasio offline, con más de 1300 ejercicios',
       description: 'Construyo apps para Android e iOS que se publican, se usan y funcionan incluso sin internet. 4 años, 3 apps en producción para empresas de sectores como energía, tecnología y consumo masivo.',
       badge: 'Disponible para trabajar · hasta 30 h/semana (estancia por estudios) · Valencia, España',
       ctaPrimary: 'Hablemos', ctaSecondary: 'Ver trayectoria',
@@ -396,7 +396,7 @@ const I18N_TRANSLATIONS = {
     },
     hero: {
       greeting: "Hi, I'm", role: 'Mobile Developer',
-      featuredKicker: 'Featured project', featuredText: 'Offline gym app with 1300+ exercises',
+      featuredKicker: 'Latest project', featuredText: 'Offline gym app with 1300+ exercises',
       description: 'I build Android & iOS apps that ship, get used, and work even offline. 4 years. 3 apps in production for companies in sectors like energy, technology, and consumer goods.',
       badge: 'Available for work · up to 30 h/week (student residence permit) · Valencia, Spain',
       ctaPrimary: "Let's talk", ctaSecondary: 'View background',
