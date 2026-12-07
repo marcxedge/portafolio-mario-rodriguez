@@ -705,7 +705,7 @@ html:root[data-platform] .device .mock-body:not(.mock-project):not(.mock-drive) 
    del mismo tamaño; el de tema ya no suma el hueco del icono oculto */
 html body .device .launcher { background-image: none; }
 .launcher-chip { position: relative; }
-html body .device .launcher-tools { top: calc(20px + env(safe-area-inset-top, 0px)); }
+html body .device .launcher-tools { top: calc(12px + env(safe-area-inset-top, 0px)); }
 .launcher-chip:has(.icon-sun) { width: 44px; padding: 0; }
 .launcher-chip :is(.icon-sun, .icon-moon) { position: absolute; transition: opacity 0.25s, transform 0.4s; }
 
@@ -723,7 +723,7 @@ html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill
 
 /* Aire encima de la barra superior, en todas las pieles y tamaños */
 html:root[data-platform] body .device .appbar,
-html:root[data-platform] body .device .mockapp .mock-bar { padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
+html:root[data-platform] body .device .mockapp .mock-bar { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
 html:root:not([data-platform="ios"]) body .device .mockapp .mock-bar { padding-bottom: 12px; }
 html:root[data-platform="ios"] body .device .mockapp .mock-bar { padding-bottom: 8px; }
 /* Entre secciones: 16 arriba y abajo en móvil (32 entre una y otra), 24 desde 600 */
