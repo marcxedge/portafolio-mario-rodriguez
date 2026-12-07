@@ -462,8 +462,9 @@
   .device .appbar { gap: 4px; padding-inline: 12px; }
   .device .appbar-actions { gap: 4px; }
   .device .appbar .appbar-back { margin: 0; }
-  :root:not([data-platform="ios"]) .device .appbar .appbar-brand { font-size: calc(1rem + (1 - var(--collapse)) * 0.125rem); margin-left: 4px; }
-  :root[data-platform="ios"] .device .appbar .appbar-brand { font-size: 1.0625rem; font-weight: 600; margin-left: 0; }
+  /* Móvil: el título mantiene siempre el tamaño que toma al desplazarse, igual en Android e iOS */
+  :root:not([data-platform="ios"]) .device .appbar .appbar-brand { font-size: 1rem; margin-left: 4px; }
+  :root[data-platform="ios"] .device .appbar .appbar-brand { font-size: 1rem; font-weight: 600; margin-left: 0; }
   .device .appbar .appbar-actions .btn-sm { padding: 0 12px; font-size: 0.8125rem; }
   @container device (max-width: 340px) { .device .appbar .appbar-actions .btn-sm { padding: 0 10px; } }
   /* El botón ⋮ / ··· es un botón de icono estándar: sin borde ni relleno */
