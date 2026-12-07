@@ -1,11 +1,12 @@
 /* ==========================================================================
    Escritorio (launcher) fiel a cada plataforma
    · Android: pantalla de inicio de Pixel con Material You. Reloj "De un
-     vistazo" alineado a la izquierda, widgets tonales, cuadrícula de 4
-     columnas, dock sin nombres y barra de búsqueda abajo.
-   · iOS: pantalla de inicio de iPhone. Widget de reloj, widgets pequeños,
-     iconos redondeados, búsqueda en píldora sobre el dock translúcido.
-   Fondo plano, sin degradados. La búsqueda abre la conversación de la guía.
+     vistazo" alineado a la izquierda, widgets tonales compactos, barra de
+     búsqueda y cuadrícula de 4 columnas con todas las apps.
+   · iOS: pantalla de inicio de iPhone. Widget de reloj, widgets compactos
+     translúcidos, búsqueda en píldora e iconos redondeados.
+   Sin dock (Mario prefiere todas las apps en un solo bloque). Fondo plano,
+   sin degradados. La búsqueda abre la conversación de la guía.
    ========================================================================== */
 
 html body .device .launcher {
@@ -14,7 +15,7 @@ html body .device .launcher {
   overflow-x: hidden;
 }
 /* En pantallas anchas el escritorio se queda en una columna, como un móvil o una tablet en vertical */
-html body .device .launcher > :is(.launcher-clock, .launcher-widgets, .launcher-grid, .launcher-search, .launcher-dock) {
+html body .device .launcher > :is(.launcher-clock, .launcher-widgets, .launcher-grid, .launcher-search) {
   width: 100%;
   max-width: 520px;
   margin-left: auto;
@@ -34,7 +35,7 @@ html body .device .launcher .widget {
   transform: none;
 }
 html body .device .launcher .launcher-grid {
-  margin-top: 28px;
+  margin-top: 24px;
   margin-bottom: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -51,20 +52,6 @@ html body .device .launcher .app-name {
   font-size: 0.75rem;
 }
 html body .device .launcher .app-ico { width: 56px; box-shadow: none; }
-
-/* Dock: sin nombre visible, pero lo sigue leyendo el lector de pantalla */
-html body .device .launcher-dock {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-html body .device .launcher-dock .app-name {
-  position: absolute;
-  width: 1px; height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 
 /* Búsqueda */
 html body .device .launcher-search {
@@ -98,18 +85,9 @@ html:not([data-platform="ios"]) body .device .launcher .widget {
   background: color-mix(in srgb, var(--accent) 10%, var(--surface));
 }
 html:not([data-platform="ios"]) body .device .launcher .widget:hover { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
-html:not([data-platform="ios"]) body .device .launcher-dock {
-  order: 1;
-  margin-top: auto;
-  padding-top: 20px;
-  gap: 0;
-}
-/* Los iconos del dock ocupan las mismas columnas que la cuadrícula */
-html:not([data-platform="ios"]) body .device .launcher-dock .app-icon { width: 25%; }
 html:not([data-platform="ios"]) body .device .launcher-search {
-  order: 2;
-  height: 56px;
-  margin-top: 16px;
+  height: 48px;
+  margin-top: 12px;
   padding: 0 20px;
   border-radius: 28px;
   background: color-mix(in srgb, var(--accent) 10%, var(--surface));
@@ -121,12 +99,12 @@ html:not([data-platform="ios"]) body .device .launcher-search .material-symbols-
 /* ---------- iOS (iPhone) ---------- */
 html[data-platform="ios"] body .device .launcher { padding-left: 20px; padding-right: 20px; }
 /* Material de los widgets y del dock: superficie translúcida con desenfoque */
-html[data-platform="ios"] body .device .launcher :is(.launcher-clock, .widget, .launcher-dock, .launcher-search) {
+html[data-platform="ios"] body .device .launcher :is(.launcher-clock, .widget, .launcher-search) {
   background: color-mix(in srgb, var(--surface) 78%, transparent);
   -webkit-backdrop-filter: blur(24px) saturate(1.4);
   backdrop-filter: blur(24px) saturate(1.4);
 }
-html[data-platform="ios"][data-theme="dark"] body .device .launcher :is(.launcher-clock, .widget, .launcher-dock, .launcher-search) {
+html[data-platform="ios"][data-theme="dark"] body .device .launcher :is(.launcher-clock, .widget, .launcher-search) {
   background: color-mix(in srgb, var(--surface-2) 72%, transparent);
 }
 /* Widget de reloj: fecha arriba en rojo del sistema y hora grande debajo */
@@ -157,9 +135,9 @@ html[data-platform="ios"] body .device .launcher .widget-head { letter-spacing: 
 html[data-platform="ios"] body .device .launcher .launcher-grid { gap: 22px 12px; }
 html[data-platform="ios"] body .device .launcher .app-ico { width: 60px; }
 html[data-platform="ios"] body .device .launcher .app-name { font-size: 0.72rem; }
-/* Búsqueda en píldora, centrada justo encima del dock */
+/* Búsqueda en píldora, centrada bajo los widgets */
 html[data-platform="ios"] body .device .launcher-search {
-  margin-top: auto;
+  margin-top: 14px;
   width: auto;
   max-width: none;
   align-self: center;
@@ -172,15 +150,9 @@ html[data-platform="ios"] body .device .launcher-search {
   color: var(--text);
 }
 html[data-platform="ios"] body .device .launcher-search .material-symbols-rounded { font-size: 17px; }
-html[data-platform="ios"] body .device .launcher-dock {
-  margin-top: 14px;
-  padding: 14px 16px;
-  gap: 28px;
-  border-radius: 32px;
-}
 
 @media (prefers-reduced-transparency: reduce) {
-  html body .device .launcher :is(.launcher-clock, .widget, .launcher-dock, .launcher-search) {
+  html body .device .launcher :is(.launcher-clock, .widget, .launcher-search) {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
@@ -198,10 +170,25 @@ html[data-platform="ios"] body .device .launcher .widget { padding: 14px; }
 @media (max-width: 599px) {
   html[data-platform="ios"] body .device .launcher .widget .widget-main { font-size: 0.86rem; }
   html[data-platform="ios"] body .device .launcher .widget .widget-sub { font-size: 0.72rem; }
-  html[data-platform="ios"] body .device .launcher .widget .widget-head { font-size: 0.58rem; }
+  html[data-platform="ios"] body .device .launcher .widget .widget-head { font-size: 0.55rem; letter-spacing: 0; }
 }
 
 /* Android con riel: el contenido no lleva esquina redondeada junto al riel.
    Rail y contenido tienen el mismo fondo, y al cambiar de tema la esquina
    dejaba ver un triángulo del color anterior. */
 :root:not([data-platform="ios"]) body .device .screens { border-top-left-radius: 0; }
+
+/* Widgets compactos: menos relleno y texto más pequeño, sin cortar ningún dato */
+html[data-platform] body .device .launcher .launcher-widgets { margin-top: 16px; gap: 10px; }
+html[data-platform] body .device .launcher .widget { padding: 12px 14px; gap: 2px; justify-content: center; }
+html[data-platform] body .device .launcher .widget .widget-sub { line-height: 1.35; }
+@media (max-width: 599px) {
+  html[data-platform] body .device .launcher .widget .widget-head { font-size: 0.56rem; letter-spacing: 0.02em; }
+  html[data-platform] body .device .launcher .widget .widget-main { font-size: 0.86rem; }
+  html[data-platform] body .device .launcher .widget .widget-sub { font-size: 0.7rem; }
+}
+html[data-platform] body .device .launcher .widget-project { gap: 10px; margin-top: 2px; min-width: 0; max-width: 100%; }
+html[data-platform] body .device .launcher .widget-project img { width: 32px; height: 32px; border-radius: 9px; }
+html:not([data-platform="ios"]) body .device .launcher .widget-project img { border-radius: 50%; }
+html[data-platform] body .device .launcher .widget-project > span { min-width: 0; gap: 0; }
+html[data-platform="ios"] body .device .launcher .launcher-widgets { margin-top: 12px; }
