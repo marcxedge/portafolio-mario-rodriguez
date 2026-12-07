@@ -29,6 +29,7 @@
       cerrar: 'Cerrar guía',
       abrirGuia: 'Abrir guía',
       app: 'Guía',
+      buscar: 'Pregúntame sobre mis apps',
       hola: 'Hola, soy Mario. Monté mi portafolio como si fuera un móvil, porque es lo que desarrollo cada día.',
       pregunta: 'Cada icono es una app. ¿Cuál quieres que te explique?',
       otra: '¿Te cuento otra?',
@@ -61,6 +62,7 @@
       cerrar: 'Close guide',
       abrirGuia: 'Open guide',
       app: 'Guide',
+      buscar: 'Ask me about my apps',
       hola: 'Hi, I am Mario. I built my portfolio as a phone, because that is what I develop every day.',
       pregunta: 'Each icon is an app. Which one should I explain?',
       otra: 'Want to hear about another one?',
@@ -370,6 +372,7 @@
   const rotular = () => {
     accesos().forEach((b) => { b.setAttribute('aria-label', T().abrirGuia); b.title = T().abrirGuia; });
     document.querySelectorAll('[data-guia-label]').forEach((n) => { n.textContent = T().app; });
+    document.querySelectorAll('[data-guia-search]').forEach((n) => { n.textContent = T().buscar; });
   };
   const initAccesos = () => {
     rotular();
