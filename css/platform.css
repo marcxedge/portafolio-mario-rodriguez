@@ -258,3 +258,10 @@
 :root:not([data-theme="light"]) .device {
   box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
+
+/* Iconos por plataforma: Material Symbols en Android, SF Symbols en Apple */
+:root[data-platform="ios"] .ico-android,
+:root:not([data-platform="ios"]) .ico-ios { display: none !important; }
+/* La casa de SF Symbols es más ancha que el chevron: algo más ligera */
+:root[data-platform="ios"] .appbar-back svg.ico-ios,
+:root[data-platform="ios"] .mock-back svg.ico-ios { width: 23px; height: 23px; stroke-width: 2; }

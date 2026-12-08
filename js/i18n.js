@@ -61,7 +61,7 @@ const I18N_TRANSLATIONS = {
       opening: 'Abriendo Mi Portafolio'
     },
     nav: {
-      home: 'Inicio', about: 'Sobre mí', experience: 'Trayectoria', skills: 'Aptitudes',
+      home: 'Perfil', about: 'Sobre mí', experience: 'Trayectoria', skills: 'Aptitudes',
       project: 'Proyectos', certifications: 'Certificaciones', volunteering: 'Voluntariado',
       contact: 'Contacto', downloadCV: 'Descargar CV', cvShort: 'Mi CV'
     },
@@ -380,7 +380,7 @@ const I18N_TRANSLATIONS = {
       opening: 'Opening My Portfolio'
     },
     nav: {
-      home: 'Home', about: 'About', experience: 'Background', skills: 'Skills',
+      home: 'Profile', about: 'About', experience: 'Background', skills: 'Skills',
       project: 'Projects', certifications: 'Certifications', volunteering: 'Volunteering',
       contact: 'Contact', downloadCV: 'Download CV', cvShort: 'My CV'
     },
