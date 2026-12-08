@@ -111,10 +111,10 @@ const I18N_TRANSLATIONS = {
     },
     skills: {
       tag: 'Stack', title: 'Aptitudes técnicas',
-      mobileTitle: 'Desarrollo Móvil', aiTitle: 'IA & Integración', mlMobile: 'Machine Learning Móvil', djiSdk: 'SDK DJI (Drones)', kotlin: 'Kotlin / Kotlin Multiplataforma',
-      frontendTitle: 'Frontend Web', backendTitle: 'Backend & BD', methodsTitle: 'Metodologías', toolsTitle: 'Herramientas',
-      learningTitle: 'Explorando por mi cuenta',
-      learningNote: 'Nivel inicial, aprendido de forma autodidacta por interés en los videojuegos y el 3D.',
+      mobileTitle: 'Desarrollo móvil', android: 'Android nativo (Java, Kotlin)', kmp: 'Kotlin Multiplataforma', ios: 'iOS nativo (Swift)',
+      data: 'SQLite y Firebase', edgeAi: 'IA en el dispositivo (TensorFlow Lite, ONNX)', vision: 'Visión por computador (MediaPipe, OpenCV)',
+      djiSdk: 'SDK DJI (drones)', stores: 'Publicación en Google Play y App Store',
+      frontendTitle: 'Frontend web', backendTitle: 'Backend y bases de datos', toolsTitle: 'Herramientas y metodologías',
       softTitle: 'Aptitudes blandas', soft1: 'Liderazgo', soft2: 'Resolución de problemas', soft3: 'Aprendizaje continuo', soft4: 'Proactividad',
       langTag: 'Comunicación', langTitle: 'Idiomas', langSpanish: 'Español', langNative: 'Nativo',
       langEnglish: 'Inglés'
@@ -433,10 +433,10 @@ const I18N_TRANSLATIONS = {
     },
     skills: {
       tag: 'Stack', title: 'Technical Skills',
-      mobileTitle: 'Mobile Development', aiTitle: 'AI & Integration', mlMobile: 'Mobile Machine Learning', djiSdk: 'DJI SDK Integration (Drones)', kotlin: 'Kotlin / Kotlin Multiplatform',
-      frontendTitle: 'Frontend Web', backendTitle: 'Backend & DB', methodsTitle: 'Methodologies', toolsTitle: 'Tools',
-      learningTitle: 'Exploring on my own',
-      learningNote: 'Beginner level, self-taught out of interest in video games and 3D.',
+      mobileTitle: 'Mobile Development', android: 'Native Android (Java, Kotlin)', kmp: 'Kotlin Multiplatform', ios: 'Native iOS (Swift)',
+      data: 'SQLite and Firebase', edgeAi: 'On-device AI (TensorFlow Lite, ONNX)', vision: 'Computer vision (MediaPipe, OpenCV)',
+      djiSdk: 'DJI SDK (drones)', stores: 'Publishing on Google Play and the App Store',
+      frontendTitle: 'Web Frontend', backendTitle: 'Backend and Databases', toolsTitle: 'Tools and Methodologies',
       softTitle: 'Soft Skills', soft1: 'Leadership', soft2: 'Problem Solving', soft3: 'Continuous Learning', soft4: 'Proactivity',
       langTag: 'Communication', langTitle: 'Languages', langSpanish: 'Spanish', langNative: 'Native',
       langEnglish: 'English'
