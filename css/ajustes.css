@@ -1,6 +1,6 @@
 /* ==========================================================================
    AJUSTES DEL ESCRITORIO (js/ajustes.js)
-   Ruedita arriba a la derecha que abre una ventana con interfaz, idioma y
+   Botón Preferencias arriba a la derecha que abre una ventana con interfaz, idioma y
    tema. Los cambios se aplican al pulsar Guardar.
    Android: botón de icono M3 y diálogo básico de Material 3 (esquinas de
    28 px, título a la izquierda, botones de texto abajo a la derecha).
@@ -8,26 +8,43 @@
    botones en dos columnas con separadores, Guardar en negrita).
    ========================================================================== */
 
-/* ---------- Ruedita ---------- */
+/* ---------- Botón Preferencias ---------- */
+/* Android: botón tonal M3 con icono (40 px de alto, 12/16 px de relleno).
+   Apple: botón de texto con el color del sistema y su icono. */
 .launcher-settings {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  padding: 0;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 12px;
   border: 0;
-  border-radius: 50%;
-  background: none;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
   color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
   cursor: pointer;
 }
-.launcher-settings .material-symbols-rounded { font-size: 24px; }
-.launcher-settings:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.launcher-settings .material-symbols-rounded { font-size: 20px; }
+.launcher-settings:hover { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
 .launcher-settings:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-:root[data-platform="ios"] .launcher-settings { width: 44px; height: 44px; color: var(--accent-ink); }
-:root[data-platform="ios"] .launcher-settings .material-symbols-rounded { font-size: 26px; }
-/* La ruedita va arriba a la derecha, a la altura del margen del escritorio */
-html body .device .launcher-tools { left: auto; right: 8px; }
+:root[data-platform="ios"] .launcher-settings {
+  height: 44px;
+  padding: 0 8px;
+  gap: 4px;
+  background: none;
+  color: var(--accent-ink);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+:root[data-platform="ios"] .launcher-settings .material-symbols-rounded { font-size: 22px; }
+:root[data-platform="ios"] .launcher-settings:hover { background: none; opacity: 0.7; }
+/* El botón va arriba a la derecha, a la altura del margen del escritorio */
+html body .device .launcher-tools { left: auto; right: 16px; }
 
 /* ---------- Ventana ---------- */
 .ajustes {
