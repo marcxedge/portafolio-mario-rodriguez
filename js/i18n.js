@@ -16,7 +16,7 @@ const I18N_TRANSLATIONS = {
       lang: 'Idioma', langValue: 'Español', platform: 'Interfaz'
     },
     menu: { more: 'Más opciones' },
-    ajustes: { title: 'Preferencias', cancel: 'Cancelar', save: 'Guardar' },
+    ajustes: { title: 'Ajustes', cancel: 'Cancelar', save: 'Guardar' },
     platform: {
       toggle: 'Cambiar interfaz Android / Apple',
       android: 'Interfaz Android',
@@ -335,7 +335,7 @@ const I18N_TRANSLATIONS = {
       lang: 'Language', langValue: 'English', platform: 'Interface'
     },
     menu: { more: 'More options' },
-    ajustes: { title: 'Preferences', cancel: 'Cancel', save: 'Save' },
+    ajustes: { title: 'Settings', cancel: 'Cancel', save: 'Save' },
     platform: {
       toggle: 'Switch Android / Apple interface',
       android: 'Android interface',
