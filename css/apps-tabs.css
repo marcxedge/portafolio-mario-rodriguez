@@ -1,0 +1,111 @@
+/* ==========================================================================
+   PROYECTOS: pestañas Apps móviles / Apps web (js/apps-tabs.js)
+   Android: pestañas principales de Material 3 (indicador inferior de 3 px,
+   divisor a todo el ancho). En pantallas anchas se alinean a la izquierda.
+   Apple: control segmentado (pista gris, segmento activo elevado).
+   ========================================================================== */
+.apps-tabs { display: flex; margin: 0 0 16px; }
+.apps-panel[hidden] { display: none !important; }
+
+.apps-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  margin: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.apps-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ---------- Android · pestañas M3 ---------- */
+:root:not([data-platform="ios"]) .apps-tabs { border-bottom: 1px solid var(--border); }
+:root:not([data-platform="ios"]) .apps-tab {
+  position: relative;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 64px;
+  padding: 10px 16px 12px;
+  color: var(--text-dim);
+  font-family: 'Roboto', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+:root:not([data-platform="ios"]) .apps-tab .material-symbols-rounded { font-size: 24px; }
+:root:not([data-platform="ios"]) .apps-tab:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+:root:not([data-platform="ios"]) .apps-tab.is-on { color: var(--accent-ink); }
+:root:not([data-platform="ios"]) .apps-tab.is-on::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent-ink);
+}
+
+/* ---------- Apple · control segmentado ---------- */
+:root[data-platform="ios"] .apps-tabs {
+  padding: 2px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+:root[data-platform="ios"] .apps-tab {
+  flex: 1;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 7px;
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+:root[data-platform="ios"] .apps-tab .material-symbols-rounded { font-size: 17px; }
+:root[data-platform="ios"] .apps-tab.is-on {
+  font-weight: 600;
+  background: color-mix(in srgb, var(--text) 24%, var(--surface));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .16), 0 0 0 .5px rgba(0, 0, 0, .04);
+}
+:root[data-platform="ios"][data-theme="light"] .apps-tab.is-on { background: var(--surface); }
+
+/* ---------- Pantallas anchas (web) ---------- */
+@container device (min-width: 840px) {
+  :root:not([data-platform="ios"]) .apps-tab { flex: 0 0 auto; flex-direction: row; gap: 8px; min-height: 48px; padding: 12px 24px; }
+  :root:not([data-platform="ios"]) .apps-tab.is-on::after { width: calc(100% - 32px); }
+  :root[data-platform="ios"] .apps-tabs { width: 340px; }
+}
+
+/* ---------- Panel vacío (aún sin apps web) ---------- */
+.apps-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 40px 24px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  color: var(--text-dim);
+}
+:root[data-platform="ios"] .apps-empty { border-radius: 12px; }
+.apps-empty .material-symbols-rounded { font-size: 40px; color: var(--text-mute); }
+.apps-empty strong { font-size: 1rem; font-weight: 600; color: var(--text); }
+.apps-empty p { margin: 0; max-width: 34ch; font-size: 0.875rem; line-height: 1.45; }
+
+/* ---------- Portada: palabra que alterna Móvil / Web ---------- */
+.hero-role .role-word {
+  display: inline-block;
+  transition: opacity .26s ease, transform .26s ease;
+}
+.hero-role .role-word.is-out { opacity: 0; transform: translateY(-0.25em); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-role .role-word { transition: none; }
+}
