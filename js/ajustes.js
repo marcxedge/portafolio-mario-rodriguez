@@ -1,6 +1,6 @@
 // ==========================================================================
-// Ajustes del escritorio
-// La ruedita de arriba a la derecha abre una ventana con los interruptores de
+// Preferencias del escritorio
+// El botón "Preferencias" de arriba a la derecha abre una ventana con los interruptores de
 // interfaz, idioma y tema. Lo que se elige solo se aplica al pulsar Guardar;
 // Cancelar, Esc o tocar fuera la cierran sin cambiar nada.
 // Android: diálogo de Material 3. Apple: alerta con botones en dos columnas.

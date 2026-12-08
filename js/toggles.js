@@ -3,7 +3,7 @@
 // Cada ajuste es un control de dos posiciones con el estilo de la plataforma:
 // botón segmentado de Material 3 en Android y control segmentado en iOS.
 // En web van en la barra superior (y en la de las apps del escritorio); en
-// el escritorio, dentro de la ventana de ajustes (js/ajustes.js); en
+// el escritorio, dentro de la ventana de preferencias (js/ajustes.js); en
 // móvil, dentro del menú de más opciones. Los botones originales siguen
 // siendo la fuente de verdad: el control solo los pulsa y refleja su estado.
 // ==========================================================================
@@ -102,7 +102,7 @@
     return g;
   };
 
-  // La ventana de ajustes del escritorio (js/ajustes.js) reutiliza las opciones
+  // La ventana de preferencias del escritorio (js/ajustes.js) reutiliza las opciones
   window.TOGGLES = { AJUSTES, pulsar, t };
 
   document.addEventListener('DOMContentLoaded', () => {
