@@ -262,19 +262,6 @@
 /* Iconos por plataforma: Material Symbols en Android, SF Symbols en Apple */
 :root[data-platform="ios"] .ico-android,
 :root:not([data-platform="ios"]) .ico-ios { display: none !important; }
-/* Botón de arriba a la izquierda: el icono MR de la app (vuelve al escritorio) */
-html:root .appbar-back,
-html:root .mock-back {
-  border: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-  padding: 0;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-}
-.appbar-mr { width: 32px; height: 32px; border-radius: 8px; display: block; }
-:root[data-platform="ios"] .appbar-mr { border-radius: 7px; }
-.appbar-back:active .appbar-mr,
-.mock-back:active .appbar-mr { transform: scale(0.92); }
+/* La casa de SF Symbols es más ancha que el chevron: algo más ligera */
+:root[data-platform="ios"] .appbar-back svg.ico-ios,
+:root[data-platform="ios"] .mock-back svg.ico-ios { width: 23px; height: 23px; stroke-width: 2; }
