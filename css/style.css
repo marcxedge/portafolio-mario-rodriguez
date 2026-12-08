@@ -1835,3 +1835,8 @@ a.contact-copy { text-decoration: none; }
 .value-icon { font-size: inherit; line-height: 1; }
 .skill-emoji.material-symbols-rounded { font-size: 22px; color: var(--accent-ink); }
 .hobby-chip-ico.material-symbols-rounded { font-size: 19px; color: var(--accent-ink); }
+
+/* Aptitudes técnicas: desarrollo móvil ocupa todo el ancho, es el área principal */
+.skill-card--wide { grid-column: 1 / -1; }
+/* En la rejilla de dos columnas, la última tarjeta no queda sola a media fila */
+.screen .skills-grid > .skill-card--wide ~ .skill-card:last-child:nth-child(even) { grid-column: 1 / -1; }
