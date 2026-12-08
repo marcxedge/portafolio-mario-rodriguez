@@ -44,8 +44,6 @@
       notaSi: 'Sí, explícame',
       notaNo: 'Ahora no',
       introTitulo: 'Mi escritorio',
-      widgetsTitulo: 'Widgets',
-      widgets: 'Arriba tienes mi disponibilidad y mi último proyecto. Tócalos para ir al detalle.',
       finTitulo: 'Volver aquí',
       apps: {
         portafolio: { q: '¿Qué hay en Mi Portafolio?', a: 'Es la app principal: mi perfil, mi trayectoria, los proyectos, mis aptitudes y cómo contactarme.' },
@@ -77,8 +75,6 @@
       notaSi: 'Yes, show me',
       notaNo: 'Not now',
       introTitulo: 'My home screen',
-      widgetsTitulo: 'Widgets',
-      widgets: 'At the top you have my availability and my latest project. Tap them to see the details.',
       finTitulo: 'Coming back here',
       apps: {
         portafolio: { q: 'What is in My Portfolio?', a: 'The main app: my profile, background, projects, skills and how to contact me.' },
@@ -170,7 +166,7 @@
       if (e.key === 'Escape') { cerrar(); document.removeEventListener('keydown', onKey); }
     });
     // abrir cualquier app desde el escritorio también cierra la guía
-    device.querySelectorAll('[data-open-app], [data-mock], [data-goto], [data-launch]').forEach((b) => {
+    device.querySelectorAll('[data-open-app], [data-mock], [data-goto]').forEach((b) => {
       b.addEventListener('click', () => { if (!chat.contains(b)) cerrar(); });
     });
 
@@ -276,7 +272,7 @@
     no.addEventListener('click', () => { marcarVista(); quitar(); });
     // No se cierra sola: se queda hasta que se responde o se entra en una app
     // por cuenta propia. Entonces se da por vista y no vuelve a salir.
-    device.querySelectorAll('[data-open-app], [data-mock], [data-goto], [data-launch]').forEach((b) => {
+    device.querySelectorAll('[data-open-app], [data-mock], [data-goto]').forEach((b) => {
       b.addEventListener('click', () => { if (quitada) return; marcarVista(); quitar(); });
     });
   }
@@ -287,7 +283,6 @@
     const t0 = T();
     const pasos = [
       { titulo: () => T().introTitulo, texto: () => `${T().hola} ${T().pregunta.split('.')[0]}.`, sel: null },
-      { titulo: () => T().widgetsTitulo, texto: () => T().widgets, sel: '.launcher-widgets' },
       ...APPS.map((app) => ({ titulo: app.nombre, texto: () => T().apps[app.key].a, sel: app.sel })),
       { titulo: () => T().finTitulo, texto: () => T().fin.replace(/^[^.]*\.\s*/, ''), sel: null },
     ];

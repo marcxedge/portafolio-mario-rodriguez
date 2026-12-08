@@ -23,10 +23,6 @@ const I18N_TRANSLATIONS = {
       androidSub: 'Adopta el diseño de Android',
       iosSub: 'Adopta el diseño de Apple'
     },
-    widgets: {
-      availTitle: 'Disponible para trabajar', availMain: 'Hasta 30 h/semana', availSub: 'Valencia, España · o en remoto',
-      projectTitle: 'Último proyecto', projectSub: 'App de gimnasio · código en GitHub'
-    },
     push: {
       time: 'ahora',
       msg: '¿Hablamos? Estoy disponible hasta 30 h/semana, en Valencia o en remoto.'
@@ -52,6 +48,7 @@ const I18N_TRANSLATIONS = {
     launcher: {
       screen: 'Pantalla de inicio del dispositivo',
       app: 'Mi Portafolio', cv: 'Mi CV',
+      appSub: 'Trayectoria, proyectos y aptitudes', cvSub: 'PDF · 1 página · ES y EN',
       homeButton: 'Ir a la pantalla de inicio',
       hint: 'Funciona como un móvil: pulsa <span class="home-hint-key" aria-hidden="true"></span> para ver el escritorio con mis apps.',
       flutter: 'Flutter',
@@ -75,7 +72,6 @@ const I18N_TRANSLATIONS = {
     },
     hero: {
       greeting: 'Hola, soy', role: 'Desarrollador <span class="role-word">Móvil</span>', roleWords: ['Móvil', 'Web'],
-      featuredKicker: 'Último proyecto', featuredText: 'App de gimnasio offline, con más de 1300 ejercicios',
       description: 'Desarrollo apps para Android e iOS, y también frontend web. Mis apps móviles se publican, se usan y funcionan incluso sin internet. En 4 años he puesto 3 en producción para empresas de sectores como energía, tecnología y consumo masivo.',
       badge: 'Disponible para trabajar · hasta 30 h/semana (estancia por estudios) · Valencia, España',
       ctaPrimary: 'Hablemos', ctaSecondary: 'Ver trayectoria',
@@ -345,10 +341,6 @@ const I18N_TRANSLATIONS = {
       androidSub: 'Uses the Android design',
       iosSub: 'Uses the Apple design'
     },
-    widgets: {
-      availTitle: 'Available for work', availMain: 'Up to 30 h/week', availSub: 'Valencia, Spain · or remote',
-      projectTitle: 'Latest project', projectSub: 'Gym app · code on GitHub'
-    },
     push: {
       time: 'now',
       msg: "Let's talk? I'm available up to 30 h/week, in Valencia or remote."
@@ -374,6 +366,7 @@ const I18N_TRANSLATIONS = {
     launcher: {
       screen: 'Device home screen',
       app: 'My Portfolio', cv: 'My CV',
+      appSub: 'Experience, projects and skills', cvSub: 'PDF · 1 page · ES and EN',
       homeButton: 'Go to the home screen',
       hint: 'It works like a phone: press <span class="home-hint-key" aria-hidden="true"></span> to see the home screen with my apps.',
       flutter: 'Flutter',
@@ -397,7 +390,6 @@ const I18N_TRANSLATIONS = {
     },
     hero: {
       greeting: "Hi, I'm", role: '<span class="role-word">Mobile</span> Developer', roleWords: ['Mobile', 'Web'],
-      featuredKicker: 'Latest project', featuredText: 'Offline gym app with 1300+ exercises',
       description: "I build Android and iOS apps, and web frontends too. My mobile apps ship, get used, and work even offline. In 4 years I've put 3 into production for companies in sectors like energy, technology, and consumer goods.",
       badge: 'Available for work · up to 30 h/week (student residence permit) · Valencia, Spain',
       ctaPrimary: "Let's talk", ctaSecondary: 'View background',

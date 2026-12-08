@@ -75,7 +75,7 @@
 :root:not([data-platform="ios"]) .device .btn-ghost { border: 1px solid var(--border); background: transparent; color: var(--accent-ink); }
 
 /* Tarjetas tipo Console: superficie con borde fino, esquinas 12 px, sin sombras */
-:root:not([data-platform="ios"]) .device :is(.stat-card, .value-card, .timeline-card, .skill-card, .edu-card, .cert-card, .contact-card, .volunteer-card, .project-card, .hero-featured) {
+:root:not([data-platform="ios"]) .device :is(.stat-card, .value-card, .timeline-card, .skill-card, .edu-card, .cert-card, .contact-card, .volunteer-card, .project-card) {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -198,7 +198,7 @@
 :root[data-platform="ios"] .device .btn-ghost { border: 0; background: var(--surface-2); color: var(--accent-ink); }
 
 /* Listas agrupadas (Connect / Ajustes): tarjetas blancas sobre gris, radio 12 */
-:root[data-platform="ios"] .device :is(.stat-card, .value-card, .timeline-card, .skill-card, .edu-card, .cert-card, .contact-card, .volunteer-card, .hero-featured) {
+:root[data-platform="ios"] .device :is(.stat-card, .value-card, .timeline-card, .skill-card, .edu-card, .cert-card, .contact-card, .volunteer-card) {
   background: var(--surface);
   border: 0;
   border-radius: 12px;

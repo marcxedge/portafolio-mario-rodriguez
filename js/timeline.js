@@ -156,7 +156,7 @@
       if (ancha()) ctrl.activar(+next.dataset.i);
     });
 
-    // Enlaces externos que eligen una entrada (p. ej. la tarjeta destacada de Inicio):
+    // Enlaces externos que eligen una entrada (p. ej. la guía):
     // la dejan abierta y, en móvil, la llevan a la vista
     thumbs.forEach((t, i) => t.addEventListener('click', () => {
       if (interno) return;

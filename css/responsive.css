@@ -212,7 +212,6 @@
 @container screens (max-width: 719px) {
   .device .hero-inner { grid-template-columns: minmax(0, 1fr); text-align: center; gap: 24px; }
   .device .hero-cta, .device .hero-social { justify-content: center; }
-  .device .hero-featured { margin-inline: auto; }
   .device .hero-visual { order: -1; }
   .device .photo-frame { margin-inline: auto; width: min(240px, 70%); }
 }
@@ -336,7 +335,6 @@
   :root:not([data-platform="ios"]) .device .project-footer .cert-link { max-width: none; width: 100%; }
   :root:not([data-platform="ios"]) .device .project-footer .store-links { flex-direction: column; align-items: stretch; width: 100%; }
   :root:not([data-platform="ios"]) .device .project-footer .store-btn { width: 100%; justify-content: center; }
-  :root:not([data-platform="ios"]) .device .hero-featured { max-width: none; width: 100%; }
 }
 
 /* ==========================================================================
@@ -474,8 +472,7 @@
 /* Sin animaciones al pulsar: ni ripple, ni hundido, ni atenuado, ni resaltado del navegador */
 .device :is(button, a, [role="button"], .app-icon) { -webkit-tap-highlight-color: transparent; }
 /* En táctil el hover se activa al tocar: los botones no se mueven ni giran (se mantiene el cambio de color) */
-.device :is(.btn, .btn-primary, .btn-ghost, .icon-btn, #langToggle, .hero-featured, .hero-social a, .widget, .tag, .store-btn, .cert-link):hover,
-.device .hero-featured:hover .hero-featured-arrow,
+.device :is(.btn, .btn-primary, .btn-ghost, .icon-btn, #langToggle, .hero-social a, .tag, .store-btn, .cert-link):hover,
 .app-icon:hover .app-ico { transform: none; }
 
 /* Seguridad de los datos / Privacidad de la app: los iconos no se encogen */
@@ -575,7 +572,7 @@
 .device :is(.soft-skills, .languages) > h3 { margin: 0; }
 .device .languages > h3 + .lang-row { margin-top: var(--sp-text); }
 /* Mismo relleno en todas las tarjetas: 16 en móvil, 24 desde 600 */
-html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card, .hero-featured) { padding: var(--pad-card); }
+html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card) { padding: var(--pad-card); }
 @container device (min-width: 600px) {
   html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card) { padding: var(--pad-card-lg); }
 }
@@ -715,7 +712,7 @@ html body .device .launcher-tools { top: calc(14px + env(safe-area-inset-top, 0p
    El relleno de las tarjetas no cambia (16 en móvil, 24 desde 600).
    ========================================================================== */
 .device { --sp-block: 16px; --sp-card: 12px; --sp-row: 8px; --sp-text: 6px; --sp-meta: 4px; --pad-card: 16px; --pad-card-lg: 24px; }
-html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card, .hero-featured) { padding: var(--pad-card); }
+html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card) { padding: var(--pad-card); }
 @container device (min-width: 600px) {
   html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card) { padding: var(--pad-card-lg); }
 }
@@ -733,7 +730,6 @@ html body .device #inicio .app-block:first-child { padding-top: var(--sp-block);
 
 /* Puntos de estado: siempre círculos perfectos, aunque el texto de al lado ocupe varias líneas */
 .hero-badge .dot,
-.widget-dot,
 .status-chip::before { flex: none; aspect-ratio: 1; min-width: 0; }
 .hero-badge .dot { width: 8px; height: 8px; }
 

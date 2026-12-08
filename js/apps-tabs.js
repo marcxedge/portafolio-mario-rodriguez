@@ -35,16 +35,6 @@
     });
   });
 
-  // Un enlace a un proyecto concreto (tarjeta de la portada) abre su pestaña
-  document.querySelectorAll('[data-project]').forEach(link => {
-    link.addEventListener('click', () => {
-      const entrada = document.getElementById(link.dataset.project);
-      const p = entrada?.closest('.apps-panel');
-      const tab = p && tabs.find(t => t.getAttribute('aria-controls') === p.id);
-      if (tab && !tab.classList.contains('is-on')) elegir(tab);
-    }, true);
-  });
-
   /* ---------- Título de la portada: Móvil / Web ---------- */
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   let gen = 0;

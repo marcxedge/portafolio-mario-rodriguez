@@ -21,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initGalleryModal();
   initVerMas();
   initProjectNav();
-  initProjectLinks();
   initCopyEmail();
   initTechStrips();
   initTimelineBuild();
@@ -106,16 +105,6 @@ function initCopyEmail() {
       btn.classList.remove('is-copied');
       label.textContent = t('contact.copy');
     }, 1800);
-  });
-}
-
-/* Enlaces que abren un proyecto concreto (la tarjeta de la portada):
-   app.js cambia de pestaña y aquí se selecciona la entrada en la línea */
-function initProjectLinks() {
-  document.querySelectorAll('[data-project]').forEach(link => {
-    link.addEventListener('click', () => {
-      document.querySelector(`.project-thumb[data-target="${link.dataset.project}"]`)?.click();
-    });
   });
 }
 

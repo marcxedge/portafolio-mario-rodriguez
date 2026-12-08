@@ -26,5 +26,4 @@
 }
 
 /* Elementos con blanco fijo en claro: siguen a las tarjetas */
-:root[data-platform="ios"][data-theme="light"] .device .hero-featured,
 :root[data-platform="ios"][data-theme="light"] .seg-opt.is-on { background: var(--card-bg); }

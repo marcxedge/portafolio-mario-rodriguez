@@ -349,35 +349,6 @@ img { max-width: 100%; display: block; }
 .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
 
 /* Proyecto estrella en la portada: lleva directo a su ficha en Proyectos */
-.hero-featured {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  max-width: 520px;
-  margin-bottom: 26px;
-  padding: 12px 16px 12px 12px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-  transition: border-color 0.2s, transform 0.2s var(--ease), box-shadow 0.2s;
-}
-.hero-featured:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 16%, transparent); }
-.hero-featured:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.hero-featured-icon { width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0; background: #fff; object-fit: contain; padding: 4px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12); }
-.hero-featured-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; text-align: left; }
-.hero-featured-text small { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); }
-.hero-featured-text strong { font-size: 1rem; }
-.hero-featured-text span { font-size: 0.8rem; color: var(--text-mute); }
-.hero-featured-stores { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
-.hero-featured-store { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600; color: var(--text-mute); white-space: nowrap; }
-.hero-featured-store img { width: 14px; height: 14px; object-fit: contain; }
-.hero-featured-store--apple img { filter: invert(1); }
-:root[data-theme="light"] .hero-featured-store--apple img { filter: none; }
-.hero-featured-arrow { color: var(--accent-ink); font-weight: 700; transition: transform 0.2s var(--ease); }
-.hero-featured:hover .hero-featured-arrow { transform: translateX(3px); }
 
 .hero-social { display: flex; gap: 14px; }
 .hero-social a {
@@ -1508,7 +1479,6 @@ img { max-width: 100%; display: block; }
   .hero-inner { grid-template-columns: 1fr; text-align: center; }
   .hero-desc { margin-left: auto; margin-right: auto; }
   .hero-cta, .hero-social { justify-content: center; }
-  .hero-featured { margin-left: auto; margin-right: auto; }
   .hero-visual { order: -1; margin-bottom: 20px; }
   .photo-frame { width: min(280px, 60vw); }
   .about-grid { grid-template-columns: 1fr; }
@@ -1735,8 +1705,6 @@ img[src$="profile.webp"] { background: var(--photo-bg-flat); }
   justify-content: center;
   text-align: center;
 }
-.hero-featured-store svg { width: 14px; height: 14px; }
-.hero-featured-icon--liftxto { background: var(--logo-liftxto); padding: 0; }
 
 /* Carril de certificaciones: flechas en los extremos para escritorio */
 .cert-scroller { position: relative; }

@@ -201,18 +201,12 @@ function initLauncher() {
     setTimeout(() => initPushNote(), BOOT_DURATION + 3200);
   }
 
-  // Elementos que llevan a una pestaña del portafolio (widget y notificación):
+  // Elementos que llevan a una pestaña del portafolio (notificación):
   // si se está en el escritorio, primero se abre la app
   document.querySelectorAll('[data-goto]').forEach((el) => {
     el.addEventListener('click', () => {
       if (device.classList.contains('is-home')) openPortfolio();
       document.querySelector(`.tab[data-tab="${el.dataset.goto}"]`)?.click();
-    });
-  });
-  // Widget de proyecto: abre la misma ficha que su icono del escritorio
-  document.querySelectorAll('[data-launch]').forEach((el) => {
-    el.addEventListener('click', () => {
-      document.querySelector(`.app-icon[data-mock="${el.dataset.launch}"]`)?.click();
     });
   });
 }
