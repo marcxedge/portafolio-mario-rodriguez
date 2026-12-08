@@ -44,6 +44,10 @@
 
 .tl-icon { width: 36px; height: 36px; flex-shrink: 0; border-radius: 22%; object-fit: cover; background: var(--surface-2); }
 .tl-icon.is-padded { object-fit: contain; padding: 4px; background: var(--logo-app, #fff); }
+/* Logos de empresas y universidades tal cual: sin marco blanco ni relleno */
+.tl-icon[src*="/logo-"] { object-fit: cover; padding: 0; background: transparent; }
+.company-logo, .screen .company-logo, .edu-logo, .screen .edu-logo { padding: 0; background: transparent; }
+.company-logo img, .edu-logo img { object-fit: cover; }
 
 .tl-txt { flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px; }
 .tl-txt strong { font-size: 0.9rem; font-weight: 600; line-height: 1.25; color: var(--text); }
