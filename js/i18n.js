@@ -111,9 +111,8 @@ const I18N_TRANSLATIONS = {
     },
     skills: {
       tag: 'Stack', title: 'Aptitudes técnicas',
-      mobileTitle: 'Desarrollo móvil', android: 'Android nativo (Java, Kotlin)', kmp: 'Kotlin Multiplataforma', ios: 'iOS nativo (Swift)',
-      data: 'SQLite y Firebase', edgeAi: 'IA en el dispositivo (TensorFlow Lite, ONNX)', vision: 'Visión por computador (MediaPipe, OpenCV)',
-      djiSdk: 'SDK DJI (drones)', stores: 'Publicación en Google Play y App Store',
+      mobileTitle: 'Desarrollo móvil', android: 'Android nativo (Java, Kotlin)', ios: 'iOS nativo (Swift)',
+      data: 'SQLite y Firebase', edgeAi: 'IA en el dispositivo (TensorFlow Lite)', htmlCss: 'HTML y CSS',
       frontendTitle: 'Frontend web', backendTitle: 'Backend y bases de datos', toolsTitle: 'Herramientas y metodologías',
       softTitle: 'Aptitudes blandas', soft1: 'Liderazgo', soft2: 'Resolución de problemas', soft3: 'Aprendizaje continuo', soft4: 'Proactividad',
       langTag: 'Comunicación', langTitle: 'Idiomas', langSpanish: 'Español', langNative: 'Nativo',
@@ -316,8 +315,7 @@ const I18N_TRANSLATIONS = {
       p2Safe1: 'Funciona sin conexión: el historial se guarda en el móvil.',
       p2Safe2: 'Al iniciar sesión con Google o con email se sincroniza con Firebase.',
       p3Safe1: 'Las órdenes se gestionan sin conexión y se sincronizan al volver la señal.',
-      p3Safe2: 'La lectura OCR del medidor la hace un modelo en el dispositivo.',
-      statsTitle: 'Tecnologías por área', statsNote: 'Número de tecnologías que uso en cada área.'
+      p3Safe2: 'La lectura OCR del medidor la hace un modelo en el dispositivo.'
     },
     common: { verMas: 'Ver más', verMenos: 'Ver menos' },
     footer: {
@@ -433,9 +431,8 @@ const I18N_TRANSLATIONS = {
     },
     skills: {
       tag: 'Stack', title: 'Technical Skills',
-      mobileTitle: 'Mobile Development', android: 'Native Android (Java, Kotlin)', kmp: 'Kotlin Multiplatform', ios: 'Native iOS (Swift)',
-      data: 'SQLite and Firebase', edgeAi: 'On-device AI (TensorFlow Lite, ONNX)', vision: 'Computer vision (MediaPipe, OpenCV)',
-      djiSdk: 'DJI SDK (drones)', stores: 'Publishing on Google Play and the App Store',
+      mobileTitle: 'Mobile Development', android: 'Native Android (Java, Kotlin)', ios: 'Native iOS (Swift)',
+      data: 'SQLite and Firebase', edgeAi: 'On-device AI (TensorFlow Lite)', htmlCss: 'HTML and CSS',
       frontendTitle: 'Web Frontend', backendTitle: 'Backend and Databases', toolsTitle: 'Tools and Methodologies',
       softTitle: 'Soft Skills', soft1: 'Leadership', soft2: 'Problem Solving', soft3: 'Continuous Learning', soft4: 'Proactivity',
       langTag: 'Communication', langTitle: 'Languages', langSpanish: 'Spanish', langNative: 'Native',
@@ -638,8 +635,7 @@ const I18N_TRANSLATIONS = {
       p2Safe1: 'Works offline: your history is stored on the phone.',
       p2Safe2: 'Signing in with Google or email syncs it with Firebase.',
       p3Safe1: 'Work orders are handled offline and sync when the signal returns.',
-      p3Safe2: 'Meter OCR reading is done by an on-device model.',
-      statsTitle: 'Technologies by area', statsNote: 'Number of technologies I use in each area.'
+      p3Safe2: 'Meter OCR reading is done by an on-device model.'
     },
     common: { verMas: 'Show more', verMenos: 'Show less' },
     footer: {

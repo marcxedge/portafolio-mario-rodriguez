@@ -34,9 +34,9 @@
 }
 
 /* Tarjetas: relleno 16 en compacto, 20/24 en el resto */
-.device :is(.stat-card, .value-card, .skill-card, .cert-card, .contact-card, .skill-stats, .data-safety) { padding: 16px; }
+.device :is(.stat-card, .value-card, .skill-card, .cert-card, .contact-card, .data-safety) { padding: 16px; }
 @container device (min-width: 600px) {
-  :root:not([data-platform="ios"]) .device :is(.stat-card, .value-card, .skill-card, .cert-card, .contact-card, .skill-stats, .data-safety) { padding: 24px; }
+  :root:not([data-platform="ios"]) .device :is(.stat-card, .value-card, .skill-card, .cert-card, .contact-card, .data-safety) { padding: 24px; }
   :root[data-platform="ios"] .device :is(.stat-card, .value-card, .skill-card, .cert-card, .contact-card, .data-safety) { padding: 20px; }
 }
 
@@ -530,10 +530,10 @@
 .device .volunteer-content > .volunteer-org + .timeline-date { margin-top: var(--sp-text); }
 .device .edu-body > * { margin-top: 0; margin-bottom: 0; }
 .device .edu-body > * + * { margin-top: var(--sp-text); }
-.device .skill-stats > header + ul { margin-top: var(--sp-card); }
+
 
 /* Listas: 12 entre filas (las viñetas de texto, 8) */
-.device :is(.languages, .skill-stats ul, .data-safety ul) { gap: var(--sp-row); }
+.device :is(.languages ul, .data-safety ul) { gap: var(--sp-row); }
 .device .languages > .lang-row + .lang-row { margin-top: 0; }
 .device .timeline-card ul { display: flex; flex-direction: column; gap: var(--sp-text); }
 .device .timeline-card ul > li { margin: 0; }
@@ -575,11 +575,9 @@
 .device :is(.soft-skills, .languages) > h3 { margin: 0; }
 .device .languages > h3 + .lang-row { margin-top: var(--sp-text); }
 /* Mismo relleno en todas las tarjetas: 16 en móvil, 24 desde 600 */
-html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card, .hero-featured),
-:root:not([data-platform="ios"]) .device .skill-stats { padding: var(--pad-card); }
+html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card, .hero-featured) { padding: var(--pad-card); }
 @container device (min-width: 600px) {
-  html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card),
-  :root:not([data-platform="ios"]) .device .skill-stats { padding: var(--pad-card-lg); }
+  html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card) { padding: var(--pad-card-lg); }
 }
 .device .edu-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-text); }
 html:root .device .edu-body > * { margin: 0; }
