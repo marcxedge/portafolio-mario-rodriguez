@@ -106,9 +106,9 @@
   window.TOGGLES = { AJUSTES, pulsar, t };
 
   document.addEventListener('DOMContentLoaded', () => {
-    // Barra superior del portafolio (web)
+    // Barra superior del portafolio (web): Mi CV, chat y después los interruptores
     const acciones = document.querySelector('.appbar .appbar-actions');
-    if (acciones) acciones.insertBefore(grupo(), acciones.querySelector('#cvDownload'));
+    if (acciones) acciones.insertBefore(grupo(), acciones.querySelector('.appbar-more-wrap'));
 
     // Barra de las apps del escritorio (web)
     const mock = document.querySelector('.mock-bar .mock-actions');
