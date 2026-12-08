@@ -106,33 +106,6 @@
 :root[data-platform="ios"] .device .hero-featured small { color: var(--text-dim); letter-spacing: 0.05em; }
 :root[data-platform="ios"] .device .hero-featured .hero-featured-icon { width: 60px; height: 60px; border-radius: 23%; }
 
-/* ---------- Competencias: tarjeta de estadísticas ---------- */
-.skill-stats {
-  margin-bottom: 22px;
-  padding: 20px 22px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-.skill-stats header { margin-bottom: 14px; }
-.skill-stats h3 { font-size: 1.05rem; font-weight: 500; }
-.skill-stats header p { color: var(--text-dim); font-size: 0.82rem; margin-top: 2px; }
-.skill-stats ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.skill-stats li { display: grid; grid-template-columns: minmax(0, min(40%, 200px)) 1fr 28px; align-items: center; gap: 12px; font-size: 0.85rem; }
-.ss-name { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ss-bar { height: 10px; border-radius: 0 4px 4px 0; background: var(--surface-2); overflow: hidden; }
-.ss-bar > span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
-.ss-num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-dim); font-weight: 600; }
-
-/* iOS: lista agrupada con barras finas (Analytics) */
-:root[data-platform="ios"] .skill-stats { border: 0; padding: 4px 0; }
-:root[data-platform="ios"] .skill-stats header { padding: 14px 18px 4px; margin-bottom: 4px; }
-:root[data-platform="ios"] .skill-stats h3 { font-weight: 700; }
-:root[data-platform="ios"] .skill-stats ul { gap: 0; }
-:root[data-platform="ios"] .skill-stats li { padding: 11px 18px; border-top: 0.5px solid var(--border); }
-:root[data-platform="ios"] .ss-bar { height: 4px; border-radius: 2px; }
-:root[data-platform="ios"] .ss-bar > span { border-radius: 2px; }
-
 /* Consola: tarjetas de competencias blancas sobre gris */
 .device #habilidades .skill-card,
 .device #contacto .contact-card { background: var(--surface); }
