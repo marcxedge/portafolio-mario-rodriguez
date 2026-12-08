@@ -305,7 +305,7 @@ const I18N_TRANSLATIONS = {
       description: 'Puedo trabajar hasta 30 h/semana (estancia por estudios), en Valencia o en remoto. Escríbeme y lo hablamos.',
       emailLabel: 'Email',
       copy: 'Copiar', copied: '¡Copiado!', call: 'Llamar', write: 'Escribir', open: 'Abrir',
-      openLinkedin: 'Abrir LinkedIn', openGithub: 'Abrir GitHub', openMaps: 'Abrir en Maps',
+      openLinkedin: 'Abrir LinkedIn', openGithub: 'Abrir GitHub',
       phoneLabel: 'Teléfono', locationLabel: 'Ubicación', locationValue: 'Burjassot, Valencia (España)'
     },
     hybrid: {
@@ -627,7 +627,7 @@ const I18N_TRANSLATIONS = {
       description: "I can work up to 30 h/week (student residence permit), in Valencia or remotely. Write to me and we'll talk.",
       emailLabel: 'Email',
       copy: 'Copy', copied: 'Copied!', call: 'Call', write: 'Write', open: 'Open',
-      openLinkedin: 'Open LinkedIn', openGithub: 'Open GitHub', openMaps: 'Open in Maps',
+      openLinkedin: 'Open LinkedIn', openGithub: 'Open GitHub',
       phoneLabel: 'Phone', locationLabel: 'Location', locationValue: 'Burjassot, Valencia (Spain)'
     },
     hybrid: {
