@@ -3,8 +3,7 @@
 // Cada ajuste es un control de dos posiciones con el estilo de la plataforma:
 // botón segmentado de Material 3 en Android y control segmentado en iOS.
 // En web van en la barra superior (y en la de las apps del escritorio); en
-// el escritorio, dentro de la ventana de preferencias (js/ajustes.js); en
-// móvil, dentro del menú de más opciones. Los botones originales siguen
+// el escritorio y en móvil, dentro de la ventana de preferencias (js/ajustes.js). Los botones originales siguen
 // siendo la fuente de verdad: el control solo los pulsa y refleja su estado.
 // ==========================================================================
 (() => {
@@ -113,19 +112,6 @@
     // Barra de las apps del escritorio (web)
     const mock = document.querySelector('.mock-bar .mock-actions');
     if (mock) mock.insertBefore(grupo(), mock.querySelector('.appbar-more-wrap'));
-
-    // Menús de más opciones (móvil): cada fila lleva su interruptor
-    document.querySelectorAll('.appbar-menu [data-menu-target]').forEach((item) => {
-      const clave = Object.keys(AJUSTES).find((k) => AJUSTES[k].src === item.dataset.menuTarget);
-      if (!clave) return;
-      const fila = document.createElement('div');
-      fila.className = 'appbar-menu-item has-seg';
-      fila.setAttribute('role', 'group');
-      fila.tabIndex = -1;
-      while (item.firstChild) fila.appendChild(item.firstChild);
-      fila.appendChild(crear(clave));
-      item.replaceWith(fila);
-    });
 
     sincronizar();
     new MutationObserver(sincronizar).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-platform', 'lang'] });

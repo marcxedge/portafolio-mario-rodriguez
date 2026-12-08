@@ -74,57 +74,6 @@
     set(0);
   };
 
-  /* ---------- Menú de desbordamiento de la barra superior (solo móvil) ---------- */
-  const initOverflowMenu = (btnId, menuId) => {
-    const btn = document.getElementById(btnId);
-    const menu = document.getElementById(menuId);
-    if (!btn || !menu) return;
-    const refresh = () => {
-      const dark = root.getAttribute('data-theme') !== 'light';
-      const ios = root.dataset.platform === 'ios';
-      menu.querySelector('[data-menu-state="platform"]').textContent = ios ? 'Apple' : 'Android';
-      menu.querySelector('[data-menu-icon="platform"]').textContent = ios ? 'phone_iphone' : 'phone_android';
-      menu.querySelector('[data-menu-state="lang"]').textContent = t('cc.langValue');
-      menu.querySelector('[data-menu-state="theme"]').textContent = t(dark ? 'cc.dark' : 'cc.light');
-      menu.querySelector('[data-menu-icon="theme"]').textContent = dark ? 'dark_mode' : 'light_mode';
-    };
-    const isOpen = () => !menu.hidden;
-    const open = () => {
-      refresh();
-      menu.hidden = false;
-      btn.setAttribute('aria-expanded', 'true');
-      requestAnimationFrame(() => menu.classList.add('is-open'));
-      menu.querySelector('.appbar-menu-item')?.focus({ preventScroll: true });
-    };
-    const close = (focusBtn) => {
-      if (!isOpen()) return;
-      menu.classList.remove('is-open');
-      btn.setAttribute('aria-expanded', 'false');
-      menu.hidden = true;
-      if (focusBtn) btn.focus({ preventScroll: true });
-    };
-    btn.addEventListener('click', (e) => { e.stopPropagation(); isOpen() ? close() : open(); });
-    menu.querySelectorAll('[data-menu-target]').forEach((item) => {
-      item.addEventListener('click', () => {
-        close();
-        document.getElementById(item.dataset.menuTarget)?.click();
-      });
-    });
-    document.addEventListener('click', (e) => { if (isOpen() && !menu.contains(e.target)) close(); });
-    document.addEventListener('keydown', (e) => {
-      if (!isOpen()) return;
-      const items = [...menu.querySelectorAll('.appbar-menu-item')];
-      const i = items.indexOf(document.activeElement);
-      if (e.key === 'Escape') { e.preventDefault(); close(true); }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
-    });
-    document.addEventListener('i18n:changed', refresh);
-    document.addEventListener('app:screenchange', () => close());
-    document.addEventListener('mockapp:close', () => close());
-    new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-platform'] });
-  };
-
   /* ---------- Color de la barra del navegador ---------- */
   // El meta theme-color sigue el fondo de la barra superior según la piel y el tema,
   // así la barra del navegador en móvil se funde con la app.
@@ -180,8 +129,6 @@
 
     initSheets();
     initLargeTitle();
-    initOverflowMenu('appbarMore', 'appbarMenu');
-    initOverflowMenu('mockMore', 'mockMenu');
     syncThemeColor();
     new MutationObserver(() => requestAnimationFrame(syncThemeColor)).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-platform'] });
     document.addEventListener('app:screenchange', () => requestAnimationFrame(syncThemeColor));

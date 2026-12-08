@@ -375,15 +375,12 @@
 :root:not([data-platform="ios"]) .device .platform-toast { align-items: flex-start; justify-content: center; }
 
 /* ==========================================================================
-   BARRA SUPERIOR EN MÓVIL · menú de desbordamiento
-   <600: quedan el título, "Descargar CV" y el botón de más opciones
-   (⋮ en Android, menú M3; ··· en iOS, menú desplegable). Desde 600 no cambia.
+   BARRA SUPERIOR EN MÓVIL · botón de preferencias
+   <600: quedan el título, "Descargar CV" y el botón de preferencias (icono
+   tune), que abre la misma ventana que en el escritorio. Desde 600 no cambia.
    ========================================================================== */
 .appbar-more-wrap { position: relative; display: none; }
-.appbar-menu[hidden], .device .appbar-menu[hidden] { display: none; }
 .device .appbar-more .material-symbols-rounded { font-size: 24px; line-height: 1; }
-:root:not([data-platform="ios"]) .device .appbar-more .mo-ios,
-:root[data-platform="ios"] .device .appbar-more .mo-android { display: none; }
 
 @container device (max-width: 599px) {
   .device .appbar-actions > :is(#platformToggle, #langToggle, #themeToggle) { display: none; }
@@ -391,71 +388,6 @@
   .device .appbar-brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }
 
-.device .appbar-menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  z-index: 60;
-  display: flex;
-  flex-direction: column;
-  min-width: 200px;
-  max-width: 280px;
-  opacity: 0;
-  transform-origin: top right;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-.device .appbar-menu.is-open { opacity: 1; transform: none; }
-.device .appbar-menu-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  border: 0;
-  background: none;
-  color: var(--text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.device .appbar-menu-item .ami-ico { font-size: 24px; line-height: 1; color: var(--text-dim); }
-.device .appbar-menu-item .ami-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-.device .appbar-menu-item .ami-text > span { font-size: 0.875rem; font-weight: 500; }
-.device .appbar-menu-item .ami-text small { font-size: 0.75rem; color: var(--text-dim); }
-
-/* Android · menú M3: contenedor de superficie, esquinas 4 px, elevación 2, filas de 48 px */
-:root:not([data-platform="ios"]) .device .appbar-menu {
-  padding: 8px 0;
-  border-radius: 4px;
-  background: var(--surface-2);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
-  transform: scale(0.92);
-}
-:root:not([data-platform="ios"]) .device .appbar-menu-item { min-height: 56px; padding: 8px 12px; }
-:root:not([data-platform="ios"]) .device .appbar-menu-item:hover,
-:root:not([data-platform="ios"]) .device .appbar-menu-item:focus-visible { background: color-mix(in srgb, var(--text) 8%, transparent); outline: none; }
-
-/* iOS · menú desplegable: material translúcido, esquinas 13 px, icono al final, separadores */
-:root[data-platform="ios"] .device .appbar-menu {
-  border-radius: 13px;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  backdrop-filter: blur(30px) saturate(180%);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.22);
-  min-width: 240px;
-  transform: scale(0.8);
-}
-:root[data-platform="ios"] .device .appbar-menu-item {
-  flex-direction: row-reverse;
-  min-height: 52px;
-  padding: 8px 16px;
-}
-:root[data-platform="ios"] .device .appbar-menu-item + .appbar-menu-item { border-top: 0.5px solid var(--border); }
-:root[data-platform="ios"] .device .appbar-menu-item .ami-ico { font-size: 22px; color: var(--text); }
-:root[data-platform="ios"] .device .appbar-menu-item .ami-text > span { font-size: 1.0625rem; font-weight: 400; }
-:root[data-platform="ios"] .device .appbar-menu-item .ami-text small { font-size: 0.8125rem; }
-:root[data-platform="ios"] .device .appbar-menu-item:active,
-:root[data-platform="ios"] .device .appbar-menu-item:focus-visible { background: color-mix(in srgb, var(--text) 10%, transparent); outline: none; }
 @container device (max-width: 599px) {
   .device .appbar { gap: 4px; padding-inline: 12px; }
   .device .appbar-actions { gap: 4px; }
@@ -465,7 +397,7 @@
   :root[data-platform="ios"] .device .appbar .appbar-brand { font-size: 1rem; font-weight: 600; margin-left: 0; }
   .device .appbar .appbar-actions .btn-sm { padding: 0 12px; font-size: 0.8125rem; }
   @container device (max-width: 340px) { .device .appbar .appbar-actions .btn-sm { padding: 0 10px; } }
-  /* El botón ⋮ / ··· es un botón de icono estándar: sin borde ni relleno */
+  /* El botón de preferencias es un botón de icono estándar: sin borde ni relleno */
   .device .appbar-actions .appbar-more { border-color: transparent; background: transparent; }
 }
 

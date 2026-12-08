@@ -84,17 +84,6 @@
 }
 :root[data-platform="ios"][data-theme="light"] .seg-opt:is(.is-on, .is-active) { background: #FFFFFF; }
 
-/* ---------- Filas del menú de más opciones (móvil) ---------- */
-.device .appbar-menu { min-width: 288px; max-width: calc(100vw - 24px); }
-.device .appbar-menu-item.has-seg { cursor: default; gap: 12px; }
-.device .appbar-menu-item.has-seg .ami-text small { display: none; }
-.device .appbar-menu-item.has-seg:focus { outline: none; }
-:root:not([data-platform="ios"]) .device .appbar-menu-item.has-seg:hover { background: none; }
-/* iOS: icono a la izquierda, texto y el control al final de la fila */
-:root[data-platform="ios"] .device .appbar-menu-item.has-seg { flex-direction: row; }
-:root[data-platform="ios"] .device .appbar-menu-item.has-seg:active { background: none; }
-:root:not([data-platform="ios"]) .device .appbar-menu .seg { height: 36px; }
-
 /* Tablet (600–839): segmentos más estrechos para que quepan con el título */
 @container device (max-width: 839px) {
   .device .appbar .seg-group, .device .mock-bar .seg-group { gap: 6px; }

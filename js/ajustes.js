@@ -1,15 +1,17 @@
 // ==========================================================================
 // Preferencias del escritorio
-// El botón "Preferencias" de arriba a la derecha abre una ventana con los interruptores de
+// El botón de preferencias (icono tune) del escritorio, y en móvil el de la
+// barra superior del portafolio y de las apps, abre una ventana con los interruptores de
 // interfaz, idioma y tema. Lo que se elige solo se aplica al pulsar Guardar;
 // Cancelar, Esc o tocar fuera la cierran sin cambiar nada.
 // Android: diálogo de Material 3. Apple: alerta con botones en dos columnas.
 // ==========================================================================
 (() => {
   document.addEventListener('DOMContentLoaded', () => {
-    const boton = document.getElementById('launcherSettings');
+    const botones = document.querySelectorAll('[data-preferencias]');
     const T = window.TOGGLES;
-    if (!boton || !T) return;
+    if (!botones.length || !T) return;
+    let boton = null;   // el que abrió la ventana: recupera el foco al cerrar
     const CLAVES = ['platform', 'lang', 'theme'];
     let elegido = {};
 
@@ -88,12 +90,12 @@
       dlg.showModal();
       dlg.querySelector('.seg-opt.is-on')?.focus();
     };
-    const cerrar = () => { dlg.close(); boton.focus(); };
+    const cerrar = () => { dlg.close(); boton?.focus({ preventScroll: true }); };
     const guardar = () => {
       CLAVES.forEach((k) => { if (T.AJUSTES[k].valor() !== elegido[k]) T.pulsar(T.AJUSTES[k].src); });
     };
 
-    boton.addEventListener('click', abrir);
+    botones.forEach((b) => b.addEventListener('click', () => { boton = b; abrir(); }));
     dlg.querySelector('[data-ajustes="cancelar"]').addEventListener('click', cerrar);
     dlg.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); guardar(); cerrar(); });
     // Esc cierra sin guardar (el navegador ya lo hace; se devuelve el foco)
