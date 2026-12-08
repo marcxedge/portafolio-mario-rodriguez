@@ -1,7 +1,7 @@
 /* Proyectos: pestañas "Apps móviles" / "Apps web" (pestañas de Material 3 en
    Android, control segmentado en Apple). Cada pestaña tiene su panel con su
    propia línea de proyectos. Además, el título de la portada alterna la
-   palabra Móvil/Web (Móvil se queda más tiempo). */
+   palabra Móvil/Web con un barrido (Móvil se queda más tiempo). */
 (function () {
   /* ---------- Pestañas ---------- */
   const tabs = [...document.querySelectorAll('.apps-tab')];
@@ -61,10 +61,16 @@
     const paso = () => {
       if (g !== gen) return;
       const sig = (i + 1) % words.length;
-      const cambiar = () => { if (g !== gen) return; el.textContent = words[sig]; i = sig; el.classList.remove('is-out'); setTimeout(paso, TIEMPOS[i] ?? 2200); };
+      const cambiar = () => {
+        if (g !== gen) return;
+        el.textContent = words[sig]; i = sig;
+        el.classList.remove('is-out');
+        if (!reducido.matches) { el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in'); }
+        setTimeout(paso, TIEMPOS[i] ?? 2200);
+      };
       if (reducido.matches || document.hidden) { cambiar(); return; }
       el.classList.add('is-out');
-      setTimeout(cambiar, 260);
+      setTimeout(cambiar, 300);
     };
     setTimeout(paso, TIEMPOS[0]);
   };

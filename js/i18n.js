@@ -76,7 +76,7 @@ const I18N_TRANSLATIONS = {
     hero: {
       greeting: 'Hola, soy', role: 'Desarrollador <span class="role-word">Móvil</span>', roleWords: ['Móvil', 'Web'],
       featuredKicker: 'Último proyecto', featuredText: 'App de gimnasio offline, con más de 1300 ejercicios',
-      description: 'Construyo apps para Android, iOS y web que se publican, se usan y funcionan incluso sin internet. 4 años, 3 apps en producción para empresas de sectores como energía, tecnología y consumo masivo.',
+      description: 'Desarrollo apps para Android e iOS, y también frontend web. Mis apps móviles se publican, se usan y funcionan incluso sin internet. En 4 años he puesto 3 en producción para empresas de sectores como energía, tecnología y consumo masivo.',
       badge: 'Disponible para trabajar · hasta 30 h/semana (estancia por estudios) · Valencia, España',
       ctaPrimary: 'Hablemos', ctaSecondary: 'Ver trayectoria',
       photoAlt: 'Foto de Mario Antonio Rodríguez Cedeño',
@@ -84,7 +84,7 @@ const I18N_TRANSLATIONS = {
     },
     about: {
       tag: 'Sobre mí', title: 'Perfil profesional',
-      text: 'Soy desarrollador móvil con experiencia en frontend web. Llevo 4 años construyendo apps para <strong>Android e iOS</strong> que se publican, se usan y funcionan incluso sin internet. He liderado equipos técnicos y he entregado apps a empresas de <strong>sectores como energía, gobierno, tecnología y consumo masivo</strong>, desde el prototipo hasta la publicación en las tiendas oficiales.<br><br>Soy de Ecuador y ahora vivo en Valencia, donde curso un Máster en tecnologías web, nube y móvil en la <strong>Universitat de València</strong>.',
+      text: 'Soy desarrollador móvil con experiencia en frontend web. Llevo 4 años construyendo apps para <strong>Android e iOS</strong> y también interfaces web responsivas, adaptadas a cualquier pantalla y navegador. En móvil, mis apps se publican, se usan y funcionan incluso sin internet. He liderado equipos técnicos y he entregado apps a empresas de <strong>sectores como energía, gobierno, tecnología y consumo masivo</strong>, desde el prototipo hasta la publicación en las tiendas oficiales.<br><br>Soy de Ecuador y ahora vivo en Valencia, donde curso un Máster en tecnologías web, nube y móvil en la <strong>Universitat de València</strong>.',
       statYears: 'Años de experiencia', statCerts: 'Certificaciones', statSdk: 'Apps en producción', statCompanies: 'Clientes destacados',
       value1Title: 'Apps móviles', value1Text: 'Apps nativas y multiplataforma de principio a fin.',
       value2Title: 'Hardware & SDKs', value2Text: 'Integración de hardware: drones, sensores e IoT.',
@@ -135,7 +135,7 @@ const I18N_TRANSLATIONS = {
       tabsLabel: 'Tipo de app', tabMobile: 'Apps móviles', tabWeb: 'Apps web',
       webEmptyTitle: 'Todavía no hay apps web aquí', webEmptyText: 'Las iré añadiendo en esta pestaña cuando las publique.',
       tag: 'Proyectos', title: 'Proyectos destacados',
-      intro: 'Estos son los productos que he construido, desde el proyecto de grado hasta la app que hoy usan equipos en campo. Recorre la línea para verlos.',
+      intro: 'Estas son las apps que he construido, separadas en móviles y web. Las más recientes aparecen primero.',
       introImpact: 'Empiezo por el proyecto que explica por qué hago esto: una app para que una persona sorda pudiera comunicarse. Después, lo que vino construyendo el oficio.'
     },
     tech: {
@@ -400,7 +400,7 @@ const I18N_TRANSLATIONS = {
     hero: {
       greeting: "Hi, I'm", role: '<span class="role-word">Mobile</span> Developer', roleWords: ['Mobile', 'Web'],
       featuredKicker: 'Latest project', featuredText: 'Offline gym app with 1300+ exercises',
-      description: 'I build Android, iOS, and web apps that ship, get used, and work even offline. 4 years. 3 apps in production for companies in sectors like energy, technology, and consumer goods.',
+      description: "I build Android and iOS apps, and web frontends too. My mobile apps ship, get used, and work even offline. In 4 years I've put 3 into production for companies in sectors like energy, technology, and consumer goods.",
       badge: 'Available for work · up to 30 h/week (student residence permit) · Valencia, Spain',
       ctaPrimary: "Let's talk", ctaSecondary: 'View background',
       photoAlt: 'Photo of Mario Antonio Rodríguez Cedeño',
@@ -408,7 +408,7 @@ const I18N_TRANSLATIONS = {
     },
     about: {
       tag: 'About me', title: 'Professional Profile',
-      text: "I'm a mobile developer with web frontend experience. I've spent 4 years building <strong>Android and iOS apps</strong> that ship, get used, and work offline. I've led technical teams and delivered apps to companies in <strong>sectors like energy, government, technology, and consumer goods</strong>, from prototype to release on the official stores.<br><br>I'm from Ecuador and now live in Valencia, where I'm doing a Master's in web, cloud, and mobile development at <strong>Universitat de València</strong>.",
+      text: "I'm a mobile developer with web frontend experience. I've spent 4 years building <strong>Android and iOS apps</strong>, as well as responsive web interfaces that adapt to any screen and browser. On mobile, my apps ship, get used, and work offline. I've led technical teams and delivered apps to companies in <strong>sectors like energy, government, technology, and consumer goods</strong>, from prototype to release on the official stores.<br><br>I'm from Ecuador and now live in Valencia, where I'm doing a Master's in web, cloud, and mobile development at <strong>Universitat de València</strong>.",
       statYears: 'Years of experience', statCerts: 'Certifications', statSdk: 'Production apps', statCompanies: 'Key clients',
       value1Title: 'Mobile Apps', value1Text: 'Native and cross-platform apps, end to end.',
       value2Title: 'Hardware & SDKs', value2Text: 'Hardware integration: drones, sensors, IoT.',
@@ -459,7 +459,7 @@ const I18N_TRANSLATIONS = {
       tabsLabel: 'App type', tabMobile: 'Mobile apps', tabWeb: 'Web apps',
       webEmptyTitle: 'No web apps here yet', webEmptyText: "I'll add them to this tab as I publish them.",
       tag: 'Projects', title: 'Featured projects',
-      intro: 'These are the products I have built, from my degree project to the app field teams use today. Follow the line to go through them.',
+      intro: "These are the apps I've built, split into mobile and web. The most recent ones come first.",
       introImpact: 'I start with the project that explains why I do this: an app so that a deaf person could communicate. Then what built the craft around it.'
     },
     tech: {
