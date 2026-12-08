@@ -832,3 +832,10 @@ html body .device { height: auto; min-height: 100vh; min-height: 100dvh; overflo
   :root:not([data-platform="ios"]) .device .project-footer .store-links { display: flex; flex-wrap: nowrap; width: 100%; }
   :root:not([data-platform="ios"]) .device .project-footer .store-btn { flex: 1 1 0; justify-content: center; }
 }
+
+/* CONTACTO: las tarjetas ya no son pulsables; solo actúan sus botones.
+   Sin elevación ni cambio de borde al pasar el ratón o enfocar un botón */
+#contacto .contact-card:is(:hover, :focus-within) { transform: none; }
+html:root[data-platform] .device #contacto .contact-card:is(:hover, :focus-within) { transform: none; border-color: var(--border); }
+:root[data-platform="ios"] .device #contacto .contact-card:is(:hover, :focus-within) { border-color: transparent; }
+#contacto .contact-card { cursor: default; }

@@ -96,7 +96,7 @@ function initCopyEmail() {
     } catch {
       // Sin permiso de portapapeles: se selecciona el texto para copiarlo a mano
       const r = document.createRange();
-      r.selectNodeContents(btn.parentElement.querySelector('.contact-value'));
+      r.selectNodeContents(btn.closest('.contact-card').querySelector('.contact-value'));
       const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
     }
     btn.classList.add('is-copied');
