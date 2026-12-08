@@ -4,10 +4,7 @@
   "short_name": "Mario R.",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
-  "display_override": [
-    "fullscreen"
-  ],
+  "display": "standalone",
   "background_color": "#282A2C",
   "theme_color": "#282A2C",
   "icons": [
