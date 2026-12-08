@@ -297,24 +297,6 @@ body { background: var(--bg); }
 .device.is-home .launcher { opacity: 1; visibility: visible; transform: none; }
 .launcher-time { text-align: center; font-size: 1.1rem; font-weight: 600; opacity: 0.8; }
 .launcher-tools { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
-.launcher-chip {
-  min-width: 44px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.launcher-chip svg { width: 18px; height: 18px; }
-.launcher-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Columnas que se calculan solas según el ancho disponible: el bloque entero
    queda centrado, pero los iconos se colocan de izquierda a derecha, así que
    una segunda fila incompleta empieza en la primera columna, como en un móvil. */
@@ -687,9 +669,9 @@ body { background: var(--bg); }
 /* Fixed-height typed line: the title keeps the same height whatever word is shown */
 .device .typed { display: inline-block; height: 1.12em; vertical-align: top; }
 
-/* Home screen layout: language/theme top-left, battery top-right, big clock under the status bar, apps at the bottom */
+/* Home screen layout: settings gear top-right, big clock under the status bar, apps at the bottom */
 .launcher { padding: 56px 28px 56px; }
-.launcher-tools { position: absolute; top: 12px; left: 20px; margin: 0; }
+.launcher-tools { position: absolute; top: 12px; right: 16px; margin: 0; }
 .launcher-time { font-size: 3.4rem; font-weight: 500; line-height: 1; letter-spacing: -0.02em; margin-top: 6px; }
 .launcher-grid { margin: auto auto 0; }
 @media (max-width: 700px) and (orientation: portrait) {

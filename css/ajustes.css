@@ -1,0 +1,137 @@
+/* ==========================================================================
+   AJUSTES DEL ESCRITORIO (js/ajustes.js)
+   Ruedita arriba a la derecha que abre una ventana con interfaz, idioma y
+   tema. Los cambios se aplican al pulsar Guardar.
+   Android: botón de icono M3 y diálogo básico de Material 3 (esquinas de
+   28 px, título a la izquierda, botones de texto abajo a la derecha).
+   Apple: botón de icono y alerta de iOS (esquinas de 14 px, título centrado,
+   botones en dos columnas con separadores, Guardar en negrita).
+   ========================================================================== */
+
+/* ---------- Ruedita ---------- */
+.launcher-settings {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.launcher-settings .material-symbols-rounded { font-size: 24px; }
+.launcher-settings:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.launcher-settings:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root[data-platform="ios"] .launcher-settings { width: 44px; height: 44px; color: var(--accent-ink); }
+:root[data-platform="ios"] .launcher-settings .material-symbols-rounded { font-size: 26px; }
+/* La ruedita va arriba a la derecha, a la altura del margen del escritorio */
+html body .device .launcher-tools { left: auto; right: 8px; }
+
+/* ---------- Ventana ---------- */
+.ajustes {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(360px, calc(100vw - 48px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  overflow: visible;
+}
+.ajustes::backdrop {
+  background: rgba(0, 0, 0, 0.32);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.ajustes[open] { animation: ajustesEntra 0.2s var(--ease, ease-out); }
+@keyframes ajustesEntra { from { opacity: 0; transform: scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .ajustes[open] { animation: none; } }
+
+.ajustes-caja { display: flex; flex-direction: column; margin: 0; }
+.ajustes-titulo { margin: 0; }
+.ajustes-filas { display: flex; flex-direction: column; }
+.ajustes-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+}
+.ajustes-nombre { font-size: 1rem; }
+.ajustes .seg { height: 40px; }
+.ajustes-botones { display: flex; }
+.ajustes-btn {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.ajustes-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ---------- Android · diálogo M3 ---------- */
+:root:not([data-platform="ios"]) .ajustes-caja {
+  padding: 24px;
+  gap: 16px;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+:root:not([data-platform="ios"]) .ajustes-titulo { font-size: 1.5rem; font-weight: 400; line-height: 1.33; }
+:root:not([data-platform="ios"]) .ajustes-filas { gap: 4px; }
+:root:not([data-platform="ios"]) .ajustes-nombre { color: var(--text-mute); }
+:root:not([data-platform="ios"]) .ajustes-botones { justify-content: flex-end; gap: 8px; padding-top: 8px; }
+:root:not([data-platform="ios"]) .ajustes-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--accent-ink);
+}
+:root:not([data-platform="ios"]) .ajustes-btn:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+/* ---------- Apple · alerta de iOS ---------- */
+:root[data-platform="ios"] .ajustes {
+  width: min(320px, calc(100vw - 48px));
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-platform="ios"] .ajustes::backdrop { background: rgba(0, 0, 0, 0.2); }
+:root[data-platform="ios"] .ajustes-caja {
+  border-radius: 14px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
+}
+:root[data-platform="ios"][data-theme="dark"] .ajustes-caja { background: color-mix(in srgb, var(--surface-2) 88%, transparent); }
+:root[data-platform="ios"] .ajustes-titulo {
+  padding: 20px 16px 8px;
+  font-size: 1.06rem;
+  font-weight: 600;
+  text-align: center;
+}
+:root[data-platform="ios"] .ajustes-filas { padding: 4px 16px 16px; gap: 2px; }
+:root[data-platform="ios"] .ajustes-fila { min-height: 44px; }
+:root[data-platform="ios"] .ajustes-nombre { font-size: 0.94rem; }
+:root[data-platform="ios"] .ajustes .seg { height: 32px; }
+:root[data-platform="ios"] .ajustes-botones { border-top: 0.5px solid color-mix(in srgb, var(--text) 24%, transparent); }
+:root[data-platform="ios"] .ajustes-btn {
+  flex: 1;
+  height: 44px;
+  font-size: 1.06rem;
+  color: var(--accent-ink);
+}
+:root[data-platform="ios"] .ajustes-btn + .ajustes-btn { border-left: 0.5px solid color-mix(in srgb, var(--text) 24%, transparent); }
+:root[data-platform="ios"] .ajustes-btn--guardar { font-weight: 600; }
+:root[data-platform="ios"] .ajustes-btn:active { background: color-mix(in srgb, var(--text) 10%, transparent); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .ajustes::backdrop, :root[data-platform="ios"] .ajustes-caja { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root[data-platform="ios"] .ajustes-caja { background: var(--surface); }
+}

@@ -14,12 +14,11 @@
 :root[data-theme="light"] .platform-toggle .pt-ios { filter: none; }
 :root[data-platform="ios"] .platform-toggle .pt-android,
 :root:not([data-platform="ios"]) .platform-toggle .pt-ios { display: none; }
-.launcher-chip img, .mock-chip img { width: 18px; height: 18px; object-fit: contain; }
-.launcher-chip .pt-ios, .mock-chip .pt-ios { filter: invert(1); }
-:root[data-theme="light"] .launcher-chip .pt-ios,
+.mock-chip img { width: 18px; height: 18px; object-fit: contain; }
+.mock-chip .pt-ios { filter: invert(1); }
 :root[data-theme="light"] .mock-chip .pt-ios { filter: none; }
-:root[data-platform="ios"] :is(.launcher-chip, .mock-chip) .pt-android,
-:root:not([data-platform="ios"]) :is(.launcher-chip, .mock-chip) .pt-ios { display: none; }
+:root[data-platform="ios"] .mock-chip .pt-android,
+:root:not([data-platform="ios"]) .mock-chip .pt-ios { display: none; }
 
 /* ---------- Aviso al cambiar ---------- */
 .platform-toast {

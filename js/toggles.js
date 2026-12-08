@@ -3,6 +3,7 @@
 // Cada ajuste es un control de dos posiciones con el estilo de la plataforma:
 // botón segmentado de Material 3 en Android y control segmentado en iOS.
 // En web van en la barra superior (y en la de las apps del escritorio); en
+// el escritorio, dentro de la ventana de ajustes (js/ajustes.js); en
 // móvil, dentro del menú de más opciones. Los botones originales siguen
 // siendo la fuente de verdad: el control solo los pulsa y refleja su estado.
 // ==========================================================================
@@ -101,6 +102,9 @@
     return g;
   };
 
+  // La ventana de ajustes del escritorio (js/ajustes.js) reutiliza las opciones
+  window.TOGGLES = { AJUSTES, pulsar, t };
+
   document.addEventListener('DOMContentLoaded', () => {
     // Barra superior del portafolio (web)
     const acciones = document.querySelector('.appbar .appbar-actions');
@@ -109,10 +113,6 @@
     // Barra de las apps del escritorio (web)
     const mock = document.querySelector('.mock-bar .mock-actions');
     if (mock) mock.insertBefore(grupo(), mock.querySelector('.appbar-more-wrap'));
-
-    // Escritorio (launcher): los mismos interruptores en lugar de los chips
-    const tools = document.querySelector('.launcher-tools');
-    if (tools) tools.appendChild(grupo());
 
     // Menús de más opciones (móvil): cada fila lleva su interruptor
     document.querySelectorAll('.appbar-menu [data-menu-target]').forEach((item) => {

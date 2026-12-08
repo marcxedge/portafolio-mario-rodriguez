@@ -1,0 +1,105 @@
+// ==========================================================================
+// Ajustes del escritorio
+// La ruedita de arriba a la derecha abre una ventana con los interruptores de
+// interfaz, idioma y tema. Lo que se elige solo se aplica al pulsar Guardar;
+// Cancelar, Esc o tocar fuera la cierran sin cambiar nada.
+// Android: diálogo de Material 3. Apple: alerta con botones en dos columnas.
+// ==========================================================================
+(() => {
+  document.addEventListener('DOMContentLoaded', () => {
+    const boton = document.getElementById('launcherSettings');
+    const T = window.TOGGLES;
+    if (!boton || !T) return;
+    const CLAVES = ['platform', 'lang', 'theme'];
+    let elegido = {};
+
+    const dlg = document.createElement('dialog');
+    dlg.className = 'ajustes';
+    dlg.setAttribute('aria-labelledby', 'ajustesTitulo');
+    dlg.innerHTML = `
+      <form method="dialog" class="ajustes-caja">
+        <h2 class="ajustes-titulo" id="ajustesTitulo"></h2>
+        <div class="ajustes-filas"></div>
+        <div class="ajustes-botones">
+          <button type="button" class="ajustes-btn" data-ajustes="cancelar"></button>
+          <button type="submit" class="ajustes-btn ajustes-btn--guardar" data-ajustes="guardar"></button>
+        </div>
+      </form>`;
+    document.body.appendChild(dlg);
+    const filas = dlg.querySelector('.ajustes-filas');
+
+    CLAVES.forEach((clave) => {
+      const a = T.AJUSTES[clave];
+      const fila = document.createElement('div');
+      fila.className = 'ajustes-fila';
+      const nombre = document.createElement('span');
+      nombre.className = 'ajustes-nombre';
+      nombre.id = `ajustes-${clave}`;
+      const seg = document.createElement('div');
+      seg.className = 'seg';
+      seg.dataset.ajuste = clave;
+      seg.setAttribute('role', 'radiogroup');
+      seg.setAttribute('aria-labelledby', nombre.id);
+      a.opciones.forEach((o) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'seg-opt';
+        b.dataset.v = o.v;
+        b.setAttribute('role', 'radio');
+        b.innerHTML = o.html;
+        b.addEventListener('click', () => { elegido[clave] = o.v; pintar(); });
+        seg.appendChild(b);
+      });
+      seg.addEventListener('keydown', (e) => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+        e.preventDefault();
+        const otra = a.opciones.find((o) => o.v !== elegido[clave]);
+        elegido[clave] = otra.v;
+        pintar();
+        seg.querySelector('[aria-checked="true"]')?.focus();
+      });
+      fila.append(nombre, seg);
+      filas.appendChild(fila);
+    });
+
+    // Refleja lo elegido (aún sin aplicar) y los textos en el idioma actual
+    const pintar = () => {
+      dlg.querySelector('.ajustes-titulo').textContent = T.t('ajustes.title');
+      dlg.querySelector('[data-ajustes="cancelar"]').textContent = T.t('ajustes.cancel');
+      dlg.querySelector('[data-ajustes="guardar"]').textContent = T.t('ajustes.save');
+      CLAVES.forEach((clave) => {
+        const a = T.AJUSTES[clave];
+        document.getElementById(`ajustes-${clave}`).textContent = T.t(a.titulo);
+        dlg.querySelectorAll(`[data-ajuste="${clave}"] .seg-opt`).forEach((b) => {
+          const o = a.opciones.find((x) => x.v === b.dataset.v);
+          const on = elegido[clave] === o.v;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-checked', String(on));
+          b.tabIndex = on ? 0 : -1;
+          b.setAttribute('aria-label', o.nombre());
+          b.title = o.nombre();
+        });
+      });
+    };
+
+    const abrir = () => {
+      CLAVES.forEach((k) => { elegido[k] = T.AJUSTES[k].valor(); });
+      pintar();
+      dlg.showModal();
+      dlg.querySelector('.seg-opt.is-on')?.focus();
+    };
+    const cerrar = () => { dlg.close(); boton.focus(); };
+    const guardar = () => {
+      CLAVES.forEach((k) => { if (T.AJUSTES[k].valor() !== elegido[k]) T.pulsar(T.AJUSTES[k].src); });
+    };
+
+    boton.addEventListener('click', abrir);
+    dlg.querySelector('[data-ajustes="cancelar"]').addEventListener('click', cerrar);
+    dlg.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); guardar(); cerrar(); });
+    // Esc cierra sin guardar (el navegador ya lo hace; se devuelve el foco)
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
+    // Tocar fuera de la caja también cancela
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) cerrar(); });
+    document.addEventListener('i18n:changed', () => { if (dlg.open) pintar(); });
+  });
+})();

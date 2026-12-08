@@ -8,8 +8,7 @@
 
 /* Los botones de icono originales siguen existiendo, pero ya no se ven */
 .device .appbar-actions > :is(#platformToggle, #langToggle, #themeToggle),
-.device .mock-actions > .mock-chip,
-.device .launcher-tools > .launcher-chip { display: none !important; }
+.device .mock-actions > .mock-chip { display: none !important; }
 
 .seg-group { display: flex; align-items: center; gap: 8px; }
 @container device (max-width: 599px) {
@@ -118,8 +117,6 @@
 :root:not([data-platform="ios"]) .seg-opt { border-radius: 0; }
 .seg.cv-langs .seg-opt { padding: 0 12px; }
 
-/* Escritorio (launcher): siempre visibles, también en móvil */
-.device .launcher-tools .seg-group { display: flex; }
 
 /* Botón de descarga del CV en la barra: icono de descarga y "CV" */
 .device .appbar .cv-download { display: inline-flex; align-items: center; gap: 6px; }

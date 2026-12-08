@@ -168,7 +168,7 @@ function initLauncher() {
     });
   });
 
-  // Language and theme chips in the home screen reuse the header buttons' handlers
+  // Chips of the sample apps bar (hidden, toggles.js shows the switches) reuse the header buttons' handlers
   const proxies = Array.from(document.querySelectorAll('[data-proxy]'));
   const syncProxies = () => {
     proxies.forEach((p) => {

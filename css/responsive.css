@@ -697,13 +697,9 @@ html:root[data-platform] .device .mock-body:not(.mock-project):not(.mock-drive) 
   .device .mock-actions .appbar-more { border-color: transparent; background: transparent; }
 }
 
-/* ESCRITORIO DE APPS: fondo liso (sin símbolos decorativos) y los tres botones
-   del mismo tamaño; el de tema ya no suma el hueco del icono oculto */
+/* ESCRITORIO DE APPS: fondo liso (sin símbolos decorativos) */
 html body .device .launcher { background-image: none; }
-.launcher-chip { position: relative; }
 html body .device .launcher-tools { top: calc(14px + env(safe-area-inset-top, 0px)); }
-.launcher-chip:has(.icon-sun) { width: 44px; padding: 0; }
-.launcher-chip :is(.icon-sun, .icon-moon) { position: absolute; transition: opacity 0.25s, transform 0.4s; }
 
 /* ==========================================================================
    ESPACIADO MÁS COMPACTO (vertical)
