@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <!-- Material Symbols: solo los iconos que usa el sitio (icon_names, en orden alfabético) -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&icon_names=build,chat_bubble,chevron_right,close,dark_mode,database,expand_more,family_restroom,fitness_center,forum,language,light_mode,more_horiz,more_vert,music_note,neurology,phone_android,phone_iphone,rocket_launch,satellite_alt,settings,smartphone,sports_esports,sports_soccer,sync,translate&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&icon_names=build,chat_bubble,chevron_right,close,dark_mode,database,expand_more,family_restroom,fitness_center,forum,language,light_mode,more_horiz,more_vert,music_note,neurology,phone_android,phone_iphone,rocket_launch,satellite_alt,smartphone,sports_esports,sports_soccer,sync,translate,tune&display=block" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css?v=81">
 <link rel="stylesheet" href="css/app.css?v=81">
@@ -1300,10 +1300,11 @@
         <div class="launcher-time" id="launcherTime"></div>
         <div class="launcher-date" id="launcherDate"></div>
       </div>
-      <!-- Ajustes: la ruedita abre una ventana con interfaz, idioma y tema (js/ajustes.js) -->
+      <!-- Preferencias: el botón abre una ventana con interfaz, idioma y tema (js/ajustes.js) -->
       <div class="launcher-tools">
-        <button class="launcher-settings" type="button" id="launcherSettings" aria-haspopup="dialog" data-i18n-attr="aria-label:ajustes.title;title:ajustes.title" aria-label="Ajustes" title="Ajustes">
-          <span class="material-symbols-rounded" aria-hidden="true">settings</span>
+        <button class="launcher-settings" type="button" id="launcherSettings" aria-haspopup="dialog">
+          <span class="material-symbols-rounded" aria-hidden="true">tune</span>
+          <span data-i18n="ajustes.title">Preferencias</span>
         </button>
       </div>
       <div class="launcher-toast" id="launcherToast" role="status" aria-live="polite" data-i18n="launcher.unavailable">App no disponible</div>
