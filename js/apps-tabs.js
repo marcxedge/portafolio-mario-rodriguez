@@ -1,0 +1,74 @@
+/* Proyectos: pestañas "Apps móviles" / "Apps web" (pestañas de Material 3 en
+   Android, control segmentado en Apple). Cada pestaña tiene su panel con su
+   propia línea de proyectos. Además, el título de la portada alterna la
+   palabra Móvil/Web (Móvil se queda más tiempo). */
+(function () {
+  /* ---------- Pestañas ---------- */
+  const tabs = [...document.querySelectorAll('.apps-tab')];
+  const panel = (t) => document.getElementById(t.getAttribute('aria-controls'));
+
+  const elegir = (tab, foco) => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const p = panel(t);
+      if (p) p.hidden = !on;
+    });
+    if (foco) tab.focus();
+    // La línea de proyectos del panel recién visible recalcula su vista
+    window.dispatchEvent(new Event('resize'));
+  };
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => elegir(t));
+    t.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        elegir(tabs[e.key === 'Home' ? 0 : tabs.length - 1], true);
+      } else if (d) {
+        e.preventDefault();
+        elegir(tabs[(i + d + tabs.length) % tabs.length], true);
+      }
+    });
+  });
+
+  // Un enlace a un proyecto concreto (tarjeta de la portada) abre su pestaña
+  document.querySelectorAll('[data-project]').forEach(link => {
+    link.addEventListener('click', () => {
+      const entrada = document.getElementById(link.dataset.project);
+      const p = entrada?.closest('.apps-panel');
+      const tab = p && tabs.find(t => t.getAttribute('aria-controls') === p.id);
+      if (tab && !tab.classList.contains('is-on')) elegir(tab);
+    }, true);
+  });
+
+  /* ---------- Título de la portada: Móvil / Web ---------- */
+  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let gen = 0;
+
+  const rotar = () => {
+    const g = ++gen;
+    const el = document.querySelector('.hero-role .role-word');
+    if (!el || !window.I18N) return;
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+    const words = window.I18N.get(lang, 'hero.roleWords') || [];
+    if (words.length < 2) return;
+    let i = 0;
+    const TIEMPOS = [3600, 2200];                     // Móvil más tiempo que Web
+    const paso = () => {
+      if (g !== gen) return;
+      const sig = (i + 1) % words.length;
+      const cambiar = () => { if (g !== gen) return; el.textContent = words[sig]; i = sig; el.classList.remove('is-out'); setTimeout(paso, TIEMPOS[i] ?? 2200); };
+      if (reducido.matches || document.hidden) { cambiar(); return; }
+      el.classList.add('is-out');
+      setTimeout(cambiar, 260);
+    };
+    setTimeout(paso, TIEMPOS[0]);
+  };
+
+  document.addEventListener('i18n:changed', () => requestAnimationFrame(rotar));
+  rotar();
+})();
