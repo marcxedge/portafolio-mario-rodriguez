@@ -15,7 +15,7 @@
   // Bloques que entran escalonados al abrir una pantalla
   const STAGGER = [
     '[data-reveal]:not(.hero-text)', '.hero-text > *', '.stat-card', '.skill-card', '.contact-card', '.cert-card',
-    '.tl-list', '.skill-stats', '.app-block > .container > .container > :is(h2, p, .hero-cta)',
+    '.tl-list', '.app-block > .container > .container > :is(h2, p, .hero-cta)',
   ].join(',');
 
   const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
@@ -48,7 +48,7 @@
     });
 
     // Barras (idiomas y tecnologías por área)
-    screen.querySelectorAll('.lang-fill, .ss-bar > span').forEach((bar, k) => {
+    screen.querySelectorAll('.lang-fill').forEach((bar, k) => {
       bar.style.setProperty('--i', k);
       restart(bar, 'anim-fill');
     });
