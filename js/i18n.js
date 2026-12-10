@@ -39,12 +39,6 @@ const I18N_TRANSLATIONS = {
       homeTitle: 'El botón lateral',
       homeText: 'A la derecha del marco está el botón de inicio: vuelve a esta pantalla desde donde estés, igual que en un teléfono de verdad. Ya está, toca la app que quieras para empezar.'
     },
-    cv: {
-      root: 'Mi unidad',
-      meta: 'PDF · 1 página · actualizado en noviembre de 2026',
-      open: 'Abrir',
-      download: 'Descargar'
-    },
     launcher: {
       screen: 'Pantalla de inicio del dispositivo',
       app: 'Mi Portafolio', cv: 'Mi CV',
@@ -356,12 +350,6 @@ const I18N_TRANSLATIONS = {
       appsText: 'AMobile 7, Lift.xto and SL Assist: the apps I have built, sitting here as if installed. Tap any of them to open its full case without leaving the home screen.',
       homeTitle: 'The side button',
       homeText: 'On the right edge of the frame there is a home button: it brings you back to this screen from anywhere, just like on a real phone. That is it: tap whichever app you like to start.'
-    },
-    cv: {
-      root: 'My Drive',
-      meta: 'PDF · 1 page · updated November 2026',
-      open: 'Open',
-      download: 'Download'
     },
     launcher: {
       screen: 'Device home screen',
@@ -697,8 +685,8 @@ function i18nApply(lang) {
     });
   });
 
-  const cvLink = document.getElementById('cvDownload');
-  if (cvLink) cvLink.setAttribute('href', I18N_CV_PATHS[lang]);
+  // Enlaces al CV (descarga de la barra y widget Mi CV del escritorio): PDF del idioma activo
+  document.querySelectorAll('#cvDownload, [data-cv-link]').forEach(cvLink => cvLink.setAttribute('href', I18N_CV_PATHS[lang]));
 
   const langBtn = document.getElementById('langToggle');
   const langLabel = document.getElementById('langToggleLabel');

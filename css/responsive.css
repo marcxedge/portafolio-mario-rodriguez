@@ -616,7 +616,7 @@ html:root[data-platform] .device .mock-project .project-card {
   padding: var(--sp-card) var(--screen-pad) var(--sp-block);
 }
 html:root[data-platform] .device .mockapp .mock-bar { padding: var(--sp-text) var(--screen-pad); gap: var(--sp-row); }
-html:root[data-platform] .device .mock-body:not(.mock-project):not(.mock-drive) { padding: var(--sp-card) var(--screen-pad) var(--sp-block); }
+html:root[data-platform] .device .mock-body:not(.mock-project) { padding: var(--sp-card) var(--screen-pad) var(--sp-block); }
 
 /* En móvil la barra de la app sigue el mismo patrón que la del portafolio:
    título y menú de más opciones (interfaz, idioma y tema) */
