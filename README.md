@@ -9,31 +9,67 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
 
 ## Qué hay dentro
 
-- **Escritorio (launcher)** con seis apps:
-  - **Mi Portafolio**: el sitio en sí, con cinco pestañas (Inicio, Trayectoria, Proyectos,
-    Aptitudes, Contacto).
-  - **Mi CV**: visor del CV en PDF (ES/EN) con vista previa de respaldo si el PDF no carga.
-  - **SL Assist**, **AMobile 7** y **Lift.xto**: abren la ficha de cada proyecto.
-- Entra **directo en Mi Portafolio**; en la primera visita, un aviso señala el botón de inicio que lleva al escritorio. La guía de 4 pasos sigue disponible con `?tour=1`.
-- **Idioma ES/EN** y **tema claro/oscuro**, desde la barra superior o el escritorio.
+- **Escritorio (launcher)**, que es lo primero que se ve al cargar:
+  - Dos widgets: **Mi Portafolio**, el sitio en sí, con cinco pestañas (Perfil, Trayectoria,
+    Proyectos, Aptitudes, Contacto), y **Mi CV**, visor del CV en PDF (ES/EN) con vista previa
+    de respaldo si el PDF no carga.
+  - Una barra de búsqueda, **"Pregúntame sobre mis apps"**, que abre la conversación de la Guía.
+  - Tres apps: **SL Assist**, **AMobile 7** y **Lift.xto**, que abren la ficha de cada proyecto.
+  - El botón **Preferencias**, que abre una ventana para elegir interfaz (Android/Apple),
+    idioma y tema; los cambios se aplican al pulsar Guardar.
+- **Guía**: en la primera visita llega una notificación que ofrece explicar cada app y abre una
+  conversación. No vuelve a salir en ese navegador, pero se puede abrir desde la búsqueda del
+  escritorio o el icono de chat de la barra superior.
+- **Interfaz Android (Material 3) o Apple (iOS)**, **idioma ES/EN** y **tema claro/oscuro**,
+  desde la barra superior o desde Preferencias.
 - **Adaptación por candidatura**: con `?for=impacto` SL Assist y Unity/Blender pasan al frente.
 - Desplazamiento normal de una web (rueda, barra o dedo), sin gestos propios ni cursor de mano.
+
+## Parámetros de URL
+
+- `?lang=es` / `?lang=en`: abre el sitio en ese idioma.
+- `?for=impacto` (o `?for=impact`): adaptación por candidatura.
+- `?tour=1`: abre la guía antigua de 4 pasos en lugar de la Guía.
+- `?guia=c`: vuelve a mostrar la notificación de la Guía. `?guia=a` y `?guia=b` son los dos
+  prototipos que se probaron (conversación directa y consejos por icono).
 
 ## Estructura
 
 ```
 ├── index.html            # Todo el contenido y el marco del dispositivo (una sola página)
+├── site.webmanifest      # Manifiesto para instalar el sitio como app
 ├── css/
 │   ├── style.css          # Estilos del contenido: tema, tarjetas, timelines, galerías, modales
-│   └── app.css            # Estilos del dispositivo: marco, barras, escritorio, apps, guía
+│   ├── app.css            # Marco del dispositivo: barras, escritorio, apps, guía de 4 pasos
+│   ├── platform.css       # Interfaz Android (Material 3) / iOS (Cupertino)
+│   ├── tiendas.css        # Paletas y lenguaje de Google Play / App Store según la interfaz
+│   ├── hibrido.css        # Tienda (Perfil, Proyectos) y consola de desarrollador (resto)
+│   ├── responsive.css     # Puntos de corte según el ancho de la pantalla del dispositivo
+│   ├── timeline.css       # Timelines como "historial de versiones" (js/timeline.js)
+│   ├── apps-tabs.css      # Pestañas Apps móviles / Apps web de Proyectos (js/apps-tabs.js)
+│   ├── toggles.css        # Interruptores de interfaz, idioma y tema (js/toggles.js)
+│   ├── anim.css           # Animaciones de pantallas y navegación (js/anim.js)
+│   ├── claro.css          # Modo claro con superficies tonales
+│   ├── scroll.css         # Barra de desplazamiento con ratón o trackpad
+│   ├── guia.css           # Guía del escritorio (js/guia.js)
+│   ├── ajustes.css        # Botón y ventana de Preferencias (js/ajustes.js)
+│   └── escritorio.css     # Escritorio fiel a cada plataforma
 ├── js/
 │   ├── i18n.js            # Textos ES/EN y motor de traducción
-│   ├── main.js            # Interacciones del contenido: tema, timelines, galerías, tiras de tecnologías
-│   └── app.js             # Interacciones del dispositivo: encendido, escritorio, guía, apps, pestañas
+│   ├── main.js            # Contenido: tema, contadores, galerías, tiras de tecnologías, ?for
+│   ├── app.js             # Dispositivo: encendido, escritorio, pestañas, apps, guía de 4 pasos
+│   ├── platform.js        # Elige y guarda la interfaz Android / iOS
+│   ├── timeline.js        # Vista lista-detalle de los timelines
+│   ├── apps-tabs.js       # Pestañas de Proyectos y alternancia Móvil/Web del título
+│   ├── tactil.js          # En táctil quita los :hover pegados y deja el foco solo con teclado
+│   ├── toggles.js         # Interruptores de interfaz, idioma y tema
+│   ├── ajustes.js         # Ventana de Preferencias
+│   ├── anim.js            # Animaciones al abrir cada pantalla
+│   └── guia.js            # Guía: notificación y conversación de la primera visita
 ├── assets/
 │   ├── CV_Mario_Rodriguez_ES.pdf / _EN.pdf   # CV que sirven "Descargar CV" y Mi CV
 │   ├── doc/tesis-sl-assist.pdf               # Tesis de grado (enlace en el proyecto SL Assist)
-│   └── img/                                  # Retrato, iconos, capturas de proyectos, logos
+│   └── img/                                  # Retrato, iconos, favicon, og-image, capturas, logos
 │       └── stack/                            # Logos de tecnologías (Devicon, licencia MIT)
 ├── README.md
 └── HANDOFF.md            # Contexto detallado para retomar el proyecto
@@ -57,6 +93,9 @@ python -m http.server 8080
   `assets/img/cv-es.webp` y `cv-en.webp`.
 - **Proyectos**: cada ficha vive en `index.html` (`#project-tesis`, `#project-amobile`,
   `#project-liftxto`); las apps del escritorio la clonan, así que basta con editarla ahí.
-- **Colores**: variables CSS en `:root` de `css/style.css`.
+- **Colores**: variables CSS en `:root` de `css/style.css`; las paletas por interfaz y tema
+  están en `css/tiendas.css`, `css/hibrido.css` y `css/claro.css`.
+- **Caché**: al cambiar un archivo CSS o JS, sube su `?v=N` en `index.html` para que el
+  navegador descargue la versión nueva.
 
 Para la arquitectura, las convenciones y el historial, ver [HANDOFF.md](HANDOFF.md).
