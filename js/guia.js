@@ -47,7 +47,7 @@
       finTitulo: 'Volver aquí',
       apps: {
         portafolio: { q: '¿Qué hay en Mi Portafolio?', a: 'Es la app principal: mi perfil, mi trayectoria, los proyectos, mis aptitudes y cómo contactarme.' },
-        cv: { q: '¿Y Mi CV?', a: 'Mi currículum en PDF, en español o en inglés. Puedes verlo aquí mismo o descargarlo.' },
+        cv: { q: '¿Y Mi CV?', a: 'Mi currículum en PDF, en el idioma que tengas elegido (español o inglés). Se abre en una pestaña nueva, donde puedes verlo o descargarlo.' },
         slassist: { q: '¿Qué es SL Assist?', a: 'Mi proyecto de grado: un prototipo para Android que convierte texto y voz a lenguaje de señas en tiempo real.' },
         amobile: { q: '¿Qué es AMobile 7?', a: 'La app para equipos en campo en la que trabajé en Altura S.A. Funciona sin cobertura y sincroniza sola al volver la señal.' },
         liftxto: { q: '¿Qué es Lift.xto?', a: 'Mi proyecto personal más reciente: una app de gimnasio hecha en Flutter que funciona sin internet. El código está en GitHub.' },
@@ -78,7 +78,7 @@
       finTitulo: 'Coming back here',
       apps: {
         portafolio: { q: 'What is in My Portfolio?', a: 'The main app: my profile, background, projects, skills and how to contact me.' },
-        cv: { q: 'And My CV?', a: 'My resume as a PDF, in Spanish or English. You can view it right here or download it.' },
+        cv: { q: 'And My CV?', a: 'My resume as a PDF, in the language you have selected (Spanish or English). It opens in a new tab, where you can view or download it.' },
         slassist: { q: 'What is SL Assist?', a: 'My degree project: an Android prototype that turns text and speech into sign language in real time.' },
         amobile: { q: 'What is AMobile 7?', a: 'The field team app I worked on at Altura S.A. It works without coverage and syncs on its own when the signal returns.' },
         liftxto: { q: 'What is Lift.xto?', a: 'My most recent personal project: a gym app built in Flutter that works offline. The code is on GitHub.' },

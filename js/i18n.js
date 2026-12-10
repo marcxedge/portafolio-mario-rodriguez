@@ -39,12 +39,6 @@ const I18N_TRANSLATIONS = {
       homeTitle: 'El botón lateral',
       homeText: 'A la derecha del marco está el botón de inicio: vuelve a esta pantalla desde donde estés, igual que en un teléfono de verdad. Ya está, toca la app que quieras para empezar.'
     },
-    cv: {
-      root: 'Mi unidad',
-      meta: 'PDF · 1 página · actualizado en noviembre de 2026',
-      open: 'Abrir',
-      download: 'Descargar'
-    },
     launcher: {
       screen: 'Pantalla de inicio del dispositivo',
       app: 'Mi Portafolio', cv: 'Mi CV',
@@ -57,8 +51,7 @@ const I18N_TRANSLATIONS = {
       ios: 'iOS',
       edgeai: 'Edge AI',
       unavailable: 'App no disponible',
-      opening: 'Abriendo Mi Portafolio',
-      viewCV: 'Ver CV'
+      opening: 'Abriendo Mi Portafolio'
     },
     nav: {
       home: 'Perfil', about: 'Sobre mí', experience: 'Trayectoria', skills: 'Aptitudes',
@@ -358,12 +351,6 @@ const I18N_TRANSLATIONS = {
       homeTitle: 'The side button',
       homeText: 'On the right edge of the frame there is a home button: it brings you back to this screen from anywhere, just like on a real phone. That is it: tap whichever app you like to start.'
     },
-    cv: {
-      root: 'My Drive',
-      meta: 'PDF · 1 page · updated November 2026',
-      open: 'Open',
-      download: 'Download'
-    },
     launcher: {
       screen: 'Device home screen',
       app: 'My Portfolio', cv: 'My CV',
@@ -376,8 +363,7 @@ const I18N_TRANSLATIONS = {
       ios: 'iOS',
       edgeai: 'Edge AI',
       unavailable: 'App not available',
-      opening: 'Opening My Portfolio',
-      viewCV: 'View CV'
+      opening: 'Opening My Portfolio'
     },
     nav: {
       home: 'Profile', about: 'About', experience: 'Background', skills: 'Skills',
@@ -699,7 +685,7 @@ function i18nApply(lang) {
     });
   });
 
-  // Enlaces al CV (descarga de la barra y "Ver CV" del escritorio): PDF del idioma activo
+  // Enlaces al CV (descarga de la barra y widget Mi CV del escritorio): PDF del idioma activo
   document.querySelectorAll('#cvDownload, [data-cv-link]').forEach(cvLink => cvLink.setAttribute('href', I18N_CV_PATHS[lang]));
 
   const langBtn = document.getElementById('langToggle');
