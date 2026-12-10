@@ -583,7 +583,7 @@ body { background: var(--bg); }
 }
 .launcher-battery svg { width: 24px; height: 12px; }
 
-/* Splash screen shown when the app opens */
+/* Boot screen: the device turning on when the page loads */
 .boot-screen {
   position: absolute;
   inset: 0;
@@ -711,8 +711,6 @@ body { background: var(--bg); }
 /* Status bar stays pinned at the top of the frame and never moves with the content */
 .statusbar { position: absolute; top: 0; left: 0; right: 0; z-index: 9; }
 .device .appbar { margin-top: 28px; }
-
-
 
 /* Sections use more of the width: smaller side margins in every mode */
 @media (max-width: 700px) and (orientation: portrait) {

@@ -158,7 +158,6 @@ function initLauncher() {
   // Desktop app icons: same tap animation as the portfolio icon
   document.querySelectorAll('[data-mock]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      // same tap animation as the portfolio icon
       btn.classList.remove('is-tapped');
       void btn.offsetWidth;
       btn.classList.add('is-tapped');
