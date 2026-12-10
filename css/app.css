@@ -921,7 +921,9 @@ body { background: var(--bg); }
   visibility: hidden;
   transition: opacity 0.35s var(--ease), visibility 0.35s;
 }
-.tour.is-open { opacity: 1; visibility: visible; }
+/* Al abrir, visible al instante (el fundido lo hace la opacidad): así el botón
+   de la tarjeta admite el foco desde el primer momento */
+.tour.is-open { opacity: 1; visibility: visible; transition: opacity 0.35s var(--ease), visibility 0s; }
 
 .tour-spot {
   position: absolute;
@@ -1256,4 +1258,17 @@ body { background: var(--bg); }
 .push-note-close svg { width: 16px; height: 16px; }
 @media (prefers-reduced-motion: reduce) {
   .push-note { transition: opacity 0.2s; transform: translate(-50%, 0); }
+}
+
+/* Movimiento reducido: el encendido, las pantallas y la guía antigua aparecen
+   con un fundido corto, sin desplazamientos ni escalados. Los tiempos de JS van
+   con setTimeout (no esperan a transitionend), así que no se rompe ningún flujo. */
+@media (prefers-reduced-motion: reduce) {
+  .boot-screen { transition: opacity 0.15s, visibility 0.15s; }
+  .boot-dot { transform: none; transition: opacity 0.15s; }
+  .screen, .launcher, .mockapp { transform: none; transition: opacity 0.15s, visibility 0.15s; }
+  .splash img, .splash-name { animation: none; }
+  .app-icon.is-tapped .app-ico { animation: none; }
+  .tour { transition: opacity 0.15s, visibility 0.15s; }
+  .tour-spot, .tour-card { transition: none; }
 }

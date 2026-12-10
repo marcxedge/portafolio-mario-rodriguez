@@ -360,6 +360,8 @@ function initTour(onFinish = () => {}) {
     }
   };
 
+  // El foco entra en la tarjeta al abrir y vuelve donde estaba al cerrar
+  const previo = document.activeElement;
   const end = () => {
     marcarTourVista();
     tour.classList.remove('is-open');
@@ -367,12 +369,18 @@ function initTour(onFinish = () => {}) {
     window.removeEventListener('resize', render);
     document.removeEventListener('i18n:changed', render);
     document.removeEventListener('keydown', onKey);
+    if (tour.contains(document.activeElement)) {
+      if (previo && previo !== document.body && previo.isConnected) previo.focus({ preventScroll: true });
+      else document.activeElement.blur();
+    }
     onFinish();
   };
   const avanzar = () => { if (i < steps.length - 1) { i += 1; render(); } else end(); };
   const onKey = (e) => {
+    // Enter sobre un botón de la tarjeta ya lo resuelve su propio clic
+    const enBoton = tour.contains(e.target) && e.target.closest('button');
     if (e.key === 'Escape') end();
-    else if (e.key === 'ArrowRight' || e.key === 'Enter') avanzar();
+    else if (e.key === 'ArrowRight' || (e.key === 'Enter' && !enBoton)) avanzar();
     else if (e.key === 'ArrowLeft' && i > 0) { i -= 1; render(); }
   };
 
@@ -387,6 +395,7 @@ function initTour(onFinish = () => {}) {
   tour.classList.add('is-open');
   tour.setAttribute('aria-hidden', 'false');
   render();
+  next.focus({ preventScroll: true });
   requestAnimationFrame(render);   // segunda pasada: ya con la altura real de la tarjeta
 }
 
@@ -408,7 +417,9 @@ function initAppTabs() {
     tabs.forEach((t) => {
       const active = t.dataset.tab === id;
       t.classList.toggle('is-active', active);
-      t.setAttribute('aria-selected', String(active));
+      // la barra es navegación entre pantallas, no un tablist: se marca la actual
+      if (active) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
     });
 
     if (reset) window.scrollTo(0, 0);
