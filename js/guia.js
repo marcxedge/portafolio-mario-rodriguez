@@ -371,7 +371,12 @@
      Abre la conversación aunque la notificación ya se haya descartado. */
   const accesos = () => document.querySelectorAll('[data-guia-open]');
   const rotular = () => {
-    accesos().forEach((b) => { b.setAttribute('aria-label', T().abrirGuia); b.title = T().abrirGuia; });
+    accesos().forEach((b) => {
+      b.title = T().abrirGuia;
+      // el buscador del escritorio ya tiene texto visible: ese es su nombre accesible
+      if (b.querySelector('[data-guia-search]')) b.removeAttribute('aria-label');
+      else b.setAttribute('aria-label', T().abrirGuia);
+    });
     document.querySelectorAll('[data-guia-label]').forEach((n) => { n.textContent = T().app; });
     document.querySelectorAll('[data-guia-search]').forEach((n) => { n.textContent = T().buscar; });
   };
