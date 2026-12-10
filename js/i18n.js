@@ -5,8 +5,8 @@
 const I18N_TRANSLATIONS = {
   es: {
     meta: {
-      title: 'Mario Rodríguez Cedeño · Desarrollador Móvil & Edge AI',
-      description: 'Portafolio de Mario Antonio Rodríguez Cedeño, desarrollador móvil. Trabajo con Flutter, React Native, Android, iOS, Edge AI y Machine Learning.'
+      title: 'Mario Rodríguez Cedeño · Desarrollador Móvil',
+      description: 'Portafolio de Mario Antonio Rodríguez Cedeño, desarrollador móvil. Trabajo con Flutter, React Native, Android e iOS.'
     },
     appbar: {
       brand: 'Mi Portafolio'
@@ -323,8 +323,8 @@ const I18N_TRANSLATIONS = {
 
   en: {
     meta: {
-      title: 'Mario Rodríguez Cedeño · Mobile Developer & Edge AI',
-      description: 'Portfolio of Mario Antonio Rodríguez Cedeño, mobile developer. I work with Flutter, React Native, Android, iOS, Edge AI, and Machine Learning.'
+      title: 'Mario Rodríguez Cedeño · Mobile Developer',
+      description: 'Portfolio of Mario Antonio Rodríguez Cedeño, mobile developer. I work with Flutter, React Native, Android, and iOS.'
     },
     appbar: {
       brand: 'My Portfolio'
