@@ -57,7 +57,8 @@ const I18N_TRANSLATIONS = {
       ios: 'iOS',
       edgeai: 'Edge AI',
       unavailable: 'App no disponible',
-      opening: 'Abriendo Mi Portafolio'
+      opening: 'Abriendo Mi Portafolio',
+      viewCV: 'Ver CV'
     },
     nav: {
       home: 'Perfil', about: 'Sobre mí', experience: 'Trayectoria', skills: 'Aptitudes',
@@ -375,7 +376,8 @@ const I18N_TRANSLATIONS = {
       ios: 'iOS',
       edgeai: 'Edge AI',
       unavailable: 'App not available',
-      opening: 'Opening My Portfolio'
+      opening: 'Opening My Portfolio',
+      viewCV: 'View CV'
     },
     nav: {
       home: 'Profile', about: 'About', experience: 'Background', skills: 'Skills',
@@ -697,8 +699,8 @@ function i18nApply(lang) {
     });
   });
 
-  const cvLink = document.getElementById('cvDownload');
-  if (cvLink) cvLink.setAttribute('href', I18N_CV_PATHS[lang]);
+  // Enlaces al CV (descarga de la barra y "Ver CV" del escritorio): PDF del idioma activo
+  document.querySelectorAll('#cvDownload, [data-cv-link]').forEach(cvLink => cvLink.setAttribute('href', I18N_CV_PATHS[lang]));
 
   const langBtn = document.getElementById('langToggle');
   const langLabel = document.getElementById('langToggleLabel');
