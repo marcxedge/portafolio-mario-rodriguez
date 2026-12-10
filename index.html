@@ -56,11 +56,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&icon_names=build,chat_bubble,chevron_right,close,dark_mode,database,expand_more,family_restroom,fitness_center,forum,language,light_mode,music_note,neurology,phone_android,phone_iphone,rocket_launch,satellite_alt,smartphone,sports_esports,sports_soccer,sync,translate,tune&display=block" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css?v=85">
-<link rel="stylesheet" href="css/app.css?v=85">
+<link rel="stylesheet" href="css/app.css?v=87">
 <link rel="stylesheet" href="css/platform.css?v=85">
 <link rel="stylesheet" href="css/tiendas.css?v=85">
 <link rel="stylesheet" href="css/hibrido.css?v=85">
-<link rel="stylesheet" href="css/responsive.css?v=85">
+<link rel="stylesheet" href="css/responsive.css?v=87">
 <link rel="stylesheet" href="css/timeline.css?v=85">
 <link rel="stylesheet" href="css/apps-tabs.css?v=85">
 <link rel="stylesheet" href="css/toggles.css?v=85">
@@ -80,12 +80,6 @@
   <div class="device is-home">
     <!-- Boot screen: plays once when the page first loads, simulating the device turning on -->
     <div class="boot-screen" id="bootScreen" aria-hidden="true"><span class="boot-dot"></span></div>
-    <!-- Splash screen: shown when the app opens, then fades out -->
-    <div class="splash is-done" id="splash" aria-hidden="true">
-      <img src="assets/img/profile.webp" alt="">
-      <span class="splash-name" data-i18n="appbar.brand">Mi Portafolio</span>
-      <span class="splash-bar"><span></span></span>
-    </div>
     <!-- Aviso al cambiar de interfaz: snackbar en Android, HUD en iOS -->
     <div class="platform-toast" id="platformToast" role="status" aria-live="polite"></div>
     <!-- Notificación simulada al entrar: lleva a Contacto -->
@@ -1277,8 +1271,6 @@
           <span data-i18n="ajustes.title">Preferencias</span>
         </button>
       </div>
-      <div class="launcher-toast" id="launcherToast" role="status" aria-live="polite" data-i18n="launcher.unavailable">App no disponible</div>
-      <div class="launcher-toast" id="launcherOpening" role="status" aria-live="polite" data-i18n="launcher.opening">Abriendo Mi Portafolio</div>
       <!-- Mi Portafolio y Mi CV como widgets; la cuadrícula queda solo para las apps -->
       <div class="launcher-widgets">
         <button class="app-icon home-widget" type="button" data-open-app>
@@ -1319,9 +1311,6 @@
     </section>
   </div>
 
-  <button class="home-hint" type="button" id="homeHint" aria-hidden="true">
-    <span data-i18n-html="launcher.hint">Funciona como un móvil: pulsa <span class="home-hint-key" aria-hidden="true"></span> para ver el escritorio con mis apps.</span>
-  </button>
   <button class="home-btn" type="button" id="homeBtn" aria-pressed="false" data-i18n-attr="aria-label:launcher.homeButton;title:launcher.homeButton">
     <span class="home-btn-ring"></span>
   </button>
@@ -1369,9 +1358,9 @@
   </div>
 </div>
 
-<script src="js/i18n.js?v=85"></script>
+<script src="js/i18n.js?v=87"></script>
 <script src="js/main.js?v=85"></script>
-<script src="js/app.js?v=85"></script>
+<script src="js/app.js?v=87"></script>
 <script src="js/platform.js?v=85"></script>
 <script src="js/timeline.js?v=85"></script>
 <script src="js/apps-tabs.js?v=85"></script>
