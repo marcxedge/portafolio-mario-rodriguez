@@ -49,15 +49,7 @@ const I18N_TRANSLATIONS = {
       screen: 'Pantalla de inicio del dispositivo',
       app: 'Mi Portafolio', cv: 'Mi CV',
       appSub: 'Trayectoria, proyectos y aptitudes', cvSub: 'PDF · 1 página · ES y EN',
-      homeButton: 'Ir a la pantalla de inicio',
-      hint: 'Funciona como un móvil: pulsa <span class="home-hint-key" aria-hidden="true"></span> para ver el escritorio con mis apps.',
-      flutter: 'Flutter',
-      reactnative: 'React Native',
-      android: 'Android',
-      ios: 'iOS',
-      edgeai: 'Edge AI',
-      unavailable: 'App no disponible',
-      opening: 'Abriendo Mi Portafolio'
+      homeButton: 'Ir a la pantalla de inicio'
     },
     nav: {
       home: 'Perfil', about: 'Sobre mí', experience: 'Trayectoria', skills: 'Aptitudes',
@@ -367,15 +359,7 @@ const I18N_TRANSLATIONS = {
       screen: 'Device home screen',
       app: 'My Portfolio', cv: 'My CV',
       appSub: 'Experience, projects and skills', cvSub: 'PDF · 1 page · ES and EN',
-      homeButton: 'Go to the home screen',
-      hint: 'It works like a phone: press <span class="home-hint-key" aria-hidden="true"></span> to see the home screen with my apps.',
-      flutter: 'Flutter',
-      reactnative: 'React Native',
-      android: 'Android',
-      ios: 'iOS',
-      edgeai: 'Edge AI',
-      unavailable: 'App not available',
-      opening: 'Opening My Portfolio'
+      homeButton: 'Go to the home screen'
     },
     nav: {
       home: 'Profile', about: 'About', experience: 'Background', skills: 'Skills',
