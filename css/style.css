@@ -254,6 +254,7 @@ img { max-width: 100%; height: auto; display: block; }
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   padding: 140px 0 80px;
