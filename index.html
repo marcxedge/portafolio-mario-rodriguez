@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- CSP por meta (GitHub Pages no permite cabeceras). Los hashes del script y del style en linea los escribe node scripts/update-csp.mjs. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6UfcsGBDKVjgv4ZNghiTeTPXm04KETuNTBs1OlRbFXs='; style-src 'self' 'sha256-40RHLrYZWtv0plm3j8Q/GjeTKVMcJb5BRChIa+fvmW0='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <!-- Interfaz por defecto según el dispositivo, antes de pintar: iOS en iPhone, iPad y Mac; Android en el resto (Android, Windows, Linux, ChromeOS). Si el visitante ya eligió una, se respeta. -->
 <script>
 (function () {
@@ -79,7 +81,7 @@
 <link rel="preload" href="assets/fonts/Roboto-latin-41ca6b7e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Una sola hoja (css/bundle.css), generada con node scripts/build-css.mjs a partir de css/*.css: edita css/*.css y vuelve a generarla. -->
-<link rel="stylesheet" href="css/bundle.css?v=e2aca79c">
+<link rel="stylesheet" href="css/bundle.css?v=5f3ff337">
 <!-- Sin JavaScript: sin arranque ni escritorio; el portafolio se ve como una página normal y se puede leer entero -->
 <noscript>
 <style>
@@ -1126,12 +1128,12 @@ html body .device.is-home > .screens { display: block !important; }
       <div class="languages" data-reveal>
         <div class="lang-row">
           <span class="lang-name" data-i18n="skills.langSpanish">Español</span>
-          <div class="lang-bar"><div class="lang-fill" style="--fill:100%"></div></div>
+          <div class="lang-bar"><div class="lang-fill" data-fill="100"></div></div>
           <span class="lang-level" data-i18n="skills.langNative">Nativo</span>
         </div>
         <div class="lang-row">
           <span class="lang-name" data-i18n="skills.langEnglish">Inglés</span>
-          <div class="lang-bar"><div class="lang-fill" style="--fill:75%"></div></div>
+          <div class="lang-bar"><div class="lang-fill" data-fill="75"></div></div>
           <span class="lang-level">B2</span>
         </div>
       </div>

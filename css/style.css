@@ -692,6 +692,9 @@ img { max-width: 100%; height: auto; display: block; }
   transition: width 1.2s var(--ease);
 }
 .lang-fill.animated { width: var(--fill); }
+/* El ancho de cada barra va en data-fill (antes style="--fill:..."): la CSP no permite estilos en linea. */
+.lang-fill[data-fill="100"] { --fill: 100%; }
+.lang-fill[data-fill="75"] { --fill: 75%; }
 .lang-level { color: var(--text-mute); font-weight: 600; text-align: right; }
 
 /* ===== Education ===== */
