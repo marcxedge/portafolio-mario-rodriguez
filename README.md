@@ -1,7 +1,7 @@
 # Portafolio — Mario Rodríguez Cedeño
 
 Portafolio personal de Mario Antonio Rodríguez Cedeño, desarrollador móvil. Es un sitio
-estático en HTML, CSS y JavaScript puro (sin frameworks, sin dependencias y sin paso de build),
+estático en HTML, CSS y JavaScript puro (sin frameworks ni dependencias; un paso de generación mínimo con Node, sin instalar nada),
 presentado como un dispositivo simulado: al cargar se enciende una tablet/teléfono con su
 escritorio, y desde ahí se abren el portafolio y el resto de apps.
 
@@ -24,6 +24,8 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
 ```
 ├── index.html            # Todo el contenido y el marco del dispositivo (una sola página)
 ├── css/
+│   ├── bundle.css         # GENERADO con node scripts/build-css.mjs (no se edita a mano)
+│   ├── fuentes.css        # Fuentes propias (Roboto, Inter, Material Symbols) en assets/fonts/
 │   ├── style.css          # Estilos del contenido: tema, tarjetas, timelines, galerías, modales
 │   └── app.css            # Estilos del dispositivo: marco, barras, escritorio, apps, guía
 ├── js/
@@ -35,6 +37,8 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
 │   ├── doc/tesis-sl-assist.pdf               # Tesis de grado (enlace en el proyecto SL Assist)
 │   └── img/                                  # Retrato, iconos, capturas de proyectos, logos
 │       └── stack/                            # Logos de tecnologías (Devicon, licencia MIT)
+├── scripts/              # build-css.mjs, update-csp.mjs y check.mjs (Node, sin dependencias)
+├── 404.html, sitemap.xml
 ├── README.md
 └── HANDOFF.md            # Contexto detallado para retomar el proyecto
 ```
@@ -58,5 +62,9 @@ python -m http.server 8080
 - **Proyectos**: cada ficha vive en `index.html` (`#project-tesis`, `#project-amobile`,
   `#project-liftxto`); las apps del escritorio la clonan, así que basta con editarla ahí.
 - **Colores**: variables CSS en `:root` de `css/style.css`.
+- **CSS**: edita `css/*.css` y ejecuta `node scripts/build-css.mjs` (regenera `css/bundle.css` y el `?v=`).
+- **CSP**: si cambias el `<script>` o el `<style>` en línea de `index.html`, ejecuta
+  `node scripts/update-csp.mjs`. No uses `style="..."` ni `onclick=` en el HTML.
+- **Comprobar antes de subir**: `node scripts/check.mjs` (lo mismo corre en cada PR).
 
 Para la arquitectura, las convenciones y el historial, ver [HANDOFF.md](HANDOFF.md).
