@@ -49,11 +49,10 @@
 <meta name="twitter:image" content="https://marcxedge.github.io/portafolio-mario-rodriguez/assets/img/og-image.jpg?v=5">
 <meta name="twitter:image:alt" content="Mario Rodríguez Cedeño, Desarrollador Móvil">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-<!-- Material Symbols: solo los iconos que usa el sitio (icon_names, en orden alfabético) -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&icon_names=build,chat_bubble,chevron_right,close,dark_mode,database,expand_more,family_restroom,fitness_center,forum,language,light_mode,music_note,neurology,phone_android,phone_iphone,rocket_launch,satellite_alt,smartphone,sports_esports,sports_soccer,sync,translate,tune&display=block" rel="stylesheet">
+<!-- Fuentes propias (antes Google Fonts): Roboto es la tipografia del texto y Material Symbols la de los iconos; se precargan para que el reloj y los iconos no esperen a la red. Inter solo es respaldo de iOS y se carga si hace falta. -->
+<link rel="preload" href="assets/fonts/Roboto-latin-41ca6b7e.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fuentes.css?v=93">
 
 <link rel="stylesheet" href="css/style.css?v=92">
 <link rel="stylesheet" href="css/app.css?v=90">
