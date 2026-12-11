@@ -11,7 +11,7 @@
 
 Portafolio personal de Mario Antonio Rodríguez Cedeño — Desarrollador Móvil (Flutter, React
 Native, Android, iOS) con experiencia en Edge AI/Machine Learning. Es un sitio estático (HTML +
-CSS + JS puro, sin build step ni frameworks) presentado como un **app-shell**: el sitio completo
+CSS + JS puro, sin frameworks ni dependencias, con un paso de generación mínimo en Node) presentado como un **app-shell**: el sitio completo
 vive dentro de un marco de tablet/teléfono simulado (barra de estado, barra de apps, pestañas
 inferiores, escritorio con iconos, botón físico lateral), como si fuera un dispositivo real.
 

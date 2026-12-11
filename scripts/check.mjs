@@ -41,26 +41,26 @@ check('CSP cubre todos los <script> y <style> en linea', () => {
   if (!csp) problems.push('index.html no tiene meta Content-Security-Policy');
   if (hashes('script-src') !== inlineScripts) problems.push(`script en linea: ${inlineScripts}, hashes en script-src: ${hashes('script-src')}`);
   if (hashes('style-src') !== styleTags) problems.push(`style en linea: ${styleTags}, hashes en style-src: ${hashes('style-src')}`);
-  if (/\sstyle="/.test(html)) problems.push('hay atributos style="..." que la CSP bloquearia (usa una clase o data-*)');
-  if (/\son[a-z]+=/i.test(html.replace(/data-[a-z-]+="[^"]*"/g, ''))) problems.push('hay manejadores en linea (onclick=...) que la CSP bloquearia');
+  if (/\sstyle\s*=/i.test(html)) problems.push('hay atributos style="..." que la CSP bloquearia (usa una clase o data-*)');
+  if (/\son[a-z]+\s*=/i.test(html.replace(/data-[a-z-]+\s*=\s*(["'])[^"']*\1/gi, ''))) problems.push('hay manejadores en linea (onclick=...) que la CSP bloquearia');
   if (/(?:^|[^\w-])(?:innerHTML|insertAdjacentHTML)[^;\n]*style=/.test(['main', 'app', 'guia', 'timeline', 'toggles', 'ajustes'].map((n) => read(`js/${n}.js`)).join('\n'))) problems.push('un JS crea HTML con style="..." (la CSP lo bloquearia)');
   return problems;
 });
 
 // --- Recursos --------------------------------------------------------------------------
 const refs = [];
-for (const m of html.matchAll(/\s(src|href|poster)="([^"]+)"/g)) refs.push([m[1], m[2], m.index]);
-for (const m of html.matchAll(/\ssrcset="([^"]+)"/g)) m[1].split(',').forEach((c) => refs.push(['srcset', c.trim().split(/\s+/)[0]]));
+for (const m of html.matchAll(/\s(src|href|poster)\s*=\s*(["'])(.*?)\2/gi)) refs.push([m[1].toLowerCase(), m[3], m.index]);
+for (const m of html.matchAll(/\ssrcset\s*=\s*(["'])(.*?)\1/gi)) m[2].split(',').forEach((c) => refs.push(['srcset', c.trim().split(/\s+/)[0]]));
 const isLocal = (u) => !/^(https?:|mailto:|tel:|data:|javascript:|#|\/\/)/.test(u);
 check('los recursos locales de index.html existen', () =>
   refs.filter(([, u]) => isLocal(u)).map(([, u]) => u.split(/[?#]/)[0]).filter((u) => u && !fs.existsSync(path.join(root, u))).map((u) => `falta ${u}`));
 check('no se cargan scripts, hojas, fuentes ni imagenes de otros dominios', () => {
   const problems = [];
-  for (const m of html.matchAll(/<(script|link|img|source|video|audio|iframe)\b[^>]*>/g)) {
-    const url = (m[0].match(/\s(?:src|href)="(https?:\/\/[^"]+)"/) || [])[1];
+  for (const m of html.matchAll(/<(script|link|img|source|video|audio|iframe)\b[^>]*>/gi)) {
+    const url = (m[0].match(/\s(?:src|href)\s*=\s*(["'])(https?:\/\/.*?)\1/i) || [])[2];
     if (!url) continue;
-    const rel = (m[0].match(/\srel="([^"]+)"/) || [])[1] || '';
-    if (m[1] === 'link' && /canonical|alternate/.test(rel)) continue; // no cargan nada
+    const rel = (m[0].match(/\srel\s*=\s*(["'])(.*?)\1/i) || [])[2] || '';
+    if (m[1].toLowerCase() === 'link' && /canonical|alternate/i.test(rel)) continue; // no cargan nada
     problems.push(`${m[1]} -> ${url.slice(0, 60)}`);
   }
   return problems;
@@ -81,19 +81,19 @@ check('las fuentes y url() de css/*.css existen', () => {
 const IMG_SIN_DIMENSIONES = new Set(['galleryModalImg']); // se rellena por JavaScript
 check('toda <img> tiene alt, width y height', () => {
   const problems = [];
-  for (const m of html.matchAll(/<img\b[^>]*>/g)) {
-    const t = m[0]; const id = (t.match(/\sid="([^"]+)"/) || [])[1];
-    const src = (t.match(/\ssrc="([^"]*)"/) || [])[1] || '(sin src)';
-    if (!/\salt=/.test(t)) problems.push(`sin alt: ${src}`);
-    if (!(id && IMG_SIN_DIMENSIONES.has(id)) && !(/\swidth=/.test(t) && /\sheight=/.test(t))) problems.push(`sin width/height: ${src}`);
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    const t = m[0]; const id = (t.match(/\sid\s*=\s*(["'])(.*?)\1/i) || [])[2];
+    const src = (t.match(/\ssrc\s*=\s*(["'])(.*?)\1/i) || [])[2] || '(sin src)';
+    if (!/\salt\s*=/i.test(t)) problems.push(`sin alt: ${src}`);
+    if (!(id && IMG_SIN_DIMENSIONES.has(id)) && !(/\swidth\s*=/i.test(t) && /\sheight\s*=/i.test(t))) problems.push(`sin width/height: ${src}`);
   }
   return problems;
 });
 check('los enlaces target="_blank" llevan rel="noopener"', () =>
-  [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].filter((m) => !/rel="[^"]*noopener/.test(m[0])).map((m) => m[0].slice(0, 80)));
+  [...html.matchAll(/<a\b[^>]*\starget\s*=\s*["']_blank["'][^>]*>/gi)].filter((m) => !/\srel\s*=\s*(["'])[^"']*\bnoopener\b/i.test(m[0])).map((m) => m[0].slice(0, 80)));
 check('no hay ids duplicados', () => {
   const seen = new Map();
-  for (const m of html.matchAll(/\sid="([^"]+)"/g)) seen.set(m[1], (seen.get(m[1]) || 0) + 1);
+  for (const m of html.matchAll(/\sid\s*=\s*(["'])(.*?)\1/gi)) seen.set(m[2], (seen.get(m[2]) || 0) + 1);
   return [...seen].filter(([, n]) => n > 1).map(([id, n]) => `${id} x${n}`);
 });
 
