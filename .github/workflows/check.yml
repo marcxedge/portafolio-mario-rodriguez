@@ -1,0 +1,26 @@
+name: check
+
+# Comprobaciones del sitio (scripts/check.mjs): bundle de CSS y CSP al dia, recursos que existen,
+# imagenes con alt y dimensiones, i18n ES/EN, manifest y JSON-LD. Solo lee el repositorio.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node --version
+      - run: node scripts/check.mjs
