@@ -26,7 +26,10 @@ inferiores, escritorio con iconos, botón físico lateral), como si fuera un dis
 
 ```
 ├── index.html          # Todo el contenido y estructura del sitio (muy largo, una sola página)
-├── css/
+├── css/                  # Las hojas de css/*.css (salvo bundle.css) son la FUENTE que se edita
+│   ├── bundle.css        # GENERADO (node scripts/build-css.mjs): une y minifica las hojas; es lo
+│   │                      #   único que enlaza index.html. No se edita a mano.
+│   ├── fuentes.css       # @font-face de Roboto, Inter y Material Symbols (autohospedadas)
 │   ├── style.css        # Estilos "de contenido": tema claro/oscuro, tipografía, tarjetas,
 │   │                     #   timelines, galerías, tiras de tecnologías, modales
 │   └── app.css           # Estilos del "app-shell": marco del dispositivo, barra de estado,
@@ -41,14 +44,21 @@ inferiores, escritorio con iconos, botón físico lateral), como si fuera un dis
 │   │                         #   modal (TECH_PROYECTOS/TECH_LOGOS/TECH_NOMBRES), ?for=impacto
 │   └── app.js                 # Interacciones del APP-SHELL: encendido, escritorio, guía
 │                               #   inicial, pestañas, apps del escritorio, barra de estado
+├── scripts/              # Node, sin dependencias (ver "Rendimiento, seguridad y calidad")
+│   ├── build-css.mjs     #   genera css/bundle.css y el ?v= del enlace en index.html
+│   ├── update-csp.mjs    #   recalcula los hashes de la CSP (meta de index.html)
+│   └── check.mjs         #   comprobaciones del sitio (también las corre .github/workflows/check.yml)
+├── 404.html / sitemap.xml
 ├── assets/
+│   ├── fonts/            # woff2 de Roboto, Inter y Material Symbols (OFL / Apache 2.0)
 │   ├── CV_Mario_Rodriguez_ES.pdf   # CV en español — "Descargar CV" y Mi CV lo sirven en ES
 │   ├── CV_Mario_Rodriguez_EN.pdf   # CV en inglés — lo sirven cuando el sitio está en EN
 │   │                                #   (la fuente original de los PDF está en
 │   │                                #   Documents\CV ESPAÑA\ en la máquina de Mario)
 │   ├── doc/tesis-sl-assist.pdf      # Tesis de grado, enlazada desde la ficha de SL Assist
 │   └── img/
-│       ├── profile.webp              # Retrato
+│       ├── profile.webp              # Retrato (900 px); profile-480.webp para el hero y
+│       │                              #   profile-96.webp para avatares: NO usar el grande en miniaturas
 │       ├── cv-es.webp / cv-en.webp   # Vista previa del CV (respaldo si el PDF no carga)
 │       ├── icon-*.svg / icon-*.png   # Iconos de las apps del escritorio
 │       ├── logo-*.png                # Logos de empresas, universidades y certificadores
@@ -59,8 +69,11 @@ inferiores, escritorio con iconos, botón físico lateral), como si fuera un dis
 └── HANDOFF.md            # Este archivo
 ```
 
-No hay `package.json`, build step, ni dependencias — es HTML/CSS/JS servido directo. Para
-verlo localmente basta un servidor estático, por ejemplo:
+No hay `package.json` ni dependencias. Desde diciembre de 2026 hay **un paso de generación mínimo con
+Node** (sin instalar nada): si tocas `css/*.css` ejecuta `node scripts/build-css.mjs`; si cambias el
+`<script>` o el `<style>` en línea de `index.html` ejecuta `node scripts/update-csp.mjs`; y antes de
+subir, `node scripts/check.mjs`. Si olvidas uno, `check.mjs` (y el flujo de GitHub) falla. Sigue siendo
+HTML/CSS/JS servido directo. Para verlo localmente basta un servidor estático, por ejemplo:
 
 ```bash
 python -m http.server 8080
@@ -388,6 +401,41 @@ Para el detalle línea por línea de cada decisión (incluyendo callejones sin s
 descartados), el historial de commits de `main` tiene mensajes descriptivos — úsalo como fuente
 de verdad en caso de duda, no este resumen.
 
+## Rendimiento, seguridad y calidad (dic 2026)
+
+Rama `mejora/portafolio-10-10`. Lighthouse local con un servidor que comprime y cachea como GitHub
+Pages (el `python -m http.server` no comprime y exagera los tiempos): móvil Perf 90 -> 92-97,
+escritorio 99 -> 100; A11y, Buenas prácticas y SEO en 100.
+
+- **Fuentes propias** (`css/fuentes.css`, `assets/fonts/`): ya no se pide nada a Google; Roboto y
+  Material Symbols se precargan (`<link rel="preload" as="font" crossorigin>`), Inter solo es respaldo
+  de iOS. Material Symbols es una instancia fija (FILL 0, wght 500, opsz 24) con los iconos que se
+  usan: si añades un icono nuevo hay que volver a generar ese archivo desde Google Fonts.
+- **CSS en una hoja** (`css/bundle.css`): 16 hojas bloqueaban el render. Verificado con 0 diferencias de
+  estilo calculado en 8 combinaciones de plataforma, tema y estado. `js/tactil.js` recorre
+  `document.styleSheets` y funciona igual con el bundle.
+- **Imágenes**: `width`/`height` en todas (menos `#galleryModalImg`, que rellena JS) con `height:auto`
+  global; el avatar del lanzador usa `profile-96.webp`; `fetchpriority="high"` NO va en el retrato del
+  hero porque queda oculto tras el lanzador y compite con el LCP real (el reloj). El selector de fondo
+  `img[src*="assets/img/profile"]` depende del nombre del archivo.
+- **Accesibilidad**: el buscador del escritorio se nombra con su texto visible (WCAG 2.5.3; solo los
+  botones de solo icono llevan `aria-label`); anillo de foco global con `:where()` (especificidad 0);
+  tema claro de iOS con texto y enlaces sobre 4.5:1.
+- **CSP por meta** (`default-src 'none'`, scripts/estilos solo propios + hash del `<script>` y del
+  `<style>` de `noscript`): no se admiten `style="..."` ni manejadores `on*=` en HTML; `el.style.x = ...`
+  y `style.cssText` (CSSOM) sí funcionan. El hash se calcula con los saltos de línea normalizados a LF,
+  como hace el navegador, y `.gitattributes` fuerza LF en las fuentes web. GitHub Pages no deja poner
+  cabeceras, así que `frame-ancestors` (clickjacking) y los informes de violaciones no existen: haría
+  falta un host con cabeceras (Cloudflare, Netlify). Revisión nativa aprobada y verificador
+  independiente 7/7.
+- **SEO**: JSON-LD `Person`, `sitemap.xml`, `404.html`. No hay `robots.txt` ni `hreflang` a propósito:
+  en un GitHub Pages de proyecto los buscadores solo leen el `robots.txt` de la raíz del dominio, y el
+  idioma cambia por JavaScript con una sola URL canónica.
+- **Qué no se tocó**: el encendido del dispositivo (1.2 s, decisión de Mario) condiciona el LCP móvil;
+  la caché de 10 min la fija GitHub Pages.
+- Medir: `npx lighthouse@12 <url> --only-categories=performance,accessibility,best-practices,seo`
+  contra un servidor con gzip; repetir 3 veces en móvil, varía unos puntos.
+
 ## Pendientes y hallazgos conocidos
 
 - Carpeta de Google Drive para respaldos (ver arriba).
@@ -399,3 +447,5 @@ de verdad en caso de duda, no este resumen.
   WebP aligeraría la carga.
 - Revisar el enlace de la credencial Android Enterprise en Competencias: apunta a una página de
   "unauthorized".
+- CSP: sin `frame-ancestors` ni informes mientras se sirva desde GitHub Pages (ver arriba).
+- `robots.txt` solo sirve en la raíz del dominio; con dominio propio habría que añadirlo.

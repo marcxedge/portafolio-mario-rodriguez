@@ -15,7 +15,9 @@ const htmlPath = path.join(root, 'index.html');
 const html = fs.readFileSync(htmlPath, 'utf8');
 const check = process.argv.includes('--check');
 
-const sha = (text) => `'sha256-${crypto.createHash('sha256').update(text, 'utf8').digest('base64')}'`;
+// El navegador normaliza CRLF y CR a LF al parsear antes de calcular el hash de la CSP: hacemos lo mismo
+// para que un checkout con finales de linea de Windows no invalide los hashes.
+const sha = (text) => `'sha256-${crypto.createHash('sha256').update(text.replace(/\r\n?/g, '\n'), 'utf8').digest('base64')}'`;
 
 // Bloques en linea que la politica debe permitir: scripts ejecutables sin src y <style>.
 const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
