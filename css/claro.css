@@ -23,6 +23,10 @@
   --sidebar-bg: #E5E5EB;
   --photo-bg: #E1E1E7; --photo-bg-flat: #E1E1E7;
   --stage: #CFCFD6;
+  /* Texto secundario y enlaces más oscuros: sobre #ECECF1 el gris de iOS (#6E6E73)
+     daba 4.3:1 y el azul #0066CC daba 4.3:1 sobre las tarjetas; ahora superan 4.5:1. */
+  --text-dim: #636366; --text-mute: #636366;
+  --accent-ink: #005BC0;
 }
 
 /* Elementos con blanco fijo en claro: siguen a las tarjetas */

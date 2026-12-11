@@ -108,6 +108,8 @@ html[data-platform="ios"] body .device .launcher .launcher-date {
   color: #FF3B30;
 }
 html[data-platform="ios"][data-theme="dark"] body .device .launcher .launcher-date { color: #FF453A; }
+/* Claro: #FF3B30 sobre el fondo gris daba 3:1; el rojo accesible de iOS supera 4.5:1. */
+html[data-platform="ios"][data-theme="light"] body .device .launcher .launcher-date { color: #D70015; }
 html[data-platform="ios"] body .device .launcher .launcher-time {
   font-size: 3.4rem;
   font-weight: 600;
