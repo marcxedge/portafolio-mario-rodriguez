@@ -371,7 +371,12 @@
      Abre la conversación aunque la notificación ya se haya descartado. */
   const accesos = () => document.querySelectorAll('[data-guia-open]');
   const rotular = () => {
-    accesos().forEach((b) => { b.setAttribute('aria-label', T().abrirGuia); b.title = T().abrirGuia; });
+    accesos().forEach((b) => {
+      /* Los botones con texto visible (el buscador del escritorio) se nombran con ese texto: un aria-label
+         distinto incumple "etiqueta en el nombre" (WCAG 2.5.3). Solo los que son un icono llevan aria-label. */
+      if (!b.querySelector('[data-guia-search]')) b.setAttribute('aria-label', T().abrirGuia);
+      b.title = T().abrirGuia;
+    });
     document.querySelectorAll('[data-guia-label]').forEach((n) => { n.textContent = T().app; });
     document.querySelectorAll('[data-guia-search]').forEach((n) => { n.textContent = T().buscar; });
   };
