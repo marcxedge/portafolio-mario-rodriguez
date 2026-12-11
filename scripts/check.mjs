@@ -22,7 +22,7 @@ function check(name, fn) {
 }
 const run = (script, ...args) => {
   const r = spawnSync(process.execPath, [path.join(root, 'scripts', script), ...args], { encoding: 'utf8' });
-  return r.status === 0 ? [] : [(r.stderr || r.stdout).trim().split('\n')[0]];
+  return r.status === 0 ? [] : (r.stderr || r.stdout || `salio con codigo ${r.status}`).trim().split('\n').slice(0, 3);
 };
 
 // --- Generados al dia -------------------------------------------------------------
@@ -32,7 +32,8 @@ check('CSP de index.html al dia con los bloques en linea', () => run('update-csp
 // --- CSP: ningun bloque en linea sin contabilizar (hallazgo R1-001 de la revision) ----
 check('CSP cubre todos los <script> y <style> en linea', () => {
   const problems = [];
-  const csp = (html.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/) || [])[1] || '';
+  const metaTag = (html.match(/<meta\b[^>]*\shttp-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>/i) || [''])[0];
+  const csp = (metaTag.match(/\scontent\s*=\s*(["'])(.*?)\1/i) || [])[2] || '';
   const directive = (n) => (csp.split(';').map((s) => s.trim()).find((s) => s.startsWith(n + ' ')) || '');
   const hashes = (d) => (directive(d).match(/'sha256-/g) || []).length;
   const scriptTags = [...html.matchAll(/<script\b([^>]*)>/g)].map((m) => m[1]);
@@ -43,7 +44,7 @@ check('CSP cubre todos los <script> y <style> en linea', () => {
   if (hashes('style-src') !== styleTags) problems.push(`style en linea: ${styleTags}, hashes en style-src: ${hashes('style-src')}`);
   if (/\sstyle\s*=/i.test(html)) problems.push('hay atributos style="..." que la CSP bloquearia (usa una clase o data-*)');
   if (/\son[a-z]+\s*=/i.test(html.replace(/data-[a-z-]+\s*=\s*(["'])[^"']*\1/gi, ''))) problems.push('hay manejadores en linea (onclick=...) que la CSP bloquearia');
-  if (/(?:^|[^\w-])(?:innerHTML|insertAdjacentHTML)[^;\n]*style=/.test(['main', 'app', 'guia', 'timeline', 'toggles', 'ajustes'].map((n) => read(`js/${n}.js`)).join('\n'))) problems.push('un JS crea HTML con style="..." (la CSP lo bloquearia)');
+  if (/(?:^|[^\w-])(?:innerHTML|insertAdjacentHTML)[^;\n]*style=/.test(fs.readdirSync(path.join(root, 'js')).filter((n) => n.endsWith('.js')).map((n) => read(`js/${n}`)).join('\n'))) problems.push('un JS crea HTML con style="..." (la CSP lo bloquearia)');
   return problems;
 });
 
@@ -51,13 +52,13 @@ check('CSP cubre todos los <script> y <style> en linea', () => {
 const refs = [];
 for (const m of html.matchAll(/\s(src|href|poster)\s*=\s*(["'])(.*?)\2/gi)) refs.push([m[1].toLowerCase(), m[3], m.index]);
 for (const m of html.matchAll(/\ssrcset\s*=\s*(["'])(.*?)\1/gi)) m[2].split(',').forEach((c) => refs.push(['srcset', c.trim().split(/\s+/)[0]]));
-const isLocal = (u) => !/^(https?:|mailto:|tel:|data:|javascript:|#|\/\/)/.test(u);
+const isLocal = (u) => !/^(https?:|mailto:|tel:|data:|javascript:|#|\/\/)/i.test(u);
 check('los recursos locales de index.html existen', () =>
   refs.filter(([, u]) => isLocal(u)).map(([, u]) => u.split(/[?#]/)[0]).filter((u) => u && !fs.existsSync(path.join(root, u))).map((u) => `falta ${u}`));
 check('no se cargan scripts, hojas, fuentes ni imagenes de otros dominios', () => {
   const problems = [];
   for (const m of html.matchAll(/<(script|link|img|source|video|audio|iframe)\b[^>]*>/gi)) {
-    const url = (m[0].match(/\s(?:src|href)\s*=\s*(["'])(https?:\/\/.*?)\1/i) || [])[2];
+    const url = (m[0].match(/\s(?:src|href)\s*=\s*(["'])((?:https?:)?\/\/.*?)\1/i) || [])[2];
     if (!url) continue;
     const rel = (m[0].match(/\srel\s*=\s*(["'])(.*?)\1/i) || [])[2] || '';
     if (m[1].toLowerCase() === 'link' && /canonical|alternate/i.test(rel)) continue; // no cargan nada

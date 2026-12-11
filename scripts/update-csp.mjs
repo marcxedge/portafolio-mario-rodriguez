@@ -36,7 +36,7 @@ const policy = [
   "object-src 'none'",
 ].join('; ');
 
-const metaRe = /<meta http-equiv="Content-Security-Policy" content="[^"]*">/;
+const metaRe = /<meta\b[^>]*\shttp-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>/i; // atributos en cualquier orden; se reescribe en el orden canonico
 if (!metaRe.test(html)) throw new Error('index.html no tiene la meta Content-Security-Policy');
 const next = html.replace(metaRe, `<meta http-equiv="Content-Security-Policy" content="${policy}">`);
 
