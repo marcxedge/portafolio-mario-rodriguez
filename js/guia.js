@@ -97,7 +97,7 @@
   ];
   const icono = (app) => document.querySelector(app.sel);
   const imgDe = (app) => icono(app)?.querySelector('img')?.getAttribute('src') || '';
-  const avatar = 'assets/img/profile.webp';
+  const avatar = 'assets/img/profile-96.webp';
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);

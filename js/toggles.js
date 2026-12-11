@@ -19,8 +19,8 @@
       titulo: 'cc.platform',
       valor: () => (root.dataset.platform === 'ios' ? 'ios' : 'android'),
       opciones: [
-        { v: 'android', html: '<img src="assets/img/stack/android.svg" alt="">', nombre: () => 'Android' },
-        { v: 'ios', html: '<img class="seg-apple" src="assets/img/store/apple.webp" alt="">', nombre: () => 'Apple' },
+        { v: 'android', html: '<img src="assets/img/stack/android.svg" width="128" height="128" alt="">', nombre: () => 'Android' },
+        { v: 'ios', html: '<img class="seg-apple" src="assets/img/store/apple.webp" width="128" height="128" alt="">', nombre: () => 'Apple' },
       ],
     },
     lang: {

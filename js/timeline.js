@@ -104,7 +104,7 @@
         return `
           <button type="button" class="tl-row" role="tab" data-i="${i}" aria-controls="${t.dataset.target}">
             <span class="tl-rail" aria-hidden="true"><span class="tl-node"></span></span>
-            <img class="tl-icon${img.classList.contains('thumb-icon--padded') ? ' is-padded' : ''}" src="${img.getAttribute('src')}" alt="">
+            <img class="tl-icon${img.classList.contains('thumb-icon--padded') ? ' is-padded' : ''}" src="${img.getAttribute('src')}"${img.getAttribute('width') ? ` width="${img.getAttribute('width')}" height="${img.getAttribute('height')}"` : ''} alt="">
             <span class="tl-txt">
               <strong>${esc(ctrl.titulo(i))}</strong>
               <small><span class="tl-date">${esc(fecha).replace(/([A-Za-zé]{3,}\.?) (\d{4})/g, '$1\u00a0$2')}</span>${dur ? `<span class="tl-dur">${dur}</span>` : ''}</small>

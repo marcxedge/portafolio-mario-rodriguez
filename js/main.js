@@ -592,7 +592,7 @@ const TECH_NOMBRES = {
 function techIcono(id) {
   const logo = TECH_LOGOS[id];
   if (logo) {
-    return `<img class="tech-ico" src="assets/img/stack/${logo}.svg" alt="" loading="lazy">`;
+    return `<img class="tech-ico" src="assets/img/stack/${logo}.svg" width="128" height="128" alt="" loading="lazy">`;
   }
   return `<span class="tech-ico tech-ico-letra">${TECH_NOMBRES[id].charAt(0)}</span>`;
 }

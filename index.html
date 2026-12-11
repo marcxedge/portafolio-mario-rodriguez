@@ -54,7 +54,7 @@
 <link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fuentes.css?v=93">
 
-<link rel="stylesheet" href="css/style.css?v=92">
+<link rel="stylesheet" href="css/style.css?v=93">
 <link rel="stylesheet" href="css/app.css?v=90">
 <link rel="stylesheet" href="css/platform.css?v=85">
 <link rel="stylesheet" href="css/tiendas.css?v=85">
@@ -104,7 +104,7 @@ html body .device.is-home > .screens { display: block !important; }
     <div class="boot-screen" id="bootScreen" aria-hidden="true"><span class="boot-dot"></span></div>
     <!-- Splash screen: shown when the app opens, then fades out -->
     <div class="splash is-done" id="splash" aria-hidden="true">
-      <img src="assets/img/profile.webp" width="900" height="900" alt="">
+      <img src="assets/img/profile-96.webp" width="96" height="96" alt="">
       <span class="splash-name" data-i18n="appbar.brand">Mi Portafolio</span>
       <span class="splash-bar"><span></span></span>
     </div>
@@ -113,7 +113,7 @@ html body .device.is-home > .screens { display: block !important; }
     <!-- Notificación simulada al entrar: lleva a Contacto -->
     <div class="push-note" id="pushNote" role="status" aria-live="polite" aria-hidden="true">
       <button class="push-note-body" type="button" id="pushNoteOpen" data-goto="contacto">
-        <img class="push-note-ico" src="assets/img/profile.webp" width="900" height="900" alt="" aria-hidden="true">
+        <img class="push-note-ico" src="assets/img/profile-96.webp" width="96" height="96" alt="" aria-hidden="true">
         <span class="push-note-text">
           <span class="push-note-head"><strong>Mario Rodríguez</strong><span class="push-note-time" data-i18n="push.time">ahora</span></span>
           <span class="push-note-msg" data-i18n="push.msg">¿Hablamos? Estoy disponible hasta 30 h/semana, en Valencia o en remoto.</span>
@@ -205,7 +205,7 @@ html body .device.is-home > .screens { display: block !important; }
       <div class="hero-visual" data-reveal>
         <div class="photo-frame">
           <div class="photo-ring"></div>
-          <img src="assets/img/profile.webp" width="900" height="900" alt="Foto de Mario Antonio Rodríguez Cedeño" data-i18n-attr="alt:hero.photoAlt" class="photo" fetchpriority="high" decoding="async">
+          <img src="assets/img/profile-480.webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile.webp 900w" sizes="(max-width: 560px) 70vw, 300px" width="480" height="480" alt="Foto de Mario Antonio Rodríguez Cedeño" data-i18n-attr="alt:hero.photoAlt" class="photo" decoding="async">
           <div class="photo-chip chip-web" title="Desarrollo web" role="img" aria-label="Desarrollo web"><svg class="chip-web-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><mask id="chipWebCut"><rect width="24" height="24" fill="#fff"/><path d="M14.2 12.2l7.6 3.1-3.3 1.4 2.3 2.3-1.8 1.8-2.3-2.3-1.4 3.3z" fill="#000" stroke="#000" stroke-width="3.6" stroke-linejoin="round"/></mask></defs><g mask="url(#chipWebCut)"><circle cx="11" cy="11" r="9"/><ellipse cx="11" cy="11" rx="4.2" ry="9"/><path d="M11 2v18M2 11h18M3.3 6.5h15.4M3.3 15.5h15.4"/></g><path d="M14.2 12.2l7.6 3.1-3.3 1.4 2.3 2.3-1.8 1.8-2.3-2.3-1.4 3.3z"/></svg></div>
           <div class="photo-chip chip-ios" title="Apple"><img src="assets/img/store/apple.webp" width="128" height="128" alt="Apple"></div>
           <div class="photo-chip chip-android" title="Android"><img src="assets/img/stack/android.svg" width="128" height="128" alt="Android"></div>
@@ -300,7 +300,7 @@ html body .device.is-home > .screens { display: block !important; }
       <div class="apps-panel" id="apps-movil" role="tabpanel" aria-labelledby="tab-apps-movil">
       <div class="projects-timeline-nav" role="tablist" aria-label="Proyectos">
         <button class="project-thumb" role="tab" data-target="project-tesis" aria-selected="false">
-          <img class="thumb-icon thumb-icon--padded" src="assets/img/icon-tesis.webp" width="512" height="470" alt="App Lenguaje de Señas">
+          <img class="thumb-icon thumb-icon--padded" src="assets/img/icon-tesis.webp" width="256" height="235" alt="App Lenguaje de Señas">
           <div class="thumb-dot"></div>
           <div class="thumb-label">
             <span class="project-kicker" data-i18n="project1.tag">Proyecto de grado</span>
@@ -309,7 +309,7 @@ html body .device.is-home > .screens { display: block !important; }
           </div>
         </button>
         <button class="project-thumb" role="tab" data-target="project-amobile" aria-selected="false">
-          <img class="thumb-icon thumb-icon--padded" src="assets/img/icon-amobile.webp" width="480" height="480" alt="AMobile 7">
+          <img class="thumb-icon thumb-icon--padded" src="assets/img/icon-amobile.webp" width="256" height="256" alt="AMobile 7">
           <div class="thumb-dot"></div>
           <div class="thumb-label">
             <span class="project-kicker" data-i18n="project3.tag">Proyecto profesional</span>
@@ -318,7 +318,7 @@ html body .device.is-home > .screens { display: block !important; }
           </div>
         </button>
         <button class="project-thumb" role="tab" data-target="project-liftxto" aria-selected="false">
-          <img class="thumb-icon" src="assets/img/icon-liftxto.webp" width="512" height="512" alt="Lift.xto">
+          <img class="thumb-icon" src="assets/img/icon-liftxto.webp" width="256" height="256" alt="Lift.xto">
           <div class="thumb-dot"></div>
           <div class="thumb-label">
             <span class="project-kicker" data-i18n="project2.tag">Proyecto personal</span>
@@ -333,7 +333,7 @@ html body .device.is-home > .screens { display: block !important; }
           <div class="project-glow" aria-hidden="true"></div>
 
           <div class="project-header">
-            <img class="project-app-icon project-app-icon--padded" src="assets/img/icon-tesis.webp" width="512" height="470" alt="App Lenguaje de Señas">
+            <img class="project-app-icon project-app-icon--padded" src="assets/img/icon-tesis.webp" width="256" height="235" alt="App Lenguaje de Señas">
             <div class="project-header-content">
               <div class="project-header-top">
                 <span class="project-kicker" data-i18n="project1.tag">Proyecto de grado</span>
@@ -491,7 +491,7 @@ html body .device.is-home > .screens { display: block !important; }
           <div class="project-glow" aria-hidden="true"></div>
 
           <div class="project-header">
-            <img class="project-app-icon project-app-icon--padded" src="assets/img/icon-amobile.webp" width="480" height="480" alt="AMobile 7">
+            <img class="project-app-icon project-app-icon--padded" src="assets/img/icon-amobile.webp" width="256" height="256" alt="AMobile 7">
             <div class="project-header-content">
               <div class="project-header-top">
                 <span class="project-kicker" data-i18n="project3.tag">Proyecto profesional</span>
@@ -620,7 +620,7 @@ html body .device.is-home > .screens { display: block !important; }
           <div class="project-glow" aria-hidden="true"></div>
 
           <div class="project-header">
-            <img class="project-app-icon" src="assets/img/icon-liftxto.webp" width="512" height="512" alt="Lift.xto">
+            <img class="project-app-icon" src="assets/img/icon-liftxto.webp" width="256" height="256" alt="Lift.xto">
             <div class="project-header-content">
               <div class="project-header-top">
                 <span class="project-kicker" data-i18n="project2.tag">Proyecto personal</span>
@@ -1327,15 +1327,15 @@ html body .device.is-home > .screens { display: block !important; }
       </button>
       <div class="launcher-grid">
         <button class="app-icon" type="button" data-mock="slassist">
-          <span class="app-ico app-ico-shot" data-logo="tesis"><img src="assets/img/icon-tesis.webp" width="512" height="470" alt=""></span>
+          <span class="app-ico app-ico-shot" data-logo="tesis"><img src="assets/img/icon-tesis.webp" width="256" height="235" alt=""></span>
           <span class="app-name">SL Assist</span>
         </button>
         <button class="app-icon" type="button" data-mock="amobile">
-          <span class="app-ico app-ico-shot" data-logo="amobile"><img src="assets/img/icon-amobile.webp" width="480" height="480" alt=""></span>
+          <span class="app-ico app-ico-shot" data-logo="amobile"><img src="assets/img/icon-amobile.webp" width="256" height="256" alt=""></span>
           <span class="app-name">AMobile 7</span>
         </button>
         <button class="app-icon" type="button" data-mock="liftxto">
-          <span class="app-ico app-ico-shot" data-logo="liftxto"><img src="assets/img/icon-liftxto.webp" width="512" height="512" alt=""></span>
+          <span class="app-ico app-ico-shot" data-logo="liftxto"><img src="assets/img/icon-liftxto.webp" width="256" height="256" alt=""></span>
           <span class="app-name">Lift.xto</span>
         </button>
       </div>
@@ -1393,15 +1393,15 @@ html body .device.is-home > .screens { display: block !important; }
 </div>
 
 <script src="js/i18n.js?v=90"></script>
-<script src="js/main.js?v=85"></script>
+<script src="js/main.js?v=93"></script>
 <script src="js/app.js?v=90"></script>
 <script src="js/platform.js?v=85"></script>
-<script src="js/timeline.js?v=85"></script>
+<script src="js/timeline.js?v=93"></script>
 <script src="js/apps-tabs.js?v=85"></script>
 <script src="js/tactil.js?v=85"></script>
-<script src="js/toggles.js?v=85"></script>
+<script src="js/toggles.js?v=93"></script>
 <script src="js/ajustes.js?v=85"></script>
 <script src="js/anim.js?v=85"></script>
-<script src="js/guia.js?v=90"></script>
+<script src="js/guia.js?v=93"></script>
 </body>
 </html>
