@@ -453,7 +453,7 @@
 .device .cert-card > p + .cert-link { margin-top: var(--sp-card); }
 .device :is(.skill-card, .soft-skills) > h3 + .tags { margin-top: var(--sp-card); }
 .device .skill-card > .tags + .skill-note { margin-top: var(--sp-row); }
-.device .timeline-card > .timeline-head + ul { margin-top: var(--sp-card); }
+.device .timeline-card > .timeline-head + :is(ul, .timeline-desc) { margin-top: var(--sp-card); }
 .device .volunteer-card { gap: var(--sp-card); }
 .device .volunteer-content > .volunteer-org { margin-top: var(--sp-meta); }
 .device .volunteer-content > .volunteer-org + .timeline-date { margin-top: var(--sp-text); }

@@ -580,6 +580,8 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .timeline-card h3 { font-size: 1.2rem; margin-bottom: 4px; }
 .timeline-company { color: var(--text-mute); font-size: 0.88rem; margin-bottom: 14px; }
+/* descripción general del puesto: un solo párrafo */
+.timeline-desc { margin: 0; color: var(--text-dim); font-size: 0.92rem; line-height: 1.55; }
 .timeline-card ul { display: flex; flex-direction: column; gap: 8px; }
 .timeline-card li {
   color: var(--text-dim);

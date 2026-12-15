@@ -115,7 +115,8 @@ body { background: var(--bg); }
 .screen .timeline-card { padding: 18px 16px; }
 .screen .timeline-card:hover { transform: none; }
 .screen .timeline-card h3 { font-size: 1.05rem; }
-.screen .timeline-card li { font-size: 0.84rem; }
+.screen .timeline-card li,
+.screen .timeline-card .timeline-desc { font-size: 0.84rem; }
 .screen .company-logo { width: 46px; height: 46px; padding: 6px; }
 .screen .timeline-head { gap: 12px; }
 .screen .volunteer-card { flex-direction: column; align-items: flex-start; max-width: none; padding: 18px; gap: 14px; }
