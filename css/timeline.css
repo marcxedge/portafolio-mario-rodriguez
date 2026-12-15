@@ -67,7 +67,7 @@
 /* El punto separador queda fuera de vista si la duración baja a otra línea */
 .tl-dur::before { content: "·"; display: inline-block; width: 12px; text-align: center; }
 
-.tl-row .status-chip { margin: 4px 0 0; align-self: flex-start; flex-shrink: 0; font-size: 0.68rem; padding: 2px 8px; }
+.tl-row .status-chip { margin: 0; flex-shrink: 0; font-size: 0.68rem; padding: 2px 8px; }
 .tl-go { font-size: 20px; color: var(--text-mute); flex-shrink: 0; margin-left: -4px; transition: color .2s; }
 .tl-row.is-on .tl-go { color: var(--accent-ink); }
 
@@ -79,8 +79,15 @@
 :root[data-platform="ios"] .tl-list { border: 0; border-radius: 12px; }
 :root[data-platform="ios"] .tl-row.is-on { background: var(--surface-2); }
 :root[data-platform="ios"] .tl-row .status-chip { padding: 0; font-size: 0.72rem; gap: 6px; }
+/* iOS: aire entre el estado y la flecha */
+:root[data-platform="ios"] .tl-row .status-chip + .tl-go { margin-left: 6px; }
 :root[data-platform="ios"] .tl-row:focus-visible { border-radius: 12px; }
 
+/* Pantallas pequeñas: el estado pasa a ser solo un punto de color para ganar espacio */
+@container device (max-width: 380px) {
+  :root:not([data-platform="ios"]) .tl-row .status-chip { font-size: 0; gap: 0; padding: 0; background: none; }
+  :root:not([data-platform="ios"]) .tl-row .status-chip::before { width: 8px; height: 8px; }
+}
 @container device (min-width: 600px) {
   .tl-row { min-height: 60px; padding-inline: 10px 16px; }
   .tl-icon { width: 40px; height: 40px; }
@@ -91,6 +98,7 @@
   .tl-split { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
   /* bajo la barra superior fija (el documento es el que desplaza) */
   .tl-split .tl-list { position: sticky; top: 84px; }
+  .tl-split .tl-row .status-chip { display: none; }
   .tl-pane { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; min-height: 100%; }
   :root[data-platform="ios"] .tl-pane { border: 0; border-radius: 12px; }
   .tl-pane > .project-entry { display: block !important; margin: 0; animation: tl-pane-in .28s cubic-bezier(.2, .8, .2, 1); }
@@ -121,8 +129,3 @@
 @keyframes tl-acc-in { from { opacity: 0; transform: translateY(-6px); } }
 
 @media (prefers-reduced-motion: reduce) { .tl-row, .tl-node, .tl-go, .tl-list.is-accordion .tl-go { transition: none; } .tl-pane > .project-entry, .tl-list > .project-entry { animation: none !important; } }
-
-/* En el detalle de un puesto la fila ya muestra logo, cargo, fechas y estado: aquí solo
-   quedan la empresa y el párrafo. Los datos siguen en el DOM porque la fila los lee. */
-:is(.tl-list, .tl-pane) .timeline-card .timeline-head > .company-logo,
-:is(.tl-list, .tl-pane) .timeline-card .timeline-head > div > :is(.timeline-date, .status-chip, h3) { display: none; }
