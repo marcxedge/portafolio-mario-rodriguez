@@ -43,7 +43,8 @@ const I18N_TRANSLATIONS = {
       root: 'Mi unidad',
       meta: 'PDF · 1 página · actualizado en noviembre de 2026',
       open: 'Abrir',
-      download: 'Descargar'
+      download: 'Descargar',
+      zoomIn: 'Acercar', zoomOut: 'Alejar', zoomFit: 'Ajustar al ancho'
     },
     launcher: {
       screen: 'Pantalla de inicio del dispositivo',
@@ -348,7 +349,8 @@ const I18N_TRANSLATIONS = {
       root: 'My Drive',
       meta: 'PDF · 1 page · updated November 2026',
       open: 'Open',
-      download: 'Download'
+      download: 'Download',
+      zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomFit: 'Fit to width'
     },
     launcher: {
       screen: 'Device home screen',

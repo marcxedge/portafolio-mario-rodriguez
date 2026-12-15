@@ -475,11 +475,13 @@ function initMockApps() {
   };
 
 
-  /* "Mi CV": visor al estilo Drive con una barrita propia de idioma. Solo enseña la
-     vista previa en imagen: no incrusta ni descarga el PDF (para eso está el botón
-     de la barra del portafolio). */
+  /* "Mi CV": visor al estilo Drive con barrita propia de idioma, zoom y descarga. Enseña
+     la vista previa en imagen: no incrusta el PDF ni lo descarga solo; el PDF solo se
+     baja cuando se pulsa "Descargar". */
   const cvView = (el) => {
     const en = () => document.documentElement.lang === 'en';
+    const t = (k) => (window.I18N ? window.I18N.get(en() ? 'en' : 'es', k) : '');
+    const rutas = { es: 'assets/CV_Mario_Rodriguez_ES.pdf', en: 'assets/CV_Mario_Rodriguez_EN.pdf' };
     const vistas = { es: 'assets/img/cv-es.webp', en: 'assets/img/cv-en.webp' };
 
     el.classList.add('mock-drive');
@@ -488,6 +490,18 @@ function initMockApps() {
         <div class="cv-langs seg" role="group">
           <button type="button" class="cv-lang seg-opt" data-cv-lang="es">ES</button>
           <button type="button" class="cv-lang seg-opt" data-cv-lang="en">EN</button>
+        </div>
+        <div class="cv-tools">
+          <div class="cv-zoom" role="group">
+            <button type="button" class="cv-zbtn" data-cv-zoom="out">&minus;</button>
+            <button type="button" class="cv-zval" data-cv-zoom="fit">100%</button>
+            <button type="button" class="cv-zbtn" data-cv-zoom="in">+</button>
+          </div>
+          <a class="cv-dl" data-cv-dl download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/>
+            </svg><span></span>
+          </a>
         </div>
       </div>
       <div class="cv-doc">
@@ -500,12 +514,39 @@ function initMockApps() {
     if (chipIdioma) chipIdioma.style.display = 'none';
 
     let lang = en() ? 'en' : 'es';
+    // Zoom: la imagen crece sobre su ancho base y el visor se desplaza en los dos ejes
+    const BASE = 760, PASOS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
+    let zi = PASOS.indexOf(1);
+    const img = el.querySelector('[data-cv-img]');
+    const valor = el.querySelector('.cv-zval');
+    const zoom = () => {
+      const z = PASOS[zi];
+      img.style.width = z === 1 ? '' : `${Math.round(BASE * z)}px`;
+      img.style.maxWidth = z <= 1 ? '' : 'none';
+      el.querySelector('.cv-doc').classList.toggle('is-zoomed', z > 1);
+      valor.textContent = `${Math.round(z * 100)}%`;
+      el.querySelector('[data-cv-zoom="out"]').disabled = zi === 0;
+      el.querySelector('[data-cv-zoom="in"]').disabled = zi === PASOS.length - 1;
+    };
+    el.querySelectorAll('[data-cv-zoom]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const a = b.dataset.cvZoom;
+        zi = a === 'in' ? Math.min(zi + 1, PASOS.length - 1) : a === 'out' ? Math.max(zi - 1, 0) : PASOS.indexOf(1);
+        zoom();
+      }));
     const pintar = () => {
       el.querySelector('[data-cv-img]').src = vistas[lang];
+      const dl = el.querySelector('[data-cv-dl]');
+      dl.href = rutas[lang];       // solo se descarga si la persona pulsa el botón
+      dl.querySelector('span').textContent = t('cv.download');
+      el.querySelector('[data-cv-zoom="out"]').setAttribute('aria-label', t('cv.zoomOut'));
+      el.querySelector('[data-cv-zoom="in"]').setAttribute('aria-label', t('cv.zoomIn'));
+      valor.setAttribute('aria-label', t('cv.zoomFit'));
       el.querySelectorAll('[data-cv-lang]').forEach((b) =>
         b.classList.toggle('is-active', b.dataset.cvLang === lang));
     };
     pintar();
+    zoom();
 
     // el interruptor cambia el idioma de todo el portafolio, no solo del visor
     el.querySelectorAll('[data-cv-lang]').forEach((b) =>
