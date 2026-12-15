@@ -5,7 +5,7 @@
 > organizado, las reglas de trabajo (ramas, publicación) y el historial de lo que se ha
 > hecho hasta ahora. Actualízalo cuando termines un bloque de trabajo importante.
 >
-> Última revisión: diciembre de 2026, contra `main` en `55a63dd`.
+> Última revisión: 10 de diciembre de 2026, contra `main` en `6072c5b`.
 
 ## Qué es esto
 
@@ -60,8 +60,8 @@ inferiores, escritorio con iconos, botón físico lateral), como si fuera un dis
 │       ├── profile.webp              # Retrato (900 px); profile-480.webp para el hero y
 │       │                              #   profile-96.webp para avatares: NO usar el grande en miniaturas
 │       ├── cv-es.webp / cv-en.webp   # Vista previa del CV (respaldo si el PDF no carga)
-│       ├── icon-*.svg / icon-*.png   # Iconos de las apps del escritorio
-│       ├── logo-*.png                # Logos de empresas, universidades y certificadores
+│       ├── icon-*.svg / icon-*.webp  # Iconos de las apps del escritorio
+│       ├── logo-*.webp               # Logos de empresas, universidades y certificadores
 │       ├── project/ amobile/ lift-xto/  # Capturas de SL Assist, AMobile 7 y Lift.xto
 │       ├── stack/                    # Logos de tecnologías de Devicon (MIT, ver LICENSE-devicon.txt)
 │       └── store/                    # Insignias de Google Play / App Store
@@ -92,9 +92,15 @@ Interfaz Android / iOS y color dinámico (`js/platform.js` + `css/platform.css`)
   `--accent` está registrado con `@property` para que la transición sea suave.
 
 Parámetros de URL útiles:
-- `?tour=1` abre en el escritorio con la guía inicial de 4 pasos (sin el parámetro se entra
-  directo en Mi Portafolio y la guía no aparece).
+- `?lang=es` / `?lang=en` fija el idioma al entrar (`i18nGetUrlLang` en `i18n.js`).
+- `?tour=1` abre la guía antigua de 4 pasos en lugar de la Guía (sin el parámetro se entra en
+  el escritorio y, en la primera visita, llega la notificación de la Guía).
+- `?guia=c` vuelve a mostrar la notificación de la Guía; `?guia=a` y `?guia=b` son los dos
+  prototipos descartados (conversación directa y consejos por icono), aún funcionales.
 - `?for=impacto` (o `?for=impact`) activa la adaptación por candidatura (ver abajo).
+
+Caché: al cambiar un archivo CSS o JS, subir su `?v=N` en `index.html` (solo en los recursos
+que toca cada PR).
 
 ## Sistema de traducción (i18n)
 
@@ -130,7 +136,7 @@ Estructura DOM (simplificada), de afuera hacia adentro:
         .appbar                  → volver al escritorio + marca + idioma/tema + Descargar CV
         .screens                  → las 5 secciones, cada una con su .screen-scroll interno:
                                      #inicio, #proyecto, #experiencia, #habilidades, #contacto
-        .tabbar                   → Inicio · Trayectoria · Proyectos · Aptitudes · Contacto
+        .tabbar                   → Perfil · Trayectoria · Proyectos · Aptitudes · Contacto
         .to-top                   → botón de volver arriba dentro de la pantalla activa
         .tour (#tour)             → guía inicial (foco + tarjeta con pasos)
         .mockapp (#mockApp)       → pantalla donde se abren las apps del escritorio
@@ -145,25 +151,30 @@ Estructura DOM (simplificada), de afuera hacia adentro:
 1. **Boot screen** (`initBootScreen` en `app.js`): pantalla negra con un punto que se enciende
    y luego se desvanece. Dura `BOOT_DURATION` (~1.2s, constantes `BOOT_ON_DELAY` /
    `BOOT_OFF_DELAY` al inicio de `app.js`).
-2. El dispositivo entra **directo en Mi Portafolio**: el reclutador ve contenido en ~1 s.
-3. En la primera visita aparece un **aviso único** (`initHomeHint`, `#homeHint`) junto al botón
-   de inicio, que además late. Se retira solo a los 7 s o con cualquier toque
-   (`localStorage`, clave `mr-home-hint-seen`).
-   La **guía inicial** de 4 pasos (`initTour`) sigue en el código, pero solo con `?tour=1`: ahí
-   se abre el escritorio y arranca la guía como antes.
-   Unos 3 s después llega una **notificación simulada** (`initPushNote`, `#pushNote`) que lleva a
-   Contacto; una vez por sesión (`sessionStorage`, clave `mr-push-seen`).
-   El escritorio tiene dos **widgets** (`.launcher-widgets`): disponibilidad (`data-goto="contacto"`)
-   y proyecto destacado Lift.xto (`data-launch="liftxto"`, abre la ficha de su icono).
+2. El dispositivo entra **en el escritorio** (`setHome(true)` en `initLauncher`), como al
+   desbloquear un móvil.
+3. En la primera visita llega la notificación de la **Guía** (`js/guia.js`,
+   `window.GUIA.start()`), que ofrece explicar cada app en una conversación. Se queda hasta que
+   se responde o se entra en una app, y luego no vuelve a salir (`localStorage`, clave
+   `mr-guia-vista`). Se reabre desde la búsqueda del escritorio o el icono de chat de las barras
+   (`data-guia-open`).
+   La **guía inicial** de 4 pasos (`initTour`) sigue en el código, pero solo con `?tour=1`.
+   En las visitas siguientes, unos 3 s después llega una **notificación simulada**
+   (`initPushNote`, `#pushNote`) que lleva a Contacto; una vez por sesión (`sessionStorage`,
+   clave `mr-push-seen`).
+   El aviso junto al botón de inicio (`initHomeHint`, `#homeHint`) sigue en el código, pero
+   ya no se llama.
 4. Al tocar **Mi Portafolio** el icono hace un pulso y la app entra directa, sin aviso de
    apertura ni splash.
 
 ### Apps del escritorio
 
-La rejilla tiene 5 iconos, en este orden:
+Arriba hay dos **widgets** (`.launcher-widgets`), luego la búsqueda "Pregúntame sobre mis
+apps" (abre la Guía) y una rejilla con las tres apps de proyectos. El botón **Preferencias**
+(`data-preferencias`, `js/ajustes.js`) abre una ventana con interfaz, idioma y tema.
 
-1. **Mi Portafolio** (`data-open-app`): el sitio real.
-2. **Mi CV** (`data-mock="cv"`, `cvView` en `app.js`): visor estilo Drive que ocupa el área bajo
+1. **Mi Portafolio** (widget, `data-open-app`): el sitio real.
+2. **Mi CV** (widget) (`data-mock="cv"`, `cvView` en `app.js`): visor estilo Drive que ocupa el área bajo
    la barra, con interruptor ES/EN propio (cambia el idioma de todo el portafolio). Si un
    bloqueador corta el PDF, muestra la vista previa `cv-es.webp` / `cv-en.webp`.
 3. **SL Assist**, **AMobile 7**, **Lift.xto** (`slassist`, `amobile`, `liftxto`, mapa
@@ -174,11 +185,11 @@ La rejilla tiene 5 iconos, en este orden:
 
 **Código heredado**: `initMockApps()` todavía contiene las vistas de las antiguas apps del stack
 (`flutter`, `reactnative`, `android`, `ios`, `edgeai`) y sus estilos `.mock-*` en `app.css`,
-pero ningún icono las abre. Se pueden borrar en una limpieza.
+pero ningún icono las abre. El PR #79 (limpieza) las borra; pendiente de fusionar.
 
 ### Pestañas del portafolio
 
-- **Inicio**: retrato, presentación con efecto de escritura, redes, "Sobre mí" con contadores.
+- **Perfil**: retrato, presentación con efecto de escritura, redes, "Sobre mí" con contadores.
 - **Proyectos**: timeline de 3 columnas (SL Assist, AMobile 7, Lift.xto) con ficha estilo Play
   Store al pulsar; cada ficha tiene galería de capturas y una **tira de tecnologías** (máximo 5
   logos + contador) que abre `#techModal` con el papel de cada tecnología en ese proyecto
@@ -394,8 +405,18 @@ sesión de contexto. Lo que se hizo después, en orden:
     "Tesis"), agrupada junto a Mi CV. Correo del coautor de la tesis. (La app Mi Grado se eliminó el 6 dic 2026 a petición de Mario.)
 19. **Logos oficiales de tecnologías** (Devicon, MIT) en Competencias y **tira de tecnologías**
     por proyecto con modal de detalle; afinada después para que los logos sean más discretos.
-20. **Teléfono de contacto** añadido al portafolio y a los CV (`55a63dd`, 28 nov 2026). Es el
-    último commit de `main` a la fecha de esta revisión.
+20. **Teléfono de contacto** añadido al portafolio y a los CV (`55a63dd`, 28 nov 2026). Para
+    los commits posteriores, ver `git log`.
+21. **Ronda de mejoras (10 dic 2026)**: un PR por mejora contra `main`, pendientes de fusionar
+    a la fecha de esta revisión.
+    - PR #77: mensaje de desarrollador móvil en el título y las descripciones (meta, `og:`,
+      `twitter:`, ES/EN), sin Edge AI ni Machine Learning.
+    - PR #78: carga diferida (`loading="lazy"`) en las imágenes que quedan debajo del pliegue.
+    - PR #79: limpieza del código y los estilos de las antiguas apps del stack.
+    - PR #80: accesibilidad (nombres accesibles, iconos decorativos, foco en la guía y
+      movimiento reducido).
+    - PR #81: el widget Mi CV abre el PDF del idioma activo en una pestaña nueva y el contenido se ve sin JavaScript.
+    - Este PR: README y HANDOFF al día y línea base de Lighthouse (ver abajo).
 
 Para el detalle línea por línea de cada decisión (incluyendo callejones sin salida explorados y
 descartados), el historial de commits de `main` tiene mensajes descriptivos — úsalo como fuente
@@ -439,12 +460,6 @@ escritorio 99 -> 100; A11y, Buenas prácticas y SEO en 100.
 ## Pendientes y hallazgos conocidos
 
 - Carpeta de Google Drive para respaldos (ver arriba).
-- Código y estilos heredados de las antiguas apps del stack en `app.js` / `app.css`.
-- La meta-descripción todavía menciona "Flutter, React Native, Android, iOS, Edge AI y Machine
-  Learning"; revisar si sigue siendo el mensaje deseado.
-- No hay metadatos `og:` / `twitter:` para compartir el enlace, ni favicon propio.
-- Algunas imágenes PNG son pesadas (capturas de Lift.xto, `icon-tesis.png`); convertirlas a
-  WebP aligeraría la carga.
 - Revisar el enlace de la credencial Android Enterprise en Competencias: apunta a una página de
   "unauthorized".
 - CSP: sin `frame-ancestors` ni informes mientras se sirva desde GitHub Pages (ver arriba).
