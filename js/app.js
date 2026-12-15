@@ -482,7 +482,9 @@ function initMockApps() {
     const en = () => document.documentElement.lang === 'en';
     const t = (k) => (window.I18N ? window.I18N.get(en() ? 'en' : 'es', k) : '');
     const rutas = { es: 'assets/CV_Mario_Rodriguez_ES.pdf', en: 'assets/CV_Mario_Rodriguez_EN.pdf' };
-    const vistas = { es: 'assets/img/cv-es.webp?v=3', en: 'assets/img/cv-en.webp?v=3' };
+    // Vista previa a 1800 px y versión HD (3600 px) que se carga al acercar, para que el texto siga nítido
+    const vistas = { es: 'assets/img/cv-es.webp?v=5', en: 'assets/img/cv-en.webp?v=5' };
+    const vistasHd = { es: 'assets/img/cv-es-hd.webp?v=5', en: 'assets/img/cv-en-hd.webp?v=5' };
 
     el.classList.add('mock-drive');
     el.innerHTML = `
@@ -525,6 +527,8 @@ function initMockApps() {
       img.style.width = z === 1 ? '' : `${Math.round(BASE * z)}px`;
       img.style.maxWidth = z <= 1 ? '' : 'none';
       el.querySelector('.cv-doc').classList.toggle('is-zoomed', z > 1);
+      const fuente = (z >= 1.5 ? vistasHd : vistas)[lang];
+      if (img.getAttribute('src') !== fuente) img.src = fuente;
       valor.textContent = `${Math.round(z * 100)}%`;
       el.querySelector('[data-cv-zoom="out"]').disabled = zi === 0;
       el.querySelector('[data-cv-zoom="in"]').disabled = zi === PASOS.length - 1;
@@ -536,7 +540,7 @@ function initMockApps() {
         zoom();
       }));
     const pintar = () => {
-      el.querySelector('[data-cv-img]').src = vistas[lang];
+      img.src = (PASOS[zi] >= 1.5 ? vistasHd : vistas)[lang];
       const dl = el.querySelector('[data-cv-dl]');
       dl.href = rutas[lang];       // solo se descarga si la persona pulsa el botón
       dl.querySelector('span').textContent = t('cv.download');
