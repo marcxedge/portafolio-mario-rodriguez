@@ -134,4 +134,5 @@
 :is(.tl-list, .tl-pane) :is(.timeline-card .timeline-head > .company-logo, .edu-card .edu-logo, .project-card .project-header > .project-app-icon) { display: none !important; }
 
 /* Sin icono, la ficha del proyecto ocupa todo el ancho (no deja la columna del icono vacía) */
-:is(.tl-list, .tl-pane) .project-card .project-header-content > * { grid-column: 1 / -1 !important; }
+:is(.tl-list, .tl-pane) .project-card .project-header { grid-template-columns: 0 auto 1fr !important; column-gap: 0 !important; }
+:is(.tl-list, .tl-pane) .project-card .project-header-content .timeline-date { margin-left: 14px; }
