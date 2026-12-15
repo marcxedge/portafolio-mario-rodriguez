@@ -29,7 +29,6 @@ const policy = [
   `style-src 'self' ${styles.map(sha).join(' ')}`.trim(),
   "img-src 'self' data:",
   "font-src 'self'",
-  "frame-src 'self'",
   "manifest-src 'self'",
   "connect-src 'self'",
   "base-uri 'self'",
