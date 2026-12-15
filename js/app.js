@@ -482,7 +482,7 @@ function initMockApps() {
     const en = () => document.documentElement.lang === 'en';
     const t = (k) => (window.I18N ? window.I18N.get(en() ? 'en' : 'es', k) : '');
     const rutas = { es: 'assets/CV_Mario_Rodriguez_ES.pdf', en: 'assets/CV_Mario_Rodriguez_EN.pdf' };
-    const vistas = { es: 'assets/img/cv-es.webp', en: 'assets/img/cv-en.webp' };
+    const vistas = { es: 'assets/img/cv-es.webp?v=2', en: 'assets/img/cv-en.webp?v=2' };
 
     el.classList.add('mock-drive');
     el.innerHTML = `
@@ -500,7 +500,7 @@ function initMockApps() {
         </div>
       </div>
       <div class="cv-doc">
-        <img data-cv-img alt="" width="1000" height="1294">
+        <img data-cv-img alt="" width="1000" height="1415">
       </div>
       <div class="cv-zoom" role="group">
         <button type="button" class="cv-zbtn" data-cv-zoom="out">&minus;</button>
