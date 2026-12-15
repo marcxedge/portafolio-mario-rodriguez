@@ -130,5 +130,8 @@
 
 @media (prefers-reduced-motion: reduce) { .tl-row, .tl-node, .tl-go, .tl-list.is-accordion .tl-go { transition: none; } .tl-pane > .project-entry, .tl-list > .project-entry { animation: none !important; } }
 
-/* En el detalle abierto de un puesto el logo se repite: ya está en la fila de la lista */
-:is(.tl-list, .tl-pane) .timeline-card .timeline-head > .company-logo { display: none; }
+/* En el detalle abierto (puesto, estudio o proyecto) el logo se repite: ya está en la fila de la lista */
+:is(.tl-list, .tl-pane) :is(.timeline-card .timeline-head > .company-logo, .edu-card .edu-logo, .project-card .project-header > .project-app-icon) { display: none !important; }
+
+/* Sin icono, la ficha del proyecto ocupa todo el ancho (no deja la columna del icono vacía) */
+:is(.tl-list, .tl-pane) .project-card .project-header-content > * { grid-column: 1 / -1 !important; }
