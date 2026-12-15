@@ -101,9 +101,10 @@
   }
 }
 
-/* Android: sin pista ni relleno propios */
+/* Android: sin pista ni relleno propios (el visor de Mi CV traía los suyos) */
 :root:not([data-platform="ios"]) .seg { padding: 0; gap: 0; background: none; }
 :root:not([data-platform="ios"]) .seg-opt { border-radius: 0; }
+.seg.cv-langs .seg-opt { padding: 0 12px; }
 
 
 /* Botón de descarga del CV en la barra: icono de descarga y "CV" */

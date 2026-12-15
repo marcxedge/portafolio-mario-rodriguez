@@ -415,7 +415,7 @@ sesión de contexto. Lo que se hizo después, en orden:
     - PR #79: limpieza del código y los estilos de las antiguas apps del stack.
     - PR #80: accesibilidad (nombres accesibles, iconos decorativos, foco en la guía y
       movimiento reducido).
-    - PR #81: el widget Mi CV abre el PDF del idioma activo en una pestaña nueva y el contenido se ve sin JavaScript.
+    - PR #81: el widget Mi CV abre un visor estilo Drive dentro del escritorio (antes abría el PDF en una pestaña nueva; restaurado en la rama de integración) y el contenido se ve sin JavaScript.
     - Este PR: README y HANDOFF al día y línea base de Lighthouse (ver abajo).
 
 Para el detalle línea por línea de cada decisión (incluyendo callejones sin salida explorados y
