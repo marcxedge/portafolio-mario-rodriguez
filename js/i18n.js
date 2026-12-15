@@ -87,7 +87,7 @@ const I18N_TRANSLATIONS = {
       job1Desc: 'Lideré técnicamente al equipo móvil: definí la arquitectura y acompañé el desarrollo y la publicación de las apps, con integraciones de hardware e IA en el dispositivo.',
       job2Date: 'Abr 2024 – Sep 2026', job2Title: 'Desarrollador Móvil', job2Company: 'Altura S.A. · Manta, Manabí, Ecuador',
       job2Desc: 'Desarrollé y publiqué apps móviles en Google Play y App Store para empresas de distintos sectores, y me encargué del ciclo de publicación completo.',
-      job3Date: 'Abr 2023 – Mar 2024', job3Title: 'Desarrollador Frontend', job3Company: 'Pardux · Quito, Pichincha, Ecuador',
+      job3Date: 'Abr 2023 – Mar 2024', job3Title: 'Frontend Developer', job3Company: 'Pardux · Quito, Pichincha, Ecuador',
       job3Desc: 'Desarrollé y mantuve interfaces web responsivas, adaptadas a distintas pantallas y navegadores.',
       job4Date: 'Oct 2020 – Nov 2022', job4Title: 'Especialista de Investigación y Desarrollo (I+D)', job4Company: 'Altura S.A. · Manta, Manabí, Ecuador',
       job4Desc: 'Investigué tecnologías nuevas, apoyé decisiones de arquitectura y elaboré prototipos y documentación técnica para los proyectos.',
