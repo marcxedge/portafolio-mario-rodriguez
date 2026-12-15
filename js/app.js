@@ -492,11 +492,6 @@ function initMockApps() {
           <button type="button" class="cv-lang seg-opt" data-cv-lang="en">EN</button>
         </div>
         <div class="cv-tools">
-          <div class="cv-zoom" role="group">
-            <button type="button" class="cv-zbtn" data-cv-zoom="out">&minus;</button>
-            <button type="button" class="cv-zval" data-cv-zoom="fit">100%</button>
-            <button type="button" class="cv-zbtn" data-cv-zoom="in">+</button>
-          </div>
           <a class="cv-dl" data-cv-dl download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/>
@@ -506,7 +501,13 @@ function initMockApps() {
       </div>
       <div class="cv-doc">
         <img data-cv-img alt="" width="1000" height="1294">
-      </div>`;
+      </div>
+      <div class="cv-zoom" role="group">
+        <button type="button" class="cv-zbtn" data-cv-zoom="out">&minus;</button>
+        <button type="button" class="cv-zval" data-cv-zoom="fit">100%</button>
+        <button type="button" class="cv-zbtn" data-cv-zoom="in">+</button>
+      </div>
+`;
 
     // el idioma se elige en la barrita del visor, así que el chip de la barra
     // de la app sobra mientras Mi CV está abierta
