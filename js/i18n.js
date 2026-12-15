@@ -76,7 +76,7 @@ const I18N_TRANSLATIONS = {
     experience: {
       tag: 'Empleo', title: 'Experiencia profesional',
       intro: 'Así ha sido mi camino profesional, de investigar tecnología a liderar el equipo móvil. Toca cada punto para ver qué construí en cada etapa.',
-      job1Date: 'Mar 2025 – Sep 2026', job1Title: 'Líder de Equipo Móvil', job1Company: 'Altura S.A. · Manta, Manabí, Ecuador',
+      job1Date: 'Mar 2025 – Sep 2026', job1Title: 'Líder Técnico Móvil', job1Company: 'Altura S.A. · Manta, Manabí, Ecuador',
       job1Bullet1: 'Lideré el equipo que construyó la app de principio a fin: arquitectura, código y publicación.',
       job1Bullet2: 'Conecté drones reales a una app móvil (SDK de DJI).',
       job1Bullet3: 'Metí IA en el dispositivo: reconocimiento facial y lectura de texto, sin necesitar internet.',
@@ -234,7 +234,7 @@ const I18N_TRANSLATIONS = {
     },
     project3: {
       tag: 'Proyecto profesional',
-      date: 'Abr 2026 – Sep 2026', affiliation: 'Altura S.A. · Líder de Equipo Móvil / Desarrollador Móvil',
+      date: 'Abr 2026 – Sep 2026', affiliation: 'Altura S.A. · Líder Técnico Móvil / Desarrollador Móvil',
       thumbTitle: 'AMobile 7',
       cardTitle: 'AMobile 7: app para equipos en campo',
       description: 'El reto era que los equipos en campo pudieran trabajar en zonas sin cobertura. En AMobile 7 las órdenes llegan al móvil, se gestionan sin internet y los resultados se sincronizan solos al volver la señal.',
@@ -380,7 +380,7 @@ const I18N_TRANSLATIONS = {
     experience: {
       tag: 'Career', title: 'Professional Experience',
       intro: 'This is how my career has unfolded, from researching technology to leading the mobile team. Tap each point to see what I built at every stage.',
-      job1Date: 'Mar 2025 – Sep 2026', job1Title: 'Mobile Team Lead', job1Company: 'Altura S.A. · Manta, Manabí, Ecuador',
+      job1Date: 'Mar 2025 – Sep 2026', job1Title: 'Mobile Tech Lead', job1Company: 'Altura S.A. · Manta, Manabí, Ecuador',
       job1Bullet1: 'I led the team that built the app from scratch: architecture, code, and release.',
       job1Bullet2: 'I connected real drones to a mobile app (DJI SDK).',
       job1Bullet3: 'I ran AI on the device itself: facial recognition and text reading, with no internet needed.',
@@ -538,7 +538,7 @@ const I18N_TRANSLATIONS = {
     },
     project3: {
       tag: 'Professional project',
-      date: 'Apr 2026 – Sep 2026', affiliation: 'Altura S.A. · Mobile Team Lead / Mobile Developer',
+      date: 'Apr 2026 – Sep 2026', affiliation: 'Altura S.A. · Mobile Tech Lead / Mobile Developer',
       thumbTitle: 'AMobile 7',
       cardTitle: 'AMobile 7: app for field teams',
       description: 'The challenge was letting field teams work in areas with no coverage. In AMobile 7, work orders arrive on the phone, are handled offline, and results sync on their own when the signal returns.',

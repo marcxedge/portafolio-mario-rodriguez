@@ -362,8 +362,8 @@ sesión de contexto. Lo que se hizo después, en orden:
    `Documents\CV ESPAÑA\` (`CV_Mario_Rodriguez_ES.pdf` / `_EN.pdf`). Se actualizaron, en ES y EN:
    - Perfil (portada y "Sobre mí") con el resumen del CV: +4 años, +3 apps en producción, clientes
      CNEL, MPCEIP, EPAM y Kimberly-Clark.
-   - Experiencia: títulos y viñetas con la redacción exacta del CV ("Líder de Equipo Móvil /
-     Mobile Team Lead", "Desarrollador Frontend", "Especialista de Investigación y Desarrollo
+   - Experiencia: títulos y viñetas con la redacción exacta del CV ("Líder Técnico Móvil /
+     Mobile Tech Lead", "Desarrollador Frontend", "Especialista de Investigación y Desarrollo
      (I+D)"), y se añadió la 2.ª viñeta de Pardux y de I+D (`job3Bullet2`, `job4Bullet2`).
    - Formación: máster "Sep 2026 — Jul 2027 (en curso)", grado "Grado en Ingeniería en Sistemas
      Informáticos", y una línea extra por tarjeta (`masterNote`, `degreeNote`, clase `.edu-note`).
