@@ -129,3 +129,6 @@
 @keyframes tl-acc-in { from { opacity: 0; transform: translateY(-6px); } }
 
 @media (prefers-reduced-motion: reduce) { .tl-row, .tl-node, .tl-go, .tl-list.is-accordion .tl-go { transition: none; } .tl-pane > .project-entry, .tl-list > .project-entry { animation: none !important; } }
+
+/* En el detalle abierto de un puesto el logo se repite: ya está en la fila de la lista */
+:is(.tl-list, .tl-pane) .timeline-card .timeline-head > .company-logo { display: none; }
