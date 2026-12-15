@@ -108,8 +108,8 @@
             <span class="tl-txt">
               <strong>${esc(ctrl.titulo(i))}</strong>
               <small><span class="tl-date">${esc(fecha).replace(/([A-Za-zé]{3,}\.?) (\d{4})/g, '$1\u00a0$2')}</span>${dur ? `<span class="tl-dur">${dur}</span>` : ''}</small>
+              ${chip ? `<span class="status-chip" data-state="${chip.dataset.state}">${esc(chip.textContent.trim())}</span>` : ''}
             </span>
-            ${chip ? `<span class="status-chip" data-state="${chip.dataset.state}">${esc(chip.textContent.trim())}</span>` : ''}
             <span class="tl-go material-symbols-rounded" aria-hidden="true"></span>
           </button>`;
       }).join('');
