@@ -83,7 +83,7 @@ const I18N_TRANSLATIONS = {
     experience: {
       tag: 'Empleo', title: 'Experiencia profesional',
       intro: 'Así ha sido mi camino profesional, de investigar tecnología a liderar el equipo móvil. Toca cada punto para ver qué construí en cada etapa.',
-      job1Date: 'Mar 2025 – Sep 2026', job1Title: 'Líder Técnico Móvil', job1Company: 'Altura S.A. · Manta, Manabí, Ecuador',
+      job1Date: 'Mar 2025 – Sep 2026', job1Title: 'Líder Técnico de Desarrollo Móvil', job1Company: 'Altura S.A. · Manta, Manabí, Ecuador',
       job1Desc: 'Lideré técnicamente al equipo móvil: definí la arquitectura y acompañé el desarrollo de extremo a extremo y la publicación de las apps. Incorporé integraciones con hardware y servicios de terceros, y funciones de IA que se ejecutan en el propio dispositivo, para que las apps siguieran funcionando sin conexión.',
       job2Date: 'Abr 2024 – Sep 2026', job2Title: 'Desarrollador Móvil', job2Company: 'Altura S.A. · Manta, Manabí, Ecuador',
       job2Desc: 'Desarrollé y publiqué apps móviles nativas y multiplataforma en Google Play y App Store para empresas de distintos sectores. Me encargué del ciclo de publicación completo y diseñé las apps para funcionar sin conexión y sincronizar al recuperar la señal.',
@@ -236,7 +236,7 @@ const I18N_TRANSLATIONS = {
     },
     project3: {
       tag: 'Proyecto profesional',
-      date: 'Abr 2026 – Sep 2026', affiliation: 'Altura S.A. · Líder Técnico Móvil / Desarrollador Móvil',
+      date: 'Abr 2026 – Sep 2026', affiliation: 'Altura S.A. · Líder Técnico de Desarrollo Móvil / Desarrollador Móvil',
       thumbTitle: 'AMobile 7',
       cardTitle: 'AMobile 7: app para equipos en campo',
       description: 'El reto era que los equipos en campo pudieran trabajar en zonas sin cobertura. En AMobile 7 las órdenes llegan al móvil, se gestionan sin internet y los resultados se sincronizan solos al volver la señal.',
