@@ -483,8 +483,8 @@ function initMockApps() {
     const t = (k) => (window.I18N ? window.I18N.get(en() ? 'en' : 'es', k) : '');
     const rutas = { es: 'assets/CV_Mario_Rodriguez_ES.pdf', en: 'assets/CV_Mario_Rodriguez_EN.pdf' };
     // Vista previa a 1800 px y versión HD (3600 px) que se carga al acercar, para que el texto siga nítido
-    const vistas = { es: 'assets/img/cv-es.webp?v=13', en: 'assets/img/cv-en.webp?v=13' };
-    const vistasHd = { es: 'assets/img/cv-es-hd.webp?v=13', en: 'assets/img/cv-en-hd.webp?v=13' };
+    const vistas = { es: 'assets/img/cv-es.webp?v=14', en: 'assets/img/cv-en.webp?v=14' };
+    const vistasHd = { es: 'assets/img/cv-es-hd.webp?v=14', en: 'assets/img/cv-en-hd.webp?v=14' };
 
     el.classList.add('mock-drive');
     el.innerHTML = `
