@@ -117,3 +117,7 @@
 
 /* ---------- Táctil: sin el sombreado gris del navegador al tocar ---------- */
 html { -webkit-tap-highlight-color: transparent; }
+
+/* A project footer with two links (e.g. app + repository) stacks them with a gap */
+.project-footer:has(> .cert-link + .cert-link) { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+:root[data-platform="ios"] .project-footer:has(> .cert-link + .cert-link) { align-items: flex-end; }

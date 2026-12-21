@@ -575,18 +575,20 @@ const TECH_PROYECTOS = {
   tesis: ['java', 'android', 'tensorflow', 'opencv', 'mediapipe', 'mysql'],
   amobile: ['flutter', 'dart', 'android', 'sqlite', 'mysql', 'tensorflow', 'javascript', 'css3'],
   liftxto: ['flutter', 'dart', 'sqlite', 'flchart'],
+  tramo: ['react', 'typescript', 'vite', 'rshiny'],
 };
 
 const TECH_LOGOS = {
   java: 'java', android: 'android', tensorflow: 'tensorflow', opencv: 'opencv',
   mysql: 'mysql', flutter: 'flutter', dart: 'dart', sqlite: 'sqlite',
-  javascript: 'javascript', css3: 'css3',
+  javascript: 'javascript', css3: 'css3', react: 'react',
 };
 
 const TECH_NOMBRES = {
   java: 'Java', android: 'Android SDK', tensorflow: 'TensorFlow', opencv: 'OpenCV',
   mediapipe: 'MediaPipe', mysql: 'MySQL', flutter: 'Flutter', dart: 'Dart',
   sqlite: 'SQLite', javascript: 'JavaScript', css3: 'CSS', flchart: 'fl_chart',
+  react: 'React', typescript: 'TypeScript', vite: 'Vite', rshiny: 'R/Shiny',
 };
 
 function techIcono(id) {

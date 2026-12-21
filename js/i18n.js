@@ -150,7 +150,30 @@ const I18N_TRANSLATIONS = {
         dart: 'Incluye el mapa muscular anatómico, dibujado con CustomPainter.',
         sqlite: 'Todo el historial de entrenamientos vive en el dispositivo.',
         flchart: 'Las gráficas de progreso y de carga por sesión.'
+      },
+      tramo: {
+        nombre: 'Tramo',
+        react: 'La interfaz de la herramienta web.',
+        typescript: 'El código de la aplicación.',
+        vite: 'La herramienta con la que se compila y se sirve el proyecto.',
+        rshiny: 'La versión original (R/Shiny) cuyas reglas replica Tramo.'
       }
+    },
+    project4: {
+      tag: 'Proyecto personal',
+      date: 'Dic 2026 – Presente', affiliation: 'Proyecto personal, publicado en GitHub',
+      thumbTitle: 'Tramo',
+      cardTitle: 'Tramo: recorta ventanas de medición de gases',
+      status: 'Prototipo en pruebas',
+      description: 'Herramienta web que recorta las mediciones de CO₂ y N₂O de un analizador de gases a partir de una lista de horas de inicio.',
+      point1: 'Cargas el registro del analizador (.txt/.csv) y las horas de inicio (.xlsx/.xls/.csv). Por cada hora toma los datos de [inicio, inicio + duración), 120 s por defecto.',
+      point2: 'Ordena los bloques por el tiempo real de medición y avisa de ventanas que se solapan o que no tienen entre 120 y 121 datos.',
+      point3: 'Exporta un Excel con una sola hoja «Datos». Aplica las mismas reglas que la versión original en R/Shiny.',
+      context: 'Se está utilizando en un proyecto predoctoral de la Estación Experimental del Zaidín (Granada) para facilitar el procesamiento de datos. Prototipo en pruebas: todavía no está en producción.',
+      safe1: 'Todo se procesa en el navegador: los archivos no se envían a ningún servidor.',
+      safe2: 'Modo oscuro por defecto, con opción de modo claro.',
+      appLink: 'Abrir la app',
+      repoLink: 'Ver repositorio'
     },
     project1: {
       tag: 'Proyecto de grado',
@@ -456,7 +479,30 @@ const I18N_TRANSLATIONS = {
         dart: 'Includes the anatomical muscle map, drawn with CustomPainter.',
         sqlite: 'The full training history lives on the device.',
         flchart: 'The progress and per-session volume charts.'
+      },
+      tramo: {
+        nombre: 'Tramo',
+        react: "The web tool's interface.",
+        typescript: "The application's code.",
+        vite: 'The tool used to build and serve the project.',
+        rshiny: 'The original version (R/Shiny) whose rules Tramo follows.'
       }
+    },
+    project4: {
+      tag: 'Personal Project',
+      date: 'Dec 2026 – Present', affiliation: 'Personal project, published on GitHub',
+      thumbTitle: 'Tramo',
+      cardTitle: 'Tramo: cut measurement windows from a gas analyzer',
+      status: 'Prototype in testing',
+      description: 'A web tool that cuts the CO₂ and N₂O measurements of a gas analyzer using a list of start times.',
+      point1: 'You load the analyzer log (.txt/.csv) and the start times (.xlsx/.xls/.csv). For each start time it takes the data in [start, start + duration), 120 s by default.',
+      point2: 'It orders the blocks by real measurement time and warns about windows that overlap or that do not have 120–121 data points.',
+      point3: 'It exports an Excel file with a single "Datos" sheet, following the same rules as the original R/Shiny version.',
+      context: 'It is being used in a predoctoral project at the Estación Experimental del Zaidín (Granada) to make data processing easier. Prototype in testing: it is not in production yet.',
+      safe1: 'Everything is processed in the browser: files are not sent to any server.',
+      safe2: 'Dark mode by default, with a light mode option.',
+      appLink: 'Open the app',
+      repoLink: 'View repository'
     },
     project1: {
       tag: 'Degree Project',

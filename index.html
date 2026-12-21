@@ -81,7 +81,7 @@
 <link rel="preload" href="assets/fonts/Roboto-latin-41ca6b7e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Una sola hoja (css/bundle.css), generada con node scripts/build-css.mjs a partir de css/*.css: edita css/*.css y vuelve a generarla. -->
-<link rel="stylesheet" href="css/bundle.css?v=25b7a8b2">
+<link rel="stylesheet" href="css/bundle.css?v=60859671">
 <!-- Sin JavaScript: sin arranque ni escritorio; el portafolio se ve como una página normal y se puede leer entero -->
 <noscript>
 <style>
@@ -775,11 +775,87 @@ html body .device.is-home > .screens { display: block !important; }
       </div>
 
       <div class="apps-panel" id="apps-web" role="tabpanel" aria-labelledby="tab-apps-web" hidden>
-        <div class="apps-empty">
-          <span class="material-symbols-rounded" aria-hidden="true">language</span>
-          <strong data-i18n="projectsSection.webEmptyTitle">Todavía no hay apps web aquí</strong>
-          <p data-i18n="projectsSection.webEmptyText">Las iré añadiendo en esta pestaña cuando las publique.</p>
+      <div class="projects-timeline-nav" role="tablist" aria-label="Proyectos web" data-i18n-attr="aria-label:projectsSection.tabWeb">
+        <button class="project-thumb" role="tab" data-target="project-tramo" aria-selected="false">
+          <img loading="lazy" decoding="async" class="thumb-icon" src="assets/img/tramo/icon-tramo.webp" width="256" height="256" alt="Tramo">
+          <div class="thumb-dot"></div>
+          <div class="thumb-label">
+            <span class="project-kicker" data-i18n="project4.tag">Proyecto personal</span>
+            <strong class="thumb-title" data-i18n="project4.thumbTitle">Tramo</strong>
+            <span class="thumb-date" data-i18n="project4.date">Dic 2026 – Presente</span>
+          </div>
+        </button>
+      </div>
+      <!-- ===== PROYECTO WEB: Tramo ===== -->
+      <div class="project-entry" id="project-tramo" role="tabpanel">
+        <div class="project-card" data-reveal>
+          <div class="project-glow" aria-hidden="true"></div>
+
+          <div class="project-header">
+            <img loading="lazy" decoding="async" class="project-app-icon" src="assets/img/tramo/icon-tramo.webp" width="256" height="256" alt="Tramo">
+            <div class="project-header-content">
+              <div class="project-header-top">
+                <span class="project-kicker" data-i18n="project4.tag">Proyecto personal</span>
+                <span class="status-chip" data-state="prototype" data-i18n="project4.status">Prototipo en pruebas</span>
+                <div class="project-meta">
+                  <span class="timeline-date" data-i18n="project4.date">Dic 2026 – Presente</span>
+                  <span class="project-org">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .28.18.61.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+                    <span data-i18n="project4.affiliation">Proyecto personal, publicado en GitHub</span>
+                  </span>
+                </div>
+              </div>
+              <h3 data-i18n="project4.cardTitle">Tramo: recorta ventanas de medición de gases</h3>
+              <button class="tech-strip" type="button" data-tech="tramo" aria-haspopup="dialog">
+                <span class="tech-strip-icons" aria-hidden="true"></span>
+                <span class="tech-strip-cta" data-i18n="tech.cta">Tecnologías</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-desc-wrap">
+              <p class="project-desc" data-i18n="project4.description">Herramienta web que recorta las mediciones de CO₂ y N₂O de un analizador de gases a partir de una lista de horas de inicio.</p>
+              <ul class="project-points">
+                <li data-i18n="project4.point1">Cargas el registro del analizador (.txt/.csv) y las horas de inicio (.xlsx/.xls/.csv). Por cada hora toma los datos de [inicio, inicio + duración), 120 s por defecto.</li>
+                <li data-i18n="project4.point2">Ordena los bloques por el tiempo real de medición y avisa de ventanas que se solapan o que no tienen entre 120 y 121 datos.</li>
+                <li data-i18n="project4.point3">Exporta un Excel con una sola hoja «Datos». Aplica las mismas reglas que la versión original en R/Shiny.</li>
+              </ul>
+              <button class="btn-ver-mas" type="button">
+                <span class="ver-mas-label" data-i18n="common.verMas">Ver más</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </div>
+            <p class="project-desc project-context" data-i18n="project4.context">Se está utilizando en un proyecto predoctoral de la Estación Experimental del Zaidín (Granada) para facilitar el procesamiento de datos. Prototipo en pruebas: todavía no está en producción.</p>
+            <div class="tags">
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Vite</span>
+              <span class="tag">R/Shiny</span>
+            </div>
+          </div>
+
+          <div class="store-extra">
+            <section class="data-safety">
+              <h4><span class="ds-android" data-i18n="hybrid.dataSafety">Seguridad de los datos</span><span class="ds-ios" data-i18n="hybrid.appPrivacy">Privacidad de la app</span></h4>
+              <ul>
+                <li><span class="material-symbols-rounded" aria-hidden="true">language</span><span data-i18n="project4.safe1"></span></li>
+                <li><span class="material-symbols-rounded" aria-hidden="true">dark_mode</span><span data-i18n="project4.safe2"></span></li>
+              </ul>
+            </section>
+          </div>
+          <div class="project-footer">
+            <a class="cert-link" href="https://marcxedge.github.io/tramo/" target="_blank" rel="noopener">
+              <span data-i18n="project4.appLink">Abrir la app</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+            <a class="cert-link" href="https://github.com/marcxedge/tramo" target="_blank" rel="noopener">
+              <span data-i18n="project4.repoLink">Ver repositorio</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </div>
         </div>
+      </div>
       </div>
 
     </div></div></div>
@@ -1381,8 +1457,8 @@ html body .device.is-home > .screens { display: block !important; }
   </div>
 </div>
 
-<script src="js/i18n.js?v=100"></script>
-<script src="js/main.js?v=93"></script>
+<script src="js/i18n.js?v=101"></script>
+<script src="js/main.js?v=94"></script>
 <script src="js/app.js?v=112"></script>
 <script src="js/platform.js?v=85"></script>
 <script src="js/timeline.js?v=93"></script>
