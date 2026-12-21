@@ -483,6 +483,8 @@
 .device .store-extra .whats-new-date { margin: calc(-1 * var(--sp-text)) 0 var(--sp-text); }
 .device .store-extra p { margin: 0; }
 .device .project-desc-wrap > .project-desc { margin: 0; }
+/* Aire entre el párrafo de la descripción y el primer punto de la lista */
+.device .project-desc-wrap > .project-desc + .project-points { margin-top: calc(var(--sp-card) + 4px); }
 :root[data-platform="ios"] .device .project-card .project-footer { top: var(--card-pad); right: var(--card-pad); }
 @container device (max-width: 599px) {
   :root[data-platform="ios"] .device .project-card .project-header { flex-direction: row; align-items: flex-start; padding-right: 0; }
