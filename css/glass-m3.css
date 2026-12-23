@@ -1,0 +1,526 @@
+/* ==========================================================================
+   PROPOSAL (visual prototype, CSS only, never published)
+   iOS     -> Liquid Glass on the NAVIGATION layer only (app bar controls, tab bar,
+              side rail, segmented controls, secondary buttons, floating chips,
+              popovers). Content (cards, lists, rows) stays opaque, as in the HIG.
+   Android -> Material 3 Expressive on top of the Play style: tonal containers,
+              pill navigation indicator, filled / tonal / outlined buttons, bigger
+              radii, state layers. No glass on Android.
+   It only restyles surfaces and controls: no layout, content or behavior changes.
+   Loaded last in the bundle so it wins the cascade over platform/tiendas/toggles.
+   ========================================================================== */
+
+/* ==========================================================================
+   iOS - Liquid Glass tokens
+   ========================================================================== */
+html[data-platform="ios"] {
+  --lg-blur: blur(18px) saturate(1.8);
+  --lg-bg: rgba(120, 120, 128, 0.26);
+  --lg-bg-strong: rgba(120, 120, 128, 0.42);
+  --lg-active: rgba(255, 255, 255, 0.2);
+  --lg-active-ink: var(--text); /* dark: white on the lighter pill keeps 4.5:1 */
+  --lg-edge: rgba(255, 255, 255, 0.22);
+  --lg-edge-dim: rgba(255, 255, 255, 0.05);
+  --lg-hi: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --lg-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --lg-popover: rgba(44, 44, 46, 0.62);
+  --ambient-a: rgba(10, 132, 255, 0.2);
+  --ambient-b: rgba(191, 90, 242, 0.14);
+  --ambient-c: rgba(48, 209, 190, 0.09);
+}
+html[data-platform="ios"][data-theme="light"] {
+  --lg-bg: rgba(255, 255, 255, 0.5);
+  --lg-bg-strong: rgba(255, 255, 255, 0.72);
+  --lg-active: rgba(255, 255, 255, 0.92);
+  --lg-active-ink: var(--accent-ink);
+  --lg-edge: rgba(255, 255, 255, 0.85);
+  --lg-edge-dim: rgba(0, 0, 0, 0.06);
+  --lg-hi: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+  --lg-shadow: 0 6px 20px rgba(60, 60, 90, 0.16);
+  --lg-popover: rgba(250, 250, 252, 0.7);
+  --ambient-a: rgba(0, 122, 255, 0.14);
+  --ambient-b: rgba(175, 82, 222, 0.1);
+  --ambient-c: rgba(50, 173, 230, 0.1);
+}
+
+/* Ambient colour behind the page: gives the glass something to refract. Fixed,
+   low contrast, iOS only. Text and opaque cards sit on top of it. */
+html:root[data-platform="ios"] body .device {
+  background-image:
+    radial-gradient(55% 38% at 8% 4%, var(--ambient-a), transparent 72%),
+    radial-gradient(48% 40% at 96% 36%, var(--ambient-b), transparent 72%),
+    radial-gradient(60% 36% at 30% 100%, var(--ambient-c), transparent 72%);
+  background-attachment: fixed;
+}
+html:root[data-platform="ios"] body .device :is(.appbar, .screen, #inicio, #proyecto, #experiencia, #habilidades, #contacto) { background: transparent; }
+
+/* ---------- Shared glass recipe ---------- */
+html:root[data-platform="ios"] body .device :is(
+  .appbar .icon-btn, .appbar-back, .mock-back, .mock-actions .icon-btn,
+  .seg, .btn-ghost, .photo-chip, .launcher-settings
+) {
+  background: var(--lg-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border-color: var(--lg-edge-dim);
+  box-shadow: var(--lg-hi), var(--lg-shadow);
+}
+html:root[data-platform="ios"] body .device :is(.appbar .icon-btn, .appbar-back, .mock-back, .mock-actions .icon-btn):hover {
+  background: var(--lg-bg-strong);
+  border-color: var(--lg-edge);
+  transform: none;
+}
+/* Edge light: brighter hairline on the top-left like a lens */
+html:root[data-platform="ios"] body .device :is(.appbar .icon-btn, .appbar-back, .seg, .btn-ghost, .photo-chip) {
+  border-color: var(--lg-edge-dim);
+  border-top-color: var(--lg-edge);
+}
+
+/* Primary buttons stay tinted (accent): only a soft gloss line on top */
+html:root[data-platform="ios"] body .device .btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+/* Secondary / outline button, e.g. "Ver trayectoria" */
+html:root[data-platform="ios"] body .device .btn-ghost {
+  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 14%, var(--lg-bg));
+}
+html:root[data-platform="ios"] body .device .btn-ghost:hover { background: color-mix(in srgb, var(--accent) 22%, var(--lg-bg)); }
+
+/* Launcher widgets: same glass edge light as the other floating controls (shadow only, boxes untouched) */
+html:root[data-platform="ios"] body .device .launcher :is(.launcher-clock, .home-widget, .launcher-search) {
+  box-shadow: var(--lg-hi), inset 0 0 0 1px var(--lg-edge-dim), var(--lg-shadow);
+}
+
+/* Floating tech icons around the photo */
+html:root[data-platform="ios"] body .device .photo-chip { border-radius: 16px; }
+
+/* ---------- Segmented controls (platform, language, theme) ---------- */
+html:root[data-platform="ios"] body .device .seg { border-radius: 999px; }
+html:root[data-platform="ios"] body .seg-opt { border-radius: 999px; }
+html:root[data-platform="ios"] body .seg-opt:is(.is-on, .is-active) {
+  background: var(--lg-active);
+  box-shadow: var(--lg-hi), 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+html:root[data-platform="ios"][data-theme="light"] body .seg-opt:is(.is-on, .is-active) { background: var(--lg-active); }
+
+/* ---------- Tab bar (mobile): floating glass capsule + active glass pill ----------
+   The bar keeps its box (same height, same flow); the capsule is painted with a
+   pseudo-element and the side padding insets the tabs, so nothing moves. */
+@container device (max-width: 839px) {
+  html:root[data-platform="ios"] body .device .tabbar {
+    position: sticky;
+    isolation: isolate;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html:root[data-platform="ios"] body .device .tabbar::before {
+    content: "";
+    position: absolute;
+    inset: 4px 4px 5px;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--lg-bg-strong);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--lg-edge-dim);
+    border-top-color: var(--lg-edge);
+    box-shadow: var(--lg-hi), 0 10px 28px rgba(0, 0, 0, 0.4);
+  }
+  /* the active pill is painted behind the tab, so the tab boxes stay where they were */
+  html:root[data-platform="ios"] body .device .tab { position: relative; }
+  html:root[data-platform="ios"] body .device .tab.is-active::after {
+    content: "";
+    position: absolute;
+    inset: 0 8px;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--lg-active);
+    box-shadow: var(--lg-hi);
+  }
+  html:root[data-platform="ios"] body .device .tab.is-active { color: var(--lg-active-ink); }
+  html:root[data-platform="ios"] body .device .tab.is-active svg { color: var(--lg-active-ink); }
+}
+
+/* ---------- Side rail (desktop / iPad): glass panel + active glass pill ---------- */
+@container device (min-width: 840px) {
+  html:root[data-platform="ios"] body .device .tabbar {
+    background: var(--lg-bg);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+    border-right: 1px solid var(--lg-edge-dim);
+    box-shadow: inset -1px 0 0 var(--lg-edge-dim), 8px 0 28px rgba(0, 0, 0, 0.18);
+  }
+  html:root[data-platform="ios"] body .device .tab { border-radius: 14px; }
+  html:root[data-platform="ios"] body .device .tab.is-active {
+    background: var(--lg-active) !important;
+    box-shadow: var(--lg-hi), 0 2px 8px rgba(0, 0, 0, 0.12);
+    color: var(--lg-active-ink);
+  }
+  html:root[data-platform="ios"] body .device .tab.is-active svg { color: var(--lg-active-ink); }
+}
+
+/* ---------- Popover / menu (Preferencias) ---------- */
+html:root[data-platform="ios"] body .ajustes-caja {
+  background: var(--lg-popover);
+  -webkit-backdrop-filter: blur(28px) saturate(1.9);
+  backdrop-filter: blur(28px) saturate(1.9);
+  border-radius: 26px;
+  box-shadow: var(--lg-hi), inset 0 0 0 1px var(--lg-edge-dim), 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+html:root[data-platform="ios"][data-theme="dark"] body .ajustes-caja { background: var(--lg-popover); }
+html:root[data-platform="ios"] body .ajustes::backdrop { background: rgba(0, 0, 0, 0.18); }
+
+/* ---------- Glass fallbacks ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-platform="ios"] {
+    --lg-bg: var(--surface-2);
+    --lg-bg-strong: var(--surface-2);
+    --lg-popover: var(--surface);
+    --lg-active: color-mix(in srgb, var(--accent) 24%, var(--surface-2));
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  html[data-platform="ios"] {
+    --lg-blur: none;
+    --lg-bg: var(--surface-2);
+    --lg-bg-strong: var(--surface-2);
+    --lg-popover: var(--surface);
+    --lg-active: color-mix(in srgb, var(--accent) 26%, var(--surface-2));
+    --lg-edge: var(--border);
+    --lg-edge-dim: var(--border);
+    --ambient-a: transparent; --ambient-b: transparent; --ambient-c: transparent;
+  }
+  html:root[data-platform="ios"] body .device :is(.appbar .icon-btn, .appbar-back, .mock-back, .seg, .btn-ghost, .photo-chip, .tabbar, .tabbar::before),
+  html:root[data-platform="ios"] body .ajustes-caja {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html:root[data-platform="ios"] body .device :is(.appbar .icon-btn, .appbar-back, .mock-back, .seg, .btn-ghost, .photo-chip) { border-color: var(--border); }
+}
+
+/* ==========================================================================
+   Android - Material 3 Expressive
+   Tonal palette derived from the existing accent (Android green):
+   container tones mix a little accent into the current surface.
+   ========================================================================== */
+html[data-platform="android"] {
+  --m3-container-low: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  --m3-container: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  --m3-container-high: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  --m3-secondary-container: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  --m3-outline: color-mix(in srgb, var(--text) 38%, transparent);
+  --m3-outline-variant: color-mix(in srgb, var(--accent) 14%, var(--border));
+  --m3-radius-card: 20px;
+  --m3-radius-chip: 14px;
+  --m3-hover: 8%;
+  --m3-press: 12%;
+}
+html[data-platform="android"][data-theme="light"] {
+  --m3-container-low: color-mix(in srgb, var(--accent) 5%, #FFFFFF);
+  --m3-container: color-mix(in srgb, var(--accent) 9%, #FFFFFF);
+  --m3-container-high: color-mix(in srgb, var(--accent) 14%, #FFFFFF);
+  --m3-secondary-container: color-mix(in srgb, var(--accent) 22%, #FFFFFF);
+}
+
+/* ---------- Tonal containers and expressive radii on content ---------- */
+html:root[data-platform="android"] body .device :is(
+  .stat-card, .skill-card, .cert-card, .edu-card, .timeline-card, .project-card,
+  .contact-card, .value-card, .volunteer-card, .lang-row, .data-safety, .whats-new
+) {
+  background: var(--m3-container-low);
+  border-color: var(--m3-outline-variant);
+  border-radius: var(--m3-radius-card);
+}
+html:root[data-platform="android"] body .device .contact-card { border-radius: 16px; }
+html:root[data-platform="android"] body .device #contacto .app-block > .container { border-radius: 28px; background: var(--m3-container-low); border-color: var(--m3-outline-variant); }
+html:root[data-platform="android"] body .device :is(.tag, .hobby-chip, .status-chip) { border-radius: var(--m3-radius-chip); }
+html:root[data-platform="android"] body .device .photo-chip {
+  background: var(--m3-container-high);
+  border-color: var(--m3-outline-variant);
+  border-radius: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+html:root[data-platform="android"] body .device .hero-badge { background: var(--m3-container-low); border-color: var(--m3-outline-variant); }
+
+/* ---------- Buttons: filled / tonal / outlined ---------- */
+html:root[data-platform="android"] body .device :is(.btn, .btn-sm) { border-radius: 999px; }
+html:root[data-platform="android"] body .device .btn-ghost {            /* outlined */
+  background: transparent;
+  border: 1px solid var(--m3-outline);
+  color: var(--accent-ink);
+}
+html:root[data-platform="android"] body .device .cv-download {          /* tonal */
+  background: var(--m3-secondary-container);
+  color: var(--text);
+  border-color: transparent;
+}
+html:root[data-platform="android"] body .device .appbar .icon-btn,
+html:root[data-platform="android"] body .device .appbar-back,
+html:root[data-platform="android"] body .device .mock-back,
+html:root[data-platform="android"] body .device .mock-actions .icon-btn {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text);
+}
+html:root[data-platform="android"] body .device .appbar-back { background: var(--m3-container); }
+
+/* ---------- State layers (hover 8%, press 12%) over the current colour ---------- */
+html:root[data-platform="android"] body .device :is(
+  .btn, .appbar .icon-btn, .appbar-back, .mock-back, .mock-actions .icon-btn, .seg-opt, .tab, .photo-chip
+):hover {
+  background-image: linear-gradient(color-mix(in srgb, currentColor var(--m3-hover), transparent), color-mix(in srgb, currentColor var(--m3-hover), transparent));
+  transform: none;
+}
+html:root[data-platform="android"] body .device :is(
+  .btn, .appbar .icon-btn, .appbar-back, .mock-back, .mock-actions .icon-btn, .seg-opt, .tab
+):active {
+  background-image: linear-gradient(color-mix(in srgb, currentColor var(--m3-press), transparent), color-mix(in srgb, currentColor var(--m3-press), transparent));
+}
+html:root[data-platform="android"] body .device .btn-ghost:hover { border-color: var(--accent); }
+
+/* ---------- Segmented buttons (platform, language, theme) ---------- */
+html:root[data-platform="android"] body .device .seg { border-color: var(--m3-outline); }
+html:root[data-platform="android"] body .seg-opt + .seg-opt { border-left-color: var(--m3-outline); }
+html:root[data-platform="android"] body .seg-opt:is(.is-on, .is-active) { background-color: var(--m3-secondary-container); color: var(--text); }
+
+/* ---------- Navigation bar (mobile) and rail (desktop): pill indicator ---------- */
+html:root[data-platform="android"] body .device .tabbar { background: var(--m3-container); }
+html:root[data-platform="android"] body .device .tab svg { border-radius: 999px; transition: background-color 0.2s ease; }
+html:root[data-platform="android"] body .device .tab.is-active svg {
+  background: var(--m3-secondary-container);
+  color: var(--text);
+}
+html:root[data-platform="android"] body .device .tab:hover svg { background: color-mix(in srgb, var(--text) var(--m3-hover), transparent); }
+html:root[data-platform="android"] body .device .tab.is-active:hover svg { background: var(--m3-secondary-container); }
+html:root[data-platform="android"] body .device .tab:hover { background-image: none; }
+@container device (min-width: 600px) {
+  html:root[data-platform="android"] body .device .tabbar { background: var(--console-bg, var(--bg)); }
+}
+
+/* ---------- Dialog (Preferencias): container high, 28 px ---------- */
+html:root[data-platform="android"] body .ajustes-caja { background: var(--m3-container-high); border-radius: 28px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:root[data-platform="android"] body .device .tab svg { transition: none; }
+}
+
+/* ==========================================================================
+   EXTENSION (T14): the rest of the screens with the same rules as the home.
+   Trayectoria, Proyectos (rows, detail, gallery, lightbox, tech modal), Aptitudes,
+   Contacto, Guia chat, Mi CV viewer, launcher widgets, toasts and notifications.
+   Still only surfaces and controls: boxes, sizes, order and content do not change.
+   Rule used for every new rule below: a control that had a 1 px border keeps it
+   (only its colour changes) and a control that had none gets no border, so no
+   element moves by a pixel.
+   ========================================================================== */
+
+/* ---------- Focus ring shared by both skins (visible on glass, tonal and opaque) ---------- */
+html:root body :is(
+  .tl-row, .apps-tab, .cert-link, .contact-copy, .gallery-nav, .gallery-modal-close, .tech-strip, .btn-ver-mas,
+  .to-top, .cv-lang, .cv-zbtn, .cv-zval, .cv-dl, .guia-chip, .guia-x, .guia-appcard-open, .guia-nota-btn,
+  .store-btn, .ajustes-btn, .push-note-body, .push-note-close, .home-widget, .launcher-search, .launcher-settings
+):focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+html:root body :is(.tl-row, .apps-tab, .push-note-body):focus-visible { outline-offset: -2px; }
+
+/* ==========================================================================
+   iOS - Liquid Glass on the extra controls
+   ========================================================================== */
+html[data-platform="ios"] {
+  --lg-blur-lg: blur(28px) saturate(1.9);
+  --lg-sheet: rgba(40, 40, 44, 0.86);
+  --lg-scrim: rgba(4, 6, 14, 0.55);
+}
+html[data-platform="ios"][data-theme="light"] {
+  --lg-sheet: rgba(248, 248, 250, 0.94);
+  --lg-scrim: rgba(20, 24, 40, 0.38);
+}
+
+/* Floating / secondary controls: same recipe as the home controls (border kept, 1 px) */
+html:root[data-platform="ios"] body :is(
+  .device :is(.contact-copy, .cert-link, .tech-strip, .to-top, .cv-zoom),
+  :is(.gallery-nav, .gallery-modal-close, .guia-x, .guia-chip, .push-note-close)
+) {
+  background: var(--lg-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border-color: var(--lg-edge-dim);
+  border-top-color: var(--lg-edge);
+  box-shadow: var(--lg-hi), var(--lg-shadow);
+  color: var(--text);
+}
+html:root[data-platform="ios"] body :is(.device :is(.contact-copy, .cert-link, .tech-strip, .to-top), :is(.gallery-nav, .gallery-modal-close, .guia-x, .guia-chip)):hover {
+  background: var(--lg-bg-strong);
+  border-color: var(--lg-edge);
+  color: var(--text);
+  transform: none;
+}
+html:root[data-platform="ios"] body .device :is(.contact-copy, .cert-link):hover { color: var(--accent-ink); }
+html:root[data-platform="ios"] body .device .contact-copy.is-copied { color: var(--ok-ink, #1f9d55); border-color: #22c55e; background: color-mix(in srgb, #22c55e 18%, var(--lg-bg)); }
+html:root[data-platform="ios"] body .device .to-top { color: var(--accent-ink); }
+/* Tinted glass for the suggestion chips of the chat (they were accent-soft capsules) */
+html:root[data-platform="ios"] body .guia-chip { background: color-mix(in srgb, var(--accent) 14%, var(--lg-bg)); color: var(--accent-ink); }
+html:root[data-platform="ios"] body .guia-chip--fin { background: var(--lg-bg); color: var(--text); }
+html:root[data-platform="ios"] body .guia-x, html:root[data-platform="ios"] body .push-note-close { border-color: var(--lg-edge-dim); border-top-color: var(--lg-edge); }
+
+/* Legibility on glass: inactive tab labels and the tech-strip label get a bit more ink */
+@container device (max-width: 839px) {
+  html:root[data-platform="ios"] body .device .tab:not(.is-active) { color: color-mix(in srgb, var(--text) 80%, transparent); }
+}
+html:root[data-platform="ios"][data-theme="dark"] body .device .tech-strip-cta { color: color-mix(in srgb, var(--accent-ink) 60%, #fff); }
+html:root[data-platform="ios"][data-theme="light"] body .device .tag { color: color-mix(in srgb, var(--text-dim) 84%, #000); }
+html:root[data-platform="ios"][data-theme="light"] body .device .section-tag { color: color-mix(in srgb, var(--accent-ink) 82%, #000); }
+
+/* Projects tabs (Apps moviles / Apps web) = glass segmented control, same box (no border) */
+html:root[data-platform="ios"] body .device .apps-tabs {
+  background: var(--lg-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border-radius: 999px;
+  box-shadow: var(--lg-hi), var(--lg-shadow);
+}
+html:root[data-platform="ios"] body .device .apps-tab { border-radius: 999px; }
+html:root[data-platform="ios"] body .device .apps-tab.is-on {
+  background: var(--lg-active);
+  color: var(--lg-active-ink);
+  box-shadow: var(--lg-hi), 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* CV viewer: language segmented control uses the glass pill; zoom pill is glass too */
+html:root[data-platform="ios"] body .device .cv-lang.is-active { background: var(--lg-active); color: var(--lg-active-ink); box-shadow: var(--lg-hi), 0 2px 8px rgba(0, 0, 0, 0.18); }
+html:root[data-platform="ios"] body .device .cv-lang { color: var(--text); }
+html:root[data-platform="ios"] body .device .cv-zoom { border: 0; color: var(--text); opacity: 0.9; background: var(--lg-bg-strong); }
+html:root[data-platform="ios"] body .device :is(.cv-zbtn, .cv-zval) { color: var(--text); }
+html:root[data-platform="ios"] body .device :is(.cv-zbtn:hover:not(:disabled), .cv-zval:hover) { background: var(--lg-active); }
+html:root[data-platform="ios"] body .device .cv-dl { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent); }
+
+/* Lightbox and tech modal: glass sheet over a lighter scrim (image panel stays opaque) */
+html:root[data-platform="ios"] body .gallery-modal-backdrop { background: var(--lg-scrim); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html:root[data-platform="ios"] body .gallery-modal-dialog {
+  background: var(--lg-sheet);
+  -webkit-backdrop-filter: var(--lg-blur-lg);
+  backdrop-filter: var(--lg-blur-lg);
+  border-color: var(--lg-edge-dim);
+  border-top-color: var(--lg-edge);
+  box-shadow: var(--lg-hi), 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Chat (Guia): glass sheet, glass header; bubbles stay opaque as in Messages */
+html:root[data-platform="ios"] body .guia-chat {
+  background: var(--lg-sheet);
+  -webkit-backdrop-filter: var(--lg-blur-lg);
+  backdrop-filter: var(--lg-blur-lg);
+  border-color: var(--lg-edge-dim);
+  border-top-color: var(--lg-edge);
+  box-shadow: var(--lg-hi), 0 -8px 40px rgba(0, 0, 0, 0.35);
+}
+html:root[data-platform="ios"] body .guia-chat-head { background: transparent; border-bottom-color: var(--lg-edge-dim); }
+html:root[data-platform="ios"] body .guia-appcard { background: var(--surface); }
+html:root[data-platform="ios"] body .guia-appcard-open { background: color-mix(in srgb, var(--accent) 14%, var(--lg-bg-strong)); }
+html:root[data-platform="ios"] body .guia-nota {
+  background: var(--lg-sheet);
+  -webkit-backdrop-filter: var(--lg-blur-lg);
+  backdrop-filter: var(--lg-blur-lg);
+  border-color: var(--lg-edge-dim);
+  border-top-color: var(--lg-edge);
+  box-shadow: var(--lg-hi), 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Banners: notification, toast */
+html:root[data-platform="ios"] body :is(.push-note, .platform-toast) {
+  background: var(--lg-sheet);
+  -webkit-backdrop-filter: var(--lg-blur-lg);
+  backdrop-filter: var(--lg-blur-lg);
+  border-color: var(--lg-edge-dim);
+  border-top-color: var(--lg-edge);
+  box-shadow: var(--lg-hi), 0 12px 34px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  html[data-platform="ios"] {
+    --lg-blur-lg: none;
+    --lg-sheet: var(--surface);
+    --lg-scrim: rgba(4, 6, 14, 0.7);
+  }
+  html:root[data-platform="ios"] body .device .appbar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html:root[data-platform="ios"] body :is(.gallery-modal-backdrop, .gallery-modal-dialog, .guia-chat, .guia-nota, .push-note, .platform-toast, .apps-tabs, .cv-zoom, .guia-scrim) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html:root[data-platform="ios"] body :is(.contact-copy, .cert-link, .tech-strip, .to-top, .gallery-nav, .gallery-modal-close, .guia-x, .guia-chip, .push-note-close) { border-color: var(--border); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-platform="ios"] { --lg-sheet: var(--surface); }
+}
+
+/* ==========================================================================
+   Android - Material 3 Expressive on the extra screens
+   ========================================================================== */
+/* Lists: Trayectoria / Proyectos rows become an M3 list with a tonal selected item */
+html:root[data-platform="android"] body .device .tl-list { background: var(--m3-container-low); border-color: var(--m3-outline-variant); border-radius: var(--m3-radius-card); }
+html:root[data-platform="android"] body .device .tl-row:not(:first-child)::before { background: var(--m3-outline-variant); }
+html:root[data-platform="android"] body .device .tl-row.is-on { background-color: var(--m3-secondary-container); }
+html:root[data-platform="android"] body .device .tl-row.is-on .tl-txt strong { color: var(--text); }
+html:root[data-platform="android"] body .device .tl-row.is-on :is(.tl-txt small, .tl-date, .tl-dur) { color: color-mix(in srgb, var(--text) 82%, transparent); }
+html:root[data-platform="android"] body .device .tl-row.is-on .status-chip { background: var(--m3-container-low); }
+html:root[data-platform="android"] body .device .tl-row.is-on .tl-go { color: var(--text); }
+html:root[data-platform="android"] body .device .tl-node { background: var(--m3-container-low); }
+html:root[data-platform="android"] body .device .tl-icon { border-radius: 14px; }
+html:root[data-platform="android"] body .device .status-chip[data-state="prototype"] { color: var(--text); }
+
+/* Buttons: outlined (links), tonal (secondary), text (Ver mas) */
+html:root[data-platform="android"] body .device :is(.contact-copy, .cert-link) {
+  background: transparent;
+  border-color: var(--m3-outline);
+  color: var(--accent-ink);
+}
+html:root[data-platform="android"] body .device :is(.contact-copy, .cert-link):hover { border-color: var(--accent-ink); background-color: transparent; color: var(--accent-ink); }
+html:root[data-platform="android"] body .device .contact-copy.is-copied { background: color-mix(in srgb, #22c55e 18%, var(--surface)); }
+html:root[data-platform="android"] body .device .tech-strip { background: var(--m3-container-high); border-color: transparent; border-radius: 999px; }
+html:root[data-platform="android"] body :is(.gallery-nav, .gallery-modal-close, .guia-x, .push-note-close) {
+  background: var(--m3-container-high);
+  border-color: transparent;
+  color: var(--text);
+}
+html:root[data-platform="android"] body .device .to-top { background: var(--m3-secondary-container); color: var(--text); border-radius: 16px; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3); }
+html:root[data-platform="android"] body .device .cv-lang.is-active { background: var(--m3-secondary-container); color: var(--text); }
+html:root[data-platform="android"] body .device .cv-lang { color: var(--text-dim); }
+html:root[data-platform="android"] body .device .cv-langs { background: transparent; border: 1px solid var(--m3-outline); }
+html:root[data-platform="android"] body .device .cv-dl { background: var(--m3-secondary-container); color: var(--text); }
+html:root[data-platform="android"] body .device .cv-dl:hover { color: var(--text); opacity: 1; }
+html:root[data-platform="android"] body .device .cv-zoom { background: var(--m3-container-high); opacity: 0.95; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); }
+html:root[data-platform="android"] body .device :is(.cv-zbtn, .cv-zval) { color: var(--text); }
+html:root[data-platform="android"] body .device :is(.cv-zbtn:hover:not(:disabled), .cv-zval:hover) { background: color-mix(in srgb, var(--text) 10%, transparent); }
+
+/* State layers (hover 8 %, pressed 12 %) on the new controls */
+html:root[data-platform="android"] body :is(
+  .tl-row, .apps-tab, .cert-link, .contact-copy, .gallery-nav, .gallery-modal-close, .tech-strip, .btn-ver-mas,
+  .to-top, .cv-lang, .cv-zbtn, .cv-dl, .guia-chip, .guia-x, .guia-appcard-open, .guia-nota-btn, .store-btn, .ajustes-btn
+):hover:not(:disabled) {
+  background-image: linear-gradient(color-mix(in srgb, currentColor var(--m3-hover), transparent), color-mix(in srgb, currentColor var(--m3-hover), transparent));
+  transform: none;
+}
+html:root[data-platform="android"] body :is(
+  .tl-row, .apps-tab, .cert-link, .contact-copy, .gallery-nav, .gallery-modal-close, .tech-strip, .btn-ver-mas,
+  .to-top, .cv-lang, .cv-zbtn, .cv-dl, .guia-chip, .guia-x, .guia-appcard-open, .guia-nota-btn, .store-btn, .ajustes-btn
+):active:not(:disabled) {
+  background-image: linear-gradient(color-mix(in srgb, currentColor var(--m3-press), transparent), color-mix(in srgb, currentColor var(--m3-press), transparent));
+}
+
+/* Dialogs (lightbox, tech modal, chat): container high, 28 px */
+html:root[data-platform="android"] body .gallery-modal-dialog { background: var(--m3-container-high); border-color: transparent; border-radius: 28px; }
+html:root[data-platform="android"] body .guia-chat { background: var(--m3-container-low); }
+html:root[data-platform="android"] body .guia-chat-head { background: var(--m3-container); border-bottom-color: var(--m3-outline-variant); }
+html:root[data-platform="android"] body .guia-msg--in { background: var(--m3-container-high); }
+html:root[data-platform="android"] body .guia-chip { border-color: var(--m3-outline); background: transparent; color: var(--accent-ink); }
+html:root[data-platform="android"] body .guia-appcard { background: var(--m3-container); border-color: var(--m3-outline-variant); }
+html:root[data-platform="android"] body .guia-appcard-open { background: var(--m3-secondary-container); color: var(--text); }
+html:root[data-platform="android"] body .guia-nota { background: var(--m3-container-high); }
+html:root[data-platform="android"] body .push-note { background: var(--m3-container-high); border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html:root[data-platform="android"] body .platform-toast { border-radius: 8px; }
+html:root[data-platform="android"] body .device :is(.store-btn) { border-radius: 14px; }
