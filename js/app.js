@@ -440,6 +440,7 @@ function initMockApps() {
     amobile: { entry: 'project-amobile', thumb: 'project-amobile' },
     liftxto: { entry: 'project-liftxto', thumb: 'project-liftxto' },
     slassist: { entry: 'project-tesis', thumb: 'project-tesis' },
+    tramo: { entry: 'project-tramo', thumb: 'project-tramo' },
   };
 
   const projectView = (key) => (el) => {

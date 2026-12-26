@@ -764,6 +764,30 @@ body { background: var(--bg); }
 .app-ico-shot img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
 .app-ico-shot[data-logo="liftxto"] { background: var(--logo-liftxto); }
 .app-ico-shot[data-logo="liftxto"] img { padding: 0; }
+.app-ico-shot[data-logo="tramo"] { background: var(--logo-tramo); }
+.app-ico-shot[data-logo="tramo"] img { padding: 0; }
+
+/* Insignia tipo notificación (arriba a la derecha): app móvil o app web.
+   El contenedor deja de recortar para que la insignia asome por la esquina;
+   la imagen conserva el redondeo del icono. */
+.app-ico-shot { position: relative; overflow: visible; }
+.app-ico-shot img { border-radius: inherit; }
+.app-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--bg), 0 2px 6px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+.app-badge .material-symbols-rounded { font-size: 14px; line-height: 1; font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20; }
+.app-badge--mobile { background: var(--accent); color: var(--on-accent); }
+.app-badge--web { background: #0f766e; }
 
 /* App propia abierta desde el escritorio: réplica de la ficha del portafolio */
 .mock-body.mock-project { padding: 0 0 20px; }

@@ -1542,6 +1542,7 @@ img { max-width: 100%; height: auto; display: block; }
   --logo-uv:     #002c52;
   --logo-jci:    #0097d8;
   --logo-app:    #ffffff;
+  --logo-tramo: #1c1c1c;    /* icono con esquinas transparentes: color de su propio fondo */
   --logo-liftxto: #1e3a8a;   /* el icono es transparente: color tomado de su propio fondo */
 }
 

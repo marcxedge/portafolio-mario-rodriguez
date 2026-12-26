@@ -50,7 +50,8 @@ const I18N_TRANSLATIONS = {
       screen: 'Pantalla de inicio del dispositivo',
       app: 'Mi Portafolio', cv: 'Mi CV',
       appSub: 'Trayectoria, proyectos y aptitudes', cvSub: 'PDF · 1 página · ES y EN',
-      homeButton: 'Ir a la pantalla de inicio'
+      homeButton: 'Ir a la pantalla de inicio',
+      badgeMobile: 'App móvil', badgeWeb: 'App web'
     },
     nav: {
       home: 'Perfil', about: 'Sobre mí', experience: 'Trayectoria', skills: 'Aptitudes',
@@ -382,7 +383,8 @@ const I18N_TRANSLATIONS = {
       screen: 'Device home screen',
       app: 'My Portfolio', cv: 'My CV',
       appSub: 'Experience, projects and skills', cvSub: 'PDF · 1 page · ES and EN',
-      homeButton: 'Go to the home screen'
+      homeButton: 'Go to the home screen',
+      badgeMobile: 'Mobile app', badgeWeb: 'Web app'
     },
     nav: {
       home: 'Profile', about: 'About', experience: 'Background', skills: 'Skills',
