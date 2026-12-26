@@ -771,7 +771,8 @@ body { background: var(--bg); }
    El contenedor deja de recortar para que la insignia asome por la esquina;
    la imagen conserva el redondeo del icono. */
 .app-ico-shot { position: relative; overflow: visible; }
-.app-ico-shot img { border-radius: inherit; }
+/* La imagen sigue la forma del icono, salvo AMobile 7: su dibujo llega al borde y el radio lo recortaba */
+.app-ico-shot:not([data-logo="amobile"]) img { border-radius: inherit; }
 .app-badge {
   position: absolute;
   top: -13px;
