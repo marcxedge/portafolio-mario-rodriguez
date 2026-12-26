@@ -774,8 +774,8 @@ body { background: var(--bg); }
 .app-ico-shot img { border-radius: inherit; }
 .app-badge {
   position: absolute;
-  top: -6px;
-  right: -6px;
+  top: -10px;
+  right: -10px;
   width: 22px;
   height: 22px;
   border-radius: 50%;
