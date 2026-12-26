@@ -60,6 +60,7 @@
 
 .tl-txt { flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px; }
 .tl-txt strong { font-size: 0.9rem; font-weight: 600; line-height: 1.25; color: var(--text); }
+.tl-org { font-size: 0.78rem; line-height: 1.35; color: var(--text); }
 .tl-txt small { display: flex; flex-wrap: wrap; margin-left: -12px; font-size: 0.74rem; line-height: 1.35; color: var(--text-dim); }
 .tl-dur { white-space: nowrap; }
 .tl-date { margin-left: 12px; }
@@ -99,7 +100,7 @@
   /* bajo la barra superior fija (el documento es el que desplaza) */
   .tl-split .tl-list { position: sticky; top: 84px; }
   .tl-split .tl-row .status-chip { display: none; }
-  .tl-pane { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; min-height: 100%; }
+  .tl-pane { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
   :root[data-platform="ios"] .tl-pane { border: 0; border-radius: 12px; }
   .tl-pane > .project-entry { display: block !important; margin: 0; animation: tl-pane-in .28s cubic-bezier(.2, .8, .2, 1); }
   .tl-pane :is(.timeline-card, .edu-card, .project-card) { background: none; border: 0; box-shadow: none; padding: 0; }

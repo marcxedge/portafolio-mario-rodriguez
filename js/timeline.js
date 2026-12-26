@@ -98,6 +98,8 @@
         const panel = entradas[i];
         const fecha = (panel?.querySelector('.timeline-date, .edu-date')?.textContent || t.querySelector('.thumb-date')?.textContent || '')
           .replace(/\s*\(.*\)/, '').replace(/\s*·.*$/, '').trim();
+        // Empresa o institución, sin la ciudad (los proyectos no la llevan)
+        const lugar = (panel?.querySelector('.timeline-company, .edu-body > p:not(.edu-note)')?.textContent || '').split(' · ')[0].trim();
         const chip = panel?.querySelector('.status-chip');
         const img = t.querySelector('img');
         const dur = duracion(rango(fecha), en);
@@ -107,6 +109,7 @@
             <img class="tl-icon${img.classList.contains('thumb-icon--padded') ? ' is-padded' : ''}" src="${img.getAttribute('src')}"${img.getAttribute('width') ? ` width="${img.getAttribute('width')}" height="${img.getAttribute('height')}"` : ''} alt="">
             <span class="tl-txt">
               <strong>${esc(ctrl.titulo(i))}</strong>
+              ${lugar ? `<span class="tl-org">${esc(lugar)}</span>` : ''}
               <small><span class="tl-date">${esc(fecha).replace(/([A-Za-zé]{3,}\.?) (\d{4})/g, '$1\u00a0$2')}</span>${dur ? `<span class="tl-dur">${dur}</span>` : ''}</small>
             </span>
             ${chip ? `<span class="status-chip" data-state="${chip.dataset.state}">${esc(chip.textContent.trim())}</span>` : ''}

@@ -84,15 +84,14 @@ const I18N_TRANSLATIONS = {
     experience: {
       tag: 'Empleo', title: 'Experiencia profesional',
       intro: 'Así ha sido mi camino profesional, de investigar tecnología a liderar el equipo móvil. Toca cada punto para ver qué construí en cada etapa.',
-      job1Date: 'Mar 2025 – Sep 2026', job1Title: 'Líder Técnico de Desarrollo Móvil', job1Company: 'Altura S.A. · Manta, Manabí, Ecuador',
+      job1Date: 'Mar 2025 – Sep 2026', job1Title: 'Líder Técnico de Desarrollo Móvil', job1Company: 'Altura S.A. · Manta, Manabí, Ecuador · Híbrido',
       job1Desc: 'Lideré técnicamente al equipo móvil: definí la arquitectura y acompañé el desarrollo de extremo a extremo y la publicación de las apps. Incorporé integraciones con hardware y servicios de terceros, y funciones de IA que se ejecutan en el propio dispositivo, para que las apps siguieran funcionando sin conexión.',
-      job2Date: 'Abr 2024 – Sep 2026', job2Title: 'Desarrollador Móvil', job2Company: 'Altura S.A. · Manta, Manabí, Ecuador',
+      job2Date: 'Abr 2024 – Sep 2026', job2Title: 'Desarrollador Móvil', job2Company: 'Altura S.A. · Manta, Manabí, Ecuador · Híbrido',
       job2Desc: 'Desarrollé y publiqué apps móviles nativas y multiplataforma en Google Play y App Store para empresas de distintos sectores. Me encargué del ciclo de publicación completo y diseñé las apps para funcionar sin conexión y sincronizar al recuperar la señal.',
-      job3Date: 'Abr 2023 – Mar 2024', job3Title: 'Frontend Developer', job3Company: 'Pardux · Quito, Pichincha, Ecuador',
+      job3Date: 'Abr 2023 – Mar 2024', job3Title: 'Frontend Developer', job3Company: 'Pardux · Quito, Pichincha, Ecuador · Remoto',
       job3Desc: 'Desarrollé y mantuve interfaces web responsivas y escalables. Cuidé que se vieran y funcionaran bien en distintas pantallas, resoluciones y navegadores.',
-      job4Date: 'Oct 2020 – Nov 2022', job4Title: 'Especialista de Investigación y Desarrollo (I+D)', job4Company: 'Altura S.A. · Manta, Manabí, Ecuador',
-      job4Desc: 'Investigué y validé tecnologías, arquitecturas y metodologías nuevas antes de llevarlas a producto. Apoyé las decisiones de arquitectura con pruebas de concepto y documentación técnica que sirvió de base para los proyectos.',
-      job4ThumbTitle: 'Especialista I+D'
+      job4Date: 'Oct 2020 – Nov 2022', job4Title: 'Especialista de Investigación y Desarrollo (I+D)', job4Company: 'Altura S.A. · Manta, Manabí, Ecuador · Híbrido',
+      job4Desc: 'Investigué y validé tecnologías, arquitecturas y metodologías nuevas antes de llevarlas a producto. Apoyé las decisiones de arquitectura con pruebas de concepto y documentación técnica que sirvió de base para los proyectos.'
     },
     skills: {
       tag: 'Stack', title: 'Aptitudes técnicas',
@@ -417,15 +416,14 @@ const I18N_TRANSLATIONS = {
     experience: {
       tag: 'Career', title: 'Professional Experience',
       intro: 'This is how my career has unfolded, from researching technology to leading the mobile team. Tap each point to see what I built at every stage.',
-      job1Date: 'Mar 2025 – Sep 2026', job1Title: 'Mobile Tech Lead', job1Company: 'Altura S.A. · Manta, Manabí, Ecuador',
+      job1Date: 'Mar 2025 – Sep 2026', job1Title: 'Mobile Tech Lead', job1Company: 'Altura S.A. · Manta, Manabí, Ecuador · Hybrid',
       job1Desc: 'I led the mobile team on the technical side: I defined the architecture and guided end-to-end development and release of the apps. I added integrations with hardware and third-party services, plus AI features that run on the device itself, so the apps kept working offline.',
-      job2Date: 'Apr 2024 – Sep 2026', job2Title: 'Mobile Developer', job2Company: 'Altura S.A. · Manta, Manabí, Ecuador',
+      job2Date: 'Apr 2024 – Sep 2026', job2Title: 'Mobile Developer', job2Company: 'Altura S.A. · Manta, Manabí, Ecuador · Hybrid',
       job2Desc: 'I built and shipped native and cross-platform mobile apps on Google Play and the App Store for companies in different sectors. I owned the full release cycle and designed the apps to work offline and sync when the signal returned.',
-      job3Date: 'Apr 2023 – Mar 2024', job3Title: 'Frontend Developer', job3Company: 'Pardux · Quito, Pichincha, Ecuador',
+      job3Date: 'Apr 2023 – Mar 2024', job3Title: 'Frontend Developer', job3Company: 'Pardux · Quito, Pichincha, Ecuador · Remote',
       job3Desc: 'I built and maintained responsive, scalable web interfaces. I made sure they looked and worked well across different screens, resolutions and browsers.',
-      job4Date: 'Oct 2020 – Nov 2022', job4Title: 'Research and Development (R&D) Specialist', job4Company: 'Altura S.A. · Manta, Manabí, Ecuador',
-      job4Desc: 'I researched and validated new technologies, architectures and methodologies before taking them to product. I backed architecture decisions with proofs of concept and technical documentation that served as a base for projects.',
-      job4ThumbTitle: 'R&D Specialist'
+      job4Date: 'Oct 2020 – Nov 2022', job4Title: 'Research and Development (R&D) Specialist', job4Company: 'Altura S.A. · Manta, Manabí, Ecuador · Hybrid',
+      job4Desc: 'I researched and validated new technologies, architectures and methodologies before taking them to product. I backed architecture decisions with proofs of concept and technical documentation that served as a base for projects.'
     },
     skills: {
       tag: 'Stack', title: 'Technical Skills',
