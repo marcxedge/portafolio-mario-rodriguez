@@ -161,7 +161,7 @@ const I18N_TRANSLATIONS = {
     },
     project4: {
       tag: 'Proyecto personal',
-      date: 'Dic 2026 – Presente', affiliation: 'Proyecto personal, publicado en GitHub',
+      date: 'Dic 2026 – Presente', affiliation: 'Proyecto personal',
       thumbTitle: 'Tramo',
       cardTitle: 'Tramo: recorta ventanas de medición de gases',
       status: 'Prototipo en pruebas',
@@ -219,7 +219,10 @@ const I18N_TRANSLATIONS = {
     },
     project2: {
       tag: 'Proyecto personal',
-      date: 'Abr 2026 – Presente', affiliation: 'Proyecto personal, publicado en GitHub',
+      date: 'Abr 2026 – Presente', affiliation: 'Proyecto personal',
+      status: 'Pruebas cerradas',
+      testing: 'En pruebas cerradas en Google Play. Si quieres probarla, únete con el botón de abajo.',
+      joinLink: 'Unirme a las pruebas',
       thumbTitle: 'Lift.xto',
       cardTitle: 'Lift.xto: app de seguimiento de gimnasio',
       description: 'La hice porque las apps de gimnasio que probaba eran demasiado complicadas o perdían todo sin internet.',
@@ -490,7 +493,7 @@ const I18N_TRANSLATIONS = {
     },
     project4: {
       tag: 'Personal Project',
-      date: 'Dec 2026 – Present', affiliation: 'Personal project, published on GitHub',
+      date: 'Dec 2026 – Present', affiliation: 'Personal project',
       thumbTitle: 'Tramo',
       cardTitle: 'Tramo: cut measurement windows from a gas analyzer',
       status: 'Prototype in testing',
@@ -548,7 +551,10 @@ const I18N_TRANSLATIONS = {
     },
     project2: {
       tag: 'Personal project',
-      date: 'Apr 2026 – Present', affiliation: 'Personal project, published on GitHub',
+      date: 'Apr 2026 – Present', affiliation: 'Personal project',
+      status: 'Closed testing',
+      testing: 'In closed testing on Google Play. If you want to try it, join with the button below.',
+      joinLink: 'Join the testing',
       thumbTitle: 'Lift.xto',
       cardTitle: 'Lift.xto: gym tracking app',
       description: "I built it because the gym apps I tried were either too complicated or lost everything without internet.",
