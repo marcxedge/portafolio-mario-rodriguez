@@ -28,7 +28,7 @@
   };
   const esc = (s) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  /* ---------- Empleos agrupados por empresa ---------- */
+  /* ---------- Empleos y estudios agrupados por empresa o institución ---------- */
   // Los puestos seguidos en la misma empresa (un ascenso) comparten cabecera
   const porEmpresa = (filas) => filas.reduce((gs, f) => {
     const ult = gs[gs.length - 1];
@@ -123,8 +123,8 @@
         const fecha = (panel?.querySelector('.timeline-date, .edu-date')?.textContent || t.querySelector('.thumb-date')?.textContent || '')
           .replace(/\s*\(.*\)/, '').replace(/\s*·.*$/, '').trim();
         // Empresa o institución, sin la ciudad (los proyectos no la llevan)
-        const lugar = (panel?.querySelector('.timeline-company, .edu-body > p:not(.edu-note)')?.textContent || '').split(' · ')[0].trim();
-        const empresa = panel?.querySelector('.timeline-company');
+        const empresa = panel?.querySelector('.timeline-company, .edu-body > p:not(.edu-note)');
+        const lugar = (empresa?.textContent || '').split(' · ')[0].trim();
         const chip = panel?.querySelector('.status-chip');
         const img = t.querySelector('img');
         const dur = duracion(rango(fecha), en);
