@@ -28,6 +28,30 @@
   };
   const esc = (s) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  /* ---------- Empleos agrupados por empresa ---------- */
+  // Los puestos seguidos en la misma empresa (un ascenso) comparten cabecera
+  const porEmpresa = (filas) => filas.reduce((gs, f) => {
+    const ult = gs[gs.length - 1];
+    if (f.empresa && ult?.[0].empresa === f.empresa) ult.push(f);
+    else gs.push([f]);
+    return gs;
+  }, []);
+  // La cabecera es solo visual: cada fila conserva el nombre de su empresa para el lector de pantalla
+  const tarjeta = (g, en) => {
+    const total = g.length > 1 ? duracion(rango(`${g[g.length - 1].fecha.split(' – ')[0]} – ${g[0].fecha.split(' – ')[1]}`), en) : '';
+    return `
+          <div class="tl-empresa" role="presentation">
+            <div class="tl-emp" aria-hidden="true">
+              <span class="tl-rail"><span class="tl-node"></span></span>
+              <img class="tl-icon is-padded" src="${g[0].img}" width="200" height="200" alt="">
+              <span class="tl-txt">
+                <strong>${esc(g[0].empresa)}${total ? `<span class="tl-total">${total}</span>` : ''}</strong>
+                <small><span class="tl-date">${esc(g[0].sitio)}</span></small>
+              </span>
+            </div>${g.map(f => f.html).join('')}
+          </div>`;
+  };
+
   /* ---------- Cada timeline ---------- */
   const montar = (nav) => {
     const thumbs = [...nav.querySelectorAll('.project-thumb')];
@@ -93,17 +117,18 @@
       const en = esEn();
       ctrl.devolver();
       list.setAttribute('aria-label', nav.getAttribute('aria-label') || '');
-      list.innerHTML = ctrl.orden.map((i) => {
+      const filas = ctrl.orden.map((i) => {
         const t = thumbs[i];
         const panel = entradas[i];
         const fecha = (panel?.querySelector('.timeline-date, .edu-date')?.textContent || t.querySelector('.thumb-date')?.textContent || '')
           .replace(/\s*\(.*\)/, '').replace(/\s*·.*$/, '').trim();
         // Empresa o institución, sin la ciudad (los proyectos no la llevan)
         const lugar = (panel?.querySelector('.timeline-company, .edu-body > p:not(.edu-note)')?.textContent || '').split(' · ')[0].trim();
+        const empresa = panel?.querySelector('.timeline-company');
         const chip = panel?.querySelector('.status-chip');
         const img = t.querySelector('img');
         const dur = duracion(rango(fecha), en);
-        return `
+        const html = `
           <button type="button" class="tl-row" role="tab" data-i="${i}" aria-controls="${t.dataset.target}">
             <span class="tl-rail" aria-hidden="true"><span class="tl-node"></span></span>
             <img class="tl-icon${img.classList.contains('thumb-icon--padded') ? ' is-padded' : ''}" src="${img.getAttribute('src')}"${img.getAttribute('width') ? ` width="${img.getAttribute('width')}" height="${img.getAttribute('height')}"` : ''} alt="">
@@ -115,7 +140,10 @@
             ${chip ? `<span class="status-chip" data-state="${chip.dataset.state}">${esc(chip.textContent.trim())}</span>` : ''}
             <span class="tl-go material-symbols-rounded" aria-hidden="true"></span>
           </button>`;
-      }).join('');
+        return { html, fecha, img: img.getAttribute('src'), empresa: empresa ? lugar : '', sitio: empresa ? empresa.textContent.split(' · ').slice(1).join(' · ') : '' };
+      });
+      list.classList.toggle('por-empresa', filas.some(f => f.empresa));
+      list.innerHTML = porEmpresa(filas).map(g => (g[0].empresa ? tarjeta(g, en) : g.map(f => f.html).join(''))).join('');
       sync();
     };
 

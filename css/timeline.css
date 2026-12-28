@@ -113,23 +113,23 @@
 @keyframes tl-pane-in { from { opacity: 0; transform: translateX(8px); } }
 
 /* ---------- Acordeón (< 840 px): el detalle se despliega bajo su fila ---------- */
-.tl-list > .project-entry { display: none !important; }
-.tl-list.is-accordion:not(.is-closed) > .project-entry.is-active {
+.tl-list .project-entry { display: none !important; }
+.tl-list.is-accordion:not(.is-closed) .project-entry.is-active {
   display: block !important; margin: 0; padding: 16px 16px 20px;
   border-top: 1px solid var(--border);
   animation: tl-acc-in .28s cubic-bezier(.2, .8, .2, 1);
 }
-.tl-list > .project-entry :is(.timeline-card, .edu-card, .project-card) { background: none; border: 0; box-shadow: none; padding: 0; }
+.tl-list .project-entry :is(.timeline-card, .edu-card, .project-card) { background: none; border: 0; box-shadow: none; padding: 0; }
 .tl-list.is-accordion .tl-go { transition: transform .2s, color .2s; }
 .tl-list.is-accordion:not(.is-closed) .tl-row.is-on .tl-go { transform: rotate(180deg); }
 .tl-list.is-accordion.is-closed .tl-row.is-on { background: none; }
 .tl-list.is-accordion.is-closed .tl-row.is-on .tl-txt strong { color: var(--text); }
 .tl-list.is-accordion.is-closed .tl-row.is-on .tl-go { color: var(--text-mute); }
 /* El riel sigue pasando junto al detalle abierto */
-.tl-list.is-accordion > .project-entry { position: relative; }
+.tl-list.is-accordion .project-entry { position: relative; }
 @keyframes tl-acc-in { from { opacity: 0; transform: translateY(-6px); } }
 
-@media (prefers-reduced-motion: reduce) { .tl-row, .tl-node, .tl-go, .tl-list.is-accordion .tl-go { transition: none; } .tl-pane > .project-entry, .tl-list > .project-entry { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tl-row, .tl-node, .tl-go, .tl-list.is-accordion .tl-go { transition: none; } .tl-pane > .project-entry, .tl-list .project-entry { animation: none !important; } }
 
 /* En el detalle abierto (puesto, estudio o proyecto) el logo se repite: ya está en la fila de la lista */
 :is(.tl-list, .tl-pane) :is(.timeline-card .timeline-head > .company-logo, .edu-card .edu-logo, .project-card .project-header > .project-app-icon) { display: none !important; }
@@ -154,3 +154,48 @@
 .job-project-txt strong { font-size: 0.9rem; font-weight: 600; color: var(--text); }
 .job-project .material-symbols-rounded { font-size: 20px; color: var(--text-mute); }
 .job-points ~ .tags .tag-ico { object-fit: contain; }
+
+/* ---------- Empleos por empresa ---------- */
+.tl-empresa { display: flex; flex-direction: column; }
+.tl-emp { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 12px 6px 6px; }
+.tl-emp .tl-rail { margin-block: -12px -6px; }
+.tl-emp .tl-txt strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 0.95rem; }
+.tl-total { font-size: 0.74rem; font-weight: 500; color: var(--text-dim); }
+/* Puestos: sin logo ni empresa repetidos (el nombre queda para el lector de pantalla); su punto cuelga del logo */
+.por-empresa .tl-row { min-height: 48px; }
+.por-empresa .tl-row::before, .por-empresa .tl-row > .tl-icon { display: none; }
+.por-empresa .tl-row .tl-org { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.por-empresa .tl-row > .tl-rail { width: 66px; }
+.por-empresa .tl-row > .tl-rail::before { display: block; left: 48px; top: 0; bottom: 0; }
+.por-empresa .tl-row:last-of-type > .tl-rail::before { bottom: 50%; }
+.por-empresa .tl-row .tl-node { position: absolute; left: 48px; transform: translateX(-50%); }
+
+/* Pantalla ancha: una sola lista con el riel general a la izquierda */
+.por-empresa:not(.is-accordion) .tl-empresa { position: relative; }
+.por-empresa:not(.is-accordion) .tl-empresa:not(:first-child) { border-top: 1px solid var(--border); }
+.por-empresa:not(.is-accordion) .tl-emp { padding-inline: 10px 16px; }
+.por-empresa:not(.is-accordion) .tl-row > .tl-rail { width: 70px; }
+.por-empresa:not(.is-accordion) .tl-row > .tl-rail::before, .por-empresa:not(.is-accordion) .tl-row .tl-node { left: 50px; }
+.por-empresa:not(.is-accordion) .tl-row > .tl-rail::after { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: var(--border); }
+.por-empresa:not(.is-accordion) .tl-empresa:first-child .tl-emp .tl-rail::before { top: 50%; }
+.por-empresa:not(.is-accordion) .tl-empresa:last-child .tl-emp .tl-rail::before { bottom: 50%; }
+.por-empresa:not(.is-accordion) .tl-empresa:last-child .tl-row > .tl-rail::after { display: none; }
+
+/* Acordeón (móvil): una tarjeta por empresa y una sola línea, la que une sus puestos */
+.por-empresa.is-accordion { gap: 12px; background: none; border: 0; border-radius: 0; overflow: visible; }
+.por-empresa.is-accordion .tl-empresa { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+:root[data-platform="ios"] .por-empresa.is-accordion .tl-empresa { border: 0; border-radius: 12px; }
+.por-empresa.is-accordion .tl-emp { padding: 14px 14px 10px; border-bottom: 1px solid var(--border); }
+.por-empresa.is-accordion .tl-emp .tl-rail { display: none; }
+.por-empresa.is-accordion .tl-emp .tl-icon { width: 40px; height: 40px; }
+.por-empresa.is-accordion .tl-emp strong { font-size: 1rem; }
+.por-empresa.is-accordion .tl-row { min-height: 60px; padding: 10px 14px; gap: 12px; }
+.por-empresa.is-accordion .tl-row > .tl-rail { width: 40px; margin-block: -10px; }
+.por-empresa.is-accordion .tl-row > .tl-rail::before, .por-empresa.is-accordion .tl-row .tl-node { left: 50%; }
+.por-empresa.is-accordion .tl-row:first-of-type > .tl-rail::before { top: 50%; }
+.por-empresa.is-accordion .tl-row:only-of-type > .tl-rail::before { display: none; }
+/* Con un detalle abierto en medio, la línea no queda suelta bajo él */
+.por-empresa.is-accordion:not(.is-closed) .project-entry.is-active + .tl-row > .tl-rail::before { top: 50%; }
+/* Las fechas ya dicen que terminó; en la fila solo se avisa de lo que sigue en curso */
+.por-empresa.is-accordion .tl-row .status-chip[data-state="done"] { display: none; }
+.por-empresa.is-accordion .project-entry .timeline-company { display: none; }

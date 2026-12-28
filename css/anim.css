@@ -81,12 +81,12 @@
 
   /* ---------- Acordeón de las líneas de tiempo: el detalle crece en altura ---------- */
   :root[data-anim] { interpolate-size: allow-keywords; }
-  :root[data-anim] .tl-list.is-accordion:not(.is-closed) > .project-entry.is-active {
+  :root[data-anim] .tl-list.is-accordion:not(.is-closed) .project-entry.is-active {
     overflow: clip;
     transition: height 320ms var(--m3-emph-decel), padding 320ms var(--m3-emph-decel);
   }
   @starting-style {
-    :root[data-anim] .tl-list.is-accordion:not(.is-closed) > .project-entry.is-active {
+    :root[data-anim] .tl-list.is-accordion:not(.is-closed) .project-entry.is-active {
       height: 0; padding-block: 0;
     }
   }
