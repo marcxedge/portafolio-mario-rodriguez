@@ -180,13 +180,22 @@
 @container device (min-width: 840px) {
   #experiencia .tl-split { display: block; position: relative; }
   /* Las tarjetas se reparten el ancho; si no caben, la tira se desliza y el bloque no crece hacia abajo */
-  #experiencia .tl-list { position: static; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(208px, 1fr); gap: 12px; padding: 2px; margin: -2px -2px 12px; background: none; border: 0; border-radius: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-  #experiencia .tl-empresa { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px; padding: 12px; scroll-snap-align: start; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); transition: border-color .2s; }
-  :root[data-platform="ios"] #experiencia .tl-empresa { border-color: transparent; border-radius: 14px; }
+  #experiencia .tl-list { position: relative; top: auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(208px, 1fr); gap: 10px; padding: 2px 30px 14px; margin: 0 0 -3px; scroll-padding-inline: 30px; z-index: 1; background: none; border: 0; border-radius: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  #experiencia .tl-empresa { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px; padding: 12px; scroll-snap-align: start; border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb, var(--surface) 45%, transparent); }
+  :root[data-platform="ios"] #experiencia .tl-empresa { border-color: transparent; }
   /* Un ascenso ocupa una tarjeta más ancha, con sus puestos lado a lado */
   #experiencia .tl-empresa:has(.tl-row:nth-of-type(2)) { grid-column: span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #experiencia .tl-empresa:has(.tl-row:nth-of-type(3)) { grid-column: span 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #experiencia .tl-empresa:has(.tl-row.is-on) { border-color: var(--accent); }
+  /* La tarjeta elegida se funde con el detalle, como la pestaña de una carpeta */
+  #experiencia .tl-split { --union: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+  :root[data-platform="ios"] #experiencia .tl-split { --union: transparent; }
+  #experiencia .tl-empresa:has(.tl-row.is-on) { position: relative; margin-bottom: -14px; padding-bottom: 24px; border-color: var(--union); border-bottom-width: 0; border-radius: 16px 16px 0 0; background: var(--surface); }
+  /* Curvas que enlazan los lados de la pestaña con el borde del detalle */
+  #experiencia .tl-empresa:has(.tl-row.is-on)::before, #experiencia .tl-empresa:has(.tl-row.is-on)::after {
+    content: ""; position: absolute; bottom: 2px; width: 12px; height: 12px; box-sizing: border-box; border: 0 solid var(--union); border-bottom-width: 1px; pointer-events: none; clip-path: inset(0 -1px -2px -1px);
+  }
+  #experiencia .tl-empresa:has(.tl-row.is-on)::before { right: 100%; border-right-width: 1px; border-bottom-right-radius: 12px; box-shadow: 6px 6px 0 6px var(--surface); }
+  #experiencia .tl-empresa:has(.tl-row.is-on)::after { left: 100%; border-left-width: 1px; border-bottom-left-radius: 12px; box-shadow: -6px 6px 0 6px var(--surface); }
   #experiencia .tl-emp { grid-column: 1 / -1; padding: 0; gap: 10px; }
   #experiencia .tl-emp .tl-icon { width: 36px; height: 36px; }
   #experiencia .tl-emp .tl-txt strong { font-size: .92rem; }
@@ -199,7 +208,7 @@
   #experiencia .tl-row .tl-go { display: none; }
 
   /* Detalle: título, estado y fechas en una línea; logros a un lado, tecnologías y proyecto al otro */
-  #experiencia .tl-pane { padding: 20px 24px; }
+  #experiencia .tl-pane { padding: 20px 24px; border-color: var(--union); border-radius: 16px; }
   #experiencia .tl-pane :is(.timeline-head > div:not(.company-logo), .edu-body) { display: flex; flex-flow: row wrap; align-items: center; gap: 4px 10px; width: 100%; }
   #experiencia .tl-pane :is(.timeline-head > div, .edu-body) > * { margin: 0; }
   #experiencia .tl-pane :is(.timeline-head, .edu-body) h3 { order: 1; font-size: 1.2rem; }
