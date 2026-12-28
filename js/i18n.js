@@ -101,6 +101,9 @@ const I18N_TRANSLATIONS = {
       job3Point2: 'Garanticé la compatibilidad entre navegadores y resoluciones.',
       job3Date: 'Abr 2023 – Mar 2024', job3Title: 'Frontend Developer', job3Company: 'Pardux · Quito, Pichincha, Ecuador · Remoto',
       job3Desc: 'Desarrollé y mantuve interfaces web responsivas y escalables. Cuidé que se vieran y funcionaran bien en distintas pantallas, resoluciones y navegadores.',
+      job4Point1: 'Evalué la viabilidad de tecnologías nuevas antes de llevarlas a producto.',
+      job4Point2: 'Hice pruebas de concepto que sirvieron de base a proyectos.',
+      job4Point3: 'Escribí documentación técnica para decidir la arquitectura.',
       job4Date: 'Oct 2020 – Nov 2022', job4Title: 'Especialista de Investigación y Desarrollo (I+D)', job4Company: 'Altura S.A. · Manta, Manabí, Ecuador · Híbrido',
       job4Desc: 'Investigué y validé tecnologías, arquitecturas y metodologías nuevas antes de llevarlas a producto. Apoyé las decisiones de arquitectura con pruebas de concepto y documentación técnica que sirvió de base para los proyectos.'
     },
@@ -444,6 +447,9 @@ const I18N_TRANSLATIONS = {
       job3Point2: 'I ensured compatibility across browsers and resolutions.',
       job3Date: 'Apr 2023 – Mar 2024', job3Title: 'Frontend Developer', job3Company: 'Pardux · Quito, Pichincha, Ecuador · Remote',
       job3Desc: 'I built and maintained responsive, scalable web interfaces. I made sure they looked and worked well across different screens, resolutions and browsers.',
+      job4Point1: 'I assessed the viability of new technologies before taking them to product.',
+      job4Point2: 'I built proofs of concept that served as a base for projects.',
+      job4Point3: 'I wrote technical documentation to support architecture decisions.',
       job4Date: 'Oct 2020 – Nov 2022', job4Title: 'Research and Development (R&D) Specialist', job4Company: 'Altura S.A. · Manta, Manabí, Ecuador · Hybrid',
       job4Desc: 'I researched and validated new technologies, architectures and methodologies before taking them to product. I backed architecture decisions with proofs of concept and technical documentation that served as a base for projects.'
     },
