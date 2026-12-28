@@ -1,6 +1,7 @@
 /* Timelines como lista tipo "historial de versiones" con vista lista-detalle
    (Play Console / App Store Connect).
-   · Pantallas anchas (≥ 840 px): lista a la izquierda y detalle a la derecha.
+   · Pantallas anchas (≥ 840 px): lista a la izquierda y detalle a la derecha;
+     empleos y estudios van en una tira de tarjetas con el detalle debajo.
      La entrada más reciente aparece abierta por defecto.
    · Pantallas estrechas (móvil): acordeón; el detalle se despliega bajo su fila
      y al entrar todo está plegado.
@@ -38,6 +39,12 @@
     return gs;
   }, []);
   // La cabecera es solo visual: cada fila conserva el nombre de su empresa para el lector de pantalla
+  // En la tira basta la ciudad y la modalidad (o el país); el detalle lleva la ubicación completa
+  const sitioCorto = (s) => {
+    const [lugar, modalidad] = s.split(' · ');
+    const partes = lugar.split(', ');
+    return [partes[0], modalidad || partes[partes.length - 1]].join(' · ');
+  };
   const tarjeta = (g, en) => {
     const total = g.length > 1 ? duracion(rango(`${g[g.length - 1].fecha.split(' – ')[0]} – ${g[0].fecha.split(' – ')[1]}`), en) : '';
     return `
@@ -46,7 +53,7 @@
               <img class="tl-icon is-padded" src="${g[0].img}" width="200" height="200" alt="">
               <span class="tl-txt">
                 <strong>${esc(g[0].empresa)}${total ? `<span class="tl-total">${total}</span>` : ''}</strong>
-                <small><span class="tl-date">${esc(g[0].sitio)}</span></small>
+                <small><span class="tl-date tl-sitio">${esc(g[0].sitio)}</span><span class="tl-date tl-corto">${esc(sitioCorto(g[0].sitio))}</span></small>
               </span>
             </div>${g.map(f => f.html).join('')}
           </div>`;
@@ -151,6 +158,7 @@
       const a = activo();
       const acordeon = !ancha();
       list.setAttribute('role', acordeon ? 'list' : 'tablist');
+      list.setAttribute('aria-orientation', !acordeon && list.classList.contains('por-empresa') ? 'horizontal' : 'vertical');
       list.querySelectorAll('.tl-row').forEach(r => {
         const on = +r.dataset.i === a;
         r.classList.toggle('is-on', on);
@@ -163,8 +171,38 @@
       colocar();
     };
 
+    // Tira de tarjetas (ancho): flechas para deslizarla cuando no caben todas
+    const flechas = [-1, 1].map((s) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `tira-nav ${s < 0 ? 'is-prev' : 'is-next'}`;
+      b.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>';
+      const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      b.addEventListener('click', () => list.scrollBy({ left: s * list.clientWidth * 0.7, behavior: suave }));
+      return b;
+    });
+    split.append(...flechas);
+    const medirTira = () => {
+      const resto = list.scrollWidth - list.clientWidth;
+      split.classList.toggle('hay-mas', ancha() && list.classList.contains('por-empresa') && resto > 4);
+      split.style.setProperty('--tira-mitad', `${list.offsetHeight / 2}px`);
+      flechas[0].hidden = list.scrollLeft < 4;
+      flechas[1].hidden = list.scrollLeft > resto - 4;
+      flechas[0].setAttribute('aria-label', esEn() ? 'Show more recent' : 'Ver más recientes');
+      flechas[1].setAttribute('aria-label', esEn() ? 'Show earlier' : 'Ver anteriores');
+    };
+    list.addEventListener('scroll', medirTira, { passive: true });
+    // La tarjeta elegida queda entera a la vista
+    const verTarjeta = (i) => {
+      const c = ctrl.fila(i)?.closest('.tl-empresa');
+      if (!c) return;
+      const l = list.getBoundingClientRect(), r = c.getBoundingClientRect();
+      if (r.left < l.left) list.scrollLeft -= l.left - r.left;
+      else if (r.right > l.right) list.scrollLeft += r.right - l.right;
+    };
+
     const elegir = (i) => {
-      if (ancha()) { cerrado = false; ctrl.activar(i); return; }
+      if (ancha()) { cerrado = false; ctrl.activar(i); verTarjeta(i); return; }
       // Acordeón: tocar la fila abierta la pliega; tocar otra la abre
       cerrado = i === activo() ? !cerrado : false;
       ctrl.activar(i);
@@ -175,16 +213,16 @@
       if (row) elegir(+row.dataset.i);
     });
 
-    // Flechas arriba/abajo, Inicio y Fin, como pide un tablist vertical
+    // Flechas, Inicio y Fin, como pide un tablist
     list.addEventListener('keydown', (e) => {
       const rows = [...list.querySelectorAll('.tl-row')];
       const k = rows.indexOf(document.activeElement);
-      const map = { ArrowUp: k - 1, ArrowDown: k + 1, Home: 0, End: rows.length - 1 };
+      const map = { ArrowUp: k - 1, ArrowDown: k + 1, ArrowLeft: k - 1, ArrowRight: k + 1, Home: 0, End: rows.length - 1 };
       if (!(e.key in map) || k < 0) return;
       e.preventDefault();
       const next = rows[Math.max(0, Math.min(rows.length - 1, map[e.key]))];
       next.focus();
-      if (ancha()) ctrl.activar(+next.dataset.i);
+      if (ancha()) { ctrl.activar(+next.dataset.i); verTarjeta(+next.dataset.i); }
     });
 
     // Enlaces externos que eligen una entrada (p. ej. la guía):
@@ -197,7 +235,8 @@
 
     new MutationObserver(sync).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
     document.addEventListener('i18n:changed', pintar);
-    const ro = new ResizeObserver(() => sync());
+    const ro = new ResizeObserver(() => { sync(); medirTira(); });
+    ro.observe(list);
     ro.observe(document.querySelector('.device') || document.documentElement);
     pintar();
   };

@@ -161,8 +161,6 @@
 .por-empresa .tl-row { min-height: 52px; padding: 8px 14px; }
 .por-empresa .tl-row::before, .por-empresa .tl-row > .tl-icon { display: none; }
 .por-empresa .tl-row .tl-org { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.por-empresa:not(.is-accordion) .tl-empresa:not(:first-child) { border-top: 1px solid var(--border); }
-.por-empresa:not(.is-accordion) .tl-empresa:last-child { padding-bottom: 4px; }
 
 /* Acordeón (móvil): una tarjeta por empresa */
 .por-empresa.is-accordion { gap: 12px; background: none; border: 0; border-radius: 0; overflow: visible; }
@@ -175,3 +173,59 @@
 /* Las fechas ya dicen que terminó; en la fila solo se avisa de lo que sigue en curso */
 .por-empresa.is-accordion .tl-row .status-chip[data-state="done"] { display: none; }
 .por-empresa.is-accordion .project-entry :is(.timeline-company, .edu-body > p:not(.edu-note)) { display: none; }
+.por-empresa.is-accordion .tl-corto, .por-empresa:not(.is-accordion) .tl-sitio { display: none; }
+.tira-nav { display: none; }
+
+/* ---------- Pantalla ancha: tira de tarjetas por empresa y detalle debajo ---------- */
+@container device (min-width: 840px) {
+  #experiencia .tl-split { display: block; position: relative; }
+  /* Las tarjetas se reparten el ancho; si no caben, la tira se desliza y el bloque no crece hacia abajo */
+  #experiencia .tl-list { position: static; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(208px, 1fr); gap: 12px; padding: 2px; margin: -2px -2px 12px; background: none; border: 0; border-radius: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  #experiencia .tl-empresa { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px; padding: 12px; scroll-snap-align: start; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); transition: border-color .2s; }
+  :root[data-platform="ios"] #experiencia .tl-empresa { border-color: transparent; border-radius: 14px; }
+  /* Un ascenso ocupa una tarjeta más ancha, con sus puestos lado a lado */
+  #experiencia .tl-empresa:has(.tl-row:nth-of-type(2)) { grid-column: span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #experiencia .tl-empresa:has(.tl-row:nth-of-type(3)) { grid-column: span 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #experiencia .tl-empresa:has(.tl-row.is-on) { border-color: var(--accent); }
+  #experiencia .tl-emp { grid-column: 1 / -1; padding: 0; gap: 10px; }
+  #experiencia .tl-emp .tl-icon { width: 36px; height: 36px; }
+  #experiencia .tl-emp .tl-txt strong { font-size: .92rem; }
+  #experiencia .tl-row { min-height: 0; padding: 9px 10px; gap: 9px; align-items: flex-start; border: 1px solid transparent; border-radius: 10px; background: color-mix(in srgb, var(--text) 5%, transparent); }
+  #experiencia .tl-row:hover { border-color: var(--border); }
+  #experiencia .tl-row.is-on { background: var(--accent-soft); border-color: transparent; }
+  #experiencia .tl-row > .tl-rail { width: 10px; height: 17px; align-self: flex-start; margin: 0; }
+  #experiencia .tl-row .tl-txt strong { font-size: .82rem; }
+  #experiencia :is(.tl-row, .tl-emp) .tl-txt small { font-size: .7rem; }
+  #experiencia .tl-row .tl-go { display: none; }
+
+  /* Detalle: título, estado y fechas en una línea; logros a un lado, tecnologías y proyecto al otro */
+  #experiencia .tl-pane { padding: 20px 24px; }
+  #experiencia .tl-pane :is(.timeline-head > div:not(.company-logo), .edu-body) { display: flex; flex-flow: row wrap; align-items: center; gap: 4px 10px; width: 100%; }
+  #experiencia .tl-pane :is(.timeline-head > div, .edu-body) > * { margin: 0; }
+  #experiencia .tl-pane :is(.timeline-head, .edu-body) h3 { order: 1; font-size: 1.2rem; }
+  #experiencia .tl-pane :is(.timeline-head, .edu-body) :is(.status-chip, .chip-row) { order: 2; }
+  #experiencia .tl-pane :is(.timeline-head > div, .edu-body) > :is(.timeline-date, .edu-date) { order: 3; margin-left: auto; padding: 3px 10px; font-size: .78rem; }
+  #experiencia .tl-pane :is(.timeline-company, .edu-body > p) { order: 4; flex: 1 0 100%; font-size: .84rem; }
+  #experiencia .tl-pane .edu-body > .edu-note { margin-top: 8px; font-size: .88rem; }
+  #experiencia .tl-pane .timeline-card { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 48px; align-items: start; }
+  #experiencia .tl-pane .timeline-card > :is(.timeline-head, .timeline-desc) { grid-column: 1 / -1; }
+  #experiencia .tl-pane .timeline-desc { margin-top: 12px; }
+  #experiencia .tl-pane .timeline-desc:not(:last-child) { padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  #experiencia .tl-pane .job-label { grid-column: 2; margin: 14px 0 8px; font-size: .74rem; color: var(--text-dim); }
+  #experiencia .tl-pane .job-label:nth-of-type(1) { grid-column: 1; grid-row: 3; }
+  #experiencia .tl-pane .job-points { grid-column: 1; grid-row: 4 / span 4; gap: 6px; }
+  #experiencia .tl-pane .job-label:nth-of-type(2) { grid-row: 3; }
+  #experiencia .tl-pane .job-points ~ .tags { grid-column: 2; grid-row: 4; gap: 6px; }
+  #experiencia .tl-pane .job-label:nth-of-type(3) { grid-row: 5; }
+  #experiencia .tl-pane .job-project { grid-column: 2; grid-row: 6; padding: 7px 10px; }
+  #experiencia .tl-pane .job-points ~ .tags .tag { padding: 3px 10px 3px 4px; gap: 5px; font-size: .74rem; }
+  #experiencia .tl-pane .job-points ~ .tags .tag-ico { width: 18px; height: 18px; padding: 2px; }
+  #experiencia .tl-pane .job-project img { width: 32px; height: 32px; }
+
+  /* Flechas: solo si hay más tarjetas de las que caben */
+  .tl-split.hay-mas > .tira-nav:not([hidden]) { position: absolute; z-index: 2; top: var(--tira-mitad); display: grid; place-items: center; width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+  .tira-nav .material-symbols-rounded { font-size: 20px; }
+  .tira-nav.is-prev { left: -14px; }
+  .tira-nav.is-next { right: -14px; }
+  .tira-nav.is-prev .material-symbols-rounded { transform: rotate(180deg); }
+}
