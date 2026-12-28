@@ -1,0 +1,4 @@
+onnx.svg, dji.svg: Simple Icons (CC0 1.0) - https://simpleicons.org
+twig.svg: vscode-icons (MIT, Copyright (c) 2016 Roberto Huertas) - https://github.com/vscode-icons/vscode-icons
+firebase.svg: Devicon, ver LICENSE-devicon.txt
+Los nombres y logotipos son marcas de sus respectivos propietarios.

@@ -153,3 +153,4 @@
 .job-project-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.78rem; line-height: 1.35; color: var(--text-dim); }
 .job-project-txt strong { font-size: 0.9rem; font-weight: 600; color: var(--text); }
 .job-project .material-symbols-rounded { font-size: 20px; color: var(--text-mute); }
+.job-points ~ .tags .tag-ico { object-fit: contain; }
