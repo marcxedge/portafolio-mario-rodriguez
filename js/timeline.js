@@ -1,8 +1,9 @@
 /* Timelines como lista tipo "historial de versiones" con vista lista-detalle
    (Play Console / App Store Connect).
    · Pantallas anchas (≥ 840 px): lista a la izquierda y detalle a la derecha.
+     La entrada más reciente aparece abierta por defecto.
    · Pantallas estrechas (móvil): acordeón; el detalle se despliega bajo su fila
-     y la entrada más reciente aparece abierta por defecto.
+     y al entrar todo está plegado.
    Se construye a partir de la barra original (.projects-timeline-nav), que queda
    oculta y sigue mandando sobre qué entrada está activa. */
 (function () {
@@ -71,7 +72,7 @@
     nav.after(split);
 
     let interno = false;
-    let cerrado = false;                                    // acordeón: fila activa plegada
+    let cerrado = true;                                     // acordeón: arranca plegado (en ancho no se usa)
     const ctrl = {
       orden: thumbs.map((_, i) => i).reverse(),           // lo más reciente primero
       titulo: (i) => thumbs[i].querySelector('.thumb-title').textContent.trim(),
