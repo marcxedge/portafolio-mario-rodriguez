@@ -137,3 +137,19 @@
 /* Sin icono, la ficha del proyecto ocupa todo el ancho (no deja la columna del icono vacía) */
 :is(.tl-list, .tl-pane) .project-card .project-header { grid-template-columns: 0 auto 1fr !important; column-gap: 0 !important; }
 :is(.tl-list, .tl-pane) .project-card .project-header-content .timeline-date { margin-left: 14px; }
+
+/* Detalle de un puesto: logros, tecnologías y proyecto relacionado */
+.device .timeline-card .job-label { margin: 20px 0 10px; font-size: 0.8rem; font-weight: 600; color: var(--text); }
+.device .timeline-card .job-points { margin: 0; }
+.timeline-card .job-points li { padding-left: 22px; }
+.timeline-card .job-points li::before { content: "✓"; top: 0; width: auto; height: auto; border-radius: 0; background: none; color: var(--success); font-weight: 700; }
+.job-project {
+  display: flex; align-items: center; gap: 12px; width: 100%; max-width: 420px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2);
+  color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s;
+}
+.job-project:hover { border-color: var(--accent); }
+.job-project img { width: 40px; height: 40px; padding: 5px; border-radius: 10px; background: #fff; object-fit: contain; flex-shrink: 0; }
+.job-project-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.78rem; line-height: 1.35; color: var(--text-dim); }
+.job-project-txt strong { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.job-project .material-symbols-rounded { font-size: 20px; color: var(--text-mute); }

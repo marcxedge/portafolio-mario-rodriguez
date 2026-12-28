@@ -204,6 +204,16 @@ function initLauncher() {
     el.addEventListener('click', () => {
       if (device.classList.contains('is-home')) openPortfolio();
       document.querySelector(`.tab[data-tab="${el.dataset.goto}"]`)?.click();
+      // data-proyecto: abre además la ficha de ese proyecto y la deja a la vista
+      const ficha = el.dataset.proyecto && document.getElementById(el.dataset.proyecto);
+      if (!ficha) return;
+      document.querySelector(`.apps-tab[aria-controls="${ficha.closest('.apps-panel')?.id}"]`)?.click();
+      document.querySelector(`[data-target="${el.dataset.proyecto}"]`)?.click();
+      requestAnimationFrame(() => {
+        const fila = document.querySelector(`.tl-row[aria-controls="${el.dataset.proyecto}"]`);
+        const barra = document.querySelector('.device .appbar')?.offsetHeight || 0;
+        if (fila) window.scrollTo({ top: fila.getBoundingClientRect().top + window.scrollY - barra - 12 });
+      });
     });
   });
 }
