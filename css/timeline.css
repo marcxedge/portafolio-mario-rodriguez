@@ -180,14 +180,14 @@
 @container device (min-width: 840px) {
   #experiencia .tl-split { display: block; position: relative; }
   /* Las tarjetas se reparten el ancho; si no caben, la tira se desliza y el bloque no crece hacia abajo */
-  #experiencia .tl-list { position: relative; top: auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(208px, 1fr); gap: 10px; padding: 2px 30px 14px; margin: 0 0 -3px; scroll-padding-inline: 30px; z-index: 1; background: none; border: 0; border-radius: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  #experiencia .tl-list { position: relative; top: auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(208px, 1fr); gap: 10px; padding: 0 0 14px; margin: 0 0 -3px; z-index: 1; background: none; border: 0; border-radius: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
   #experiencia .tl-empresa { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px; padding: 12px; scroll-snap-align: start; border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb, var(--surface) 45%, transparent); }
   :root[data-platform="ios"] #experiencia .tl-empresa { border-color: transparent; }
   /* Un ascenso ocupa una tarjeta más ancha, con sus puestos lado a lado */
   #experiencia .tl-empresa:has(.tl-row:nth-of-type(2)) { grid-column: span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #experiencia .tl-empresa:has(.tl-row:nth-of-type(3)) { grid-column: span 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* La tarjeta elegida se funde con el detalle, como la pestaña de una carpeta */
-  #experiencia .tl-split { --union: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+  #experiencia .tl-split { --union: var(--border); }
   :root[data-platform="ios"] #experiencia .tl-split { --union: transparent; }
   #experiencia .tl-empresa:has(.tl-row.is-on) { position: relative; margin-bottom: -14px; padding-bottom: 24px; border-color: var(--union); border-bottom-width: 0; border-radius: 16px 16px 0 0; background: var(--surface); }
   /* Curvas que enlazan los lados de la pestaña con el borde del detalle */
@@ -201,7 +201,8 @@
   #experiencia .tl-emp .tl-txt strong { font-size: .92rem; }
   #experiencia .tl-row { min-height: 0; padding: 9px 10px; gap: 9px; align-items: flex-start; border: 1px solid transparent; border-radius: 10px; background: color-mix(in srgb, var(--text) 5%, transparent); }
   #experiencia .tl-row:hover { border-color: var(--border); }
-  #experiencia .tl-row.is-on { background: var(--accent-soft); border-color: transparent; }
+  #experiencia .tl-row.is-on { background: color-mix(in srgb, var(--accent) 9%, transparent); border-color: transparent; }
+  #experiencia .tl-row.is-on .tl-node { box-shadow: none; }
   #experiencia .tl-row > .tl-rail { width: 10px; height: 17px; align-self: flex-start; margin: 0; }
   #experiencia .tl-row .tl-txt strong { font-size: .82rem; }
   #experiencia :is(.tl-row, .tl-emp) .tl-txt small { font-size: .7rem; }
@@ -209,6 +210,10 @@
 
   /* Detalle: título, estado y fechas en una línea; logros a un lado, tecnologías y proyecto al otro */
   #experiencia .tl-pane { padding: 20px 24px; border-color: var(--union); border-radius: 16px; }
+  /* Tira y detalle empiezan y terminan a la misma altura: en los extremos la unión es recta */
+  #experiencia .tl-split:has(.tl-empresa:first-child .tl-row.is-on) > .tl-pane { border-top-left-radius: 0; }
+  #experiencia .tl-split:has(.tl-empresa:last-child .tl-row.is-on) > .tl-pane { border-top-right-radius: 0; }
+  #experiencia .tl-empresa:first-child:has(.tl-row.is-on)::before, #experiencia .tl-empresa:last-child:has(.tl-row.is-on)::after { display: none; }
   #experiencia .tl-pane :is(.timeline-head > div:not(.company-logo), .edu-body) { display: flex; flex-flow: row wrap; align-items: center; gap: 4px 10px; width: 100%; }
   #experiencia .tl-pane :is(.timeline-head > div, .edu-body) > * { margin: 0; }
   #experiencia .tl-pane :is(.timeline-head, .edu-body) h3 { order: 1; font-size: 1.2rem; }
