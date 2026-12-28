@@ -42,7 +42,6 @@
     return `
           <div class="tl-empresa" role="presentation">
             <div class="tl-emp" aria-hidden="true">
-              <span class="tl-rail"><span class="tl-node"></span></span>
               <img class="tl-icon is-padded" src="${g[0].img}" width="200" height="200" alt="">
               <span class="tl-txt">
                 <strong>${esc(g[0].empresa)}${total ? `<span class="tl-total">${total}</span>` : ''}</strong>

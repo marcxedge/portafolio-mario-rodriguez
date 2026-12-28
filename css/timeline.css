@@ -23,7 +23,7 @@
   align-items: center;
   gap: 12px;
   min-height: 56px;
-  padding: 8px 12px 8px 6px;
+  padding: 8px 14px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background-color .2s;
@@ -33,14 +33,11 @@
 .tl-row:not(:first-child)::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--border); }
 .tl-row:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
 
-/* Riel vertical que une las etapas */
-.tl-rail { position: relative; align-self: stretch; margin-block: -8px; width: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-.tl-rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: var(--border); }
-.tl-row:first-child .tl-rail::before { top: 50%; }
-.tl-row:last-child .tl-rail::before { bottom: 50%; }
-.tl-row:only-child .tl-rail::before { display: none; }
-.tl-node { position: relative; display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text-mute); transition: background-color .2s, border-color .2s, box-shadow .2s; }
-:is(.tl-row.is-on, .tl-empresa:has(.tl-row.is-on) .tl-emp) .tl-node { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+/* Punto de cada puesto o estudio: solo se enciende con su detalle abierto */
+.tl-rail { display: none; }
+.por-empresa .tl-rail { display: flex; align-items: center; justify-content: center; width: 40px; flex-shrink: 0; }
+.tl-node { display: block; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: var(--surface); border: 2px solid var(--text-mute); transition: background-color .2s, border-color .2s, box-shadow .2s; }
+.tl-list:not(.is-closed) .tl-row.is-on .tl-node { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 
 .tl-icon { width: 36px; height: 36px; flex-shrink: 0; border-radius: 22%; object-fit: cover; background: var(--surface-2); }
 .tl-icon.is-padded { object-fit: contain; padding: 4px; background: var(--logo-app, #fff); }
@@ -90,7 +87,7 @@
   :root:not([data-platform="ios"]) .tl-row .status-chip::before { width: 8px; height: 8px; }
 }
 @container device (min-width: 600px) {
-  .tl-row { min-height: 60px; padding-inline: 10px 16px; }
+  .tl-row { min-height: 60px; padding-inline: 14px 16px; }
   .tl-icon { width: 40px; height: 40px; }
 }
 
@@ -125,8 +122,6 @@
 .tl-list.is-accordion.is-closed .tl-row.is-on { background: none; }
 .tl-list.is-accordion.is-closed .tl-row.is-on .tl-txt strong { color: var(--text); }
 .tl-list.is-accordion.is-closed .tl-row.is-on .tl-go { color: var(--text-mute); }
-/* El riel sigue pasando junto al detalle abierto */
-.tl-list.is-accordion .project-entry { position: relative; }
 @keyframes tl-acc-in { from { opacity: 0; transform: translateY(-6px); } }
 
 @media (prefers-reduced-motion: reduce) { .tl-row, .tl-node, .tl-go, .tl-list.is-accordion .tl-go { transition: none; } .tl-pane > .project-entry, .tl-list .project-entry { animation: none !important; } }
@@ -157,53 +152,26 @@
 
 /* ---------- Empleos y estudios, por empresa o institución ---------- */
 .tl-empresa { display: flex; flex-direction: column; }
-.tl-emp { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 12px 6px 6px; }
-.tl-emp .tl-rail { margin-block: -12px -6px; }
-.tl-emp .tl-txt strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 0.95rem; }
+.tl-emp { display: flex; align-items: center; gap: 12px; padding: 12px 14px 8px; }
+.tl-emp .tl-icon { width: 40px; height: 40px; }
+.tl-emp .tl-txt strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 1rem; }
+.tl-emp .tl-txt small { margin-left: -12px; }
 .tl-total { font-size: 0.74rem; font-weight: 500; color: var(--text-dim); }
-/* Puestos: sin logo ni empresa repetidos (el nombre queda para el lector de pantalla); su punto cuelga del logo */
-.por-empresa .tl-row { min-height: 48px; }
+/* Filas sin logo ni empresa repetidos (el nombre queda para el lector de pantalla); el punto va bajo el logo */
+.por-empresa .tl-row { min-height: 52px; padding: 8px 14px; }
 .por-empresa .tl-row::before, .por-empresa .tl-row > .tl-icon { display: none; }
 .por-empresa .tl-row .tl-org { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.por-empresa .tl-row > .tl-rail { width: 66px; }
-.por-empresa .tl-row > .tl-rail::before { display: block; left: 48px; top: 0; bottom: 0; }
-.por-empresa .tl-row:last-of-type > .tl-rail::before { bottom: 50%; }
-.por-empresa .tl-row .tl-node { position: absolute; left: 48px; transform: translateX(-50%); }
-
-/* Pantalla ancha: una sola lista con el riel general a la izquierda */
-.por-empresa:not(.is-accordion) .tl-empresa { position: relative; }
 .por-empresa:not(.is-accordion) .tl-empresa:not(:first-child) { border-top: 1px solid var(--border); }
-.por-empresa:not(.is-accordion) .tl-emp { padding-inline: 10px 16px; }
-.por-empresa:not(.is-accordion) .tl-row > .tl-rail { width: 70px; }
-.por-empresa:not(.is-accordion) .tl-row > .tl-rail::before, .por-empresa:not(.is-accordion) .tl-row .tl-node { left: 50px; }
-.por-empresa:not(.is-accordion) .tl-row > .tl-rail::after { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: var(--border); }
-.por-empresa:not(.is-accordion) .tl-empresa:first-child .tl-emp .tl-rail::before { top: 50%; }
-.por-empresa:not(.is-accordion) .tl-empresa:last-child .tl-emp .tl-rail::before { bottom: 50%; }
-.por-empresa:not(.is-accordion) .tl-empresa:last-child .tl-row > .tl-rail::after { display: none; }
+.por-empresa:not(.is-accordion) .tl-empresa:last-child { padding-bottom: 4px; }
 
-/* Acordeón (móvil): una tarjeta por empresa y una sola línea, la que une sus puestos */
+/* Acordeón (móvil): una tarjeta por empresa */
 .por-empresa.is-accordion { gap: 12px; background: none; border: 0; border-radius: 0; overflow: visible; }
 .por-empresa.is-accordion .tl-empresa { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
 :root[data-platform="ios"] .por-empresa.is-accordion .tl-empresa { border: 0; border-radius: 12px; }
-.por-empresa.is-accordion .tl-emp { padding: 14px 14px 10px; border-bottom: 1px solid var(--border); }
-.por-empresa.is-accordion .tl-emp .tl-rail { display: none; }
-.por-empresa.is-accordion .tl-emp .tl-icon { width: 40px; height: 40px; }
-.por-empresa.is-accordion .tl-emp strong { font-size: 1rem; }
-.por-empresa.is-accordion .tl-row { min-height: 60px; padding: 10px 14px; gap: 12px; }
-.por-empresa.is-accordion .tl-row > .tl-rail { width: 40px; margin-block: -10px; }
-.por-empresa.is-accordion .tl-row > .tl-rail::before, .por-empresa.is-accordion .tl-row .tl-node { left: 50%; }
-.por-empresa.is-accordion .tl-row:first-of-type > .tl-rail::before { top: 50%; }
-.por-empresa.is-accordion .tl-row:only-of-type > .tl-rail::before { display: none; }
-/* El detalle abierto cuelga de su puesto: alineado con el título y con la línea bajando a su lado */
-.por-empresa.is-accordion:not(.is-closed) .project-entry.is-active { padding: 14px 14px 20px 66px; border-top: 0; }
-.por-empresa.is-accordion:not(.is-closed) .project-entry.is-active::before {
-  content: ""; position: absolute; left: 34px; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: var(--accent);
-}
-.por-empresa.is-accordion:not(.is-closed) .project-entry.is-active:last-child::before { bottom: 20px; border-radius: 0 0 2px 2px; }
-.por-empresa.is-accordion:not(.is-closed) .tl-row.is-on > .tl-rail::after {
-  content: ""; position: absolute; left: 50%; top: 50%; bottom: 0; width: 2px; transform: translateX(-50%); background: var(--accent);
-}
-.por-empresa.is-accordion:not(.is-closed) .tl-row.is-on .tl-node { z-index: 1; }
+.por-empresa.is-accordion .tl-emp { padding-block: 14px 10px; border-bottom: 1px solid var(--border); }
+.por-empresa.is-accordion .tl-row { min-height: 60px; padding-block: 10px; }
+/* El detalle empieza donde empieza el punto de su puesto (14 + 20 - 5 px) */
+.por-empresa.is-accordion:not(.is-closed) .project-entry.is-active { padding: 14px 14px 20px 29px; border-top: 0; }
 /* Las fechas ya dicen que terminó; en la fila solo se avisa de lo que sigue en curso */
 .por-empresa.is-accordion .tl-row .status-chip[data-state="done"] { display: none; }
 .por-empresa.is-accordion .project-entry :is(.timeline-company, .edu-body > p:not(.edu-note)) { display: none; }

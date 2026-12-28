@@ -83,7 +83,7 @@ const I18N_TRANSLATIONS = {
     },
     experience: {
       tag: 'Empleo', title: 'Experiencia profesional',
-      intro: 'Así ha sido mi camino profesional, de investigar tecnología a liderar el equipo móvil. Toca cada punto para ver qué construí en cada etapa.',
+      intro: 'Así ha sido mi camino profesional, de investigar tecnología a liderar el equipo móvil. Toca cada puesto para ver qué construí en cada etapa.',
       pointsTitle: 'Logros', techTitle: 'Tecnologías', projectTitle: 'Proyecto relacionado',
       amobileNote: 'App para equipos en campo · Google Play y App Store',
       job1Point1: 'Definí la arquitectura de las apps móviles.',
@@ -118,7 +118,7 @@ const I18N_TRANSLATIONS = {
     },
     education: {
       tag: 'Academia', title: 'Formación académica',
-      intro: 'Toda la base técnica viene de aquí: del grado en Manabí al máster en Valencia. Recorre la línea para ver cada etapa.',
+      intro: 'Toda la base técnica viene de aquí: del grado en Manabí al máster en Valencia. Toca cada estudio para ver los detalles.',
       masterDate: 'Sep 2026 – Jul 2027 (en curso)', masterTitle: 'Máster Universitario en Tecnologías Web, Computación en la Nube y Aplicaciones Móviles',
       masterPlace: 'Universitat de València · Valencia, España',
       masterNote: 'Áreas: Tecnologías Web, Computación en la Nube, Desarrollo de Aplicaciones Móviles.',
@@ -429,7 +429,7 @@ const I18N_TRANSLATIONS = {
     },
     experience: {
       tag: 'Career', title: 'Professional Experience',
-      intro: 'This is how my career has unfolded, from researching technology to leading the mobile team. Tap each point to see what I built at every stage.',
+      intro: 'This is how my career has unfolded, from researching technology to leading the mobile team. Tap each role to see what I built at every stage.',
       pointsTitle: 'Achievements', techTitle: 'Technologies', projectTitle: 'Related project',
       amobileNote: 'App for field teams · Google Play and App Store',
       job1Point1: 'I defined the architecture of the mobile apps.',
@@ -464,7 +464,7 @@ const I18N_TRANSLATIONS = {
     },
     education: {
       tag: 'Academic Background', title: 'Education',
-      intro: 'Everything technical starts here: from the degree in Manabí to the master\'s in Valencia. Follow the line to see each stage.',
+      intro: 'Everything technical starts here: from the degree in Manabí to the master\'s in Valencia. Tap each degree to see the details.',
       masterDate: 'Sep 2026 – Jul 2027 (in progress)', masterTitle: "Master's Degree in Web Technologies, Cloud Computing and Mobile Applications",
       masterPlace: 'Universitat de València · Valencia, Spain',
       masterNote: 'Focus areas: Web Technologies, Cloud Computing, Mobile Application Development.',
