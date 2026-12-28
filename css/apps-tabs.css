@@ -144,3 +144,15 @@ html { -webkit-tap-highlight-color: transparent; }
   #experiencia .tray-tabs { display: none; }
   #experiencia .tray-panel[hidden] { display: block !important; }
 }
+
+/* En móvil las pestañas se quedan fijas bajo la barra superior al desplazarse.
+   El fondo llega a los dos bordes (lo que sobra lo recorta .screens) */
+@container device (max-width: 839.98px) {
+  .device .tabs-fijas { position: sticky; top: var(--appbar-h, 62px); z-index: 3; background: var(--screen-bg); }
+  .device .tabs-fijas .apps-tabs { margin: 0; }
+  .device #proyecto .tabs-fijas { margin: 8px -32px 16px; padding-inline: 32px; }
+  :root[data-platform="ios"] .device #proyecto .tabs-fijas { margin-block: 4px 8px; }
+  html body .device #experiencia .tray-tabs.tabs-fijas { padding-block: 0; }
+  html body .device .tray-tabs .container { padding-block: 0; }
+  html:root[data-platform="ios"] body .device :is(#experiencia, #proyecto) .tabs-fijas { padding-block: 8px; background: color-mix(in srgb, var(--screen-bg) 85%, transparent); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+}

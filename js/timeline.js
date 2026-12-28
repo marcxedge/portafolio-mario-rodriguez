@@ -112,8 +112,8 @@
       if (!row) return;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       requestAnimationFrame(() => {
-        // el documento es el que desplaza; la barra superior fija tapa su altura
-        const bar = document.querySelector('.device .appbar')?.offsetHeight || 0;
+        // el documento es el que desplaza; la barra superior y las pestañas fijas tapan su altura
+        const bar = (document.querySelector('.device .appbar')?.offsetHeight || 0) + (split.closest('.screen')?.querySelector('.tabs-fijas')?.offsetHeight || 0);
         const top = row.getBoundingClientRect().top - bar - 12;
         if (top < 0 || top > (window.innerHeight - bar) * 0.4) window.scrollBy({ top, behavior: reduce ? 'auto' : 'smooth' });
       });

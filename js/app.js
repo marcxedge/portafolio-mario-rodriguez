@@ -211,7 +211,7 @@ function initLauncher() {
       document.querySelector(`[data-target="${el.dataset.proyecto}"]`)?.click();
       requestAnimationFrame(() => {
         const fila = document.querySelector(`.tl-row[aria-controls="${el.dataset.proyecto}"]`);
-        const barra = document.querySelector('.device .appbar')?.offsetHeight || 0;
+        const barra = (document.querySelector('.device .appbar')?.offsetHeight || 0) + (ficha.closest('.screen')?.querySelector('.tabs-fijas')?.offsetHeight || 0);
         if (fila) window.scrollTo({ top: fila.getBoundingClientRect().top + window.scrollY - barra - 12 });
       });
     });

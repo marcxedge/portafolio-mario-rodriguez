@@ -21,6 +21,11 @@
       if (foco) tab.focus();
       // La línea de tiempo del panel recién visible recalcula su vista
       window.dispatchEvent(new Event('resize'));
+      // Con las pestañas fijas arriba, el contenido nuevo se ve desde su principio
+      const fija = grupo.closest('.tabs-fijas');
+      const tapa = (document.querySelector('.device .appbar')?.offsetHeight || 0) + (fija?.offsetHeight || 0);
+      const top = panel(tab).getBoundingClientRect().top - tapa;
+      if (fija?.offsetHeight && top < 0) window.scrollBy({ top });
     };
 
     tabs.forEach((t, i) => {
