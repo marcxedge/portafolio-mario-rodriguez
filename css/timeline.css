@@ -258,7 +258,10 @@
   #experiencia .tl-split:has(.tl-empresa:last-child .tl-row.is-on:last-of-type) .project-entry { border-top-right-radius: 0; }
 
   /* Proyectos: cada tarjeta es una app, toda pulsable, con su estado bajo las fechas */
-  #proyecto .tl-list { grid-auto-columns: minmax(240px, 1fr); }
+  #proyecto .tl-list { grid-auto-columns: max(240px, calc((100% - 20px) / 3)); }   /* tres por fila: las dos filas quedan alineadas */
+  /* Con una o dos apps la última tarjeta no llega al borde derecho del detalle */
+  #proyecto .tl-empresa:last-child:nth-child(-n+2):has(.tl-row.is-on)::after { display: block; }
+  #proyecto .tl-split:has(.tl-empresa:last-child:nth-child(-n+2) .tl-row.is-on) > .tl-pane { border-top-right-radius: 16px; }
   #proyecto .tl-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 6px 12px; padding: 0; align-items: center; background: none; }
   #proyecto .tl-row:is(:hover, .is-on) { border-color: transparent; background: none; }
   #proyecto .tl-row::after { content: ""; position: absolute; inset: -13px; border-radius: 16px; }
@@ -268,6 +271,7 @@
   #proyecto .tl-row .status-chip { display: inline-flex; grid-column: 2; grid-row: 2; justify-self: start; margin: 0; }
   #proyecto .tl-row .tl-go { grid-column: 3; grid-row: 1; align-self: start; }
   #proyecto .tl-pane { padding: 22px 24px; }
+  .device #proyecto .tl-pane .project-card { box-shadow: none; }
 
   /* Flechas: solo si hay más tarjetas de las que caben */
   .tl-split.hay-mas > .tira-nav:not([hidden]) { position: absolute; z-index: 2; top: var(--tira-mitad); display: grid; place-items: center; width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
