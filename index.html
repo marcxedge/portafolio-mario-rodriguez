@@ -81,7 +81,7 @@
 <link rel="preload" href="assets/fonts/Roboto-latin-41ca6b7e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Una sola hoja (css/bundle.css), generada con node scripts/build-css.mjs a partir de css/*.css: edita css/*.css y vuelve a generarla. -->
-<link rel="stylesheet" href="css/bundle.css?v=c9876507">
+<link rel="stylesheet" href="css/bundle.css?v=365ffc55">
 <!-- Sin JavaScript: sin arranque ni escritorio; el portafolio se ve como una página normal y se puede leer entero -->
 <noscript>
 <style>
@@ -854,7 +854,23 @@ html body .device.is-home > .screens { display: block !important; }
     </section>
     <section class="screen" id="experiencia">
       <div class="screen-scroll">
-<div class="app-block"><div class="container"><div class="container">
+<div class="app-block tray-tabs"><div class="container"><div class="container">
+      <div class="apps-tabs" role="tablist" aria-label="Secciones de la trayectoria" data-i18n-attr="aria-label:experience.tabsLabel">
+        <button class="apps-tab is-on" type="button" role="tab" id="tab-tray-empleo" aria-controls="tray-empleo" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg>
+          <span data-i18n="experience.tabWork">Empleo</span>
+        </button>
+        <button class="apps-tab" type="button" role="tab" id="tab-tray-academia" aria-controls="tray-academia" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
+          <span data-i18n="experience.tabEducation">Academia</span>
+        </button>
+        <button class="apps-tab" type="button" role="tab" id="tab-tray-social" aria-controls="tray-social" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800L12 21.200l8.800-7.800a5.500 5.500 0 0 0 0-7.800Z"/></svg>
+          <span data-i18n="experience.tabSocial">Social</span>
+        </button>
+      </div>
+    </div></div></div>
+<div class="app-block tray-panel" id="tray-empleo" role="tabpanel" aria-labelledby="tab-tray-empleo"><div class="container"><div class="container">
       <p class="section-tag" data-reveal data-i18n="experience.tag">Empleo</p>
       <h2 class="section-title" data-reveal data-i18n="experience.title">Experiencia profesional</h2>
 
@@ -1029,7 +1045,7 @@ html body .device.is-home > .screens { display: block !important; }
         </div>
       </div>
     </div></div></div>
-<div class="app-block"><div class="container"><div class="container">
+<div class="app-block tray-panel" id="tray-academia" role="tabpanel" aria-labelledby="tab-tray-academia" hidden><div class="container"><div class="container">
       <p class="section-tag" data-reveal data-i18n="education.tag">Academia</p>
       <h2 class="section-title" data-reveal data-i18n="education.title">Formación académica</h2>
 
@@ -1083,7 +1099,7 @@ html body .device.is-home > .screens { display: block !important; }
         </div>
       </div>
     </div></div></div>
-<div class="app-block"><div class="container"><div class="container">
+<div class="app-block tray-panel" id="tray-social" role="tabpanel" aria-labelledby="tab-tray-social" hidden><div class="container"><div class="container">
       <p class="section-tag" data-reveal data-i18n="volunteering.tag">Compromiso social</p>
       <h2 class="section-title" data-reveal data-i18n="volunteering.title">Voluntariado</h2>
 
@@ -1519,12 +1535,12 @@ html body .device.is-home > .screens { display: block !important; }
   </div>
 </div>
 
-<script src="js/i18n.js?v=123"></script>
+<script src="js/i18n.js?v=124"></script>
 <script src="js/main.js?v=94"></script>
 <script src="js/app.js?v=117"></script>
 <script src="js/platform.js?v=85"></script>
 <script src="js/timeline.js?v=108"></script>
-<script src="js/apps-tabs.js?v=85"></script>
+<script src="js/apps-tabs.js?v=86"></script>
 <script src="js/tactil.js?v=85"></script>
 <script src="js/toggles.js?v=93"></script>
 <script src="js/ajustes.js?v=85"></script>

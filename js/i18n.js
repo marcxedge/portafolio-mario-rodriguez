@@ -82,6 +82,7 @@ const I18N_TRANSLATIONS = {
       value4Title: 'Despliegue', value4Text: 'Publicación en Google Play y App Store.'
     },
     experience: {
+      tabsLabel: 'Secciones de la trayectoria', tabWork: 'Empleo', tabEducation: 'Academia', tabSocial: 'Social',
       tag: 'Empleo', title: 'Experiencia profesional',
       intro: 'Así ha sido mi camino profesional, de investigar tecnología a liderar el equipo móvil. Toca cada puesto para ver qué construí en cada etapa.',
       pointsTitle: 'Logros', techTitle: 'Tecnologías', projectTitle: 'Proyecto relacionado',
@@ -425,6 +426,7 @@ const I18N_TRANSLATIONS = {
       value4Title: 'Deployment', value4Text: 'Publishing on Google Play and the App Store.'
     },
     experience: {
+      tabsLabel: 'Background sections', tabWork: 'Work', tabEducation: 'Education', tabSocial: 'Social',
       tag: 'Career', title: 'Professional Experience',
       intro: 'This is how my career has unfolded, from researching technology to leading the mobile team. Tap each role to see what I built at every stage.',
       pointsTitle: 'Achievements', techTitle: 'Technologies', projectTitle: 'Related project',

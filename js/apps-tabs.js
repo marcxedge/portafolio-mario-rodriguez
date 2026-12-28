@@ -1,37 +1,40 @@
-/* Proyectos: pestañas "Apps móviles" / "Apps web" (pestañas de Material 3 en
+/* Pestañas de Proyectos (Apps móviles / Apps web) y, en móvil, de Trayectoria
+   (Empleo / Academia / Social): cada grupo va por su cuenta (Material 3 en
    Android, control segmentado en Apple). Cada pestaña tiene su panel con su
-   propia línea de proyectos. Además, el título de la portada alterna la
+   propio contenido. Además, el título de la portada alterna la
    palabra Móvil/Web con un barrido (Móvil se queda más tiempo). */
 (function () {
   /* ---------- Pestañas ---------- */
-  const tabs = [...document.querySelectorAll('.apps-tab')];
-  const panel = (t) => document.getElementById(t.getAttribute('aria-controls'));
+  document.querySelectorAll('.apps-tabs').forEach((grupo) => {
+    const tabs = [...grupo.querySelectorAll('.apps-tab')];
+    const panel = (t) => document.getElementById(t.getAttribute('aria-controls'));
 
-  const elegir = (tab, foco) => {
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.classList.toggle('is-on', on);
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      const p = panel(t);
-      if (p) p.hidden = !on;
-    });
-    if (foco) tab.focus();
-    // La línea de proyectos del panel recién visible recalcula su vista
-    window.dispatchEvent(new Event('resize'));
-  };
+    const elegir = (tab, foco) => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const p = panel(t);
+        if (p) p.hidden = !on;
+      });
+      if (foco) tab.focus();
+      // La línea de tiempo del panel recién visible recalcula su vista
+      window.dispatchEvent(new Event('resize'));
+    };
 
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => elegir(t));
-    t.addEventListener('keydown', (e) => {
-      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (e.key === 'Home' || e.key === 'End') {
-        e.preventDefault();
-        elegir(tabs[e.key === 'Home' ? 0 : tabs.length - 1], true);
-      } else if (d) {
-        e.preventDefault();
-        elegir(tabs[(i + d + tabs.length) % tabs.length], true);
-      }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => elegir(t));
+      t.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (e.key === 'Home' || e.key === 'End') {
+          e.preventDefault();
+          elegir(tabs[e.key === 'Home' ? 0 : tabs.length - 1], true);
+        } else if (d) {
+          e.preventDefault();
+          elegir(tabs[(i + d + tabs.length) % tabs.length], true);
+        }
+      });
     });
   });
 
