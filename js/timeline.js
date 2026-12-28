@@ -1,8 +1,8 @@
 /* Timelines como lista tipo "historial de versiones" con vista lista-detalle
    (Play Console / App Store Connect).
    · Pantallas anchas (≥ 840 px): lista a la izquierda y detalle a la derecha;
-     empleos y estudios van en una tira de tarjetas con el detalle debajo.
-     La entrada más reciente aparece abierta por defecto.
+     el proyecto más reciente aparece abierto. Empleos y estudios van en una tira
+     de tarjetas, plegada al entrar, con el detalle debajo.
    · Pantallas estrechas (móvil): acordeón; el detalle se despliega bajo su fila
      y al entrar todo está plegado.
    Se construye a partir de la barra original (.projects-timeline-nav), que queda
@@ -79,7 +79,7 @@
     nav.after(split);
 
     let interno = false;
-    let cerrado = true;                                     // acordeón: arranca plegado (en ancho no se usa)
+    let cerrado = true;                                     // acordeón y tira de tarjetas: arrancan plegados
     const ctrl = {
       orden: thumbs.map((_, i) => i).reverse(),           // lo más reciente primero
       titulo: (i) => thumbs[i].querySelector('.thumb-title').textContent.trim(),
@@ -89,6 +89,8 @@
     };
     const activo = () => thumbs.findIndex(t => t.classList.contains('is-active'));
     const ancha = () => ancho() >= ANCHO;
+    // El detalle se puede plegar en móvil y en la tira; la lista de proyectos en ancho siempre muestra uno
+    const plegable = () => !ancha() || list.classList.contains('por-empresa');
 
     // Ancha: el detalle de la entrada activa vive en el panel derecho.
     // Estrecha: se despliega justo debajo de su fila, dentro de la lista.
@@ -98,7 +100,9 @@
       list.classList.toggle('is-accordion', !ancha());
       list.classList.toggle('is-closed', !ancha() && cerrado);
       if (i < 0 || !e) return;
-      if (ancha()) {
+      if (ancha() && plegable() && cerrado) {
+        if (pane.firstChild) { ctrl.devolver(); pane.replaceChildren(); }
+      } else if (ancha()) {
         if (pane.firstChild !== e) { ctrl.devolver(); pane.replaceChildren(e); }
       } else {
         const row = ctrl.fila(i);
@@ -157,16 +161,18 @@
     const sync = () => {
       const a = activo();
       const acordeon = !ancha();
-      list.setAttribute('role', acordeon ? 'list' : 'tablist');
-      list.setAttribute('aria-orientation', !acordeon && list.classList.contains('por-empresa') ? 'horizontal' : 'vertical');
+      const pliega = plegable();
+      list.setAttribute('role', pliega ? 'list' : 'tablist');
+      if (pliega) list.removeAttribute('aria-orientation');
+      else list.setAttribute('aria-orientation', 'vertical');
       list.querySelectorAll('.tl-row').forEach(r => {
         const on = +r.dataset.i === a;
-        r.classList.toggle('is-on', on);
-        r.setAttribute('role', acordeon ? 'button' : 'tab');
-        if (acordeon) { r.removeAttribute('aria-selected'); r.setAttribute('aria-expanded', String(on && !cerrado)); }
+        r.classList.toggle('is-on', on && (acordeon || !pliega || !cerrado));
+        r.setAttribute('role', pliega ? 'button' : 'tab');
+        if (pliega) { r.removeAttribute('aria-selected'); r.setAttribute('aria-expanded', String(on && !cerrado)); }
         else { r.removeAttribute('aria-expanded'); r.setAttribute('aria-selected', String(on)); }
         r.tabIndex = on || (a < 0 && r === list.querySelector('.tl-row')) ? 0 : -1;
-        r.querySelector('.tl-go').textContent = acordeon ? 'expand_more' : 'chevron_right';
+        r.querySelector('.tl-go').textContent = pliega ? 'expand_more' : 'chevron_right';
       });
       colocar();
     };
@@ -202,11 +208,11 @@
     };
 
     const elegir = (i) => {
-      if (ancha()) { cerrado = false; ctrl.activar(i); verTarjeta(i); return; }
-      // Acordeón: tocar la fila abierta la pliega; tocar otra la abre
-      cerrado = i === activo() ? !cerrado : false;
+      // Tocar la fila abierta la pliega; tocar otra la abre
+      cerrado = plegable() && i === activo() ? !cerrado : false;
       ctrl.activar(i);
-      if (!cerrado) verFila(i);
+      if (cerrado) return;
+      if (ancha()) verTarjeta(i); else verFila(i);
     };
     list.addEventListener('click', (e) => {
       const row = e.target.closest('.tl-row');
@@ -222,7 +228,9 @@
       e.preventDefault();
       const next = rows[Math.max(0, Math.min(rows.length - 1, map[e.key]))];
       next.focus();
-      if (ancha()) { ctrl.activar(+next.dataset.i); verTarjeta(+next.dataset.i); }
+      if (!ancha()) return;
+      if (!plegable()) ctrl.activar(+next.dataset.i);
+      verTarjeta(+next.dataset.i);
     });
 
     // Enlaces externos que eligen una entrada (p. ej. la guía):

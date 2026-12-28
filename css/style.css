@@ -1538,7 +1538,7 @@ img { max-width: 100%; height: auto; display: block; }
 :root {
   --logo-altura: #ffffff;
   --logo-pardux: #0c0c0c;
-  --logo-utm:    #139648;
+  --logo-utm:    #ffffff;
   --logo-uv:     #002c52;
   --logo-jci:    #0097d8;
   --logo-app:    #ffffff;
@@ -1549,8 +1549,8 @@ img { max-width: 100%; height: auto; display: block; }
 /* Thumbs del timeline: el fondo se elige por el archivo, sin tocar el HTML */
 .thumb-icon--padded[src$="logo-altura.webp"]  { background: var(--logo-altura); }
 .thumb-icon--padded[src$="logo-pardux.webp"]  { background: var(--logo-pardux); }
-.thumb-icon--padded[src$="logo-utm.webp"]     { background: var(--logo-utm); }
-.thumb-icon--padded[src$="logo-uv.webp"]      { background: var(--logo-uv); }
+.thumb-icon--padded[src$="logo-utm-completo.webp"]     { background: var(--logo-utm); }
+.thumb-icon--padded[src$="logo-uv-completo.webp"]      { background: var(--logo-uv); }
 .thumb-icon--padded[src$="logo-jci.webp"]     { background: var(--logo-jci); }
 .thumb-icon--padded[src$="icon-tesis.webp"]   { background: var(--logo-app); }
 .thumb-icon--padded[src$="icon-amobile.webp"] { background: var(--logo-app); }

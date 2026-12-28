@@ -45,14 +45,14 @@
    El relleno usa el mismo color de fondo de cada imagen, así no se ve marco. */
 .tl-icon[src*="/logo-"] { object-fit: contain; padding: 5px; background: #fff; }
 .tl-icon[src$="logo-pardux.webp"] { background: #0c0c0c; }
-.tl-icon[src$="logo-utm.webp"]    { background: #139748; }
-.tl-icon[src$="logo-uv.webp"]     { background: #002c51; }
+.tl-icon[src$="logo-utm-completo.webp"]    { background: #fff; }
+.tl-icon[src$="logo-uv-completo.webp"]     { background: #002c52; }
 .company-logo, .screen .company-logo { padding: 7px; }
 .edu-logo, .screen .edu-logo { padding: 8px; }
 .company-logo, .edu-logo { background: #fff; }
 .company-logo-pardux { background: #0c0c0c; }
-.edu-logo-utm { background: #139748; }
-.edu-logo:not(.edu-logo-utm) { background: #002c51; }
+.edu-logo-utm { background: #fff; }
+.edu-logo:not(.edu-logo-utm) { background: #002c52; }
 .company-logo img, .edu-logo img { object-fit: contain; }
 
 .tl-txt { flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px; }
@@ -167,7 +167,13 @@
 .por-empresa.is-accordion .tl-empresa { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
 :root[data-platform="ios"] .por-empresa.is-accordion .tl-empresa { border: 0; border-radius: 12px; }
 .por-empresa.is-accordion .tl-emp { padding-block: 14px 10px; border-bottom: 1px solid var(--border); }
-.por-empresa.is-accordion .tl-row { min-height: 60px; padding-block: 10px; }
+.por-empresa.is-accordion .tl-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; row-gap: 5px; min-height: 60px; padding-block: 10px; }
+/* La etiqueta va bajo las fechas: al lado estrecharía los títulos largos */
+.por-empresa.is-accordion .tl-row > :is(.tl-rail, .tl-go) { grid-row: 1 / span 2; align-self: center; }
+.por-empresa.is-accordion .tl-row > .tl-go { grid-column: 3; }
+.por-empresa.is-accordion .tl-row > .tl-txt { grid-column: 2; grid-row: 1 / span 2; }
+.por-empresa.is-accordion .tl-row:has(> .status-chip:not([data-state="done"])) > .tl-txt { grid-row: 1; }
+.por-empresa.is-accordion .tl-row > .status-chip { grid-column: 2; grid-row: 2; justify-self: start; }
 /* El detalle empieza donde empieza el punto de su puesto (14 + 20 - 5 px) */
 .por-empresa.is-accordion:not(.is-closed) .project-entry.is-active { padding: 14px 14px 20px 29px; border-top: 0; }
 /* Las fechas ya dicen que terminó; en la fila solo se avisa de lo que sigue en curso */
@@ -206,7 +212,8 @@
   #experiencia .tl-row > .tl-rail { width: 10px; height: 17px; align-self: flex-start; margin: 0; }
   #experiencia .tl-row .tl-txt strong { font-size: .82rem; }
   #experiencia :is(.tl-row, .tl-emp) .tl-txt small { font-size: .7rem; }
-  #experiencia .tl-row .tl-go { display: none; }
+  #experiencia .tl-row .tl-go { margin: -1px -2px 0 0; font-size: 18px; transition: transform .2s, color .2s; }
+  #experiencia .tl-row.is-on .tl-go { transform: rotate(180deg); }
 
   /* Detalle: título, estado y fechas en una línea; logros a un lado, tecnologías y proyecto al otro */
   #experiencia .tl-pane { padding: 20px 24px; border-color: var(--union); border-radius: 16px; }
@@ -243,3 +250,6 @@
   .tira-nav.is-next { right: -14px; }
   .tira-nav.is-prev .material-symbols-rounded { transform: rotate(180deg); }
 }
+
+/* Logotipos con texto: recuadro apaisado, algo más ancho que el de los demás */
+.device #experiencia .tl-emp .tl-icon[src$="-completo.webp"] { width: 58px; height: 44px; padding: 5px; border-radius: 8px; }
