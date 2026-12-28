@@ -187,11 +187,11 @@
 :root[data-platform="ios"] .gallery-modal.is-sheet .gallery-modal-dialog { border-radius: 14px 14px 0 0; }
 
 /* ==========================================================================
-   Título grande que se encoge al hacer scroll (--collapse va de 0 a 1)
+   Título de la barra: siempre del mismo tamaño. --collapse va de 0 a 1 al desplazarse y saca la línea de la barra
    ========================================================================== */
 .device { --collapse: 0; }
 .device .appbar .appbar-brand {
-  font-size: calc(1rem + (1 - var(--collapse)) * 0.55rem);
+  font-size: 1.55rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   transition: font-size 0.12s linear;
@@ -199,9 +199,9 @@
 .device .appbar {
   box-shadow: 0 1px 0 color-mix(in srgb, var(--border) calc(var(--collapse) * 100%), transparent);
 }
-:root[data-platform="ios"] .device .appbar .appbar-brand { font-weight: calc(800 - var(--collapse) * 200); }
+:root[data-platform="ios"] .device .appbar .appbar-brand { font-weight: 800; }
 @media (max-width: 700px) and (orientation: portrait) {
-  .device .appbar .appbar-brand { font-size: calc(0.9rem + (1 - var(--collapse)) * 0.35rem); }
+  .device .appbar .appbar-brand { font-size: 1.25rem; }
 }
 
 /* ==========================================================================
