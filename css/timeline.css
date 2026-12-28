@@ -93,9 +93,6 @@
 
 /* ---------- Lista y detalle lado a lado (≥ 840 px) ---------- */
 @container device (min-width: 840px) {
-  .tl-split { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
-  /* bajo la barra superior fija (el documento es el que desplaza) */
-  .tl-split .tl-list { position: sticky; top: 84px; }
   .tl-split .tl-row .status-chip { display: none; }
   .tl-pane { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
   :root[data-platform="ios"] .tl-pane { border: 0; border-radius: 12px; }
@@ -181,46 +178,47 @@
 .por-empresa.is-accordion .project-entry :is(.timeline-company, .edu-body > p:not(.edu-note)) { display: none; }
 .por-empresa.is-accordion .tl-corto, .por-empresa:not(.is-accordion) .tl-sitio { display: none; }
 .tira-nav { display: none; }
+.tl-list:not(.por-empresa) .tl-empresa:not(:first-child) { border-top: 1px solid var(--border); }
 
 /* ---------- Pantalla ancha: tira de tarjetas por empresa y detalle debajo ---------- */
 @container device (min-width: 840px) {
-  #experiencia .tl-split { display: block; position: relative; }
+  :is(#experiencia, #proyecto) .tl-split { display: block; position: relative; }
   /* Las tarjetas se reparten el ancho; si no caben, la tira se desliza y el bloque no crece hacia abajo */
-  #experiencia .tl-list { position: relative; top: auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(208px, 1fr); gap: 10px; padding: 0 0 14px; margin: 0 0 -3px; z-index: 1; background: none; border: 0; border-radius: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-  #experiencia .tl-empresa { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px; padding: 12px; scroll-snap-align: start; border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb, var(--surface) 45%, transparent); }
-  :root[data-platform="ios"] #experiencia .tl-empresa { border-color: transparent; }
+  :is(#experiencia, #proyecto) .tl-list { position: relative; top: auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(208px, 1fr); gap: 10px; padding: 0 0 14px; margin: 0 0 -3px; z-index: 1; background: none; border: 0; border-radius: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  :is(#experiencia, #proyecto) .tl-empresa { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px; padding: 12px; scroll-snap-align: start; border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb, var(--surface) 45%, transparent); }
+  :root[data-platform="ios"] :is(#experiencia, #proyecto) .tl-empresa { border-color: transparent; }
   /* Un ascenso ocupa una tarjeta más ancha, con sus puestos lado a lado */
-  #experiencia .tl-empresa:has(.tl-row:nth-of-type(2)) { grid-column: span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #experiencia .tl-empresa:has(.tl-row:nth-of-type(3)) { grid-column: span 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row:nth-of-type(2)) { grid-column: span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row:nth-of-type(3)) { grid-column: span 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* La tarjeta elegida se funde con el detalle, como la pestaña de una carpeta */
-  #experiencia .tl-split { --union: var(--border); }
-  :root[data-platform="ios"] #experiencia .tl-split { --union: transparent; }
-  #experiencia .tl-empresa:has(.tl-row.is-on) { position: relative; margin-bottom: -14px; padding-bottom: 24px; border-color: var(--union); border-bottom-width: 0; border-radius: 16px 16px 0 0; background: var(--surface); }
+  :is(#experiencia, #proyecto) .tl-split { --union: var(--border); }
+  :root[data-platform="ios"] :is(#experiencia, #proyecto) .tl-split { --union: transparent; }
+  :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row.is-on) { position: relative; margin-bottom: -14px; padding-bottom: 24px; border-color: var(--union); border-bottom-width: 0; border-radius: 16px 16px 0 0; background: var(--surface); }
   /* Curvas que enlazan los lados de la pestaña con el borde del detalle */
-  #experiencia .tl-empresa:has(.tl-row.is-on)::before, #experiencia .tl-empresa:has(.tl-row.is-on)::after {
+  :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row.is-on)::before, :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row.is-on)::after {
     content: ""; position: absolute; bottom: 2px; width: 12px; height: 12px; box-sizing: border-box; border: 0 solid var(--union); border-bottom-width: 1px; pointer-events: none; clip-path: inset(0 -1px -2px -1px);
   }
-  #experiencia .tl-empresa:has(.tl-row.is-on)::before { right: 100%; border-right-width: 1px; border-bottom-right-radius: 12px; box-shadow: 6px 6px 0 6px var(--surface); }
-  #experiencia .tl-empresa:has(.tl-row.is-on)::after { left: 100%; border-left-width: 1px; border-bottom-left-radius: 12px; box-shadow: -6px 6px 0 6px var(--surface); }
+  :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row.is-on)::before { right: 100%; border-right-width: 1px; border-bottom-right-radius: 12px; box-shadow: 6px 6px 0 6px var(--surface); }
+  :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row.is-on)::after { left: 100%; border-left-width: 1px; border-bottom-left-radius: 12px; box-shadow: -6px 6px 0 6px var(--surface); }
   #experiencia .tl-emp { grid-column: 1 / -1; padding: 0; gap: 10px; }
   #experiencia .tl-emp .tl-icon { width: 36px; height: 36px; }
   #experiencia .tl-emp .tl-txt strong { font-size: .92rem; }
-  #experiencia .tl-row { min-height: 0; padding: 9px 10px; gap: 9px; align-items: flex-start; border: 1px solid transparent; border-radius: 10px; background: color-mix(in srgb, var(--text) 5%, transparent); }
-  #experiencia .tl-row:hover { border-color: var(--border); }
-  #experiencia .tl-row.is-on { background: color-mix(in srgb, var(--accent) 9%, transparent); border-color: transparent; }
-  #experiencia .tl-row.is-on .tl-node { box-shadow: none; }
-  #experiencia .tl-row > .tl-rail { width: 10px; height: 17px; align-self: flex-start; margin: 0; }
-  #experiencia .tl-row .tl-txt strong { font-size: .82rem; }
+  :is(#experiencia, #proyecto) .tl-row { min-height: 0; padding: 9px 10px; gap: 9px; align-items: flex-start; border: 1px solid transparent; border-radius: 10px; background: color-mix(in srgb, var(--text) 5%, transparent); }
+  :is(#experiencia, #proyecto) .tl-row:hover { border-color: var(--border); }
+  :is(#experiencia, #proyecto) .tl-row.is-on { background: color-mix(in srgb, var(--accent) 9%, transparent); border-color: transparent; }
+  :is(#experiencia, #proyecto) .tl-row.is-on .tl-node { box-shadow: none; }
+  :is(#experiencia, #proyecto) .tl-row > .tl-rail { width: 10px; height: 17px; align-self: flex-start; margin: 0; }
+  :is(#experiencia, #proyecto) .tl-row .tl-txt strong { font-size: .82rem; }
   #experiencia :is(.tl-row, .tl-emp) .tl-txt small { font-size: .7rem; }
-  #experiencia .tl-row .tl-go { margin: -1px -2px 0 0; font-size: 18px; transition: transform .2s, color .2s; }
-  #experiencia .tl-row.is-on .tl-go { transform: rotate(180deg); }
+  :is(#experiencia, #proyecto) .tl-row .tl-go { margin: -1px -2px 0 0; font-size: 18px; transition: transform .2s, color .2s; }
+  :is(#experiencia, #proyecto) .tl-row.is-on .tl-go { transform: rotate(180deg); }
 
   /* Detalle: título, estado y fechas en una línea; logros a un lado, tecnologías y proyecto al otro */
-  #experiencia .tl-pane { padding: 20px 24px; border-color: var(--union); border-radius: 16px; }
+  :is(#experiencia, #proyecto) .tl-pane { padding: 20px 24px; border-color: var(--union); border-radius: 16px; }
   /* Tira y detalle empiezan y terminan a la misma altura: en los extremos la unión es recta */
-  #experiencia .tl-split:has(.tl-empresa:first-child .tl-row.is-on) > .tl-pane { border-top-left-radius: 0; }
-  #experiencia .tl-split:has(.tl-empresa:last-child .tl-row.is-on) > .tl-pane { border-top-right-radius: 0; }
-  #experiencia .tl-empresa:first-child:has(.tl-row.is-on)::before, #experiencia .tl-empresa:last-child:has(.tl-row.is-on)::after { display: none; }
+  :is(#experiencia, #proyecto) .tl-split:has(.tl-empresa:first-child .tl-row.is-on) > .tl-pane { border-top-left-radius: 0; }
+  :is(#experiencia, #proyecto) .tl-split:has(.tl-empresa:last-child .tl-row.is-on) > .tl-pane { border-top-right-radius: 0; }
+  :is(#experiencia, #proyecto) .tl-empresa:first-child:has(.tl-row.is-on)::before, :is(#experiencia, #proyecto) .tl-empresa:last-child:has(.tl-row.is-on)::after { display: none; }
   #experiencia .tl-pane :is(.timeline-head > div:not(.company-logo), .edu-body) { display: flex; flex-flow: row wrap; align-items: center; gap: 4px 10px; width: 100%; }
   #experiencia .tl-pane :is(.timeline-head > div, .edu-body) > * { margin: 0; }
   #experiencia .tl-pane :is(.timeline-head, .edu-body) h3 { order: 1; font-size: 1.2rem; }
@@ -242,6 +240,18 @@
   #experiencia .tl-pane .job-points ~ .tags .tag { padding: 3px 10px 3px 4px; gap: 5px; font-size: .74rem; }
   #experiencia .tl-pane .job-points ~ .tags .tag-ico { width: 18px; height: 18px; padding: 2px; }
   #experiencia .tl-pane .job-project img { width: 32px; height: 32px; }
+
+  /* Proyectos: cada tarjeta es una app, toda pulsable, con su estado bajo las fechas */
+  #proyecto .tl-list { grid-auto-columns: minmax(240px, 1fr); }
+  #proyecto .tl-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 6px 12px; padding: 0; align-items: center; background: none; }
+  #proyecto .tl-row:is(:hover, .is-on) { border-color: transparent; background: none; }
+  #proyecto .tl-row::after { content: ""; position: absolute; inset: -13px; border-radius: 16px; }
+  #proyecto .tl-empresa:not(:has(.is-on)):hover { background: var(--surface); }
+  #proyecto .tl-row .tl-icon { width: 44px; height: 44px; grid-row: 1 / span 2; align-self: start; }
+  #proyecto .tl-row .tl-txt strong { font-size: .95rem; }
+  #proyecto .tl-row .status-chip { display: inline-flex; grid-column: 2; grid-row: 2; justify-self: start; margin: 0; }
+  #proyecto .tl-row .tl-go { grid-column: 3; grid-row: 1; align-self: start; }
+  #proyecto .tl-pane { padding: 22px 24px; }
 
   /* Flechas: solo si hay más tarjetas de las que caben */
   .tl-split.hay-mas > .tira-nav:not([hidden]) { position: absolute; z-index: 2; top: var(--tira-mitad); display: grid; place-items: center; width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }

@@ -1,10 +1,8 @@
 /* Timelines como lista tipo "historial de versiones" con vista lista-detalle
    (Play Console / App Store Connect).
-   · Pantallas anchas (≥ 840 px): lista a la izquierda y detalle a la derecha;
-     el proyecto más reciente aparece abierto. Empleos y estudios van en una tira
-     de tarjetas, plegada al entrar, con el detalle debajo.
+   · Pantallas anchas (≥ 840 px): tira de tarjetas con el detalle debajo, unido a la elegida.
    · Pantallas estrechas (móvil): acordeón; el detalle se despliega bajo su fila
-     y al entrar todo está plegado.
+     Al entrar todo está plegado, en los dos casos.
    Se construye a partir de la barra original (.projects-timeline-nav), que queda
    oculta y sigue mandando sobre qué entrada está activa. */
 (function () {
@@ -70,8 +68,7 @@
     split.className = 'tl-split';
     const list = document.createElement('div');
     list.className = 'tl-list';
-    list.setAttribute('role', 'tablist');
-    list.setAttribute('aria-orientation', 'vertical');
+    list.setAttribute('role', 'group');
     const pane = document.createElement('div');
     pane.className = 'tl-pane';
     pane.setAttribute('aria-live', 'polite');
@@ -89,8 +86,6 @@
     };
     const activo = () => thumbs.findIndex(t => t.classList.contains('is-active'));
     const ancha = () => ancho() >= ANCHO;
-    // El detalle se puede plegar en móvil y en la tira; la lista de proyectos en ancho siempre muestra uno
-    const plegable = () => !ancha() || list.classList.contains('por-empresa');
 
     // Ancha: el detalle de la entrada activa vive en el panel derecho.
     // Estrecha: se despliega justo debajo de su fila, dentro de la lista.
@@ -100,7 +95,7 @@
       list.classList.toggle('is-accordion', !ancha());
       list.classList.toggle('is-closed', !ancha() && cerrado);
       if (i < 0 || !e) return;
-      if (ancha() && plegable() && cerrado) {
+      if (ancha() && cerrado) {
         if (pane.firstChild) { ctrl.devolver(); pane.replaceChildren(); }
       } else if (ancha()) {
         if (pane.firstChild !== e) { ctrl.devolver(); pane.replaceChildren(e); }
@@ -140,7 +135,7 @@
         const img = t.querySelector('img');
         const dur = duracion(rango(fecha), en);
         const html = `
-          <button type="button" class="tl-row" role="tab" data-i="${i}" aria-controls="${t.dataset.target}">
+          <button type="button" class="tl-row" data-i="${i}" aria-controls="${t.dataset.target}">
             <span class="tl-rail" aria-hidden="true"><span class="tl-node"></span></span>
             <img class="tl-icon${img.classList.contains('thumb-icon--padded') ? ' is-padded' : ''}" src="${img.getAttribute('src')}"${img.getAttribute('width') ? ` width="${img.getAttribute('width')}" height="${img.getAttribute('height')}"` : ''} alt="">
             <span class="tl-txt">
@@ -149,30 +144,23 @@
               <small><span class="tl-date">${esc(fecha).replace(/([A-Za-zé]{3,}\.?) (\d{4})/g, '$1\u00a0$2')}</span>${dur ? `<span class="tl-dur">${dur}</span>` : ''}</small>
             </span>
             ${chip ? `<span class="status-chip" data-state="${chip.dataset.state}">${esc(chip.textContent.trim())}</span>` : ''}
-            <span class="tl-go material-symbols-rounded" aria-hidden="true"></span>
+            <span class="tl-go material-symbols-rounded" aria-hidden="true">expand_more</span>
           </button>`;
         return { html, fecha, img: img.getAttribute('src'), empresa: empresa ? lugar : '', sitio: empresa ? empresa.textContent.split(' · ').slice(1).join(' · ') : '' };
       });
       list.classList.toggle('por-empresa', filas.some(f => f.empresa));
-      list.innerHTML = porEmpresa(filas).map(g => (g[0].empresa ? tarjeta(g, en) : g.map(f => f.html).join(''))).join('');
+      list.innerHTML = porEmpresa(filas).map(g => (g[0].empresa ? tarjeta(g, en) : `<div class="tl-empresa" role="presentation">${g[0].html}</div>`)).join('');
       sync();
     };
 
     const sync = () => {
       const a = activo();
       const acordeon = !ancha();
-      const pliega = plegable();
-      list.setAttribute('role', pliega ? 'list' : 'tablist');
-      if (pliega) list.removeAttribute('aria-orientation');
-      else list.setAttribute('aria-orientation', 'vertical');
       list.querySelectorAll('.tl-row').forEach(r => {
         const on = +r.dataset.i === a;
-        r.classList.toggle('is-on', on && (acordeon || !pliega || !cerrado));
-        r.setAttribute('role', pliega ? 'button' : 'tab');
-        if (pliega) { r.removeAttribute('aria-selected'); r.setAttribute('aria-expanded', String(on && !cerrado)); }
-        else { r.removeAttribute('aria-expanded'); r.setAttribute('aria-selected', String(on)); }
+        r.classList.toggle('is-on', on && (acordeon || !cerrado));
+        r.setAttribute('aria-expanded', String(on && !cerrado));
         r.tabIndex = on || (a < 0 && r === list.querySelector('.tl-row')) ? 0 : -1;
-        r.querySelector('.tl-go').textContent = pliega ? 'expand_more' : 'chevron_right';
       });
       colocar();
     };
@@ -190,7 +178,7 @@
     split.append(...flechas);
     const medirTira = () => {
       const resto = list.scrollWidth - list.clientWidth;
-      split.classList.toggle('hay-mas', ancha() && list.classList.contains('por-empresa') && resto > 4);
+      split.classList.toggle('hay-mas', ancha() && resto > 4);
       split.style.setProperty('--tira-mitad', `${list.offsetHeight / 2}px`);
       flechas[0].hidden = list.scrollLeft < 4;
       flechas[1].hidden = list.scrollLeft > resto - 4;
@@ -209,7 +197,7 @@
 
     const elegir = (i) => {
       // Tocar la fila abierta la pliega; tocar otra la abre
-      cerrado = plegable() && i === activo() ? !cerrado : false;
+      cerrado = i === activo() ? !cerrado : false;
       ctrl.activar(i);
       if (cerrado) return;
       if (ancha()) verTarjeta(i); else verFila(i);
@@ -219,7 +207,7 @@
       if (row) elegir(+row.dataset.i);
     });
 
-    // Flechas, Inicio y Fin, como pide un tablist
+    // Flechas, Inicio y Fin mueven el foco entre filas
     list.addEventListener('keydown', (e) => {
       const rows = [...list.querySelectorAll('.tl-row')];
       const k = rows.indexOf(document.activeElement);
@@ -228,9 +216,7 @@
       e.preventDefault();
       const next = rows[Math.max(0, Math.min(rows.length - 1, map[e.key]))];
       next.focus();
-      if (!ancha()) return;
-      if (!plegable()) ctrl.activar(+next.dataset.i);
-      verTarjeta(+next.dataset.i);
+      if (ancha()) verTarjeta(+next.dataset.i);
     });
 
     // Enlaces externos que eligen una entrada (p. ej. la guía):
