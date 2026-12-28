@@ -23,14 +23,14 @@
 
   const TXT = {
     es: {
-      nombre: 'Mario Rodríguez',
+      nombre: 'Marc Jr',
       sub: 'Te explico cada app',
       ahora: 'ahora',
       cerrar: 'Cerrar guía',
       abrirGuia: 'Abrir guía',
       app: 'Guía',
-      buscar: 'Pregúntame sobre mis apps',
-      hola: 'Hola, soy Mario. Monté mi portafolio como si fuera un móvil, porque es lo que desarrollo cada día.',
+      buscar: 'Pregúntame sobre las apps',
+      hola: 'Hola, soy Marc Jr, el asistente de Mario. Montó su portafolio como si fuera un móvil, porque es lo que desarrolla cada día.',
       pregunta: 'Cada icono es una app. ¿Cuál quieres que te explique?',
       otra: '¿Te cuento otra?',
       explorar: 'Lo exploro yo',
@@ -40,29 +40,29 @@
       siguiente: 'Siguiente',
       entendido: 'Entendido',
       de: 'de',
-      notaMsg: 'Hola, soy Mario. ¿Te explico qué hay en cada app?',
+      notaMsg: 'Hola, soy Marc Jr. ¿Te explico qué hay en cada app?',
       notaSi: 'Sí, explícame',
       notaNo: 'Ahora no',
       introTitulo: 'Mi escritorio',
       finTitulo: 'Volver aquí',
       apps: {
-        portafolio: { q: '¿Qué hay en Mi Portafolio?', a: 'Es la app principal: mi perfil, mi trayectoria, los proyectos, mis aptitudes y cómo contactarme.' },
-        cv: { q: '¿Y Mi CV?', a: 'Mi currículum en PDF, en español o en inglés. Puedes verlo aquí mismo o descargarlo.' },
-        slassist: { q: '¿Qué es SL Assist?', a: 'Mi proyecto de grado: un prototipo para Android que convierte texto y voz a lenguaje de señas en tiempo real.' },
-        amobile: { q: '¿Qué es AMobile 7?', a: 'La app para equipos en campo en la que trabajé en Altura S.A. Funciona sin cobertura y sincroniza sola al volver la señal.' },
-        liftxto: { q: '¿Qué es Lift.xto?', a: 'Mi proyecto personal más reciente: una app de gimnasio hecha en Flutter que funciona sin internet. El código está en GitHub.' },
+        portafolio: { q: '¿Qué hay en Mi Portafolio?', a: 'Es la app principal: el perfil de Mario, su trayectoria, sus proyectos, sus aptitudes y cómo contactarle.' },
+        cv: { q: '¿Y Mi CV?', a: 'Su currículum en PDF, en español o en inglés. Puedes verlo aquí mismo o descargarlo.' },
+        slassist: { q: '¿Qué es SL Assist?', a: 'Su proyecto de grado: un prototipo para Android que convierte texto y voz a lenguaje de señas en tiempo real.' },
+        amobile: { q: '¿Qué es AMobile 7?', a: 'La app para equipos en campo en la que trabajó en Altura S.A. Funciona sin cobertura y sincroniza sola al volver la señal.' },
+        liftxto: { q: '¿Qué es Lift.xto?', a: 'Su proyecto personal más reciente: una app de gimnasio hecha en Flutter que funciona sin internet. El código está en GitHub.' },
         tramo: { q: '¿Qué es Tramo?', a: 'Una herramienta web que recorta las ventanas de medición de CO₂ y N₂O de un analizador de gases. Se usa en un proyecto predoctoral de la Estación Experimental del Zaidín (Granada). Es un prototipo en pruebas, no está en producción.' },
       },
     },
     en: {
-      nombre: 'Mario Rodríguez',
+      nombre: 'Marc Jr',
       sub: 'I will walk you through each app',
       ahora: 'now',
       cerrar: 'Close guide',
       abrirGuia: 'Open guide',
       app: 'Guide',
-      buscar: 'Ask me about my apps',
-      hola: 'Hi, I am Mario. I built my portfolio as a phone, because that is what I develop every day.',
+      buscar: 'Ask me about the apps',
+      hola: 'Hi, I am Marc Jr, Mario\'s assistant. He built his portfolio as a phone, because that is what he develops every day.',
       pregunta: 'Each icon is an app. Which one should I explain?',
       otra: 'Want to hear about another one?',
       explorar: 'I will explore',
@@ -72,17 +72,17 @@
       siguiente: 'Next',
       entendido: 'Got it',
       de: 'of',
-      notaMsg: 'Hi, I am Mario. Want me to explain what is in each app?',
+      notaMsg: 'Hi, I am Marc Jr. Want me to explain what is in each app?',
       notaSi: 'Yes, show me',
       notaNo: 'Not now',
       introTitulo: 'My home screen',
       finTitulo: 'Coming back here',
       apps: {
-        portafolio: { q: 'What is in My Portfolio?', a: 'The main app: my profile, background, projects, skills and how to contact me.' },
-        cv: { q: 'And My CV?', a: 'My resume as a PDF, in Spanish or English. You can view it right here or download it.' },
-        slassist: { q: 'What is SL Assist?', a: 'My degree project: an Android prototype that turns text and speech into sign language in real time.' },
-        amobile: { q: 'What is AMobile 7?', a: 'The field team app I worked on at Altura S.A. It works without coverage and syncs on its own when the signal returns.' },
-        liftxto: { q: 'What is Lift.xto?', a: 'My most recent personal project: a gym app built in Flutter that works offline. The code is on GitHub.' },
+        portafolio: { q: 'What is in My Portfolio?', a: 'The main app: Mario\'s profile, background, projects, skills and how to contact him.' },
+        cv: { q: 'And My CV?', a: 'His resume as a PDF, in Spanish or English. You can view it right here or download it.' },
+        slassist: { q: 'What is SL Assist?', a: 'His degree project: an Android prototype that turns text and speech into sign language in real time.' },
+        amobile: { q: 'What is AMobile 7?', a: 'The field team app he worked on at Altura S.A. It works without coverage and syncs on its own when the signal returns.' },
+        liftxto: { q: 'What is Lift.xto?', a: 'His most recent personal project: a gym app built in Flutter that works offline. The code is on GitHub.' },
         tramo: { q: 'What is Tramo?', a: 'A web tool that cuts the CO₂ and N₂O measurement windows of a gas analyzer. It is used in a pre-doctoral project at the Estación Experimental del Zaidín (Granada). It is a prototype in testing, not in production.' },
       },
     },
@@ -100,7 +100,8 @@
   ];
   const icono = (app) => document.querySelector(app.sel);
   const imgDe = (app) => icono(app)?.querySelector('img')?.getAttribute('src') || '';
-  const avatar = 'assets/img/profile-96.webp';
+  // El icono de asistente del botón flotante, también en el chat y en la notificación
+  const retrato = (cls) => { const s = el('span', cls); s.append(document.querySelector('#chatFab svg').cloneNode(true)); return s; };
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -122,7 +123,33 @@
 
   /* ---------- Opciones A y C: conversación ---------- */
   let chatAbierto = null;
-  function abrirChat() {
+
+  /* El botón flotante se transforma en el chat, y al cerrar el chat vuelve al botón.
+     Se recorta el panel desde el hueco del botón; una capa del mismo color se desvanece. */
+  const visible = (b) => !!b && b.getBoundingClientRect().width > 0;
+  function transformar(chat, boton, abrir) {
+    chat.classList.add('is-morph');
+    const p = chat.getBoundingClientRect(), b = boton.getBoundingClientRect();
+    const radio = Math.min(b.width / 2, parseFloat(getComputedStyle(boton).borderRadius) * (getComputedStyle(boton).borderRadius.endsWith('%') ? b.width / 100 : 1));
+    const cerrado = `inset(${b.top - p.top}px ${p.right - b.right}px ${p.bottom - b.bottom}px ${b.left - p.left}px round ${radio}px)`;
+    const abierto = `inset(0px 0px 0px 0px round ${getComputedStyle(chat).borderRadius})`;
+    const capa = el('div', 'guia-morph');
+    const ico = el('span');
+    ico.style.cssText = `right:${p.right - b.right}px;bottom:${p.bottom - b.bottom}px;width:${b.width}px;height:${b.height}px`;
+    ico.append(boton.querySelector('svg').cloneNode(true));
+    capa.append(ico);
+    chat.append(capa);
+    boton.classList.add('is-abierto');
+    const orden = (a, z) => (abrir ? [a, z] : [z, a]);
+    const t = { duration: abrir ? 460 : 320, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'both' };
+    capa.animate(orden({ opacity: 1 }, { opacity: 0 }), { ...t, duration: t.duration * 0.6, delay: abrir ? 0 : t.duration * 0.4, easing: 'linear' });
+    const anim = chat.animate(orden({ clipPath: cerrado }, { clipPath: abierto }), t);
+    return anim.finished.then(() => {
+      if (abrir) { capa.remove(); anim.cancel(); } else boton.classList.remove('is-abierto');
+    }, () => {});
+  }
+
+  function abrirChat(boton) {
     if (chatAbierto) return;
     const device = document.querySelector('.device');
     const t = T();
@@ -131,8 +158,7 @@
     chat.setAttribute('aria-label', t.sub);
 
     const head = el('header', 'guia-chat-head');
-    // El mismo icono de asistente del botón flotante
-    const av = el('span', 'guia-chat-av'); av.append(document.querySelector('#chatFab svg').cloneNode(true));
+    const av = retrato('guia-chat-av');
     const who = el('div', 'guia-chat-who');
     who.append(el('strong', null, t.nombre), el('span', null, t.sub));
     const x = el('button', 'guia-x'); x.type = 'button'; x.setAttribute('aria-label', t.cerrar); x.append(icon('close'));
@@ -150,7 +176,13 @@
     chatAbierto = chat;
     // la notificación de contacto no compite con la conversación
     document.getElementById('pushNoteClose')?.click();
-    requestAnimationFrame(() => { chat.classList.add('is-open'); scrim.classList.add('is-open'); });
+    const desdeBoton = visible(boton) && !reduce.matches;
+    let abriendo = Promise.resolve();
+    requestAnimationFrame(() => {
+      if (desdeBoton) abriendo = transformar(chat, boton, true);
+      chat.classList.add('is-open');
+      scrim.classList.add('is-open');
+    });
 
     const preguntadas = new Set();
     let cerrado = false;
@@ -160,9 +192,15 @@
       marcarVista();
       marcarIcono(null);
       chatAbierto = null;
-      chat.classList.remove('is-open');
       scrim.classList.remove('is-open');
-      setTimeout(() => { chat.remove(); scrim.remove(); }, 400);
+      const quitar = () => { chat.remove(); scrim.remove(); boton?.classList.remove('is-abierto'); };
+      const devolverFoco = chat.contains(document.activeElement);
+      if (desdeBoton && visible(boton)) {
+        abriendo.then(() => transformar(chat, boton, false)).then(() => { quitar(); if (devolverFoco) boton.focus({ preventScroll: true }); });
+      } else {
+        chat.classList.remove('is-open', 'is-morph');
+        setTimeout(quitar, 400);
+      }
     };
     x.addEventListener('click', cerrar);
     scrim.addEventListener('click', cerrar);
@@ -251,7 +289,7 @@
     const n = el('div', 'guia-nota');
     n.setAttribute('role', 'status');
     const body = el('div', 'guia-nota-body');
-    const av = el('img', 'guia-nota-av'); av.src = avatar; av.alt = '';
+    const av = retrato('guia-nota-av');
     const txt = el('div', 'guia-nota-txt');
     const h = el('div', 'guia-nota-head');
     h.append(el('strong', null, t.nombre), el('span', null, t.ahora));
@@ -395,7 +433,7 @@
         b.classList.remove('is-tapped'); void b.offsetWidth; b.classList.add('is-tapped');
         setTimeout(() => b.classList.remove('is-tapped'), 450);
       }
-      abrirChat();
+      abrirChat(b.classList.contains('chat-fab') ? b : null);
     }));
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAccesos);

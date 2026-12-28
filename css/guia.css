@@ -52,7 +52,7 @@
   border-bottom: 1px solid var(--border);
 }
 .guia-chat-av { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
-.guia-chat-av svg { width: 22px; height: 22px; }
+:is(.guia-chat-av, .guia-nota-av) svg { width: 22px; height: 22px; }
 .guia-chat-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .guia-chat-who strong { font-size: 1rem; }
 .guia-chat-who span { font-size: 0.8rem; color: var(--text-mute); }
@@ -151,7 +151,7 @@
 }
 .guia-nota.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .guia-nota-body { display: flex; gap: 12px; padding: 16px 16px 8px; }
-.guia-nota-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.guia-nota-av { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
 .guia-nota-txt { min-width: 0; }
 .guia-nota-head { display: flex; gap: 8px; align-items: baseline; }
 .guia-nota-head strong { font-size: 0.9rem; }
@@ -259,9 +259,6 @@ html body .device :is(.appbar-actions, .mock-actions) .guia-open:hover { backgro
   inset: 0;
   z-index: 69;
   background: rgba(0, 0, 0, 0.32);
-  /* el mismo desenfoque que el fondo del visor de imágenes de los proyectos */
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
   opacity: 0;
   transition: opacity 0.3s var(--ease);
 }
@@ -296,3 +293,12 @@ html:root[data-platform] body .device .to-top { right: calc(var(--fab-x) + (var(
 /* Hueco al final de cada pantalla para que el botón no tape lo último */
 @container device (max-width: 839.98px) { html body .device .screen-scroll { padding-bottom: 88px; } }
 @media (prefers-reduced-motion: reduce) { .chat-fab { transition: none; } }
+
+/* El botón se transforma en el chat (js/guia.js) */
+.guia-chat { min-height: 232px; }
+.guia-chat .guia-chat-log { flex: 1 1 auto; }
+.guia-chat.is-morph { transform: none; opacity: 1; visibility: visible; transition: none; }
+.guia-morph { position: absolute; inset: 0; z-index: 3; background: var(--accent); color: var(--on-accent); pointer-events: none; }
+.guia-morph span { position: absolute; display: grid; place-items: center; }
+.guia-morph svg { width: 26px; height: 26px; }
+.chat-fab.is-abierto { visibility: hidden; transition: none; }
