@@ -269,7 +269,7 @@ html body .device :is(.appbar-actions, .mock-actions) .guia-open:hover { backgro
 
 /* ---------- Asistente: botón flotante, abajo a la derecha ----------
    El de volver arriba va siempre encima, centrado con él. */
-.device { --marc: linear-gradient(135deg, #7db8ff, #1f6fe8); --fab: 56px; --fab-x: 16px; --fab-y: calc(80px + env(safe-area-inset-bottom, 0px)); }
+.device { --marc: var(--accent); --fab: 56px; --fab-x: 16px; --fab-y: calc(80px + env(safe-area-inset-bottom, 0px)); }
 :root[data-platform="ios"] .device { --fab: 52px; }
 @container device (min-width: 600px) { :root:not([data-platform="ios"]) .device > * { --fab-x: 24px; --fab-y: 24px; } }
 @container device (min-width: 840px) { :root[data-platform="ios"] .device > * { --fab-x: 24px; --fab-y: 24px; } }

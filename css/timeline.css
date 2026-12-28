@@ -171,8 +171,9 @@
 .por-empresa.is-accordion .tl-row > .tl-txt { grid-column: 2; grid-row: 1 / span 2; }
 .por-empresa.is-accordion .tl-row:has(> .status-chip:not([data-state="done"])) > .tl-txt { grid-row: 1; }
 .por-empresa.is-accordion .tl-row > .status-chip { grid-column: 2; grid-row: 2; justify-self: start; }
-/* El detalle empieza donde empieza el punto de su puesto (14 + 20 - 5 px) */
-.por-empresa.is-accordion:not(.is-closed) .project-entry.is-active { padding: 14px 14px 20px 29px; border-top: 0; }
+/* El detalle empieza alineado con el logo, y una línea lo separa del siguiente puesto de la empresa */
+.por-empresa.is-accordion:not(.is-closed) .project-entry.is-active { padding: 14px 14px 8px; border-top: 0; }
+.por-empresa.is-accordion:not(.is-closed) .project-entry.is-active:has(+ .tl-row) { border-bottom: 1px solid var(--border); }
 /* Las fechas ya dicen que terminó; en la fila solo se avisa de lo que sigue en curso */
 .por-empresa.is-accordion .tl-row .status-chip[data-state="done"] { display: none; }
 .por-empresa.is-accordion .project-entry :is(.timeline-company, .edu-body > p:not(.edu-note)) { display: none; }

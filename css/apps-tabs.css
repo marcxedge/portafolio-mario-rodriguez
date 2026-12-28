@@ -156,3 +156,6 @@ html { -webkit-tap-highlight-color: transparent; }
   html body .device .tray-tabs .container { padding-block: 0; }
   html:root[data-platform="ios"] body .device .screen:is(#experiencia, #proyecto) .tabs-fijas { padding-block: 8px; background: color-mix(in srgb, var(--screen-bg) 85%, transparent); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
 }
+
+/* En móvil la barra superior no saca línea al desplazarse: se funde con las pestañas y el contenido */
+@container device (max-width: 839.98px) { html:root[data-platform] body .device .appbar { box-shadow: none; border-bottom-color: transparent; } }
