@@ -193,13 +193,13 @@
   /* La tarjeta elegida se funde con el detalle, como la pestaña de una carpeta */
   :is(#experiencia, #proyecto) .tl-split { --union: var(--border); }
   :root[data-platform="ios"] :is(#experiencia, #proyecto) .tl-split { --union: transparent; }
-  #proyecto .tl-empresa:has(.tl-row.is-on) { position: relative; margin-bottom: -14px; padding-bottom: 24px; border-color: var(--union); border-bottom-width: 0; border-radius: 16px 16px 0 0; background: var(--surface); }
+  :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row.is-on) { position: relative; margin-bottom: -14px; padding-bottom: 24px; border-color: var(--union); border-bottom-width: 0; border-radius: 16px 16px 0 0; background: var(--surface); }
   /* Curvas que enlazan los lados de la pestaña con el borde del detalle */
-  #proyecto .tl-empresa:has(.tl-row.is-on)::before, #proyecto .tl-empresa:has(.tl-row.is-on)::after {
+  :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row.is-on)::before, :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row.is-on)::after {
     content: ""; position: absolute; bottom: 2px; width: 12px; height: 12px; box-sizing: border-box; border: 0 solid var(--union); border-bottom-width: 1px; pointer-events: none; clip-path: inset(0 -1px -2px -1px);
   }
-  #proyecto .tl-empresa:has(.tl-row.is-on)::before { right: 100%; border-right-width: 1px; border-bottom-right-radius: 12px; box-shadow: 6px 6px 0 6px var(--surface); }
-  #proyecto .tl-empresa:has(.tl-row.is-on)::after { left: 100%; border-left-width: 1px; border-bottom-left-radius: 12px; box-shadow: -6px 6px 0 6px var(--surface); }
+  :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row.is-on)::before { right: 100%; border-right-width: 1px; border-bottom-right-radius: 12px; box-shadow: 6px 6px 0 6px var(--surface); }
+  :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row.is-on)::after { left: 100%; border-left-width: 1px; border-bottom-left-radius: 12px; box-shadow: -6px 6px 0 6px var(--surface); }
   #experiencia .tl-emp { grid-column: 1 / -1; padding: 0; gap: 10px; }
   #experiencia .tl-emp .tl-icon { width: 36px; height: 36px; }
   #experiencia .tl-emp .tl-txt strong { font-size: .92rem; }
@@ -215,20 +215,10 @@
 
   /* Detalle: título, estado y fechas en una línea; logros a un lado, tecnologías y proyecto al otro */
   :is(#experiencia, #proyecto) .tl-pane { padding: 20px 24px; border-color: var(--union); border-radius: 16px; }
-  /* Empleos y estudios: la pestaña es el puesto. Baja, atraviesa la tarjeta de su empresa (12 + 1 px) y la separación (14 px) */
-  #experiencia .tl-row.is-on { z-index: 1; margin-bottom: -27px; padding-bottom: 36px; border: 1px solid var(--union); border-bottom-width: 0; border-radius: 10px 10px 0 0; background: var(--surface); }
-  #experiencia .tl-row.is-on::before, #experiencia .tl-row.is-on::after {
-    content: ""; position: absolute; display: block; top: auto; bottom: 2px; width: 8px; height: 8px; box-sizing: border-box; border: 0 solid var(--union); border-bottom-width: 1px; background: none; pointer-events: none; clip-path: inset(0 -1px -2px -1px);
-  }
-  #experiencia .tl-row.is-on::before { left: auto; right: 100%; border-right-width: 1px; border-bottom-right-radius: 8px; box-shadow: 5px 5px 0 5px var(--surface); }
-  #experiencia .tl-row.is-on::after { left: 100%; right: auto; border-left-width: 1px; border-bottom-left-radius: 8px; box-shadow: -5px 5px 0 5px var(--surface); }
-  /* En los extremos la curva de la pestaña queda pegada a la esquina del detalle */
-  #experiencia .tl-split:has(.tl-empresa:first-child .tl-emp + .tl-row.is-on) > .tl-pane { border-top-left-radius: 5px; }
-  #experiencia .tl-split:has(.tl-empresa:last-child .tl-row.is-on:last-of-type) > .tl-pane { border-top-right-radius: 5px; }
   /* Tira y detalle empiezan y terminan a la misma altura: en los extremos la unión es recta */
-  #proyecto .tl-split:has(.tl-empresa:first-child .tl-row.is-on) > .tl-pane { border-top-left-radius: 0; }
-  #proyecto .tl-split:has(.tl-empresa:last-child .tl-row.is-on) > .tl-pane { border-top-right-radius: 0; }
-  #proyecto .tl-empresa:first-child:has(.tl-row.is-on)::before, #proyecto .tl-empresa:last-child:has(.tl-row.is-on)::after { display: none; }
+  :is(#experiencia, #proyecto) .tl-split:has(.tl-empresa:first-child .tl-row.is-on) > .tl-pane { border-top-left-radius: 0; }
+  :is(#experiencia, #proyecto) .tl-split:has(.tl-empresa:last-child .tl-row.is-on) > .tl-pane { border-top-right-radius: 0; }
+  :is(#experiencia, #proyecto) .tl-empresa:first-child:has(.tl-row.is-on)::before, :is(#experiencia, #proyecto) .tl-empresa:last-child:has(.tl-row.is-on)::after { display: none; }
   #experiencia .tl-pane :is(.timeline-head > div:not(.company-logo), .edu-body) { display: flex; flex-flow: row wrap; align-items: center; gap: 4px 10px; width: 100%; }
   #experiencia .tl-pane :is(.timeline-head > div, .edu-body) > * { margin: 0; }
   #experiencia .tl-pane :is(.timeline-head, .edu-body) h3 { order: 1; font-size: 1.2rem; }
@@ -250,6 +240,22 @@
   #experiencia .tl-pane .job-points ~ .tags .tag { padding: 3px 10px 3px 4px; gap: 5px; font-size: .74rem; }
   #experiencia .tl-pane .job-points ~ .tags .tag-ico { width: 18px; height: 18px; padding: 2px; }
   #experiencia .tl-pane .job-project img { width: 32px; height: 32px; }
+
+  /* Empleos y estudios: el borde de la empresa envuelve todo y, dentro, el fondo del puesto elegido baja y
+     llena la zona del detalle. La tira invade el marco del panel (12 px) para que ficha y zona se toquen */
+  #experiencia .tl-split { --puesto: color-mix(in srgb, var(--text) 5%, var(--surface));   /* el mismo de las fichas sin elegir */ }
+  #experiencia .tl-list { padding-bottom: 26px; margin-bottom: -15px; pointer-events: none; }
+  #experiencia .tl-empresa { pointer-events: auto; }
+  #experiencia .tl-pane { padding: 12px; }
+  #experiencia .tl-pane > .project-entry { padding: 18px 20px 20px; border-radius: 10px; background: var(--puesto); }
+  #experiencia .tl-row.is-on { margin-bottom: -36px; padding-bottom: 45px; border-radius: 10px 10px 0 0; background: var(--puesto); }
+  #experiencia .tl-row.is-on::before, #experiencia .tl-row.is-on::after { content: ""; position: absolute; display: block; top: auto; bottom: 2px; width: 8px; height: 8px; background: none; pointer-events: none; clip-path: inset(0); }
+  #experiencia .tl-row.is-on::before { left: auto; right: 100%; border-bottom-right-radius: 8px; box-shadow: 4px 4px 0 4px var(--puesto); }
+  #experiencia .tl-row.is-on::after { left: 100%; right: auto; border-bottom-left-radius: 8px; box-shadow: -4px 4px 0 4px var(--puesto); }
+  /* Primer y último puesto: la ficha cae recta sobre la esquina de la zona */
+  #experiencia .tl-empresa:first-child .tl-emp + .tl-row.is-on::before, #experiencia .tl-empresa:last-child .tl-row.is-on:last-of-type::after { display: none; }
+  #experiencia .tl-split:has(.tl-empresa:first-child .tl-emp + .tl-row.is-on) .project-entry { border-top-left-radius: 0; }
+  #experiencia .tl-split:has(.tl-empresa:last-child .tl-row.is-on:last-of-type) .project-entry { border-top-right-radius: 0; }
 
   /* Proyectos: cada tarjeta es una app, toda pulsable, con su estado bajo las fechas */
   #proyecto .tl-list { grid-auto-columns: minmax(240px, 1fr); }
