@@ -418,29 +418,35 @@
   // Ancho del botón desplegado: el texto más el hueco del avatar
   const medirSaludo = (fab) => fab.style.setProperty('--saludo', `${Math.ceil(fab.querySelector('.chat-fab-txt').offsetWidth)}px`);
 
-  /* La primera vez que aparece el botón (al entrar al portafolio, a una app o al CV) se despliega
-     hacia la izquierda y dice quién es; a los pocos segundos se pliega. Una vez por visita. */
-  const SALUDO_KEY = 'mr-marc-saludo';
+  /* Cada vez que se abre el portafolio, el CV o una app, el botón se despliega hacia la izquierda,
+     dice quién es y a los pocos segundos se pliega. */
   const initSaludo = () => {
     const device = document.querySelector('.device');
     const fab = document.getElementById('chatFab');
     if (!device || !fab) return;
-    try { if (sessionStorage.getItem(SALUDO_KEY) === '1') return; } catch { /* modo privado */ }
-    let espera = 0;
-    const obs = new MutationObserver(() => mirar());
-    const mirar = () => {
-      clearTimeout(espera);
-      if (device.classList.contains('is-home')) return;
-      espera = setTimeout(() => {
-        if (!visible(fab) || chatAbierto) return;
-        obs.disconnect();
-        try { sessionStorage.setItem(SALUDO_KEY, '1'); } catch { /* modo privado */ }
-        medirSaludo(fab);
-        fab.classList.add('is-saludo');
-        setTimeout(() => fab.classList.remove('is-saludo'), 5500);
-      }, 900);
+    let vista = 'escritorio';
+    let reloj = 0;
+    const vistaActual = () => {
+      if (device.classList.contains('is-home')) return 'escritorio';
+      return device.querySelector('.mockapp.is-open .mock-title')?.textContent || 'portafolio';
     };
-    obs.observe(device, { attributes: true, attributeFilter: ['class'] });
+    const saludar = () => {
+      if (!visible(fab) || chatAbierto) return;
+      medirSaludo(fab);
+      fab.classList.add('is-saludo');
+      reloj = setTimeout(() => fab.classList.remove('is-saludo'), 5500);
+    };
+    const mirar = () => {
+      const v = vistaActual();
+      if (v === vista) return;
+      vista = v;
+      clearTimeout(reloj);
+      fab.classList.remove('is-saludo');
+      if (v !== 'escritorio') reloj = setTimeout(saludar, 900);
+    };
+    new MutationObserver(mirar).observe(device, { attributes: true, attributeFilter: ['class'] });
+    // de una app a otra (desde el chat) no se pasa por el escritorio
+    document.addEventListener('mockapp:open', () => setTimeout(mirar));
     mirar();
   };
 
