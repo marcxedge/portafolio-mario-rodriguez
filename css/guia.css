@@ -238,20 +238,12 @@
 }
 
 /* ---------- Acceso permanente a la guía ---------- */
-/* Icono en las barras (portafolio y apps): mismo tamaño que el resto de botones */
-.device .guia-open { display: inline-flex; align-items: center; justify-content: center; }
-.device .guia-open .material-symbols-rounded { font-size: 22px; line-height: 1; }
-:root:not([data-platform="ios"]) .device :is(.guia-open, .app-ico--guia, .launcher-search) .mo-ios,
-:root[data-platform="ios"] .device :is(.guia-open, .app-ico--guia, .launcher-search) .mo-android { display: none; }
-:root[data-platform="ios"] .device .guia-open { color: var(--accent-ink); }
+:root:not([data-platform="ios"]) .device :is(.app-ico--guia, .launcher-search) .mo-ios,
+:root[data-platform="ios"] .device :is(.app-ico--guia, .launcher-search) .mo-android { display: none; }
 
 /* App "Guía" en el escritorio: color plano de acento, sin degradado */
 .device .app-ico--guia { background: var(--accent); color: var(--on-accent); }
 .device .app-ico--guia .material-symbols-rounded { font-size: clamp(28px, 46%, 40px); font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 40; }
-/* Sin borde ni fondo, como el botón de más opciones; el fondo sale al pasar el ratón */
-html body .device :is(.appbar-actions, .mock-actions) .guia-open { border-color: transparent; background: transparent; }
-html body .device :is(.appbar-actions, .mock-actions) .guia-open:hover { background: var(--surface-2); }
-
 /* Scrim detrás del chat: oscurece el resto mientras está abierto (M3 32 % de
    negro; iOS algo más suave). Tocarlo cierra el chat, como una hoja modal. */
 .guia-scrim {
@@ -275,17 +267,27 @@ html body .device :is(.appbar-actions, .mock-actions) .guia-open:hover { backgro
 @container device (min-width: 840px) { :root[data-platform="ios"] .device > * { --fab-x: 24px; --fab-y: 24px; } }
 .chat-fab {
   position: fixed; right: var(--fab-x); bottom: var(--fab-y); z-index: 5;
-  display: grid; place-items: center;
+  display: flex; justify-content: flex-end; align-items: center;
   width: var(--fab); height: var(--fab); padding: 0;
   border: 0; border-radius: 16px;
+  color: var(--on-accent); font: inherit; text-align: left;
   overflow: hidden;
   background: var(--marc);
   box-shadow: 0 4px 14px rgba(0, 0, 0, .28);
   cursor: pointer;
-  transition: transform .2s var(--ease), filter .2s;
+  transition: width .45s cubic-bezier(.2, 0, 0, 1), transform .2s var(--ease), filter .2s;
 }
-:root[data-platform="ios"] .chat-fab { border-radius: 50%; }
-.chat-fab svg { width: 80%; height: 80%; }
+:root[data-platform="ios"] .chat-fab { border-radius: calc(var(--fab) / 2); }
+.chat-fab svg { position: absolute; right: calc(var(--fab) * .1); top: 10%; width: calc(var(--fab) * .8); height: 80%; }
+/* Saludo: se despliega hacia la izquierda, con el avatar quieto en su sitio */
+.chat-fab-txt { flex: none; display: flex; flex-direction: column; padding: 0 calc(var(--fab) + 2px) 0 18px; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity .2s; }
+.chat-fab-txt strong { font-size: .9rem; font-weight: 600; }
+.chat-fab-txt small { font-size: .78rem; }
+.chat-fab.is-saludo { width: var(--saludo); }
+.chat-fab.is-saludo .chat-fab-txt { opacity: 1; transition: opacity .3s .18s; }
+/* En las apps sueltas y en Mi CV no hay barra inferior: baja a la esquina y queda sobre la vista */
+.device:has(> .mockapp.is-open) > .chat-fab { --fab-y: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 13; }
+html body .device .mock-body.mock-project { padding-bottom: 96px; }
 .chat-fab:hover { filter: brightness(1.06); }
 .chat-fab:active { transform: scale(.94); }
 .chat-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -293,7 +295,7 @@ html body .device :is(.appbar-actions, .mock-actions) .guia-open:hover { backgro
 html:root[data-platform] body .device .to-top { right: calc(var(--fab-x) + (var(--fab) - 44px) / 2); bottom: calc(var(--fab-y) + var(--fab) + 12px); }
 /* Hueco al final de cada pantalla para que el botón no tape lo último */
 @container device (max-width: 839.98px) { html body .device .screen-scroll { padding-bottom: 88px; } }
-@media (prefers-reduced-motion: reduce) { .chat-fab { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .chat-fab, .chat-fab-txt, .chat-fab.is-saludo .chat-fab-txt { transition: none; } }
 
 /* El botón se transforma en el chat (js/guia.js) */
 .guia-chat { min-height: 232px; }

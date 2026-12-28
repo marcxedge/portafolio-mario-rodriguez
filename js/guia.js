@@ -30,6 +30,7 @@
       abrirGuia: 'Abrir guía',
       app: 'Guía',
       buscar: 'Pregúntame sobre las apps',
+      saludo: 'Soy Marc, tu asistente',
       hola: 'Hola, soy Marc, el asistente de Mario. Montó su portafolio como si fuera un móvil, porque es lo que desarrolla cada día.',
       pregunta: 'Cada icono es una app. ¿Cuál quieres que te explique?',
       otra: '¿Te cuento otra?',
@@ -62,6 +63,7 @@
       abrirGuia: 'Open guide',
       app: 'Guide',
       buscar: 'Ask me about the apps',
+      saludo: 'I am Marc, your assistant',
       hola: 'Hi, I am Marc, Mario\'s assistant. He built his portfolio as a phone, because that is what he develops every day.',
       pregunta: 'Each icon is an app. Which one should I explain?',
       otra: 'Want to hear about another one?',
@@ -135,11 +137,12 @@
     const abierto = `inset(0px 0px 0px 0px round ${getComputedStyle(chat).borderRadius})`;
     const capa = el('div', 'guia-morph');
     const ico = el('span');
-    ico.style.cssText = `right:${p.right - b.right}px;bottom:${p.bottom - b.bottom}px;width:${b.width}px;height:${b.height}px`;
+    ico.style.cssText = `right:${p.right - b.right}px;bottom:${p.bottom - b.bottom}px;width:${b.height}px;height:${b.height}px`;
     ico.append(boton.querySelector('svg').cloneNode(true));
     capa.append(ico);
     chat.append(capa);
     boton.classList.add('is-abierto');
+    boton.classList.remove('is-saludo');
     const orden = (a, z) => (abrir ? [a, z] : [z, a]);
     const t = { duration: abrir ? 460 : 320, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'both' };
     capa.animate(orden({ opacity: 1 }, { opacity: 0 }), { ...t, duration: t.duration * 0.6, delay: abrir ? 0 : t.duration * 0.4, easing: 'linear' });
@@ -412,8 +415,45 @@
   /* Acceso permanente: icono en las barras y app "Guía" en el escritorio.
      Abre la conversación aunque la notificación ya se haya descartado. */
   const accesos = () => document.querySelectorAll('[data-guia-open]');
+  // Ancho del botón desplegado: el texto más el hueco del avatar
+  const medirSaludo = (fab) => fab.style.setProperty('--saludo', `${Math.ceil(fab.querySelector('.chat-fab-txt').offsetWidth)}px`);
+
+  /* La primera vez que aparece el botón (al entrar al portafolio, a una app o al CV) se despliega
+     hacia la izquierda y dice quién es; a los pocos segundos se pliega. Una vez por visita. */
+  const SALUDO_KEY = 'mr-marc-saludo';
+  const initSaludo = () => {
+    const device = document.querySelector('.device');
+    const fab = document.getElementById('chatFab');
+    if (!device || !fab) return;
+    try { if (sessionStorage.getItem(SALUDO_KEY) === '1') return; } catch { /* modo privado */ }
+    let espera = 0;
+    const obs = new MutationObserver(() => mirar());
+    const mirar = () => {
+      clearTimeout(espera);
+      if (device.classList.contains('is-home')) return;
+      espera = setTimeout(() => {
+        if (!visible(fab) || chatAbierto) return;
+        obs.disconnect();
+        try { sessionStorage.setItem(SALUDO_KEY, '1'); } catch { /* modo privado */ }
+        medirSaludo(fab);
+        fab.classList.add('is-saludo');
+        setTimeout(() => fab.classList.remove('is-saludo'), 5500);
+      }, 900);
+    };
+    obs.observe(device, { attributes: true, attributeFilter: ['class'] });
+    mirar();
+  };
+
   const rotular = () => {
+    const fab = document.getElementById('chatFab');
+    if (fab) {
+      fab.querySelector('strong').textContent = T().saludo;
+      fab.querySelector('small').textContent = T().buscar;
+      fab.setAttribute('aria-label', `${T().saludo}. ${T().buscar}`);
+      medirSaludo(fab);
+    }
     accesos().forEach((b) => {
+      if (b === fab) return;
       /* Los botones con texto visible (el buscador del escritorio) se nombran con ese texto: un aria-label
          distinto incumple "etiqueta en el nombre" (WCAG 2.5.3). Solo los que son un icono llevan aria-label. */
       if (!b.querySelector('[data-guia-search]')) b.setAttribute('aria-label', T().abrirGuia);
@@ -424,6 +464,7 @@
   };
   const initAccesos = () => {
     rotular();
+    initSaludo();
     document.addEventListener('i18n:changed', rotular);
     accesos().forEach((b) => b.addEventListener('click', () => {
       // si la notificación sigue arriba, se retira: ya se ha elegido ver la guía
