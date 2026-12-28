@@ -152,7 +152,7 @@ html { -webkit-tap-highlight-color: transparent; }
   .device .tabs-fijas .apps-tabs { margin: 0; }
   .device #proyecto .tabs-fijas { margin: 8px -32px 16px; padding-inline: 32px; }
   :root[data-platform="ios"] .device #proyecto .tabs-fijas { margin-block: 4px 8px; }
-  html body .device #experiencia .tray-tabs.tabs-fijas { padding-block: 0; }
+  html body .device #experiencia .app-block.tray-tabs.tabs-fijas { padding-block: 0; }
   html body .device .tray-tabs .container { padding-block: 0; }
-  html:root[data-platform="ios"] body .device :is(#experiencia, #proyecto) .tabs-fijas { padding-block: 8px; background: color-mix(in srgb, var(--screen-bg) 85%, transparent); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+  html:root[data-platform="ios"] body .device .screen:is(#experiencia, #proyecto) .tabs-fijas { padding-block: 8px; background: color-mix(in srgb, var(--screen-bg) 85%, transparent); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
 }

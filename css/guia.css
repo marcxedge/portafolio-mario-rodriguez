@@ -51,7 +51,8 @@
   padding: 12px 8px 12px 16px;
   border-bottom: 1px solid var(--border);
 }
-.guia-chat-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+.guia-chat-av { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.guia-chat-av svg { width: 22px; height: 22px; }
 .guia-chat-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .guia-chat-who strong { font-size: 1rem; }
 .guia-chat-who span { font-size: 0.8rem; color: var(--text-mute); }
@@ -268,3 +269,30 @@ html body .device :is(.appbar-actions, .mock-actions) .guia-open:hover { backgro
 :root[data-platform="ios"] .guia-scrim { background: rgba(0, 0, 0, 0.25); }
 :root[data-theme="dark"] .guia-scrim { background: rgba(0, 0, 0, 0.5); }
 @media (prefers-reduced-motion: reduce) { .guia-scrim { transition: none; } }
+
+/* ---------- Asistente: botón flotante, abajo a la derecha ----------
+   El de volver arriba va siempre encima, centrado con él. */
+.device { --fab: 56px; --fab-x: 16px; --fab-y: calc(80px + env(safe-area-inset-bottom, 0px)); }
+:root[data-platform="ios"] .device { --fab: 52px; }
+@container device (min-width: 600px) { :root:not([data-platform="ios"]) .device > * { --fab-x: 24px; --fab-y: 24px; } }
+@container device (min-width: 840px) { :root[data-platform="ios"] .device > * { --fab-x: 24px; --fab-y: 24px; } }
+.chat-fab {
+  position: fixed; right: var(--fab-x); bottom: var(--fab-y); z-index: 5;
+  display: grid; place-items: center;
+  width: var(--fab); height: var(--fab); padding: 0;
+  border: 0; border-radius: 16px;
+  background: var(--accent); color: var(--on-accent);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .28);
+  cursor: pointer;
+  transition: transform .2s var(--ease), filter .2s;
+}
+:root[data-platform="ios"] .chat-fab { border-radius: 50%; }
+.chat-fab svg { width: 26px; height: 26px; }
+.chat-fab:hover { filter: brightness(1.06); }
+.chat-fab:active { transform: scale(.94); }
+.chat-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.device.is-home > .chat-fab { display: none; }
+html:root[data-platform] body .device .to-top { right: calc(var(--fab-x) + (var(--fab) - 44px) / 2); bottom: calc(var(--fab-y) + var(--fab) + 12px); }
+/* Hueco al final de cada pantalla para que el botón no tape lo último */
+@container device (max-width: 839.98px) { html body .device .screen-scroll { padding-bottom: 88px; } }
+@media (prefers-reduced-motion: reduce) { .chat-fab { transition: none; } }

@@ -131,7 +131,8 @@
     chat.setAttribute('aria-label', t.sub);
 
     const head = el('header', 'guia-chat-head');
-    const av = el('img', 'guia-chat-av'); av.src = avatar; av.alt = '';
+    // El mismo icono de asistente del botón flotante
+    const av = el('span', 'guia-chat-av'); av.append(document.querySelector('#chatFab svg').cloneNode(true));
     const who = el('div', 'guia-chat-who');
     who.append(el('strong', null, t.nombre), el('span', null, t.sub));
     const x = el('button', 'guia-x'); x.type = 'button'; x.setAttribute('aria-label', t.cerrar); x.append(icon('close'));

@@ -81,7 +81,7 @@
 <link rel="preload" href="assets/fonts/Roboto-latin-41ca6b7e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Una sola hoja (css/bundle.css), generada con node scripts/build-css.mjs a partir de css/*.css: edita css/*.css y vuelve a generarla. -->
-<link rel="stylesheet" href="css/bundle.css?v=bf5e1f70">
+<link rel="stylesheet" href="css/bundle.css?v=7f5094ea">
 <!-- Sin JavaScript: sin arranque ni escritorio; el portafolio se ve como una página normal y se puede leer entero -->
 <noscript>
 <style>
@@ -155,10 +155,6 @@ html body .device.is-home > .screens { display: block !important; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="nav.cvShort">Mi CV</span>
         </a>
         <!-- Guía: abre la conversación desde cualquier pantalla -->
-        <button class="icon-btn guia-open" type="button" data-guia-open aria-label="Abrir guía" title="Abrir guía">
-          <span class="material-symbols-rounded mo-android" aria-hidden="true">forum</span>
-          <span class="material-symbols-rounded mo-ios" aria-hidden="true">chat_bubble</span>
-        </button>
         <!-- Solo en móvil: interfaz, idioma y tema se cambian en la ventana de Preferencias -->
         <div class="appbar-more-wrap">
           <button class="icon-btn appbar-more" id="appbarMore" type="button" aria-haspopup="dialog" data-preferencias data-i18n-attr="aria-label:ajustes.title;title:ajustes.title" aria-label="Preferencias" title="Preferencias">
@@ -1380,6 +1376,11 @@ html body .device.is-home > .screens { display: block !important; }
       <button class="tab" type="button" data-tab="contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span data-i18n="nav.contact">Contacto</span></button>
     </nav>
 
+    <!-- Botón flotante: abre el asistente; el de volver arriba va siempre encima -->
+    <button class="chat-fab" id="chatFab" type="button" data-guia-open aria-label="Abrir guía" title="Abrir guía">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4.500"/><circle cx="12" cy="3.200" r="1.200"/><rect x="4" y="8" width="16" height="12" rx="3.500"/><path d="M1.800 13.500v2M22.200 13.500v2M9 12.800v1.700M15 12.800v1.700M9.800 17.300h4.400"/></svg>
+    </button>
+
     <!-- Botón flotante: vuelve al inicio de la sección activa -->
     <button class="to-top" id="toTop" type="button" data-i18n-attr="aria-label:a11y.backToTop;title:a11y.backToTop">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -1547,6 +1548,6 @@ html body .device.is-home > .screens { display: block !important; }
 <script src="js/toggles.js?v=93"></script>
 <script src="js/ajustes.js?v=85"></script>
 <script src="js/anim.js?v=85"></script>
-<script src="js/guia.js?v=96"></script>
+<script src="js/guia.js?v=97"></script>
 </body>
 </html>
