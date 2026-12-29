@@ -524,7 +524,7 @@ function initMockApps() {
 
     // el idioma se elige en la barrita del visor, así que el chip de la barra
     // de la app sobra mientras Mi CV está abierta
-    const chipIdioma = document.querySelector('.mock-bar .seg[data-seg="lang"]');
+    const chipIdioma = document.querySelector('.mock-bar .seg-uno[data-uno="lang"]');
     if (chipIdioma) chipIdioma.style.display = 'none';
 
     let lang = en() ? 'en' : 'es';

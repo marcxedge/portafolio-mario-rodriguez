@@ -1,7 +1,8 @@
 // ==========================================================================
 // Interruptores de interfaz, idioma y tema
-// Cada ajuste es un control de dos posiciones con el estilo de la plataforma:
-// botón segmentado de Material 3 en Android y control segmentado en iOS.
+// La interfaz es un control de dos posiciones con el estilo de la plataforma: botón
+// segmentado de Material 3 en Android y control segmentado en iOS. En las barras,
+// idioma y tema son un botón redondo cada uno.
 // En web van en la barra superior (y en la de las apps del escritorio); en
 // el escritorio y en móvil, dentro de la ventana de preferencias (js/ajustes.js). Los botones originales siguen
 // siendo la fuente de verdad: el control solo los pulsa y refleja su estado.
@@ -78,6 +79,7 @@
   };
 
   const sincronizar = () => {
+    sincronizarBotones();
     document.querySelectorAll('.seg[data-seg]').forEach((seg) => {
       const a = AJUSTES[seg.dataset.seg];
       const actual = a.valor();
@@ -94,10 +96,43 @@
     });
   };
 
+  // Idioma y tema, en la barra: un solo botón con el valor actual que cambia al otro con un clic
+  const ACCION = {
+    lang: () => (lang() === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés'),
+    theme: () => {
+      const claro = AJUSTES.theme.valor() === 'light';
+      if (lang() === 'en') return claro ? 'Dark theme' : 'Light theme';
+      return claro ? 'Tema oscuro' : 'Tema claro';
+    },
+  };
+  const crearBoton = (clave) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'seg-uno';
+    b.dataset.uno = clave;
+    b.addEventListener('click', (e) => { e.stopPropagation(); pulsar(AJUSTES[clave].src); });
+    return b;
+  };
+  const sincronizarBotones = () => {
+    document.querySelectorAll('.seg-uno').forEach((b) => {
+      const clave = b.dataset.uno;
+      const a = AJUSTES[clave];
+      const o = a.opciones.find((x) => x.v === a.valor());
+      const accion = ACCION[clave]();
+      b.dataset.globo = accion;
+      b.setAttribute('aria-label', clave === 'lang' ? `${o.html}: ${accion}` : accion);
+      if (b.dataset.v === o.v) return;
+      const cambia = !!b.dataset.v;       // al cargar no se anima
+      b.dataset.v = o.v;
+      b.innerHTML = `<span${cambia ? ' class="entra"' : ''}>${o.html}</span>`;
+    });
+  };
+
   const grupo = () => {
     const g = document.createElement('div');
     g.className = 'seg-group';
-    ['platform', 'lang', 'theme'].forEach((k) => g.appendChild(crear(k)));
+    // La interfaz enseña sus dos opciones: es lo que invita a probarla
+    g.append(crear('platform'), crearBoton('lang'), crearBoton('theme'));
     return g;
   };
 
