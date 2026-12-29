@@ -82,9 +82,9 @@ const I18N_TRANSLATIONS = {
       value4Title: 'Despliegue', value4Text: 'Publicación en Google Play y App Store.'
     },
     experience: {
-      tabsLabel: 'Secciones de la trayectoria', tabWork: 'Empleo', tabEducation: 'Academia', tabSocial: 'Social',
+      tabsLabel: 'Secciones de la trayectoria', tabWork: 'Experiencia', tabEducation: 'Formación', tabSocial: 'Voluntariado',
       tag: 'Empleo', title: 'Experiencia profesional',
-      intro: 'Así ha sido mi camino profesional, de investigar tecnología a liderar el equipo móvil. Toca cada puesto para ver qué construí en cada etapa.',
+      intro: 'De investigar tecnología a liderar el equipo móvil.',
       pointsTitle: 'Logros', techTitle: 'Tecnologías', projectTitle: 'Proyecto relacionado',
       amobileNote: 'App para equipos en campo · Google Play y App Store',
       job1Point1: 'Definí la arquitectura de las apps móviles.',
@@ -119,7 +119,7 @@ const I18N_TRANSLATIONS = {
     },
     education: {
       tag: 'Academia', title: 'Formación académica',
-      intro: 'Toda la base técnica viene de aquí: del grado en Manabí al máster en Valencia. Toca cada estudio para ver los detalles.',
+      intro: 'Del grado en Manabí al máster en Valencia.',
       masterDate: 'Sep 2026 – Jul 2027 (en curso)', masterTitle: 'Máster Universitario en Tecnologías Web, Computación en la Nube y Aplicaciones Móviles',
       masterPlace: 'Universitat de València · Burjassot, Valencia, España',
       masterNote: 'Áreas: Tecnologías Web, Computación en la Nube, Desarrollo de Aplicaciones Móviles.',
@@ -131,7 +131,7 @@ const I18N_TRANSLATIONS = {
       tabsLabel: 'Tipo de app', tabMobile: 'Apps móviles', tabWeb: 'Apps web',
       webEmptyTitle: 'Todavía no hay apps web aquí', webEmptyText: 'Las iré añadiendo en esta pestaña cuando las publique.',
       tag: 'Proyectos', title: 'Proyectos destacados',
-      intro: 'Estas son las apps que he construido, separadas en móviles y web. Las más recientes aparecen primero.',
+      intro: 'Apps que he construido, de la más reciente a la más antigua.',
       introImpact: 'Empiezo por el proyecto que explica por qué hago esto: una app para que una persona sorda pudiera comunicarse. Después, lo que vino construyendo el oficio.'
     },
     tech: {
@@ -426,9 +426,9 @@ const I18N_TRANSLATIONS = {
       value4Title: 'Deployment', value4Text: 'Publishing on Google Play and the App Store.'
     },
     experience: {
-      tabsLabel: 'Background sections', tabWork: 'Work', tabEducation: 'Education', tabSocial: 'Social',
+      tabsLabel: 'Background sections', tabWork: 'Experience', tabEducation: 'Education', tabSocial: 'Volunteering',
       tag: 'Career', title: 'Professional Experience',
-      intro: 'This is how my career has unfolded, from researching technology to leading the mobile team. Tap each role to see what I built at every stage.',
+      intro: 'From researching technology to leading the mobile team.',
       pointsTitle: 'Achievements', techTitle: 'Technologies', projectTitle: 'Related project',
       amobileNote: 'App for field teams · Google Play and App Store',
       job1Point1: 'I defined the architecture of the mobile apps.',
@@ -463,7 +463,7 @@ const I18N_TRANSLATIONS = {
     },
     education: {
       tag: 'Academic Background', title: 'Education',
-      intro: 'Everything technical starts here: from the degree in Manabí to the master\'s in Valencia. Tap each degree to see the details.',
+      intro: 'From the degree in Manabí to the master\'s in Valencia.',
       masterDate: 'Sep 2026 – Jul 2027 (in progress)', masterTitle: "Master's Degree in Web Technologies, Cloud Computing and Mobile Applications",
       masterPlace: 'Universitat de València · Burjassot, Valencia, Spain',
       masterNote: 'Focus areas: Web Technologies, Cloud Computing, Mobile Application Development.',
@@ -475,7 +475,7 @@ const I18N_TRANSLATIONS = {
       tabsLabel: 'App type', tabMobile: 'Mobile apps', tabWeb: 'Web apps',
       webEmptyTitle: 'No web apps here yet', webEmptyText: "I'll add them to this tab as I publish them.",
       tag: 'Projects', title: 'Featured projects',
-      intro: "These are the apps I've built, split into mobile and web. The most recent ones come first.",
+      intro: "Apps I've built, from newest to oldest.",
       introImpact: 'I start with the project that explains why I do this: an app so that a deaf person could communicate. Then what built the craft around it.'
     },
     tech: {
