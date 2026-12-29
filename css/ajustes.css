@@ -161,4 +161,4 @@ html body .device .launcher-tools { left: auto; right: 16px; }
 :root[data-platform="ios"] .device .appbar-more { color: var(--accent-ink); }
 
 /* En móvil el fondo solo se oscurece, sin desenfoque, como al abrir el asistente */
-@media (max-width: 839.98px) { .ajustes::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (max-width: 839.98px) { .ajustes::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; } :root[data-platform="ios"] .ajustes .ajustes-caja { background: var(--surface); } :root[data-platform="ios"][data-theme="dark"] .ajustes .ajustes-caja { background: var(--surface-2); } }
