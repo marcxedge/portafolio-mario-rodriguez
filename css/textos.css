@@ -1,0 +1,93 @@
+/* ==========================================================================
+   ESCALA DE TEXTO
+   Un solo sitio para los tamaños de letra de todo el portafolio. Los títulos
+   se ajustan al ancho del dispositivo (cqw) entre un mínimo y un máximo.
+   ========================================================================== */
+.device {
+  --t-portada: clamp(1.5rem, .9rem + 2.9cqw, 2.5rem);
+  --t-seccion: clamp(1.15rem, 1.1rem + .4cqw, 1.3rem);
+  --t-detalle: clamp(1rem, .95rem + .3cqw, 1.15rem);
+  --t-bloque: .94rem;     /* subtítulos dentro de una ficha */
+  --t-nombre: .86rem;     /* nombres de tarjetas y filas */
+  --t-texto: .85rem;      /* párrafos */
+  --t-apoyo: .78rem;      /* fechas, entradillas cortas, notas */
+  --t-menor: .72rem;      /* etiquetas y estados */
+  --t-minimo: .6875rem;   /* 11 px: nada baja de aquí */
+}
+:root[data-platform="ios"] .device { --t-seccion: clamp(1.4rem, 1.2rem + 1cqw, 1.75rem); }
+
+/* Portada y títulos */
+html:root[data-platform] body .device :is(.hero-title, .hero-title > span, .hero-role) { font-size: var(--t-portada); }
+html:root[data-platform] body .device .hero-title :is(.text-gradient, .role-word) { font-size: inherit; }
+html:root[data-platform] body .device .section-title { font-size: var(--t-seccion); line-height: 1.2; }
+html:root[data-platform] body .device :is(.project-header h3, .timeline-head h3, .edu-body h3) { font-size: var(--t-detalle); line-height: 1.25; }
+html:root[data-platform] body .device :is(.volunteer-content h3, .tl-emp .tl-txt strong, .apps-titulo) { font-size: .92rem; }
+html:root[data-platform] body .device .project-card h4:not(.gallery-caption h4, .gallery-item h4) { font-size: var(--t-bloque); }
+
+/* Párrafos y nombres */
+html:root[data-platform] body .device :is(.hero-desc, .about-text, .about-text strong, .hobbies-intro, .contact-desc, .project-desc, .project-desc strong, .project-features li, .project-card li, .timeline-desc, .job-points li, .volunteer-org, .timeline-company, .edu-note) { font-size: var(--t-texto); line-height: 1.55; }
+html:root[data-platform] body .device :is(.value-card h3, .skill-card h3, .soft-skills h3, .contact-value, .tl-row .tl-txt strong, .job-project-txt strong, .lang-name, .lang-level) { font-size: var(--t-nombre); }
+html:root[data-platform] body .device :is(.timeline-intro, .hobby-chip, .cert-card h3) { font-size: .8rem; }
+html:root[data-platform] body .device .stat-num { font-size: 1.3rem; }
+
+/* Apoyo, etiquetas y mínimos */
+html:root[data-platform] body .device :is(.value-card p, .cert-card p, .stat-label, .project-kicker, .project-org, .timeline-date, .edu-date, .whats-new-date, .ver-mas-label, .hero-badge) { font-size: var(--t-apoyo); }
+html:root[data-platform] body .device :is(.tag, .status-chip, .contact-label, .tech-strip-cta, .job-label, .tl-row .tl-txt small, .tl-emp .tl-txt small, .footer p) { font-size: var(--t-menor); }
+html:root[data-platform] body .device :is(.tl-linea em, .tech-ico, .gallery-index, .gallery-caption p, .gallery-item p, .cert-link) { font-size: var(--t-minimo); }
+
+/* Botones, pestañas y menús */
+html:root[data-platform] body .device :is(.hero-cta .btn, .hero-cta .btn span, .store-btn) { font-size: .84rem; }
+html:root[data-platform] body .device .apps-tab { font-size: .8125rem; }
+html:root[data-platform] body .device .mock-title { font-size: .925rem; }
+
+
+/* Reglas con id en css/timeline.css: hay que igualar su peso */
+html:root[data-platform] body .device :is(#experiencia, #proyecto) .apps-titulo { font-size: .92rem; }
+html:root[data-platform] body .device #experiencia .tl-pane :is(.timeline-head, .edu-body) h3 { font-size: var(--t-detalle); }
+html:root[data-platform] body .device #experiencia .tl-pane :is(.timeline-company, .edu-body > p) { font-size: .8rem; }
+html:root[data-platform] body .device #proyecto .tl-row .tl-txt strong { font-size: .9rem; }
+@container device (min-width: 840px) { html:root[data-platform] body .device #experiencia .tl-abierta b { font-size: clamp(.95rem, 1.3cqw, 1.15rem); } }
+html:root[data-platform="ios"] body .device .tab span { font-size: var(--t-minimo); }
+
+/* Fichas de proyecto: lo que quedaba suelto */
+html:root[data-platform] body .device .project-card :is(.whats-new p:not(.whats-new-date), .data-safety li, .data-safety p, .project-disclaimer, .project-note) { font-size: var(--t-texto); }
+html:root[data-platform] body .device .mock-project .project-card :is(p strong, li strong) { font-size: inherit; }
+html:root[data-platform] body .device .mock-jump { font-size: .8rem; }
+
+/* Escritorio */
+html:root[data-platform] body .device .launcher-hm { font-size: clamp(3rem, 2.3rem + 5.5cqw, 3.75rem); }
+html:root[data-platform="ios"] body .device .launcher-hm { font-size: 2.9rem; }
+html:root[data-platform] body .device .launcher-ampm { font-size: 1.35rem; }
+html:root[data-platform="ios"] body .device .launcher-ampm { font-size: 1.15rem; }
+html:root[data-platform] body .device .launcher-date { font-size: .9rem; }
+html:root[data-platform="ios"] body .device .launcher-date { font-size: .78rem; }
+html:root[data-platform] body .device .launcher .home-widget .app-name { font-size: .86rem; }
+html:root[data-platform] body .device .launcher .home-widget-sub { font-size: var(--t-menor); }
+html:root[data-platform] body .device .launcher .app-icon:not(.home-widget) .app-name { font-size: var(--t-menor); }
+html:root:not([data-platform="ios"]) body .device .launcher-search { font-size: .9rem; }
+html:root[data-platform="ios"] body .device .launcher-search { font-size: .8rem; }
+
+/* Marc y avisos */
+html:root[data-platform] body .device :is(.guia-chat-who strong, .guia-nota-head strong) { font-size: .9rem; }
+html:root[data-platform] body .device .guia-chat-who span { font-size: var(--t-apoyo); }
+html:root[data-platform] body .device :is(.guia-msg, .guia-nota-txt p) { font-size: var(--t-texto); }
+html:root[data-platform] body .device :is(.guia-chip, .guia-nota-btn) { font-size: .8rem; }
+
+/* Preferencias (fuera de .device) */
+html:root[data-platform]:not([data-platform="ios"]) body .ajustes-titulo { font-size: 1.2rem; }
+html:root[data-platform="ios"] body .ajustes-titulo { font-size: .98rem; }
+html:root[data-platform] body .ajustes-nombre { font-size: .86rem; }
+html:root[data-platform] body .ajustes-btn { font-size: .86rem; }
+
+/* Menú lateral de iOS en web */
+@container device (min-width: 840px) { html:root[data-platform="ios"] body .device .tab.tab span { font-size: .86rem; } }
+
+/* Pies de captura estrechos: las palabras largas se parten en vez de cortarse */
+.device .gallery-item p { overflow-wrap: anywhere; hyphens: auto; }
+
+/* Móviles muy estrechos: el correo cabe en una línea junto a sus dos botones */
+@container device (max-width: 359px) {
+  html:root[data-platform] body .device #contacto .contact-value { font-size: .72rem; letter-spacing: -.01em; }
+  html:root[data-platform] body .device #contacto .contact-card { column-gap: 8px; padding-inline: 10px; }
+  html:root[data-platform] body .device #contacto .contact-copy { width: 36px; height: 36px; }
+}

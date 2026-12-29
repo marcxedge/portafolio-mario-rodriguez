@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES = [ // el orden es el de la cascada: no cambiarlo sin comprobar el resultado
   'fuentes', 'style', 'app', 'platform', 'tiendas', 'hibrido', 'responsive', 'timeline',
-  'apps-tabs', 'toggles', 'anim', 'claro', 'scroll', 'guia', 'ajustes', 'escritorio',
+  'apps-tabs', 'toggles', 'anim', 'claro', 'scroll', 'guia', 'ajustes', 'escritorio', 'textos',
 ];
 const check = process.argv.includes('--check');
 

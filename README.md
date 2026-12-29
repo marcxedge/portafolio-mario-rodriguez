@@ -19,7 +19,7 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
     idioma y tema; los cambios se aplican al pulsar Guardar.
 - **Guía**: en la primera visita llega una notificación que ofrece explicar cada app y abre una
   conversación. No vuelve a salir en ese navegador, pero se puede abrir desde la búsqueda del
-  escritorio o el icono de chat de la barra superior.
+  escritorio o el botón flotante de Marc.
 - **Interfaz Android (Material 3) o Apple (iOS)**, **idioma ES/EN** y **tema claro/oscuro**,
   desde la barra superior o desde Preferencias.
 - **Adaptación por candidatura**: con `?for=impacto` SL Assist y Unity/Blender pasan al frente.
@@ -55,7 +55,8 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
 │   ├── scroll.css         # Barra de desplazamiento con ratón o trackpad
 │   ├── guia.css           # Guía del escritorio (js/guia.js)
 │   ├── ajustes.css        # Botón y ventana de Preferencias (js/ajustes.js)
-│   └── escritorio.css     # Escritorio fiel a cada plataforma
+│   ├── escritorio.css     # Escritorio fiel a cada plataforma
+│   └── textos.css         # Escala de tamaños de letra (va la última)
 ├── js/
 │   ├── i18n.js            # Textos ES/EN y motor de traducción
 │   ├── main.js            # Contenido: tema, contadores, galerías, tiras de tecnologías, ?for
