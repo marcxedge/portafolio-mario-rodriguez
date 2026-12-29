@@ -159,3 +159,6 @@ html body .device .launcher-tools { left: auto; right: 16px; }
 /* Móvil: el botón de preferencias de las barras superiores sigue al resto de
    iconos de la barra (en Apple, en el color del sistema como el del chat) */
 :root[data-platform="ios"] .device .appbar-more { color: var(--accent-ink); }
+
+/* En móvil el fondo solo se oscurece, sin desenfoque, como al abrir el asistente */
+@media (max-width: 839.98px) { .ajustes::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; } }
