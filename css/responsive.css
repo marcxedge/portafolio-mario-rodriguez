@@ -637,7 +637,7 @@ html body .device .launcher-tools { top: calc(14px + env(safe-area-inset-top, 0p
    bloques 16 · tarjetas 12 · filas 8 · rótulo/título/texto 6 · subtítulo 4.
    El relleno de las tarjetas no cambia (16 en móvil, 24 desde 600).
    ========================================================================== */
-.device { --sp-block: 16px; --sp-card: 12px; --sp-row: 8px; --sp-text: 6px; --sp-meta: 4px; --pad-card: 16px; --pad-card-lg: 24px; }
+.device { --sp-block: 16px; --sp-card: 12px; --sp-row: 8px; --sp-text: 6px; --sp-meta: 4px; --pad-card: 12px; --pad-card-lg: 14px; }
 html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card) { padding: var(--pad-card); }
 @container device (min-width: 600px) {
   html:root[data-platform] .device :is(.stat-card, .value-card, .cert-card, .skill-card, .soft-skills, .languages, .contact-card) { padding: var(--pad-card-lg); }
@@ -695,7 +695,7 @@ html body .device .screen:not(#inicio) .app-block:first-child { padding-top: 10p
 @container device (min-width: 600px) { html body .device .screen:not(#inicio) .app-block:first-child { padding-top: 14px; } }
 
 /* Apps del escritorio: algo más de aire entre la barra y la cabecera de la ficha */
-html:root[data-platform] .device .mock-project .project-card { padding-top: var(--pad-card-lg); }
+html:root[data-platform] .device .mock-project .project-card { padding-top: 24px; }
 
 /* Icono de casa y título: separación corta en la barra del portafolio y en la de las apps */
 html:root[data-platform] body .device .appbar .appbar-back,
@@ -765,3 +765,46 @@ html body .device { height: auto; min-height: 100vh; min-height: 100dvh; overflo
 html:root[data-platform] .device #contacto .contact-card:is(:hover, :focus-within) { transform: none; border-color: var(--border); }
 :root[data-platform="ios"] .device #contacto .contact-card:is(:hover, :focus-within) { border-color: transparent; }
 #contacto .contact-card { cursor: default; }
+
+/* ==========================================================================
+   TARJETAS COMPACTAS (Mario, dic 2026): Perfil, Certificaciones, Aptitudes, Idiomas y Contacto
+   ========================================================================== */
+.device :is(.stats, .values-grid, .skills-grid, .contact-grid) { gap: 10px; }
+
+/* Perfil: cifra y rótulo en la misma línea; icono junto al título */
+html:root[data-platform] body .device .stat-card { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; text-align: left; }
+html:root[data-platform] body .device .stat-num { order: 0; flex: none; margin: 0; font-size: 1.5rem; line-height: 1.1; }
+html:root[data-platform] body .device .stat-label { order: 1; margin: 0; line-height: 1.25; }
+html:root[data-platform] body .device .value-card { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 6px 10px; align-items: center; align-content: start; text-align: left; }
+html:root[data-platform] body .device .value-icon { width: 32px; height: 32px; margin: 0; }
+html:root[data-platform] body .device .value-icon .material-symbols-rounded { display: grid; place-items: center; box-sizing: border-box; width: 32px; height: 32px; padding: 0; border-radius: 9px; font-size: 19px; }
+html:root[data-platform] body .device .value-card > p { grid-column: 1 / -1; margin: 0; line-height: 1.4; }
+@container device (min-width: 840px) { html body .device .stats { align-content: start; } }
+
+/* Certificaciones: logo a la izquierda, nombre y fecha al lado, y el enlace debajo */
+html:root[data-platform] body .device .cert-timeline .cert-card { flex: 0 0 228px; display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 10px; justify-items: start; text-align: left; }
+html:root[data-platform] body .device .cert-icon { grid-row: 1 / span 2; align-self: start; width: 36px; height: 36px; margin: 0; }
+html:root[data-platform] body .device .cert-card > h3 { align-self: start; line-height: 1.25; }
+html:root[data-platform] body .device .cert-card > p { grid-column: 2; margin: 2px 0 0; }
+html:root[data-platform] body .device .cert-card > .cert-link { grid-column: 2; align-self: end; margin: 8px 0 0; padding: 4px 10px; }
+
+/* Aptitudes e idiomas */
+html:root[data-platform] body .device :is(.skill-card, .soft-skills) > h3 { font-size: .9rem; }
+html:root[data-platform] body .device :is(.skill-card, .soft-skills) > h3 + .tags { margin-top: 8px; gap: 6px; }
+html:root[data-platform] body .device :is(.skill-card, .soft-skills) .tag { min-height: 0; padding-block: 4px; font-size: .75rem; }
+html:root[data-platform] body .device :is(.skill-card, .soft-skills) .tag-logo { padding-block: 3px; padding-left: 4px; }
+html:root[data-platform] body .device :is(.skill-card, .soft-skills) .tag-ico { width: 20px; height: 20px; padding: 2px; }
+
+/* Contacto: todo en una línea; en móvil los botones se quedan en su icono (el texto sigue para el lector de pantalla) */
+html:root[data-platform] body .device #contacto .contact-card { min-height: 0; }
+html:root[data-platform] body .device #contacto .contact-icon { width: 36px; height: 36px; }
+@container device (max-width: 599px) {
+  html:root[data-platform] body .device #contacto .contact-card { flex-wrap: nowrap; align-items: center; }
+  html:root[data-platform] body .device #contacto .contact-main { flex: 1 1 0; min-width: 0; }
+  html:root[data-platform] body .device #contacto .contact-value { overflow-wrap: anywhere; }
+  html:root[data-platform] body .device #contacto .contact-card > :is(.contact-copy, .contact-actions) { flex: none; margin: 0; }
+  html:root[data-platform] body .device #contacto .contact-actions { display: flex; gap: 6px; }
+  html:root[data-platform] body .device #contacto .contact-copy { flex: none; justify-content: center; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; }
+  html:root[data-platform] body .device #contacto .contact-copy svg { width: 18px; height: 18px; }
+  html:root[data-platform] body .device #contacto .contact-copy > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
