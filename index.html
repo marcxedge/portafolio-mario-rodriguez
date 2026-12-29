@@ -81,7 +81,7 @@
 <link rel="preload" href="assets/fonts/Roboto-latin-41ca6b7e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Una sola hoja (css/bundle.css), generada con node scripts/build-css.mjs a partir de css/*.css: edita css/*.css y vuelve a generarla. -->
-<link rel="stylesheet" href="css/bundle.css?v=083eb1f5">
+<link rel="stylesheet" href="css/bundle.css?v=65b9e4e9">
 <!-- Sin JavaScript: sin arranque ni escritorio; el portafolio se ve como una página normal y se puede leer entero -->
 <noscript>
 <style>
@@ -217,7 +217,6 @@ html body .device.is-home > .screens { display: block !important; }
     </div>
   </div></div>
 <div class="app-block"><div class="container"><div class="container">
-      <p class="section-tag" data-reveal data-i18n="about.tag">Sobre mí</p>
       <h2 class="section-title" data-reveal data-i18n="about.title">Perfil profesional</h2>
 
       <div class="about-grid">
@@ -267,7 +266,6 @@ html body .device.is-home > .screens { display: block !important; }
       </div>
     </div></div></div>
 <div class="app-block"><div class="container"><div class="container">
-      <p class="section-tag" data-reveal data-i18n="hobbies.tag">Fuera del código</p>
       <h2 class="section-title" data-reveal data-i18n="hobbies.title">Vida más allá de la pantalla</h2>
       <p class="hobbies-intro" data-reveal data-i18n="hobbies.intro">Cuando no estoy programando, estoy entrenando, jugando o viendo deporte (sobre todo fútbol), metido en algún videojuego o, lo que más me importa, pasando tiempo con mi familia y mis amigos. Soy muy sociable y esas conexiones me importan tanto como el código.</p>
 
@@ -284,7 +282,6 @@ html body .device.is-home > .screens { display: block !important; }
     <section class="screen" id="proyecto">
       <div class="screen-scroll">
 <div class="app-block"><div class="container"><div class="container">
-      <p class="section-tag" data-reveal data-i18n="projectsSection.tag">Proyectos</p>
       <h2 class="section-title" data-reveal data-i18n="projectsSection.title">Proyectos destacados</h2>
 
       <!-- ===== TIMELINE NAV ===== -->
@@ -852,6 +849,10 @@ html body .device.is-home > .screens { display: block !important; }
     </section>
     <section class="screen" id="experiencia">
       <div class="screen-scroll">
+<div class="app-block tray-cab"><div class="container"><div class="container">
+      <h2 class="section-title" data-reveal data-i18n="experience.title">Trayectoria profesional</h2>
+      <p class="timeline-intro" data-i18n="experience.intro">Mi experiencia, mi formación y mi voluntariado.</p>
+    </div></div></div>
 <div class="app-block tray-tabs tabs-fijas"><div class="container"><div class="container">
       <div class="apps-tabs" role="tablist" aria-label="Secciones de la trayectoria" data-i18n-attr="aria-label:experience.tabsLabel">
         <button class="apps-tab is-on" type="button" role="tab" id="tab-tray-empleo" aria-controls="tray-empleo" aria-selected="true">
@@ -869,10 +870,7 @@ html body .device.is-home > .screens { display: block !important; }
       </div>
     </div></div></div>
 <div class="app-block tray-panel" id="tray-empleo" role="tabpanel" aria-labelledby="tab-tray-empleo"><div class="container"><div class="container">
-      <p class="section-tag" data-reveal data-i18n="experience.tag">Empleo</p>
-      <h2 class="section-title" data-reveal data-i18n="experience.title">Experiencia profesional</h2>
-
-      <p class="timeline-intro" data-i18n="experience.intro">De investigar tecnología a liderar el equipo móvil.</p>
+      <h3 class="apps-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg><span data-i18n="experience.tabWork">Experiencia</span></h3>
       <div class="projects-timeline-nav" data-cols="4" role="tablist" aria-label="Experiencia laboral">
         <button class="project-thumb" role="tab" data-target="exp-job4" aria-selected="false">
           <img loading="lazy" decoding="async" class="thumb-icon thumb-icon--padded" src="assets/img/logo-altura.webp" width="200" height="200" alt="Logo empresa">
@@ -1044,10 +1042,7 @@ html body .device.is-home > .screens { display: block !important; }
       </div>
     </div></div></div>
 <div class="app-block tray-panel" id="tray-academia" role="tabpanel" aria-labelledby="tab-tray-academia" hidden><div class="container"><div class="container">
-      <p class="section-tag" data-reveal data-i18n="education.tag">Academia</p>
-      <h2 class="section-title" data-reveal data-i18n="education.title">Formación académica</h2>
-
-      <p class="timeline-intro" data-i18n="education.intro">Del grado en Manabí al máster en Valencia.</p>
+      <h3 class="apps-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg><span data-i18n="experience.tabEducation">Formación</span></h3>
       <div class="projects-timeline-nav" data-cols="2" role="tablist" aria-label="Formación académica">
         <button class="project-thumb" role="tab" data-target="edu-degree" aria-selected="false">
           <img loading="lazy" decoding="async" class="thumb-icon thumb-icon--padded" src="assets/img/logo-utm-completo.webp" width="640" height="462" alt="Logo UTM">
@@ -1098,9 +1093,7 @@ html body .device.is-home > .screens { display: block !important; }
       </div>
     </div></div></div>
 <div class="app-block tray-panel" id="tray-social" role="tabpanel" aria-labelledby="tab-tray-social" hidden><div class="container"><div class="container">
-      <p class="section-tag" data-reveal data-i18n="volunteering.tag">Compromiso social</p>
-      <h2 class="section-title" data-reveal data-i18n="volunteering.title">Voluntariado</h2>
-
+      <h3 class="apps-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800L12 21.200l8.800-7.800a5.500 5.500 0 0 0 0-7.800Z"/></svg><span data-i18n="experience.tabSocial">Voluntariado</span></h3>
       <div class="volunteer-card" data-reveal>
         <div class="volunteer-logo">
           <img loading="lazy" decoding="async" src="assets/img/logo-jci.webp" width="418" height="418" alt="Logo de JCI Ecuador">
@@ -1118,7 +1111,6 @@ html body .device.is-home > .screens { display: block !important; }
     <section class="screen" id="habilidades">
       <div class="screen-scroll">
 <div class="app-block"><div class="container"><div class="container">
-      <p class="section-tag" data-reveal data-i18n="certifications.tag">Credenciales</p>
       <h2 class="section-title" data-reveal data-i18n="certifications.title">Certificaciones</h2>
 
       <div class="cert-scroller">
@@ -1192,7 +1184,6 @@ html body .device.is-home > .screens { display: block !important; }
       </div>
     </div></div></div>
 <div class="app-block"><div class="container"><div class="container">
-      <p class="section-tag" data-reveal data-i18n="skills.tag">Stack</p>
       <h2 class="section-title" data-reveal data-i18n="skills.title">Aptitudes técnicas</h2>
 
       <div class="skills-grid">
@@ -1251,7 +1242,6 @@ html body .device.is-home > .screens { display: block !important; }
       </div>
     </div></div></div>
 <div class="app-block"><div class="container"><div class="container">
-      <p class="section-tag" data-reveal data-i18n="skills.langTag">Comunicación</p>
       <h2 class="section-title" data-reveal data-i18n="skills.langTitle">Idiomas</h2>
 
       <div class="languages" data-reveal>
@@ -1272,7 +1262,6 @@ html body .device.is-home > .screens { display: block !important; }
     <section class="screen" id="contacto">
       <div class="screen-scroll">
 <div class="app-block"><div class="container"><div class="container">
-      <p class="section-tag" data-reveal data-i18n="contact.tag">Contacto</p>
       <h2 class="section-title" data-reveal data-i18n="contact.title">¿Hablamos de tu próximo proyecto?</h2>
       <p class="contact-desc" data-reveal data-i18n="contact.description">Puedo trabajar hasta 30 h/semana (estancia por estudios), en Valencia o en remoto. Escríbeme y lo hablamos.</p>
 
@@ -1535,7 +1524,7 @@ html body .device.is-home > .screens { display: block !important; }
   </div>
 </div>
 
-<script src="js/i18n.js?v=125"></script>
+<script src="js/i18n.js?v=127"></script>
 <script src="js/main.js?v=94"></script>
 <script src="js/app.js?v=118"></script>
 <script src="js/platform.js?v=85"></script>

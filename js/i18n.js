@@ -73,7 +73,7 @@ const I18N_TRANSLATIONS = {
       typedWords: ['Flutter.', 'React Native.', 'Android.', 'Edge AI.', 'Kotlin.']
     },
     about: {
-      tag: 'Sobre mí', title: 'Perfil profesional',
+      title: 'Perfil profesional',
       text: 'Soy desarrollador móvil con experiencia en frontend web. Llevo 4 años construyendo apps para <strong>Android e iOS</strong> y también interfaces web responsivas, adaptadas a cualquier pantalla y navegador. En móvil, mis apps se publican, se usan y funcionan incluso sin internet. He liderado equipos técnicos y he entregado apps a empresas de <strong>sectores como energía, gobierno, tecnología y consumo masivo</strong>, desde el prototipo hasta la publicación en las tiendas oficiales.<br><br>Soy de Ecuador y ahora vivo en Valencia, donde curso un Máster en tecnologías web, nube y móvil en la <strong>Universitat de València</strong>.',
       statYears: 'Años de experiencia', statCerts: 'Certificaciones', statSdk: 'Apps en producción', statCompanies: 'Clientes destacados',
       value1Title: 'Apps móviles', value1Text: 'Apps nativas y multiplataforma de principio a fin.',
@@ -83,8 +83,8 @@ const I18N_TRANSLATIONS = {
     },
     experience: {
       tabsLabel: 'Secciones de la trayectoria', tabWork: 'Experiencia', tabEducation: 'Formación', tabSocial: 'Voluntariado',
-      tag: 'Empleo', title: 'Experiencia profesional',
-      intro: 'De investigar tecnología a liderar el equipo móvil.',
+      title: 'Trayectoria profesional',
+      intro: 'Mi experiencia, mi formación y mi voluntariado.',
       pointsTitle: 'Logros', techTitle: 'Tecnologías', projectTitle: 'Proyecto relacionado',
       amobileNote: 'App para equipos en campo · Google Play y App Store',
       job1Point1: 'Definí la arquitectura de las apps móviles.',
@@ -109,17 +109,15 @@ const I18N_TRANSLATIONS = {
       job4Desc: 'Di apoyo técnico a equipos con proyectos en marcha, investigando y validando soluciones para mantenerlos y mejorarlos.'
     },
     skills: {
-      tag: 'Stack', title: 'Aptitudes técnicas',
+      title: 'Aptitudes técnicas',
       mobileTitle: 'Desarrollo móvil', android: 'Android nativo (Java, Kotlin)', ios: 'iOS nativo (Swift)',
       data: 'SQLite y Firebase', edgeAi: 'IA en el dispositivo (TensorFlow Lite)', htmlCss: 'HTML y CSS',
       frontendTitle: 'Frontend web', backendTitle: 'Backend y bases de datos', toolsTitle: 'Herramientas y metodologías',
       softTitle: 'Aptitudes blandas', soft1: 'Liderazgo', soft2: 'Resolución de problemas', soft3: 'Aprendizaje continuo', soft4: 'Proactividad',
-      langTag: 'Comunicación', langTitle: 'Idiomas', langSpanish: 'Español', langNative: 'Nativo',
+      langTitle: 'Idiomas', langSpanish: 'Español', langNative: 'Nativo',
       langEnglish: 'Inglés'
     },
     education: {
-      tag: 'Academia', title: 'Formación académica',
-      intro: 'Del grado en Manabí al máster en Valencia.',
       masterDate: 'Sep 2026 – Jul 2027 (en curso)', masterTitle: 'Máster Universitario en Tecnologías Web, Computación en la Nube y Aplicaciones Móviles',
       masterPlace: 'Universitat de València · Burjassot, Valencia, España',
       masterNote: 'Áreas: Tecnologías Web, Computación en la Nube, Desarrollo de Aplicaciones Móviles.',
@@ -130,7 +128,7 @@ const I18N_TRANSLATIONS = {
     projectsSection: {
       tabsLabel: 'Tipo de app', tabMobile: 'Apps móviles', tabWeb: 'Apps web',
       webEmptyTitle: 'Todavía no hay apps web aquí', webEmptyText: 'Las iré añadiendo en esta pestaña cuando las publique.',
-      tag: 'Proyectos', title: 'Proyectos destacados',
+      title: 'Proyectos destacados',
       intro: 'Apps que he construido, de la más reciente a la más antigua.',
       introImpact: 'Empiezo por el proyecto que explica por qué hago esto: una app para que una persona sorda pudiera comunicarse. Después, lo que vino construyendo el oficio.'
     },
@@ -300,7 +298,7 @@ const I18N_TRANSLATIONS = {
       shot7Desc: 'El modelo on-device lee el medidor y devuelve el valor listo para validar.'
     },
     certifications: {
-      tag: 'Credenciales', title: 'Certificaciones',
+      title: 'Certificaciones',
       cert1Title: 'Curso de Flutter', cert1Meta: 'Platzi · feb 2023',
       cert2Title: 'Curso de Bases Técnicas de Android', cert2Meta: 'Platzi · mar 2023',
       cert3Title: 'Curso de Diseño de Interfaces con Android Studio', cert3Meta: 'Platzi · mar 2023',
@@ -311,11 +309,11 @@ const I18N_TRANSLATIONS = {
       showCredential: 'Mostrar credencial'
     },
     volunteering: {
-      tag: 'Compromiso social', title: 'Voluntariado', role: 'Aspirante',
+      role: 'Aspirante',
       date: 'May 2022 – Oct 2023 · 1 año 6 meses'
     },
     hobbies: {
-      tag: 'Fuera del código', title: 'Vida más allá de la pantalla',
+      title: 'Vida más allá de la pantalla',
       intro: 'Cuando no estoy programando, estoy entrenando, jugando o viendo deporte (sobre todo fútbol), metido en algún videojuego o, lo que más me importa, pasando tiempo con mi familia y mis amigos. Soy muy sociable y esas conexiones me importan tanto como el código.',
       gymTitle: 'Gimnasio', gymText: 'Entreno con constancia. Me ayuda a mantenerme enfocado y disciplinado.',
       footballTitle: 'Fútbol y deportes', footballText: 'Me gusta el deporte en general y sobre todo el fútbol, tanto jugarlo como verlo como hincha.',
@@ -324,7 +322,7 @@ const I18N_TRANSLATIONS = {
       musicTitle: 'Música', musicText: 'Toco la guitarra y el bajo. Escucho de todos los géneros, aunque lo mío es el rock y el metal.'
     },
     contact: {
-      tag: 'Contacto', title: '¿Hablamos de tu próximo proyecto?',
+      title: '¿Hablamos de tu próximo proyecto?',
       description: 'Puedo trabajar hasta 30 h/semana (estancia por estudios), en Valencia o en remoto. Escríbeme y lo hablamos.',
       emailLabel: 'Email',
       copy: 'Copiar', copied: '¡Copiado!', call: 'Llamar', write: 'Escribir', open: 'Abrir',
@@ -417,7 +415,7 @@ const I18N_TRANSLATIONS = {
       typedWords: ['Flutter.', 'React Native.', 'Android.', 'Edge AI.', 'Kotlin.']
     },
     about: {
-      tag: 'About me', title: 'Professional Profile',
+      title: 'Professional Profile',
       text: "I'm a mobile developer with web frontend experience. I've spent 4 years building <strong>Android and iOS apps</strong>, as well as responsive web interfaces that adapt to any screen and browser. On mobile, my apps ship, get used, and work offline. I've led technical teams and delivered apps to companies in <strong>sectors like energy, government, technology, and consumer goods</strong>, from prototype to release on the official stores.<br><br>I'm from Ecuador and now live in Valencia, where I'm doing a Master's in web, cloud, and mobile development at <strong>Universitat de València</strong>.",
       statYears: 'Years of experience', statCerts: 'Certifications', statSdk: 'Production apps', statCompanies: 'Key clients',
       value1Title: 'Mobile Apps', value1Text: 'Native and cross-platform apps, end to end.',
@@ -427,8 +425,8 @@ const I18N_TRANSLATIONS = {
     },
     experience: {
       tabsLabel: 'Background sections', tabWork: 'Experience', tabEducation: 'Education', tabSocial: 'Volunteering',
-      tag: 'Career', title: 'Professional Experience',
-      intro: 'From researching technology to leading the mobile team.',
+      title: 'Professional background',
+      intro: 'My experience, education and volunteering.',
       pointsTitle: 'Achievements', techTitle: 'Technologies', projectTitle: 'Related project',
       amobileNote: 'App for field teams · Google Play and App Store',
       job1Point1: 'I defined the architecture of the mobile apps.',
@@ -453,17 +451,15 @@ const I18N_TRANSLATIONS = {
       job4Desc: 'I gave technical support to teams with ongoing projects, researching and validating solutions to maintain and improve them.'
     },
     skills: {
-      tag: 'Stack', title: 'Technical Skills',
+      title: 'Technical Skills',
       mobileTitle: 'Mobile Development', android: 'Native Android (Java, Kotlin)', ios: 'Native iOS (Swift)',
       data: 'SQLite and Firebase', edgeAi: 'On-device AI (TensorFlow Lite)', htmlCss: 'HTML and CSS',
       frontendTitle: 'Web Frontend', backendTitle: 'Backend and Databases', toolsTitle: 'Tools and Methodologies',
       softTitle: 'Soft Skills', soft1: 'Leadership', soft2: 'Problem Solving', soft3: 'Continuous Learning', soft4: 'Proactivity',
-      langTag: 'Communication', langTitle: 'Languages', langSpanish: 'Spanish', langNative: 'Native',
+      langTitle: 'Languages', langSpanish: 'Spanish', langNative: 'Native',
       langEnglish: 'English'
     },
     education: {
-      tag: 'Academic Background', title: 'Education',
-      intro: 'From the degree in Manabí to the master\'s in Valencia.',
       masterDate: 'Sep 2026 – Jul 2027 (in progress)', masterTitle: "Master's Degree in Web Technologies, Cloud Computing and Mobile Applications",
       masterPlace: 'Universitat de València · Burjassot, Valencia, Spain',
       masterNote: 'Focus areas: Web Technologies, Cloud Computing, Mobile Application Development.',
@@ -474,7 +470,7 @@ const I18N_TRANSLATIONS = {
     projectsSection: {
       tabsLabel: 'App type', tabMobile: 'Mobile apps', tabWeb: 'Web apps',
       webEmptyTitle: 'No web apps here yet', webEmptyText: "I'll add them to this tab as I publish them.",
-      tag: 'Projects', title: 'Featured projects',
+      title: 'Featured projects',
       intro: "Apps I've built, from newest to oldest.",
       introImpact: 'I start with the project that explains why I do this: an app so that a deaf person could communicate. Then what built the craft around it.'
     },
@@ -644,7 +640,7 @@ const I18N_TRANSLATIONS = {
       shot7Desc: 'The on-device model reads the meter and returns the value ready to validate.'
     },
     certifications: {
-      tag: 'Credentials', title: 'Certifications',
+      title: 'Certifications',
       cert1Title: 'Flutter Course', cert1Meta: 'Platzi · Feb 2023',
       cert2Title: 'Android Technical Foundations Course', cert2Meta: 'Platzi · Mar 2023',
       cert3Title: 'Interface Design with Android Studio Course', cert3Meta: 'Platzi · Mar 2023',
@@ -655,11 +651,11 @@ const I18N_TRANSLATIONS = {
       showCredential: 'View credential'
     },
     volunteering: {
-      tag: 'Social Commitment', title: 'Volunteering', role: 'Aspirant',
+      role: 'Aspirant',
       date: 'May 2022 – Oct 2023 · 1 yr 6 mos'
     },
     hobbies: {
-      tag: 'Beyond the code', title: 'Life beyond the screen',
+      title: 'Life beyond the screen',
       intro: "When I'm not coding, I'm training, playing or watching sports (football above all), deep into a video game or, what matters most to me, spending time with my family and friends. I'm very sociable, and those connections matter to me as much as code.",
       gymTitle: 'Gym', gymText: 'I train consistently. It helps me stay focused and disciplined.',
       footballTitle: 'Football & sports', footballText: "I like sports in general and football above all, both playing it and following it as a fan.",
@@ -668,7 +664,7 @@ const I18N_TRANSLATIONS = {
       musicTitle: 'Music', musicText: "I play guitar and bass. I listen to every genre, but rock and metal are my thing."
     },
     contact: {
-      tag: 'Contact', title: "Shall we talk about your next project?",
+      title: "Shall we talk about your next project?",
       description: "I can work up to 30 h/week (student residence permit), in Valencia or remotely. Write to me and we'll talk.",
       emailLabel: 'Email',
       copy: 'Copy', copied: 'Copied!', call: 'Call', write: 'Write', open: 'Open',

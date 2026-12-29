@@ -66,7 +66,6 @@
 /* Títulos de sección: sin raya decorativa, peso normal como en Console */
 :root:not([data-platform="ios"]) .device .section-title { font-weight: 400; letter-spacing: 0; padding-bottom: 0; margin-bottom: 28px; }
 :root:not([data-platform="ios"]) .device .section-title::after { display: none; }
-:root:not([data-platform="ios"]) .device .section-tag { letter-spacing: 0.02em; text-transform: none; font-size: 0.86rem; font-weight: 500; }
 :root:not([data-platform="ios"]) .device .hero-title { font-weight: 500; letter-spacing: -0.01em; }
 
 /* Botones: píldoras Material 3; el principal relleno verde Play */
@@ -96,7 +95,7 @@
   color: var(--on-status-soft);
   font-weight: 500;
 }
-:root:not([data-platform="ios"]) .device :is(.project-kicker, .timeline-date, .edu-date, .section-tag) { color: var(--status); }
+:root:not([data-platform="ios"]) .device :is(.project-kicker, .timeline-date, .edu-date) { color: var(--status); }
 :root:not([data-platform="ios"]) .device .thumb-label .project-kicker,
 :root:not([data-platform="ios"]) .device .timeline-head .timeline-date,
 :root:not([data-platform="ios"]) .device .edu-date { background: var(--status-soft); color: var(--on-status-soft); }
@@ -189,7 +188,6 @@
   margin-bottom: 24px;
 }
 :root[data-platform="ios"] .device .section-title::after { display: none; }
-:root[data-platform="ios"] .device .section-tag { color: var(--text-dim); letter-spacing: 0.04em; font-size: 0.78rem; }
 :root[data-platform="ios"] .device .hero-title { font-weight: 700; letter-spacing: -0.03em; }
 
 /* Botones: píldoras; los secundarios grises con texto azul, como "VER" */

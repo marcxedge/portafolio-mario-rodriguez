@@ -211,6 +211,7 @@
   :is(#experiencia, #proyecto) .tl-row > .tl-rail { width: 10px; height: 17px; align-self: flex-start; margin: 0; }
   :is(#experiencia, #proyecto) .tl-row .tl-txt strong { font-size: .82rem; }
   #experiencia :is(.tl-row, .tl-emp) .tl-txt small { font-size: .7rem; }
+  #experiencia .tl-row .tl-dur { flex-basis: 100%; }   /* el tiempo en el cargo, siempre en su propia línea */
   :is(#experiencia, #proyecto) .tl-row .tl-go { margin: -1px -2px 0 0; font-size: 18px; transition: transform .2s, color .2s; }
   :is(#experiencia, #proyecto) .tl-row.is-on .tl-go { transform: rotate(180deg); }
 
@@ -242,21 +243,9 @@
   #experiencia .tl-pane .job-points ~ .tags .tag-ico { width: 18px; height: 18px; padding: 2px; }
   #experiencia .tl-pane .job-project img { width: 32px; height: 32px; }
 
-  /* Empleos y estudios: el borde de la empresa envuelve todo y, dentro, el fondo del puesto elegido baja y
-     llena la zona del detalle. La tira invade el marco del panel (12 px) para que ficha y zona se toquen */
-  #experiencia .tl-split { --puesto: color-mix(in srgb, var(--text) 5%, var(--surface));   /* el mismo de las fichas sin elegir */ }
-  #experiencia .tl-list { padding-bottom: 26px; margin-bottom: -15px; pointer-events: none; }
-  #experiencia .tl-empresa { pointer-events: auto; }
-  #experiencia .tl-pane { padding: 12px; }
-  #experiencia .tl-pane > .project-entry { padding: 18px 20px 20px; border-radius: 10px; background: var(--puesto); }
-  #experiencia .tl-row.is-on { margin-bottom: -36px; padding-bottom: 45px; border-radius: 10px 10px 0 0; background: var(--puesto); }
-  #experiencia .tl-row.is-on::before, #experiencia .tl-row.is-on::after { content: ""; position: absolute; display: block; top: auto; bottom: 2px; width: 8px; height: 8px; background: none; pointer-events: none; clip-path: inset(0); }
-  #experiencia .tl-row.is-on::before { left: auto; right: 100%; border-bottom-right-radius: 8px; box-shadow: 4px 4px 0 4px var(--puesto); }
-  #experiencia .tl-row.is-on::after { left: 100%; right: auto; border-bottom-left-radius: 8px; box-shadow: -4px 4px 0 4px var(--puesto); }
-  /* Primer y último puesto: la ficha cae recta sobre la esquina de la zona */
-  #experiencia .tl-empresa:first-child .tl-emp + .tl-row.is-on::before, #experiencia .tl-empresa:last-child .tl-row.is-on:last-of-type::after { display: none; }
-  #experiencia .tl-split:has(.tl-empresa:first-child .tl-emp + .tl-row.is-on) .project-entry { border-top-left-radius: 0; }
-  #experiencia .tl-split:has(.tl-empresa:last-child .tl-row.is-on:last-of-type) .project-entry { border-top-right-radius: 0; }
+  /* Empleos y estudios: el puesto elegido no lleva fondo propio, se funde con el de su descripción; los demás siguen en gris */
+  #experiencia .tl-pane { padding: 26px 30px 30px; }
+  #experiencia .tl-row.is-on { padding-top: 8px; border-top: 3px solid color-mix(in srgb, var(--accent) 16%, transparent); background: none; }   /* solo una línea de acento por arriba */
 
   /* Proyectos: cada tarjeta es una app, toda pulsable, con su estado bajo las fechas */
   #proyecto .tl-list { grid-auto-columns: max(240px, calc((100% - 20px) / 3)); }   /* tres por fila: las dos filas quedan alineadas */
@@ -266,6 +255,7 @@
   #proyecto .tl-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 6px 12px; padding: 0; align-items: center; background: none; }
   #proyecto .tl-row:is(:hover, .is-on) { border-color: transparent; background: none; }
   #proyecto .tl-row::after { content: ""; position: absolute; inset: -13px; border-radius: 16px; }
+  #proyecto .tl-empresa { grid-template-rows: 1fr; }   /* sin cabecera de empresa: una sola fila, sin hueco debajo */
   #proyecto .tl-empresa:not(:has(.is-on)):hover { background: var(--surface); }
   #proyecto .tl-row .tl-icon { width: 44px; height: 44px; grid-row: 1 / span 2; align-self: start; }
   #proyecto .tl-row .tl-txt strong { font-size: .95rem; }

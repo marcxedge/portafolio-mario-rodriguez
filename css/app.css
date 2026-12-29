@@ -78,7 +78,6 @@ body { background: var(--bg); }
 .app-block { padding: 26px 0; border-bottom: 1px solid var(--border); }
 .app-block:last-child { border-bottom: 0; }
 
-.screen .section-tag { font-size: 0.7rem; }
 .screen .section-title { font-size: 1.45rem; margin-bottom: 20px; max-width: none; }
 
 /* Hero */
@@ -438,7 +437,6 @@ body { background: var(--bg); }
   border-radius: 3px;
   background: var(--accent);
 }
-.device .section-tag,
 .device .project-kicker { color: var(--accent-ink); letter-spacing: 0.12em; }
 
 /* Cards: quiet by default, gradient outline only on hover or selection */
