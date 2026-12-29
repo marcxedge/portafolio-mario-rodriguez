@@ -238,8 +238,6 @@
 }
 
 /* ---------- Acceso permanente a la guía ---------- */
-:root:not([data-platform="ios"]) .device :is(.app-ico--guia, .launcher-search) .mo-ios,
-:root[data-platform="ios"] .device :is(.app-ico--guia, .launcher-search) .mo-android { display: none; }
 
 /* App "Guía" en el escritorio: color plano de acento, sin degradado */
 .device .app-ico--guia { background: var(--accent); color: var(--on-accent); }

@@ -54,7 +54,8 @@ html body .device .launcher-search {
   color: var(--text-mute);
   text-align: left;
 }
-html body .device .launcher-search .material-symbols-rounded { color: var(--text); }
+/* Marc a una tinta, del tamaño que tenía el icono de chat */
+html body .device .launcher-search .marc-ico { flex: none; color: var(--text); }
 
 /* ---------- Android (Pixel, Material You) ---------- */
 html:not([data-platform="ios"]) body .device .launcher .launcher-time {
@@ -78,7 +79,7 @@ html:not([data-platform="ios"]) body .device .launcher-search {
   font-size: 1rem;
 }
 html:not([data-platform="ios"]) body .device .launcher-search:hover { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
-html:not([data-platform="ios"]) body .device .launcher-search .material-symbols-rounded { font-size: 24px; }
+html:not([data-platform="ios"]) body .device .launcher-search .marc-ico { width: 24px; height: 24px; }
 
 /* ---------- iOS (iPhone) ---------- */
 html[data-platform="ios"] body .device .launcher { padding-left: 20px; padding-right: 20px; }
@@ -132,7 +133,7 @@ html[data-platform="ios"] body .device .launcher-search {
   font-weight: 500;
   color: var(--text);
 }
-html[data-platform="ios"] body .device .launcher-search .material-symbols-rounded { font-size: 17px; }
+html[data-platform="ios"] body .device .launcher-search .marc-ico { width: 17px; height: 17px; }
 
 @media (prefers-reduced-transparency: reduce) {
   html body .device .launcher :is(.launcher-clock, .launcher-search) {
