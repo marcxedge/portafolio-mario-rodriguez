@@ -171,6 +171,10 @@ html:root[data-platform] body .device .appbar .cv-download { position: relative;
 html:root[data-platform] body .device .appbar .cv-download svg { width: 16px; height: 16px; }
 html:root[data-platform] body .device :is(.appbar-actions, .mock-actions) :is(.appbar-more, .cv-download)::before { content: ""; position: absolute; inset: -6px -3px; }
 
+/* Título, en proporción con los controles */
+html:root[data-platform] body .device .appbar .appbar-brand { font-size: 1.2rem; }
+@container device (max-width: 599px) { html:root[data-platform] body .device .appbar .appbar-brand { font-size: .925rem; } }
+
 /* La barrita de Mi CV (idioma y descarga), igual */
 html:root[data-platform] body .device .cv-bar { padding-block: 6px; }
 html:root[data-platform] body .device .cv-bar :is(.cv-langs, .cv-dl) { box-sizing: border-box; height: var(--alto-barra); min-height: 0; }
