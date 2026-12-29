@@ -13,11 +13,15 @@
   const esEn = () => document.documentElement.lang === 'en';
   const ancho = () => (document.querySelector('.device')?.clientWidth || innerWidth);
 
-  const rango = (txt) => {
+  // [inicio, fin] en meses desde el año 0
+  const tramo = (txt) => {
     const m = [...txt.matchAll(/([A-Za-zé]{3})[a-zé]*\.? (\d{4})/g)].map(x => +x[2] * 12 + (MES[x[1].toLowerCase()] ?? 0));
     if (!m.length) return null;
-    const fin = /presente|present/i.test(txt) ? nowM : (m[1] ?? m[0]);
-    return fin - m[0] + 1;
+    return [m[0], /presente|present|actualidad/i.test(txt) ? nowM : (m[1] ?? m[0])];
+  };
+  const rango = (txt) => {
+    const t = tramo(txt);
+    return t && Math.max(0, t[1] - t[0] + 1);   // 0: todavía no ha empezado
   };
   const duracion = (n, en) => {
     if (!n) return '';
@@ -56,6 +60,51 @@
             </div>${g.map(f => f.html).join('')}
           </div>`;
   };
+
+  /* ---------- Ficha abierta: el título y las fechas pasan al detalle y aquí quedan el tiempo y su lugar en la línea ---------- */
+  const abierta = (fecha, dur, estudio, en) => {
+    const inicio = fecha.split(' – ')[0].replace(' ', '\u00a0');
+    const texto = dur ? dur.replace(/(\d+) /g, '$1\u00a0') : `${en ? 'Since' : 'Desde'} ${en ? inicio : inicio.toLowerCase()}`;
+    const rotulo = estudio ? (en ? 'Duration' : 'Duración') : (en ? 'In the role' : 'En el cargo');
+    return `<span class="tl-abierta" aria-hidden="true"><small>${rotulo}</small><b>${esc(texto)}</b><span class="tl-linea"><em></em><i></i><em></em></span></span>`;
+  };
+  // La línea va del primer inicio al último fin; el tramo de cada ficha queda encendido en la suya.
+  // Los estilos se ponen por propiedad: la CSP no deja estilos escritos en el HTML.
+  const pintarLineas = (list, filas) => {
+    const ts = filas.map(f => tramo(f.fecha)).map(t => t && [t[0], Math.max(t[1], t[0]) + 1]);
+    if (ts.some(t => !t)) return;
+    const a = Math.min(...ts.map(t => t[0])), z = Math.max(...ts.map(t => t[1]));
+    list.querySelectorAll('.tl-linea').forEach((linea, yo) => {
+      const [desde, hasta] = linea.querySelectorAll('em');
+      desde.textContent = Math.floor(a / 12);
+      hasta.textContent = Math.floor((z - 1) / 12);
+      linea.querySelector('i').replaceChildren(...ts.map((t, k) => {
+        const u = document.createElement('u');
+        u.className = k === yo ? 'es-este' : '';
+        u.dataset.titulo = filas[k].titulo;
+        u.dataset.fecha = filas[k].fecha;
+        u.style.left = `${(t[0] - a) / (z - a) * 100}%`;
+        u.style.width = `${(t[1] - t[0]) / (z - a) * 100}%`;
+        return u;
+      }));
+    });
+  };
+  // Globo con el puesto y sus años al pasar el ratón por un tramo
+  const globo = document.createElement('div');
+  globo.className = 'tl-globo';
+  globo.setAttribute('aria-hidden', 'true');
+  document.addEventListener('pointerover', (e) => {
+    const u = e.pointerType === 'mouse' && e.target.closest?.('.tl-linea u');
+    globo.classList.toggle('is-visible', !!u);
+    if (!u) return;
+    if (!globo.isConnected) document.querySelector('.device').append(globo);
+    const titulo = document.createElement('strong');
+    titulo.textContent = u.dataset.titulo;
+    globo.replaceChildren(titulo, u.dataset.fecha);
+    const r = u.getBoundingClientRect(), medio = globo.offsetWidth / 2;
+    globo.style.left = `${Math.max(8 + medio, Math.min(innerWidth - 8 - medio, r.left + r.width / 2))}px`;
+    globo.style.top = `${r.bottom + 2}px`;
+  });
 
   /* ---------- Cada timeline ---------- */
   const montar = (nav) => {
@@ -134,6 +183,13 @@
         const chip = panel?.querySelector('.status-chip');
         const img = t.querySelector('img');
         const dur = duracion(rango(fecha), en);
+        // El nombre de la empresa ya está arriba, junto al logo: en el detalle queda solo para el lector de pantalla
+        if (empresa && !empresa.firstElementChild && lugar !== empresa.textContent) {
+          const nombre = document.createElement('span');
+          nombre.className = 'tl-ya-arriba';
+          nombre.textContent = `${lugar} · `;
+          empresa.replaceChildren(nombre, empresa.textContent.slice(nombre.textContent.length));
+        }
         const html = `
           <button type="button" class="tl-row" data-i="${i}" aria-controls="${t.dataset.target}">
             <span class="tl-rail" aria-hidden="true"><span class="tl-node"></span></span>
@@ -142,14 +198,15 @@
               <strong>${esc(ctrl.titulo(i))}</strong>
               ${lugar ? `<span class="tl-org">${esc(lugar)}</span>` : ''}
               <small><span class="tl-date">${esc(fecha).replace(/([A-Za-zé]{3,}\.?) (\d{4})/g, '$1\u00a0$2')}</span>${dur ? `<span class="tl-dur">${dur}</span>` : ''}</small>
-            </span>
+            </span>${empresa ? abierta(fecha, dur, !!panel.querySelector('.edu-body'), en) : ''}
             ${chip ? `<span class="status-chip" data-state="${chip.dataset.state}">${esc(chip.textContent.trim())}</span>` : ''}
             <span class="tl-go material-symbols-rounded" aria-hidden="true">expand_more</span>
           </button>`;
-        return { html, fecha, img: img.getAttribute('src'), empresa: empresa ? lugar : '', sitio: empresa ? empresa.textContent.split(' · ').slice(1).join(' · ') : '' };
+        return { html, fecha, titulo: ctrl.titulo(i), img: img.getAttribute('src'), empresa: empresa ? lugar : '', sitio: empresa ? empresa.textContent.split(' · ').slice(1).join(' · ') : '' };
       });
       list.classList.toggle('por-empresa', filas.some(f => f.empresa));
       list.innerHTML = porEmpresa(filas).map(g => (g[0].empresa ? tarjeta(g, en) : `<div class="tl-empresa" role="presentation">${g[0].html}</div>`)).join('');
+      if (list.classList.contains('por-empresa')) pintarLineas(list, filas);
       sync();
     };
 
@@ -195,10 +252,49 @@
       else if (r.right > l.right) list.scrollLeft += r.right - l.right;
     };
 
+    /* El título y las fechas viajan entre la ficha y el detalle. Se mueve una copia, colocada
+       respecto al bloque, así que el desplazamiento de la página no la descoloca. */
+    let vuelos = [];
+    const extremos = (i) => {
+      const fila = ctrl.fila(i), panel = entradas[i];
+      return {
+        ficha: [fila.querySelector('.tl-txt strong'), fila.querySelector('.tl-date')],
+        detalle: [panel.querySelector('h3'), panel.querySelector('.timeline-date, .edu-date')],
+      };
+    };
+    const medir = (el) => {
+      const r = el.getBoundingClientRect(), b = split.getBoundingClientRect(), c = getComputedStyle(el);
+      const px = parseFloat(c.paddingLeft), py = parseFloat(c.paddingTop);
+      return { x: r.left - b.left + px, y: r.top - b.top + py, ancho: r.width - 2 * px, tam: parseFloat(c.fontSize), color: c.color, c };
+    };
+    const volar = (de, el) => {
+      const a = medir(el);
+      if (a.ancho <= 0 || de.ancho <= 0) return;
+      const copia = document.createElement('span');
+      copia.className = 'tl-vuelo';
+      copia.setAttribute('aria-hidden', 'true');
+      copia.textContent = el.textContent.trim();
+      Object.assign(copia.style, { width: `${Math.ceil(a.ancho) + 1}px`, font: a.c.font, letterSpacing: a.c.letterSpacing });
+      split.append(copia);
+      el.classList.add('is-volando');
+      const anim = copia.animate(
+        [{ transform: `translate(${de.x}px, ${de.y}px) scale(${de.tam / a.tam})`, color: de.color }, { transform: `translate(${a.x}px, ${a.y}px)`, color: a.color }],
+        { duration: 380, easing: 'cubic-bezier(.3, 0, 0, 1)', fill: 'both' });
+      const fin = () => { anim.onfinish = null; anim.cancel(); copia.remove(); el.classList.remove('is-volando'); };
+      anim.onfinish = fin;
+      vuelos.push(fin);
+    };
+
     const elegir = (i) => {
+      const cierra = i === activo() && !cerrado;
+      const conVuelo = list.classList.contains('por-empresa') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      vuelos.forEach(parar => parar());
+      vuelos = [];
+      const origen = conVuelo && extremos(i)[cierra ? 'detalle' : 'ficha'].map(medir);
       // Tocar la fila abierta la pliega; tocar otra la abre
-      cerrado = i === activo() ? !cerrado : false;
+      cerrado = cierra;
       ctrl.activar(i);
+      if (origen) extremos(i)[cierra ? 'ficha' : 'detalle'].forEach((el, k) => volar(origen[k], el));
       if (cerrado) return;
       if (ancha()) verTarjeta(i); else verFila(i);
     };

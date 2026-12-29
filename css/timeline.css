@@ -121,7 +121,7 @@
 .tl-list.is-accordion.is-closed .tl-row.is-on .tl-go { color: var(--text-mute); }
 @keyframes tl-acc-in { from { opacity: 0; transform: translateY(-6px); } }
 
-@media (prefers-reduced-motion: reduce) { .tl-row, .tl-node, .tl-go, .tl-list.is-accordion .tl-go { transition: none; } .tl-pane > .project-entry, .tl-list .project-entry { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tl-abierta, .tl-abierta b, .tl-linea, .tl-linea u.es-este::before { animation: none !important; } .tl-row, .tl-node, .tl-go, .tl-list.is-accordion .tl-go { transition: none; } .tl-pane > .project-entry, .tl-list .project-entry { animation: none !important; } }
 
 /* En el detalle abierto (puesto, estudio o proyecto) el logo se repite: ya está en la fila de la lista */
 :is(.tl-list, .tl-pane) :is(.timeline-card .timeline-head > .company-logo, .edu-card .edu-logo, .project-card .project-header > .project-app-icon) { display: none !important; }
@@ -180,6 +180,48 @@
 .por-empresa.is-accordion .tl-corto, .por-empresa:not(.is-accordion) .tl-sitio { display: none; }
 .tira-nav { display: none; }
 .tl-list:not(.por-empresa) .tl-empresa:not(:first-child) { border-top: 1px solid var(--border); }
+
+/* ---------- Ficha abierta: el tiempo en el cargo y su tramo en la línea ----------
+   El título y las fechas se van al detalle (js/timeline.js) y siguen aquí para el lector de pantalla. */
+.tl-abierta { display: none; }
+.tl-abierta small { color: var(--accent-ink); font-weight: 600; }
+.tl-abierta b { color: var(--text); font-weight: 600; letter-spacing: -.01em; }
+.tl-linea i { position: relative; display: block; height: 14px; }
+.tl-linea i::before, .tl-linea u::before { content: ""; position: absolute; inset: 4px 0; border-radius: 3px; background: color-mix(in srgb, var(--text) 9%, transparent); }
+.tl-linea u { position: absolute; inset-block: 0; min-width: 5px; }
+.tl-linea u::before { inset-inline: 0 1px; background: color-mix(in srgb, var(--text) 22%, transparent); transition: background .15s; }
+.tl-linea u:hover::before { background: color-mix(in srgb, var(--text) 45%, transparent); }
+.tl-linea u.es-este::before { background: var(--accent); transform-origin: left; animation: tl-tramo .5s .2s cubic-bezier(.2, 0, 0, 1) backwards; }
+.tl-linea em { font-size: .66rem; font-style: normal; line-height: 1; color: var(--text-mute); }
+.tl-ya-arriba { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tl-globo { position: fixed; z-index: 20; padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: .74rem; line-height: 1.35; text-align: center; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transform: translateX(-50%); transition: opacity .15s, visibility .15s; }
+.tl-globo strong { display: block; font-weight: 600; }
+.tl-globo.is-visible { opacity: 1; visibility: visible; }
+.tl-split:has(.por-empresa) { position: relative; }
+.tl-vuelo { position: absolute; z-index: 2; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.is-volando { visibility: hidden; }
+@keyframes tl-tramo { from { transform: scaleX(0); } }
+@keyframes tl-aparece { from { opacity: 0; transform: translateY(6px); } }
+@keyframes tl-funde { from { opacity: 0; } }
+
+/* Móvil: la ficha abierta se queda en dos líneas (rótulo con el tiempo, y la línea) */
+.por-empresa.is-accordion:not(.is-closed) .tl-row.is-on { grid-template-columns: 40px auto minmax(0, 1fr) auto; align-items: center; min-height: 0; padding-block: 9px 7px; row-gap: 3px; }
+.por-empresa.is-accordion:not(.is-closed) .tl-row.is-on > .tl-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.por-empresa.is-accordion:not(.is-closed) .tl-row.is-on > .status-chip { display: none; }
+.por-empresa.is-accordion:not(.is-closed) .tl-row.is-on > .tl-rail { grid-row: 1; }
+.por-empresa.is-accordion:not(.is-closed) .tl-row.is-on > .tl-go { grid-column: 4; grid-row: 1; }
+.por-empresa.is-accordion:not(.is-closed) .tl-row.is-on > .tl-abierta { display: contents; }
+.por-empresa.is-accordion .tl-abierta small { grid-column: 2; grid-row: 1; font-size: .78rem; }
+.por-empresa.is-accordion .tl-abierta b { grid-column: 3; grid-row: 1; font-size: .92rem; animation: tl-aparece .3s .1s both; }
+.por-empresa.is-accordion .tl-linea { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; gap: 8px; animation: tl-funde .3s .1s both; }
+.por-empresa.is-accordion .tl-linea i { flex: 1; }
+/* En el detalle, el título arriba y las fechas con su estado en una sola línea */
+.device .por-empresa.is-accordion .project-entry :is(.timeline-head > div:not(.company-logo), .edu-body) { display: flex; flex-flow: row wrap; align-items: center; gap: 6px 8px; }
+.device .por-empresa.is-accordion .project-entry :is(.timeline-head > div, .edu-body) > * { margin: 0; }
+.device .por-empresa.is-accordion .project-entry :is(.timeline-head, .edu-body) h3 { order: -1; flex: 0 0 100%; }
+.device .por-empresa.is-accordion .project-entry .edu-body > .edu-note { flex: 0 0 100%; }
+.device .por-empresa.is-accordion .project-entry .edu-date { padding: 4px 12px; border-radius: 999px; }
+:root[data-anim] #experiencia .tl-list.is-accordion:not(.is-closed) .project-entry.is-active { animation: tl-funde .3s; transition: height 320ms cubic-bezier(.3, 0, 0, 1); }
 
 /* ---------- Pantalla ancha: tira de tarjetas por empresa y detalle debajo ---------- */
 @container device (min-width: 840px) {
@@ -245,7 +287,16 @@
 
   /* Empleos y estudios: el puesto elegido no lleva fondo propio, se funde con el de su descripción; los demás siguen en gris */
   #experiencia .tl-pane { padding: 26px 30px 30px; }
-  #experiencia .tl-row.is-on { padding-top: 8px; border-top: 3px solid color-mix(in srgb, var(--accent) 16%, transparent); background: none; }   /* solo una línea de acento por arriba */
+  #experiencia .tl-row.is-on { padding-top: 7px; border-top: 3px solid color-mix(in srgb, var(--accent) 16%, transparent); background: none; }   /* solo una línea de acento por arriba */
+  #experiencia .tl-empresa:has(.tl-row.is-on) { padding-bottom: 27px; }   /* abierta o cerrada, la ficha mide lo mismo */
+  #experiencia .tl-row.is-on > .tl-txt { opacity: 0; }
+  #experiencia .tl-row.is-on > .tl-abierta { position: absolute; inset: 7px 10px 9px; display: flex; flex-direction: column; animation: tl-aparece .3s .12s both; }
+  .tl-abierta small { padding: 0 24px 0 19px; font-size: .74rem; line-height: 17px; }
+  .tl-abierta b { margin-block: auto 1px; font-size: clamp(1.02rem, 1.45cqw, 1.35rem); line-height: 1.05; }
+  .tl-linea { display: grid; grid-template-columns: 1fr auto; }
+  .tl-linea i { grid-column: 1 / -1; grid-row: 1; }
+  .tl-linea em { grid-row: 2; margin-top: -1px; }
+  #experiencia .tl-pane > .project-entry { animation: tl-funde .3s; }
 
   /* Proyectos: cada tarjeta es una app, toda pulsable, con su estado bajo las fechas */
   #proyecto .tl-list { grid-auto-columns: max(240px, calc((100% - 20px) / 3)); }   /* tres por fila: las dos filas quedan alineadas */
