@@ -81,7 +81,7 @@
 <link rel="preload" href="assets/fonts/Roboto-latin-41ca6b7e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Una sola hoja (css/bundle.css), generada con node scripts/build-css.mjs a partir de css/*.css: edita css/*.css y vuelve a generarla. -->
-<link rel="stylesheet" href="css/bundle.css?v=14c2136f">
+<link rel="stylesheet" href="css/bundle.css?v=512856b1">
 <!-- Sin JavaScript: sin arranque ni escritorio; el portafolio se ve como una página normal y se puede leer entero -->
 <noscript>
 <style>
@@ -302,7 +302,7 @@ html body .device.is-home > .screens { display: block !important; }
       <div class="apps-panel" id="apps-movil" role="tabpanel" aria-labelledby="tab-apps-movil">
       <h3 class="apps-titulo"><span class="material-symbols-rounded" aria-hidden="true">smartphone</span><span data-i18n="projectsSection.tabMobile">Apps móviles</span></h3>
       <div class="projects-timeline-nav" role="tablist" aria-label="Proyectos">
-        <button class="project-thumb" role="tab" data-target="project-tesis" aria-selected="false">
+        <button class="project-thumb" role="tab" data-target="project-tesis" data-etapa="1" aria-selected="false">
           <img loading="lazy" decoding="async" class="thumb-icon thumb-icon--padded" src="assets/img/icon-tesis.webp" width="256" height="235" alt="App Lenguaje de Señas">
           <div class="thumb-dot"></div>
           <div class="thumb-label">
@@ -311,7 +311,7 @@ html body .device.is-home > .screens { display: block !important; }
             <span class="thumb-date" data-i18n="project1.date">Jul 2022 – Ago 2023</span>
           </div>
         </button>
-        <button class="project-thumb" role="tab" data-target="project-amobile" aria-selected="false">
+        <button class="project-thumb" role="tab" data-target="project-amobile" data-etapa="3" aria-selected="false">
           <img loading="lazy" decoding="async" class="thumb-icon thumb-icon--padded" src="assets/img/icon-amobile.webp" width="256" height="256" alt="AMobile 7">
           <div class="thumb-dot"></div>
           <div class="thumb-label">
@@ -320,7 +320,7 @@ html body .device.is-home > .screens { display: block !important; }
             <span class="thumb-date" data-i18n="project3.date">Abr 2026 – Sep 2026</span>
           </div>
         </button>
-        <button class="project-thumb" role="tab" data-target="project-liftxto" aria-selected="false">
+        <button class="project-thumb" role="tab" data-target="project-liftxto" data-etapa="2" aria-selected="false">
           <img loading="lazy" decoding="async" class="thumb-icon" src="assets/img/icon-liftxto.webp" width="256" height="256" alt="Lift.xto">
           <div class="thumb-dot"></div>
           <div class="thumb-label">
@@ -770,7 +770,7 @@ html body .device.is-home > .screens { display: block !important; }
       <div class="apps-panel" id="apps-web" role="tabpanel" aria-labelledby="tab-apps-web" hidden>
       <h3 class="apps-titulo"><span class="material-symbols-rounded" aria-hidden="true">language</span><span data-i18n="projectsSection.tabWeb">Apps web</span></h3>
       <div class="projects-timeline-nav" role="tablist" aria-label="Proyectos web" data-i18n-attr="aria-label:projectsSection.tabWeb">
-        <button class="project-thumb" role="tab" data-target="project-tramo" aria-selected="false">
+        <button class="project-thumb" role="tab" data-target="project-tramo" data-etapa="2" aria-selected="false">
           <img loading="lazy" decoding="async" class="thumb-icon" src="assets/img/tramo/icon-tramo.webp" width="256" height="256" alt="Tramo">
           <div class="thumb-dot"></div>
           <div class="thumb-label">
@@ -1528,7 +1528,7 @@ html body .device.is-home > .screens { display: block !important; }
 <script src="js/main.js?v=94"></script>
 <script src="js/app.js?v=118"></script>
 <script src="js/platform.js?v=85"></script>
-<script src="js/timeline.js?v=110"></script>
+<script src="js/timeline.js?v=111"></script>
 <script src="js/apps-tabs.js?v=87"></script>
 <script src="js/tactil.js?v=85"></script>
 <script src="js/toggles.js?v=93"></script>

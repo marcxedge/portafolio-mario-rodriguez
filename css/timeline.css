@@ -121,7 +121,7 @@
 .tl-list.is-accordion.is-closed .tl-row.is-on .tl-go { color: var(--text-mute); }
 @keyframes tl-acc-in { from { opacity: 0; transform: translateY(-6px); } }
 
-@media (prefers-reduced-motion: reduce) { .tl-abierta, .tl-abierta b, .tl-linea, .tl-linea u.es-este::before { animation: none !important; } .tl-row, .tl-node, .tl-go, .tl-list.is-accordion .tl-go { transition: none; } .tl-pane > .project-entry, .tl-list .project-entry { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tl-abierta, .tl-abierta b, .tl-linea, .tl-linea u.es-este::before, .tl-resto { animation: none !important; } .tl-row, .tl-node, .tl-go, .tl-list.is-accordion .tl-go { transition: none; } .tl-pane > .project-entry, .tl-list .project-entry { animation: none !important; } }
 
 /* En el detalle abierto (puesto, estudio o proyecto) el logo se repite: ya está en la fila de la lista */
 :is(.tl-list, .tl-pane) :is(.timeline-card .timeline-head > .company-logo, .edu-card .edu-logo, .project-card .project-header > .project-app-icon) { display: none !important; }
@@ -197,9 +197,20 @@
 .tl-globo { position: fixed; z-index: 20; padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: .74rem; line-height: 1.35; text-align: center; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transform: translateX(-50%); transition: opacity .15s, visibility .15s; }
 .tl-globo strong { display: block; font-weight: 600; }
 .tl-globo.is-visible { opacity: 1; visibility: visible; }
-.tl-split:has(.por-empresa) { position: relative; }
+.tl-split { position: relative; }
 .tl-vuelo { position: absolute; z-index: 2; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
 .is-volando { visibility: hidden; }
+/* Proyectos: tres etapas del mismo ancho, encendidas hasta la que alcanzó */
+.tl-etapas i, .tl-etapas em { min-width: 0; }
+.tl-etapas u { width: calc(100% / 3); }
+.tl-etapas u:nth-child(2) { left: calc(100% / 3); }
+.tl-etapas u:nth-child(3) { left: calc(200% / 3); }
+.tl-etapas u::before { inset-inline: 0 3px; }
+.tl-etapas u:last-child::before { inset-inline-end: 0; }
+.tl-etapas u.es-previa::before { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.tl-etapas em.es-este { color: var(--accent-ink); font-weight: 600; }
+.tl-resto { animation: tl-funde .3s .3s both; }
+
 @keyframes tl-tramo { from { transform: scaleX(0); } }
 @keyframes tl-aparece { from { opacity: 0; transform: translateY(6px); } }
 @keyframes tl-funde { from { opacity: 0; } }
@@ -221,7 +232,18 @@
 .device .por-empresa.is-accordion .project-entry :is(.timeline-head, .edu-body) h3 { order: -1; flex: 0 0 100%; }
 .device .por-empresa.is-accordion .project-entry .edu-body > .edu-note { flex: 0 0 100%; }
 .device .por-empresa.is-accordion .project-entry .edu-date { padding: 4px 12px; border-radius: 999px; }
-:root[data-anim] #experiencia .tl-list.is-accordion:not(.is-closed) .project-entry.is-active { animation: tl-funde .3s; transition: height 320ms cubic-bezier(.3, 0, 0, 1); }
+:root[data-anim] :is(#experiencia, #proyecto) .tl-list.is-accordion:not(.is-closed) .project-entry.is-active { animation: tl-funde .3s; transition: height 320ms cubic-bezier(.3, 0, 0, 1); }
+
+/* Proyectos en móvil: junto al icono, la etapa con el tiempo y su línea */
+.tl-row:has(.tl-etapas) > .tl-abierta { grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: baseline; }
+#proyecto .tl-abierta small { font-size: .78rem; line-height: 17px; }
+#proyecto .tl-abierta b { font-size: .92rem; line-height: 17px; }
+#proyecto .tl-etapas { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); }
+#proyecto .tl-etapas i { grid-column: 1 / -1; grid-row: 1; }
+#proyecto .tl-etapas em { grid-row: 2; margin-top: -1px; white-space: nowrap; }
+#proyecto .is-accordion:not(.is-closed) .tl-row.is-on > .tl-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#proyecto .is-accordion:not(.is-closed) .tl-row.is-on > .status-chip { display: none; }
+#proyecto .is-accordion:not(.is-closed) .tl-row.is-on > .tl-abierta { display: grid; flex: 1; min-width: 0; animation: tl-aparece .3s .12s both; }
 
 /* ---------- Pantalla ancha: tira de tarjetas por empresa y detalle debajo ---------- */
 @container device (min-width: 840px) {
@@ -288,15 +310,15 @@
   /* Empleos y estudios: el puesto elegido no lleva fondo propio, se funde con el de su descripción; los demás siguen en gris */
   #experiencia .tl-pane { padding: 26px 30px 30px; }
   #experiencia .tl-row.is-on { padding-top: 7px; border-top: 3px solid color-mix(in srgb, var(--accent) 16%, transparent); background: none; }   /* solo una línea de acento por arriba */
-  #experiencia .tl-empresa:has(.tl-row.is-on) { padding-bottom: 27px; }   /* abierta o cerrada, la ficha mide lo mismo */
+  :is(#experiencia, #proyecto) .tl-empresa:has(.tl-row.is-on) { padding-bottom: 27px; }   /* abierta o cerrada, la ficha mide lo mismo */
   #experiencia .tl-row.is-on > .tl-txt { opacity: 0; }
   #experiencia .tl-row.is-on > .tl-abierta { position: absolute; inset: 7px 10px 9px; display: flex; flex-direction: column; animation: tl-aparece .3s .12s both; }
-  .tl-abierta small { padding: 0 24px 0 19px; font-size: .74rem; line-height: 17px; }
-  .tl-abierta b { margin-block: auto 1px; font-size: clamp(1.02rem, 1.45cqw, 1.35rem); line-height: 1.05; }
-  .tl-linea { display: grid; grid-template-columns: 1fr auto; }
-  .tl-linea i { grid-column: 1 / -1; grid-row: 1; }
-  .tl-linea em { grid-row: 2; margin-top: -1px; }
-  #experiencia .tl-pane > .project-entry { animation: tl-funde .3s; }
+  #experiencia .tl-abierta small { padding: 0 24px 0 19px; font-size: .74rem; line-height: 17px; }
+  #experiencia .tl-abierta b { margin-block: auto 1px; font-size: clamp(1.02rem, 1.45cqw, 1.35rem); line-height: 1.05; }
+  #experiencia .tl-linea { display: grid; grid-template-columns: 1fr auto; }
+  #experiencia .tl-linea i { grid-column: 1 / -1; grid-row: 1; }
+  #experiencia .tl-linea em { grid-row: 2; margin-top: -1px; }
+  :is(#experiencia, #proyecto) .tl-pane > .project-entry { animation: tl-funde .3s; }
 
   /* Proyectos: cada tarjeta es una app, toda pulsable, con su estado bajo las fechas */
   #proyecto .tl-list { grid-auto-columns: max(240px, calc((100% - 20px) / 3)); }   /* tres por fila: las dos filas quedan alineadas */
@@ -312,6 +334,8 @@
   #proyecto .tl-row .tl-txt strong { font-size: .95rem; }
   #proyecto .tl-row .status-chip { display: inline-flex; grid-column: 2; grid-row: 2; justify-self: start; margin: 0; }
   #proyecto .tl-row .tl-go { grid-column: 3; grid-row: 1; align-self: start; }
+  #proyecto .tl-row.is-on > :is(.tl-txt, .status-chip) { opacity: 0; }
+  #proyecto .tl-row.is-on > .tl-abierta { position: absolute; z-index: 1; inset: 0 0 0 56px; display: grid; align-content: space-between; animation: tl-aparece .3s .12s both; }
   #proyecto .tl-pane { padding: 22px 24px; }
   .device #proyecto .tl-pane .project-card { box-shadow: none; }
 

@@ -68,6 +68,21 @@
     const rotulo = estudio ? (en ? 'Duration' : 'Duración') : (en ? 'In the role' : 'En el cargo');
     return `<span class="tl-abierta" aria-hidden="true"><small>${rotulo}</small><b>${esc(texto)}</b><span class="tl-linea"><em></em><i></i><em></em></span></span>`;
   };
+  // Proyectos: hasta qué etapa llegó cada app (data-etapa: 1 prototipo, 2 pruebas, 3 publicada)
+  const etapas = (t, fecha, dur, estado, en) => {
+    const n = +t.dataset.etapa;
+    const web = !!t.closest('#apps-web');
+    const nombres = en ? ['Prototype', 'Testing', web ? 'Production' : 'Stores'] : ['Prototipo', 'Pruebas', web ? 'Producción' : 'Tiendas'];
+    const rotulo = (en ? ['Prototype', 'In testing', web ? 'In production' : 'On the stores'] : ['Prototipo', 'En pruebas', web ? 'En producción' : 'En tiendas'])[n - 1];
+    const sigue = /presente|present/i.test(fecha);
+    const nota = (k) => {
+      if (k < n) return en ? 'Completed' : 'Superada';
+      if (k === n) return `${sigue ? (en ? 'Current stage' : 'Etapa actual') : (en ? 'Last stage' : 'Última etapa')}: ${estado}`;
+      return sigue ? (en ? 'Not yet' : 'Aún no') : (en ? 'Did not reach this stage' : 'No llegó a esta etapa');
+    };
+    const clase = (k) => (k === n ? 'es-este' : k < n ? 'es-previa' : '');
+    return `<span class="tl-abierta" aria-hidden="true"><small>${rotulo}</small><b>${esc(dur.replace(/(\d+) /g, '$1\u00a0'))}</b><span class="tl-linea tl-etapas"><i>${nombres.map((e, k) => `<u class="${clase(k + 1)}" data-titulo="${esc(e)}" data-fecha="${esc(nota(k + 1))}"></u>`).join('')}</i>${nombres.map((e, k) => `<em class="${clase(k + 1)}">${e}</em>`).join('')}</span></span>`;
+  };
   // La línea va del primer inicio al último fin; el tramo de cada ficha queda encendido en la suya.
   // Los estilos se ponen por propiedad: la CSP no deja estilos escritos en el HTML.
   const pintarLineas = (list, filas) => {
@@ -182,6 +197,16 @@
         const lugar = (empresa?.textContent || '').split(' · ')[0].trim();
         const chip = panel?.querySelector('.status-chip');
         const img = t.querySelector('img');
+        // Proyectos: el nombre de la ficha viaja hasta el principio del título del detalle; el resto aparece a su lado
+        const titulo = panel?.querySelector('.project-header h3');
+        if (titulo && !titulo.firstElementChild && titulo.textContent.startsWith(ctrl.titulo(i))) {
+          const nombre = document.createElement('span'), resto = document.createElement('span');
+          nombre.className = 'tl-nombre';
+          nombre.textContent = ctrl.titulo(i);
+          resto.className = 'tl-resto';
+          resto.textContent = titulo.textContent.slice(nombre.textContent.length);
+          titulo.replaceChildren(nombre, resto);
+        }
         const dur = duracion(rango(fecha), en);
         // El nombre de la empresa ya está arriba, junto al logo: en el detalle queda solo para el lector de pantalla
         if (empresa && !empresa.firstElementChild && lugar !== empresa.textContent) {
@@ -198,7 +223,7 @@
               <strong>${esc(ctrl.titulo(i))}</strong>
               ${lugar ? `<span class="tl-org">${esc(lugar)}</span>` : ''}
               <small><span class="tl-date">${esc(fecha).replace(/([A-Za-zé]{3,}\.?) (\d{4})/g, '$1\u00a0$2')}</span>${dur ? `<span class="tl-dur">${dur}</span>` : ''}</small>
-            </span>${empresa ? abierta(fecha, dur, !!panel.querySelector('.edu-body'), en) : ''}
+            </span>${empresa ? abierta(fecha, dur, !!panel.querySelector('.edu-body'), en) : t.dataset.etapa ? etapas(t, fecha, dur, chip?.textContent.trim() || '', en) : ''}
             ${chip ? `<span class="status-chip" data-state="${chip.dataset.state}">${esc(chip.textContent.trim())}</span>` : ''}
             <span class="tl-go material-symbols-rounded" aria-hidden="true">expand_more</span>
           </button>`;
@@ -259,7 +284,7 @@
       const fila = ctrl.fila(i), panel = entradas[i];
       return {
         ficha: [fila.querySelector('.tl-txt strong'), fila.querySelector('.tl-date')],
-        detalle: [panel.querySelector('h3'), panel.querySelector('.timeline-date, .edu-date')],
+        detalle: [panel.querySelector('.tl-nombre') || panel.querySelector('h3'), panel.querySelector('.timeline-date, .edu-date')],
       };
     };
     const medir = (el) => {
@@ -287,7 +312,7 @@
 
     const elegir = (i) => {
       const cierra = i === activo() && !cerrado;
-      const conVuelo = list.classList.contains('por-empresa') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const conVuelo = !matchMedia('(prefers-reduced-motion: reduce)').matches;
       vuelos.forEach(parar => parar());
       vuelos = [];
       const origen = conVuelo && extremos(i)[cierra ? 'detalle' : 'ficha'].map(medir);
