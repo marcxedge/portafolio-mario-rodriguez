@@ -127,7 +127,7 @@
     gap: 12px;
     width: 80px;
     min-height: 0;
-    padding: 108px 0 16px;
+    padding: calc(var(--appbar-h, 60px) + 8px) 0 16px;
     background: var(--console-bg, var(--bg));
   }
   :root:not([data-platform="ios"]) .device .tab { width: 80px; }
@@ -165,10 +165,12 @@
 :root[data-platform="ios"] .device .tab.is-active { color: var(--accent-ink); }
 
 /* ≥ 840: barra lateral de iPad (240 px, filas de 44, icono 22, texto 15) */
+:root { --lateral: 240px; }
+:root[data-lateral="corta"] { --lateral: 68px; }
 @container device (min-width: 840px) {
   /* Como en iPadOS: la barra lateral ocupa toda la altura y la barra de
      navegación solo cubre la columna de contenido */
-  :root[data-platform="ios"] .device .appbar { margin-left: 240px; }
+  :root[data-platform="ios"] .device .appbar { margin-left: var(--lateral); }
   :root[data-platform="ios"] .device .tabbar {
     position: absolute;
     left: 0; top: 0; bottom: 0;
@@ -176,8 +178,8 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    width: 240px;
-    padding: 52px 12px 16px;
+    width: var(--lateral);
+    padding: 60px 12px 16px;
     border-top: 0;
     border-right: 0.5px solid var(--border);
     background: color-mix(in srgb, var(--surface) 72%, transparent);
@@ -189,7 +191,7 @@
     justify-content: flex-start;
     gap: 12px;
     min-height: 44px;
-    padding: 0 12px;
+    padding: 0 11px;
     border-radius: 10px;
     font-size: 0.9375rem;
     color: var(--text);
@@ -197,8 +199,28 @@
   :root[data-platform="ios"] .device .tab svg { width: 22px; height: 22px; color: var(--accent-ink); }
   :root[data-platform="ios"] .device .tab.is-active { background: var(--accent) !important; color: var(--on-accent); }
   :root[data-platform="ios"] .device .tab.is-active svg { color: var(--on-accent); }
-  :root[data-platform="ios"] .device .screens { margin-left: 240px; }
+  :root[data-platform="ios"] .device .screens { margin-left: var(--lateral); }
+
+  /* Botón que contrae la barra a iconos: siempre en el mismo sitio, sobre los iconos */
+  :root[data-platform="ios"] .device .lateral-btn { position: absolute; top: 10px; left: 12px; display: grid; }
+  :root[data-platform="ios"] .device .tab svg { flex: none; }
+  :root[data-platform="ios"] .device :is(.tabbar, .appbar, .screens) { transition: width .28s cubic-bezier(.2, 0, 0, 1), margin-left .28s cubic-bezier(.2, 0, 0, 1); }
+  /* Contraída: el nombre de cada sección pasa a ser un globo al pasar el ratón o al llegar con el teclado */
+  :root[data-platform="ios"][data-lateral="corta"] .device .tab { position: relative; width: 44px; overflow: visible; }
+  html:root[data-platform="ios"][data-lateral="corta"] body .device .tab.tab > span {
+    position: absolute; z-index: 20; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
+    padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg);
+    max-width: none; overflow: visible; font-size: .74rem; font-weight: 500; line-height: 1.2; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .15s;
+  }
+  html:root[data-platform="ios"][data-lateral="corta"] body .device .tab.tab:focus-visible > span { opacity: 1; }
 }
+@media (hover: hover) { html:root[data-platform="ios"][data-lateral="corta"] body .device .tab.tab:hover > span { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { :root[data-platform="ios"] .device :is(.tabbar, .appbar, .screens) { transition: none; } }
+.lateral-btn { display: none; place-items: center; width: 44px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--accent-ink); cursor: pointer; }
+.lateral-btn:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.lateral-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lateral-btn svg { width: 22px; height: 22px; }
 
 /* ==========================================================================
    Contenido que se adapta al ancho real que le queda (sin el riel o la barra)
