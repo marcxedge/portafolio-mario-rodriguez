@@ -114,7 +114,9 @@
 :root:not([data-platform="ios"]) .device .tab span { color: var(--text-dim); font-weight: 500; }
 :root:not([data-platform="ios"]) .device .tab.is-active span { color: var(--text); font-weight: 700; }
 
-/* Medio y expandido: riel de 80 px (indicador 56×32, 12 px entre destinos) */
+/* Medio y expandido: riel de 80 px (indicador 56×32, 12 px entre destinos), o de 56 solo con iconos */
+:root { --riel: 80px; }
+:root[data-lateral="corta"] { --riel: 56px; }
 @container device (min-width: 600px) {
   :root:not([data-platform="ios"]) .device .appbar { position: relative; z-index: 4; }
   :root:not([data-platform="ios"]) .device .tabbar {
@@ -125,15 +127,35 @@
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    width: 80px;
+    width: var(--riel);
     min-height: 0;
     padding: calc(var(--appbar-h, 60px) + 8px) 0 16px;
     background: var(--console-bg, var(--bg));
   }
-  :root:not([data-platform="ios"]) .device .tab { width: 80px; }
+  :root:not([data-platform="ios"]) .device .tab { width: var(--riel); }
   :root:not([data-platform="ios"]) .device .tab svg { padding: 4px 16px; }
-  :root:not([data-platform="ios"]) .device .screens { margin-left: 80px; border-top-left-radius: 16px; overflow: clip; }
+  :root:not([data-platform="ios"]) .device .screens { margin-left: var(--riel); border-top-left-radius: 16px; overflow: clip; }
   :root:not([data-platform="ios"]) .device .to-top { right: 24px; }
+
+  /* Botón del menú sobre la columna del riel, y el de inicio sin círculo, como en Apple */
+  html:root:not([data-platform="ios"]) body .device .appbar { padding-left: calc((var(--riel) - 40px) / 2); }
+  :root:not([data-platform="ios"]) .device .lateral-btn--riel { display: grid; width: 40px; height: 34px; border-radius: 17px; color: var(--text); }
+  html:root:not([data-platform="ios"]) body .device .appbar .appbar-back { width: 34px; height: 34px; margin-left: 2px; border: 0; border-radius: 50%; background: none; color: var(--accent-ink); }
+  html:root:not([data-platform="ios"]) body .device .appbar .appbar-back:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+  html:root:not([data-platform="ios"]) body .device .appbar .appbar-back svg { width: 21px; height: 21px; }
+  :root:not([data-platform="ios"]) .device :is(.tabbar, .tab, .screens, .appbar) { transition: width .28s cubic-bezier(.2, 0, 0, 1), margin-left .28s cubic-bezier(.2, 0, 0, 1), padding-left .28s cubic-bezier(.2, 0, 0, 1); }
+
+  /* Contraído: el nombre pasa a ser un globo */
+  :root:not([data-platform="ios"])[data-lateral="corta"] .device .tabbar { gap: 8px; }
+  :root:not([data-platform="ios"])[data-lateral="corta"] .device .tab { position: relative; overflow: visible; }
+  :root:not([data-platform="ios"])[data-lateral="corta"] .device .tab svg { padding: 6px 12px; border-radius: 18px; }
+  html:root:not([data-platform="ios"])[data-lateral="corta"] body .device .tab.tab > span {
+    position: absolute; z-index: 20; left: calc(100% + 6px); top: 50%; transform: translateY(-50%);
+    padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg);
+    max-width: none; overflow: visible; font-size: .74rem; font-weight: 500; line-height: 1.2; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .15s;
+  }
+  html:root:not([data-platform="ios"])[data-lateral="corta"] body .device .tab.tab:focus-visible > span { opacity: 1; }
 }
 
 /* ==========================================================================
@@ -202,7 +224,7 @@
   :root[data-platform="ios"] .device .screens { margin-left: var(--lateral); }
 
   /* Botón que contrae la barra a iconos: siempre en el mismo sitio, sobre los iconos */
-  :root[data-platform="ios"] .device .lateral-btn { position: absolute; top: 10px; left: 12px; display: grid; }
+  :root[data-platform="ios"] .device .tabbar .lateral-btn { position: absolute; top: 10px; left: 12px; display: grid; }
   :root[data-platform="ios"] .device .tab svg { flex: none; }
   :root[data-platform="ios"] .device :is(.tabbar, .appbar, .screens) { transition: width .28s cubic-bezier(.2, 0, 0, 1), margin-left .28s cubic-bezier(.2, 0, 0, 1); }
   /* Contraída: el nombre de cada sección pasa a ser un globo al pasar el ratón o al llegar con el teclado */
@@ -215,8 +237,8 @@
   }
   html:root[data-platform="ios"][data-lateral="corta"] body .device .tab.tab:focus-visible > span { opacity: 1; }
 }
-@media (hover: hover) { html:root[data-platform="ios"][data-lateral="corta"] body .device .tab.tab:hover > span { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { :root[data-platform="ios"] .device :is(.tabbar, .appbar, .screens) { transition: none; } }
+@media (hover: hover) { html:root[data-lateral="corta"] body .device .tab.tab:hover > span { opacity: 1 !important; } }
+@media (prefers-reduced-motion: reduce) { html:root body .device :is(.tabbar, .tab, .appbar, .screens) { transition: none; } }
 .lateral-btn { display: none; place-items: center; width: 44px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--accent-ink); cursor: pointer; }
 .lateral-btn:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
 .lateral-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -385,7 +407,7 @@
     min-width: 344px;
     max-width: min(672px, calc(100% - 48px));
   }
-  :root:not([data-platform="ios"]) .device:not(.is-home) .platform-toast { left: calc(80px + 24px); }
+  :root:not([data-platform="ios"]) .device:not(.is-home) .platform-toast { left: calc(var(--riel) + 24px); }
 }
 
 /* Aviso al cambiar de interfaz: título y una línea descriptiva */

@@ -228,26 +228,28 @@ function initLauncher() {
   });
 }
 
-/* Barra lateral de Apple en web: se contrae a iconos y se recuerda para la próxima visita */
+/* Menú lateral en web (barra de Apple, riel de Android): se contrae a iconos y se recuerda para la próxima visita */
 const LATERAL_KEY = 'mr-lateral';
 function initLateral() {
-  const btn = document.getElementById('lateralBtn');
-  if (!btn) return;
+  // Hay uno en la barra lateral de Apple y otro en la barra superior de Android; comparten estado
+  const botones = document.querySelectorAll('.lateral-btn');
   const root = document.documentElement;
   const corta = () => root.dataset.lateral === 'corta';
   const rotular = () => {
     const en = root.lang === 'en';
     const texto = corta() ? (en ? 'Expand menu' : 'Expandir menú') : (en ? 'Collapse menu' : 'Contraer menú');
-    btn.setAttribute('aria-expanded', String(!corta()));
-    btn.setAttribute('aria-label', texto);
-    btn.title = texto;
+    botones.forEach((btn) => {
+      btn.setAttribute('aria-expanded', String(!corta()));
+      btn.setAttribute('aria-label', texto);
+      btn.title = texto;
+    });
   };
   try { if (localStorage.getItem(LATERAL_KEY) === '1') root.dataset.lateral = 'corta'; } catch { /* modo privado */ }
-  btn.addEventListener('click', () => {
+  botones.forEach((btn) => btn.addEventListener('click', () => {
     if (corta()) delete root.dataset.lateral; else root.dataset.lateral = 'corta';
     try { localStorage.setItem(LATERAL_KEY, corta() ? '1' : '0'); } catch { /* modo privado */ }
     rotular();
-  });
+  }));
   document.addEventListener('i18n:changed', rotular);
   rotular();
 }
