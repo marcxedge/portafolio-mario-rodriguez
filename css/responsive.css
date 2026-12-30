@@ -893,3 +893,20 @@ html:root[data-platform] body .device #contacto .contact-icon { width: 36px; hei
   /* Contacto en Android: sin el marco exterior, para que arranque en la misma línea que el resto */
   html:root:not([data-platform="ios"]) body .device #contacto .app-block > .container { margin: 0; padding: 0 var(--screen-pad); border: 0; border-radius: 0; background: none; }
 }
+
+/* ---------- Android en web: el menú, un tono por encima del contenido ----------
+   Como el "surface container" de Material 3 en Play Console: se distingue por el
+   tono, sin borde. La parte de la barra superior que queda sobre él lo comparte. */
+:root:not([data-platform="ios"]) { --fondo-menu: color-mix(in srgb, var(--accent) 2%, var(--surface)); }
+:root:not([data-platform="ios"])[data-theme="light"] { --fondo-menu: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+@container device (min-width: 600px) {
+  html:root:not([data-platform="ios"]) body .device .tabbar { background: var(--fondo-menu); }
+  html:root:not([data-platform="ios"]) body .device .appbar::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--riel); background: var(--fondo-menu); transition: width .28s cubic-bezier(.2, 0, 0, 1); }
+  html:root:not([data-platform="ios"]) body .device .screens { border-top-left-radius: 0; }
+}
+/* Tablet (600–839): el botón de inicio también arranca donde el contenido */
+@container device (min-width: 600px) and (max-width: 839.98px) {
+  html:root:not([data-platform="ios"]) body .device .appbar { column-gap: 0; }
+  html:root:not([data-platform="ios"]) body .device .appbar .lateral-btn--riel { margin-right: calc(var(--riel) / 2 + 4px); }
+  html:root:not([data-platform="ios"]) body .device .appbar .appbar-back { margin: 0 6px 0 -7px; }
+}
