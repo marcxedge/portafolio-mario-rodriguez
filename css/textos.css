@@ -91,3 +91,63 @@ html:root[data-platform] body .ajustes-btn { font-size: .86rem; }
   html:root[data-platform] body .device #contacto .contact-card { column-gap: 8px; padding-inline: 10px; }
   html:root[data-platform] body .device #contacto .contact-copy { width: 36px; height: 36px; }
 }
+
+/* ==========================================================================
+   EN WEB, LA ESCALA DE CADA TIENDA
+   Android: tipografía de Material 3, la de Play Console y Google Play (títulos en
+   peso 400, texto a 14 con algo de aire entre letras, nombres en 500).
+   Apple: la de App Store y App Store Connect (títulos en 700 y apretados, texto a
+   14 sin espaciado, nombres en 600, secundarios en gris).
+   ========================================================================== */
+@container device (min-width: 840px) {
+  :root:not([data-platform="ios"]) .device > * {
+    --t-portada: clamp(2.25rem, 1.4rem + 1.9cqw, 2.8125rem);   /* display-medium, 45 */
+    --t-seccion: 1.5rem;       /* headline-small, 24 */
+    --t-detalle: 1.375rem;     /* title-large, 22 */
+    --t-bloque: 1rem;          /* title-medium, 16 */
+    --t-nombre: .875rem;       /* title-small, 14 */
+    --t-texto: .875rem;        /* body-medium, 14 */
+    --t-apoyo: .75rem;         /* body-small, 12 */
+    --t-menor: .75rem;         /* label-medium, 12 */
+    --t-minimo: .6875rem;      /* label-small, 11 */
+  }
+  :root[data-platform="ios"] .device > * {
+    --t-portada: clamp(2.25rem, 1.4rem + 1.9cqw, 2.75rem);
+    --t-seccion: 1.75rem;      /* título 1, 28 */
+    --t-detalle: 1.375rem;     /* título 2, 22 */
+    --t-bloque: 1.0625rem;     /* titular, 17 */
+    --t-nombre: .875rem;
+    --t-texto: .875rem;
+    --t-apoyo: .8125rem;       /* nota al pie, 13 */
+    --t-menor: .75rem;         /* leyenda, 12 */
+    --t-minimo: .6875rem;
+  }
+
+  /* Android: pesos y espaciado de Material 3 */
+  html:root:not([data-platform="ios"]) body .device .section-title { font-weight: 400; letter-spacing: 0; line-height: 1.33; }
+  html:root:not([data-platform="ios"]) body .device :is(.project-header h3, .timeline-head h3, .edu-body h3) { font-weight: 400; letter-spacing: 0; }
+  html:root:not([data-platform="ios"]) body .device #experiencia .tl-pane :is(.timeline-head, .edu-body) h3 { font-weight: 400; letter-spacing: 0; }
+  html:root:not([data-platform="ios"]) body .device :is(.apps-titulo, .tl-emp .tl-txt strong) { font-size: 1rem; font-weight: 500; letter-spacing: .009em; }
+  html:root:not([data-platform="ios"]) body .device :is(#experiencia, #proyecto) .apps-titulo { font-size: 1rem; font-weight: 500; }
+  html:root:not([data-platform="ios"]) body .device :is(.hero-desc, .about-text, .hobbies-intro, .contact-desc, .project-desc, .project-card li, .timeline-desc, .job-points li, .timeline-intro) { font-size: .875rem; line-height: 1.43; letter-spacing: .018em; }
+  html:root:not([data-platform="ios"]) body .device :is(.tl-row .tl-txt strong, .value-card h3, .skill-card h3, .soft-skills h3, .cert-card h3, .contact-value, .job-project-txt strong) { font-size: .875rem; font-weight: 500; letter-spacing: .007em; }
+  html:root:not([data-platform="ios"]) body .device :is(.tag, .status-chip, .project-kicker, .timeline-date, .edu-date, .stat-label, .cert-link) { font-weight: 500; letter-spacing: .03em; }
+  html:root:not([data-platform="ios"]) body .device .stat-num { font-size: 1.5rem; font-weight: 400; }
+  html:root:not([data-platform="ios"]) body .device .appbar .appbar-brand { font-size: 1.375rem; font-weight: 500; letter-spacing: 0; }
+  html:root:not([data-platform="ios"]):not([data-lateral="corta"]) body .device .tab.tab > span { font-size: .875rem; font-weight: 500; letter-spacing: .007em; }
+
+  /* Apple: títulos firmes y apretados; textos sin espaciado */
+  html:root[data-platform="ios"] body .device .section-title { font-weight: 700; letter-spacing: -.022em; line-height: 1.14; }
+  html:root[data-platform="ios"] body .device :is(.project-header h3, .timeline-head h3, .edu-body h3) { font-weight: 700; letter-spacing: -.018em; }
+  html:root[data-platform="ios"] body .device :is(.apps-titulo, .tl-emp .tl-txt strong) { font-weight: 600; letter-spacing: -.012em; }
+  html:root[data-platform="ios"] body .device :is(#experiencia, #proyecto) .apps-titulo { font-size: 1.0625rem; font-weight: 600; }
+  html:root[data-platform="ios"] body .device .tl-emp .tl-txt strong { font-size: .9375rem; }
+  html:root[data-platform="ios"] body .device :is(.hero-desc, .about-text, .hobbies-intro, .contact-desc, .project-desc, .project-card li, .timeline-desc, .job-points li, .timeline-intro) { font-size: .875rem; line-height: 1.47; letter-spacing: -.006em; }
+  html:root[data-platform="ios"] body .device :is(.tl-row .tl-txt strong, .value-card h3, .skill-card h3, .soft-skills h3, .cert-card h3, .contact-value, .job-project-txt strong) { font-size: .875rem; font-weight: 600; letter-spacing: -.008em; }
+  html:root[data-platform="ios"] body .device .stat-num { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+  html:root[data-platform="ios"] body .device .appbar .appbar-brand { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.012em; }
+  html:root[data-platform="ios"]:not([data-lateral="corta"]) body .device .tab.tab > span { font-size: .875rem; font-weight: 500; letter-spacing: -.006em; }
+
+  /* Iconos de bloque y de fila, a la medida del texto */
+  html:root[data-platform] body .device #proyecto .apps-titulo .material-symbols-rounded { font-size: 20px; }
+}

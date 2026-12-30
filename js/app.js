@@ -228,8 +228,7 @@ function initLauncher() {
   });
 }
 
-/* Menú lateral en web (barra de Apple, riel de Android): se contrae a iconos y se recuerda para la próxima visita */
-const LATERAL_KEY = 'mr-lateral';
+/* Menú lateral en web (barra de Apple, riel de Android): se contrae a iconos. Siempre empieza expandido */
 function initLateral() {
   // Hay uno en la barra lateral de Apple y otro en la barra superior de Android; comparten estado
   const botones = document.querySelectorAll('.lateral-btn');
@@ -244,10 +243,8 @@ function initLateral() {
       btn.title = texto;
     });
   };
-  try { if (localStorage.getItem(LATERAL_KEY) === '1') root.dataset.lateral = 'corta'; } catch { /* modo privado */ }
   botones.forEach((btn) => btn.addEventListener('click', () => {
     if (corta()) delete root.dataset.lateral; else root.dataset.lateral = 'corta';
-    try { localStorage.setItem(LATERAL_KEY, corta() ? '1' : '0'); } catch { /* modo privado */ }
     rotular();
   }));
   document.addEventListener('i18n:changed', rotular);

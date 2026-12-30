@@ -15,7 +15,7 @@
 /* Márgenes de pantalla: 16 en compacto, 24 en medio/expandido (M3 y HIG) */
 .device .screens { --screen-pad: 16px; }
 @container device (min-width: 600px) { .device .screens { --screen-pad: 24px; } }
-@container device (min-width: 840px) { .device .screens { --screen-pad: 32px; } }
+@container device (min-width: 840px) { .device .screens { --screen-pad: var(--borde); } }
 
 /* Bloques y títulos con la misma escala en todo el portafolio */
 .device .app-block { padding: 24px 0; }
@@ -111,12 +111,14 @@
   color: var(--text-dim);
 }
 :root:not([data-platform="ios"]) .device .tab.is-active svg { background: var(--accent-soft); color: var(--accent-ink); }
+/* La píldora redondea el fondo, no el dibujo: sin esto se come las esquinas del icono */
+.device .tab svg { overflow: visible; }
 :root:not([data-platform="ios"]) .device .tab span { color: var(--text-dim); font-weight: 500; }
 :root:not([data-platform="ios"]) .device .tab.is-active span { color: var(--text); font-weight: 700; }
 
 /* Medio y expandido: riel de 80 px (indicador 56×32, 12 px entre destinos), o de 56 solo con iconos */
-:root { --riel: 80px; }
-:root[data-lateral="corta"] { --riel: 56px; }
+:root { --riel: 80px; --riel-ancho: 196px; }
+:root[data-lateral="corta"] { --riel: 56px; --riel-ancho: 56px; }
 @container device (min-width: 600px) {
   :root:not([data-platform="ios"]) .device .appbar { position: relative; z-index: 4; }
   :root:not([data-platform="ios"]) .device .tabbar {
@@ -237,6 +239,24 @@
   }
   html:root[data-platform="ios"][data-lateral="corta"] body .device .tab.tab:focus-visible > span { opacity: 1; }
 }
+/* Android ≥ 840: el riel abierto lleva el nombre a la derecha del icono, en una píldora.
+   Los iconos y el botón del menú no se mueven al abrir o cerrar: siempre centrados a 28 px */
+@container device (min-width: 840px) {
+  :root:not([data-platform="ios"]) .device > * { --riel: var(--riel-ancho); }
+  html:root:not([data-platform="ios"]) body .device .appbar { padding-left: 8px; }
+  :root:not([data-platform="ios"]) .device .tabbar { gap: 4px !important; align-items: flex-start; }
+  :root:not([data-platform="ios"]) .device .tab { width: calc(var(--riel) - 16px); min-height: 40px; margin-inline: 8px; }
+  :root:not([data-platform="ios"]) .device .tabbar .tab svg { flex: none; width: 22px; height: 22px; padding: 9px; border-radius: 20px; }
+  :root:not([data-platform="ios"]):not([data-lateral="corta"]) .device .tab { flex-direction: row; justify-content: flex-start; gap: 6px; border-radius: 20px; }
+  :root:not([data-platform="ios"]):not([data-lateral="corta"]) .device .tab:hover { background: color-mix(in srgb, var(--text) 7%, transparent) !important; }
+  :root:not([data-platform="ios"]):not([data-lateral="corta"]) .device .tab.is-active { background: var(--accent-soft) !important; }
+  :root:not([data-platform="ios"]):not([data-lateral="corta"]) .device .tabbar .tab.is-active svg { background: none; }
+  html:root:not([data-platform="ios"]):not([data-lateral="corta"]) body .device .tab.tab > span { font-size: .84rem; }
+
+  /* Con más ancho, los párrafos siguen siendo cómodos de leer */
+  .device .about-grid { grid-template-columns: minmax(0, 78ch) minmax(0, 1fr) !important; }
+  .device .screen :is(.hobbies-intro, .edu-note, .project-desc, .project-features) { max-width: 110ch; }
+}
 @media (hover: hover) { html:root[data-lateral="corta"] body .device .tab.tab:hover > span { opacity: 1 !important; } }
 @media (prefers-reduced-motion: reduce) { html:root body .device :is(.tabbar, .tab, .appbar, .screens) { transition: none; } }
 .lateral-btn { display: none; place-items: center; width: 44px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--accent-ink); cursor: pointer; }
@@ -352,7 +372,7 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: clamp(32px, 5cqi, 64px);
     align-items: center;
-    max-width: 1200px;
+    max-width: none;
     margin-inline: auto;
   }
   .device .hero-visual { justify-content: center; }
@@ -364,8 +384,9 @@
 }
 /* Todas las secciones comparten el mismo ancho máximo que el hero, así el
    texto de "Sobre mí" y los demás bloques arrancan en la misma línea */
-.device .screen .container:not(.container .container) { max-width: 1200px; margin-inline: auto; }
-.device .screen .hero-inner { max-width: 1200px; margin-inline: auto; }
+.device .screen .container:not(.container .container) { max-width: none; margin-inline: auto; }
+.device .screen .hero-inner { max-width: none; margin-inline: auto; }
+.device .screen .container .container { max-width: none; }
 
 /* ==========================================================================
    Android en móvil (compacto): botones principales a todo el ancho, como el
@@ -644,7 +665,7 @@ html body .mockapp { top: 0; }
    propio; el contenido usa el margen común de la pantalla y la escala de espacios */
 .device .mockapp { --screen-pad: 16px; }
 @container device (min-width: 600px) { .device .mockapp { --screen-pad: 24px; } }
-@container device (min-width: 840px) { .device .mockapp { --screen-pad: 32px; } }
+@container device (min-width: 840px) { .device .mockapp { --screen-pad: 20px; } }
 html:root[data-platform] .device .mock-project .project-card {
   background: transparent;
   border: 0;
@@ -846,4 +867,29 @@ html:root[data-platform] body .device #contacto .contact-icon { width: 36px; hei
   html:root[data-platform] body .device #contacto .contact-copy { flex: none; justify-content: center; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; }
   html:root[data-platform] body .device #contacto .contact-copy svg { width: 18px; height: 18px; }
   html:root[data-platform] body .device #contacto .contact-copy > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* ==========================================================================
+   MARGEN LATERAL EN WEB: una sola medida para la barra superior y el contenido.
+   El contenido empieza en la línea del botón de inicio y acaba en la del botón de
+   tema. En pantallas muy anchas el margen crece y el contenido no pasa de 1720 px.
+   ========================================================================== */
+@property --borde { syntax: '<length>'; inherits: true; initial-value: 32px; }   /* registrada: cqw se resuelve aquí y no donde se usa */
+@container device (min-width: 840px) {
+  .device > * { --borde: max(32px, calc((100cqw - var(--menu) - 1784px) / 2)); }
+  :root[data-platform="ios"] .device > * { --menu: var(--lateral); }
+  :root:not([data-platform="ios"]) .device > * { --menu: var(--riel-ancho); }
+  html:root[data-platform] body .device .appbar { padding-right: var(--borde); }
+  html:root[data-platform="ios"] body .device .appbar { padding-left: var(--borde); }
+  html:root[data-platform="ios"] body .device .appbar .appbar-back { margin-left: -6px; }
+  /* 8 de margen + 40 del botón del menú = 48 */
+  html:root:not([data-platform="ios"]) body .device .appbar .lateral-btn--riel { margin-right: calc(var(--menu) + var(--borde) - 48px); }
+  html:root:not([data-platform="ios"]) body .device .appbar { column-gap: 0; box-shadow: none; }
+  /* La línea inferior, solo sobre el contenido: el menú queda limpio */
+  html:root:not([data-platform="ios"]) body .device .appbar::after { content: ""; position: absolute; left: var(--menu); right: 0; top: 100%; height: 1px; background: color-mix(in srgb, var(--border) calc(var(--collapse) * 38%), transparent); pointer-events: none; transition: left .28s cubic-bezier(.2, 0, 0, 1); }
+  html:root:not([data-platform="ios"]) body .device .appbar .appbar-back { margin: 0 6px 0 -7px; }
+  :root:not([data-platform="ios"]) .device .lateral-btn--riel { transition: margin-right .28s cubic-bezier(.2, 0, 0, 1), background-color .2s; }
+
+  /* Contacto en Android: sin el marco exterior, para que arranque en la misma línea que el resto */
+  html:root:not([data-platform="ios"]) body .device #contacto .app-block > .container { margin: 0; padding: 0 var(--screen-pad); border: 0; border-radius: 0; background: none; }
 }
