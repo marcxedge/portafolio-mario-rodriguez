@@ -81,7 +81,7 @@
 <link rel="preload" href="assets/fonts/Roboto-latin-41ca6b7e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Una sola hoja (css/bundle.css), generada con node scripts/build-css.mjs a partir de css/*.css: edita css/*.css y vuelve a generarla. -->
-<link rel="stylesheet" href="css/bundle.css?v=4a08869c">
+<link rel="stylesheet" href="css/bundle.css?v=c90488b0">
 <!-- Sin JavaScript: sin arranque ni escritorio; el portafolio se ve como una página normal y se puede leer entero -->
 <noscript>
 <style>
@@ -138,7 +138,7 @@ html body .device.is-home > .screens { display: block !important; }
       <!-- Solo en Android (web): contrae el riel a iconos -->
       <button class="lateral-btn lateral-btn--riel" type="button" aria-expanded="false" aria-label="Expandir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <button class="appbar-back" id="appbarBack" type="button" data-i18n-attr="aria-label:launcher.homeButton;title:launcher.homeButton" aria-label="Ir a la pantalla de inicio">
-        <svg class="ico-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 12 4l8 6v10h-5v-6H9v6H4z"/></svg><svg class="ico-ios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/></svg>
+        <svg class="ico-salir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h7.500A2.500 2.500 0 0 1 20 6.500v11a2.500 2.500 0 0 1-2.500 2.500H10M14.500 12H4M7.500 8.500 4 12l3.500 3.500"/></svg>
       </button>
       <span class="appbar-brand" data-i18n="appbar.brand">Mi Portafolio</span>
       <div class="appbar-actions">
@@ -1391,6 +1391,8 @@ html body .device.is-home > .screens { display: block !important; }
       <button class="tab" type="button" data-tab="proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="nav.project">Proyectos</span></button>
       <button class="tab" type="button" data-tab="habilidades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><span data-i18n="nav.skills">Aptitudes</span></button>
       <button class="tab" type="button" data-tab="contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span data-i18n="nav.contact">Contacto</span></button>
+      <!-- Al pie del menú lateral (web): vuelve a la pantalla de inicio. En móvil lo hace el icono de la barra superior -->
+      <button class="tab tab--salir" id="railBack" type="button"><svg class="ico-salir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h7.500A2.500 2.500 0 0 1 20 6.500v11a2.500 2.500 0 0 1-2.500 2.500H10M14.500 12H4M7.500 8.500 4 12l3.500 3.500"/></svg><span data-i18n="nav.backHome">Volver al inicio</span></button>
     </nav>
 
     <!-- Botón flotante: abre el asistente; el de volver arriba va siempre encima -->
@@ -1425,7 +1427,7 @@ html body .device.is-home > .screens { display: block !important; }
     <section class="mockapp" id="mockApp" aria-hidden="true">
       <header class="mock-bar">
         <button class="mock-back" id="mockBack" type="button" data-i18n-attr="aria-label:launcher.homeButton;title:launcher.homeButton">
-          <svg class="ico-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 12 4l8 6v10h-5v-6H9v6H4z"/></svg><svg class="ico-ios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/></svg>
+          <svg class="ico-salir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h7.500A2.500 2.500 0 0 1 20 6.500v11a2.500 2.500 0 0 1-2.500 2.500H10M14.500 12H4M7.500 8.500 4 12l3.500 3.500"/></svg>
         </button>
         <span class="mock-title" id="mockTitle"></span>
         <div class="mock-actions">
@@ -1551,9 +1553,9 @@ html body .device.is-home > .screens { display: block !important; }
   </div>
 </div>
 
-<script src="js/i18n.js?v=131"></script>
+<script src="js/i18n.js?v=132"></script>
 <script src="js/main.js?v=94"></script>
-<script src="js/app.js?v=124"></script>
+<script src="js/app.js?v=125"></script>
 <script src="js/platform.js?v=85"></script>
 <script src="js/timeline.js?v=112"></script>
 <script src="js/apps-tabs.js?v=87"></script>
@@ -1561,6 +1563,6 @@ html body .device.is-home > .screens { display: block !important; }
 <script src="js/toggles.js?v=94"></script>
 <script src="js/ajustes.js?v=85"></script>
 <script src="js/anim.js?v=85"></script>
-<script src="js/guia.js?v=105"></script>
+<script src="js/guia.js?v=106"></script>
 </body>
 </html>

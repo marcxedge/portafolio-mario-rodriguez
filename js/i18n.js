@@ -50,10 +50,11 @@ const I18N_TRANSLATIONS = {
       screen: 'Pantalla de inicio del dispositivo',
       app: 'Mi Portafolio', cv: 'Mi CV',
       appSub: 'Trayectoria, proyectos y aptitudes', cvSub: 'PDF · 1 página · ES y EN',
-      homeButton: 'Ir a la pantalla de inicio',
+      homeButton: 'Volver al inicio',
       badgeMobile: 'App móvil', badgeWeb: 'App web'
     },
     nav: {
+      backHome: 'Volver al inicio',
       home: 'Perfil', about: 'Sobre mí', experience: 'Trayectoria', skills: 'Aptitudes',
       project: 'Proyectos', certifications: 'Certificaciones', volunteering: 'Voluntariado',
       contact: 'Contacto', downloadCV: 'Descargar CV', cvShort: 'Mi CV'
@@ -395,10 +396,11 @@ const I18N_TRANSLATIONS = {
       screen: 'Device home screen',
       app: 'My Portfolio', cv: 'My CV',
       appSub: 'Experience, projects and skills', cvSub: 'PDF · 1 page · ES and EN',
-      homeButton: 'Go to the home screen',
+      homeButton: 'Back to home',
       badgeMobile: 'Mobile app', badgeWeb: 'Web app'
     },
     nav: {
+      backHome: 'Back to home',
       home: 'Profile', about: 'About', experience: 'Background', skills: 'Skills',
       project: 'Projects', certifications: 'Certifications', volunteering: 'Volunteering',
       contact: 'Contact', downloadCV: 'Download CV', cvShort: 'My CV'

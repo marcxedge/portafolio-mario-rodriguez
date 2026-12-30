@@ -138,6 +138,7 @@ function initLauncher() {
     btn.addEventListener('click', openPortfolio);
   });
   document.getElementById('appbarBack')?.addEventListener('click', () => setHome(true));
+  document.getElementById('railBack')?.addEventListener('click', () => setHome(true));
   document.addEventListener('i18n:changed', updateClock);
 
   // Real battery level when the browser exposes it (Chromium on laptops and Android); otherwise the static 100%

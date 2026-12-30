@@ -910,3 +910,23 @@ html:root[data-platform] body .device #contacto .contact-icon { width: 36px; hei
   html:root:not([data-platform="ios"]) body .device .appbar .lateral-btn--riel { margin-right: calc(var(--riel) / 2 + 4px); }
   html:root:not([data-platform="ios"]) body .device .appbar .appbar-back { margin: 0 6px 0 -7px; }
 }
+
+/* ---------- Volver al inicio ----------
+   Web: última opción del menú lateral, pegada abajo. Móvil (y apps sueltas): el mismo
+   icono, sin círculo ni texto, en la barra superior. */
+.device .tab--salir { display: none; }
+html:root[data-platform] body .device :is(.appbar-back, .mock-back) { width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; box-shadow: none; }
+html:root:not([data-platform="ios"]) body .device :is(.appbar .appbar-back, .mockapp .mock-back) { color: var(--text); }
+html:root[data-platform] body .device :is(.appbar-back, .mock-back) .ico-salir { width: 22px; height: 22px; stroke-width: 1.8; }
+html:root[data-platform] body .device :is(.appbar-back, .mock-back):hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+@container device (min-width: 600px) {
+  :root:not([data-platform="ios"]) .device .tab--salir { display: flex; margin-top: auto; }
+  html:root:not([data-platform="ios"]) body .device .appbar .appbar-back { display: none; }
+  /* Sin el botón, el título ocupa su línea: la del contenido */
+  html:root:not([data-platform="ios"]) body .device .appbar .appbar-brand { margin-left: 0; }
+}
+@container device (min-width: 840px) {
+  :root[data-platform="ios"] .device .tab--salir { display: flex; margin-top: auto; }
+  html:root[data-platform="ios"] body .device .appbar .appbar-back { display: none; }
+  html:root[data-platform="ios"] body .device .appbar .appbar-brand { position: static; transform: none; margin-left: 0; pointer-events: auto; }
+}
