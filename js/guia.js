@@ -443,6 +443,7 @@
       if (!visible(fab) || chatAbierto) return;
       medirSaludo(fab);
       fab.classList.add('is-saludo');
+      setTimeout(saludaConLaMano, reduce.matches ? 0 : 350);
       reloj = setTimeout(() => fab.classList.remove('is-saludo'), 5500);
     };
     const mirar = () => {
@@ -457,6 +458,36 @@
     // de una app a otra (desde el chat) no se pasa por el escritorio
     document.addEventListener('mockapp:open', () => setTimeout(mirar));
     mirar();
+  };
+
+  /* Marc con vida: parpadea de vez en cuando, mira hacia el ratón y saluda con la mano al presentarse.
+     Son gestos sueltos de décimas de segundo, no animaciones continuas: en reposo no gasta nada. */
+  const caras = () => [...document.querySelectorAll('.marc-ojo')].filter((o) => o.getBoundingClientRect().width > 0);
+  const parpadea = () => {
+    if (!document.hidden && !reduce.matches) caras().forEach((o) => o.animate({ transform: ['scaleY(1)', 'scaleY(.08)', 'scaleY(1)'] }, { duration: 170, easing: 'ease-in-out' }));
+    setTimeout(parpadea, 2600 + Math.random() * 3800);
+  };
+  const saludaConLaMano = () => {
+    if (reduce.matches) return;
+    document.querySelectorAll('.chat-fab .marc-brazo').forEach((b) => b.animate({ transform: ['rotate(0deg)', 'rotate(-34deg)', 'rotate(6deg)', 'rotate(-34deg)', 'rotate(6deg)', 'rotate(0deg)'] }, { duration: 1300, easing: 'ease-in-out' }));
+  };
+  const initVida = () => {
+    setTimeout(parpadea, 3000);
+    if (!matchMedia('(hover: hover)').matches) return;
+    let pedido = 0;
+    document.addEventListener('pointermove', (e) => {
+      if (pedido || reduce.matches || e.pointerType !== 'mouse') return;
+      pedido = requestAnimationFrame(() => {
+        pedido = 0;
+        document.querySelectorAll('.chat-fab svg, .guia-chat-av svg, .guia-nota-av svg, .recorrido-av svg').forEach((s) => {
+          const r = s.getBoundingClientRect();
+          if (!r.width) return;
+          const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1;
+          const k = Math.min(1, d / 160) * 2.4;
+          s.style.setProperty('--mira', `${((dx / d) * k).toFixed(2)}px ${((dy / d) * k).toFixed(2)}px`);
+        });
+      });
+    }, { passive: true });
   };
 
   const rotular = () => {
@@ -480,6 +511,7 @@
   const initAccesos = () => {
     rotular();
     initSaludo();
+    initVida();
     document.addEventListener('i18n:changed', rotular);
     accesos().forEach((b) => b.addEventListener('click', () => {
       // si la notificación sigue arriba, se retira: ya se ha elegido ver la guía

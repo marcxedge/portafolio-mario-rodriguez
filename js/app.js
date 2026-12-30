@@ -502,6 +502,7 @@ function initMockApps() {
 
     el.classList.add('mock-project');
     el.appendChild(copy);
+    window.VITRINA?.montar(copy);
 
     // Pie: saltar a la ficha dentro del portafolio
     const jump = document.createElement('button');

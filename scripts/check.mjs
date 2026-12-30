@@ -79,7 +79,7 @@ check('las fuentes y url() de css/*.css existen', () => {
 });
 
 // --- Imagenes, enlaces e ids -----------------------------------------------------------
-const IMG_SIN_DIMENSIONES = new Set(['galleryModalImg']); // se rellena por JavaScript
+const IMG_SIN_DIMENSIONES = new Set([]); // se rellena por JavaScript
 check('toda <img> tiene alt, width y height', () => {
   const problems = [];
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) {

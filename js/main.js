@@ -16,9 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTypedText();
   initBackToTop();
   initSmoothAnchors();
-  initGalleryScroll();
   initCertScroll();
-  initGalleryModal();
   initVerMas();
   initProjectNav();
   initCopyEmail();
@@ -176,30 +174,6 @@ function initVerMas() {
   });
 }
 
-/* Project screenshots carousels — left/right arrow navigation (one per project) */
-function initGalleryScroll() {
-  document.querySelectorAll('.project-gallery-wrap').forEach((wrap) => {
-    const track = wrap.querySelector('.project-gallery');
-    const prev = wrap.querySelector('.gallery-prev');
-    const next = wrap.querySelector('.gallery-next');
-    if (!track || !prev || !next) return;
-
-    const step = () => track.clientWidth * 0.7;
-    const maxScroll = () => track.scrollWidth - track.clientWidth;
-    const atStart = () => track.scrollLeft <= 4;
-    const atEnd = () => track.scrollLeft >= maxScroll() - 4;
-
-    prev.addEventListener('click', () => {
-      if (atStart()) track.scrollTo({ left: maxScroll(), behavior: 'smooth' });
-      else track.scrollBy({ left: -step(), behavior: 'smooth' });
-    });
-    next.addEventListener('click', () => {
-      if (atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' });
-      else track.scrollBy({ left: step(), behavior: 'smooth' });
-    });
-  });
-}
-
 /* Carril de certificaciones: en escritorio no hay gesto táctil ni barra de
    desplazamiento, así que se añaden flechas */
 function initCertScroll() {
@@ -223,64 +197,6 @@ function initCertScroll() {
     window.addEventListener('resize', update);
     document.addEventListener('app:screenchange', () => requestAnimationFrame(update));
     update();
-  });
-}
-
-/* Project screenshots lightbox — image left, title/description right, with prev/next */
-function initGalleryModal() {
-  const allItems = Array.from(document.querySelectorAll('.gallery-item'));
-  const modal = document.getElementById('galleryModal');
-  if (!allItems.length || !modal) return;
-
-  const imgEl = document.getElementById('galleryModalImg');
-  const titleEl = document.getElementById('galleryModalTitle');
-  const descEl = document.getElementById('galleryModalDesc');
-  const indexEl = document.getElementById('galleryModalIndex');
-  const closeBtn = document.getElementById('galleryModalClose');
-  const backdrop = document.getElementById('galleryModalBackdrop');
-  const prevBtn = document.getElementById('galleryModalPrev');
-  const nextBtn = document.getElementById('galleryModalNext');
-
-  let items = allItems;
-  let current = 0;
-
-  const render = (i) => {
-    current = (i + items.length) % items.length;
-    const item = items[current];
-    const img = item.querySelector('img');
-    imgEl.src = img.src;
-    imgEl.alt = img.alt;
-    titleEl.textContent = item.querySelector('h4').textContent;
-    descEl.textContent = item.querySelector('p').textContent;
-    indexEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
-  };
-
-  const open = (item) => {
-    const gallery = item.closest('.project-gallery');
-    items = gallery ? Array.from(gallery.querySelectorAll('.gallery-item')) : allItems;
-    render(items.indexOf(item));
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  };
-
-  const close = () => {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  };
-
-  allItems.forEach((item) => item.addEventListener('click', () => open(item)));
-  closeBtn.addEventListener('click', close);
-  backdrop.addEventListener('click', close);
-  prevBtn.addEventListener('click', () => render(current - 1));
-  nextBtn.addEventListener('click', () => render(current + 1));
-
-  document.addEventListener('keydown', (e) => {
-    if (!modal.classList.contains('is-open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') render(current - 1);
-    if (e.key === 'ArrowRight') render(current + 1);
   });
 }
 

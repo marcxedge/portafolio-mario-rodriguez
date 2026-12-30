@@ -1,33 +1,45 @@
 /* ==========================================================================
-   Modo claro suave: superficies tonales (opción B elegida por Mario).
-   Sin blanco puro: fondo y tarjetas en grises muy suaves y bordes casi
-   invisibles, como las superficies de M3 y los fondos agrupados de iOS.
-   Los colores de marca (azul y verde de Play Console, azul de App Store)
-   no cambian. Va al final para ganar a tiendas.css e hibrido.css.
+   Modo claro con los colores de las dos consolas de publicación.
+   · Android: Google Play Console (Google Material 3). Lienzo #F0F4F9, tarjetas
+     blancas con contorno #C4C7C5, texto #1F1F1F y #444746, azul #0B57D0.
+   · Apple: App Store Connect. Lienzo #F5F5F7, tarjetas blancas con contorno
+     #D2D2D7, texto #1D1D1F, #424245 y #6E6E73, azules #0071E3 y #0066CC.
+   Fuentes (30-12-2026): estilos de la página de acceso de Play Console y paleta
+   pública de apple.com. Va detrás de tiendas.css e hibrido.css para ganarles.
    ========================================================================== */
 :root:not([data-platform="ios"])[data-theme="light"] {
-  --bg: #EEF1F5; --bg-alt: #EEF1F5;
-  --store-bg: #EEF1F5; --console-bg: #E9EDF2;
-  --surface: #F7F9FB; --surface-2: #E2E7EE; --border: #D6DCE4;
-  --card-bg: #F7F9FB; --card-border: #E3E8EE;
-  --accent-soft: #D6E2F7;
-  --status-soft: #CDE8D5;
-  --photo-bg: #E2E7EE; --photo-bg-flat: #E2E7EE;
-  --stage: #D5DAE1;
+  --bg: #F0F4F9; --bg-alt: #F0F4F9;
+  --store-bg: #F0F4F9; --console-bg: #F0F4F9;
+  --surface: #FFFFFF; --surface-2: #E9EEF6; --border: #C4C7C5;
+  --card-bg: #FFFFFF; --card-border: #C4C7C5;
+  --text: #1F1F1F; --text-dim: #444746; --text-mute: #5F6368;
+  --accent-soft: #D3E3FD;
+  --status-soft: #C4EED0;
+  --photo-bg: #D3E3FD; --photo-bg-flat: #D3E3FD;
+  --stage: #DDE3EA;
+  --sombra: 0 1px 2px rgba(31, 31, 31, .08);
 }
 :root[data-platform="ios"][data-theme="light"] {
-  --bg: #ECECF1; --bg-alt: #ECECF1;
-  --store-bg: #ECECF1; --console-bg: #ECECF1;
-  --surface: #F7F7FA; --surface-2: #E1E1E7; --border: #D1D1D6;
-  --card-bg: #F7F7FA; --card-border: #E3E3E8;
-  --sidebar-bg: #E5E5EB;
-  --photo-bg: #E1E1E7; --photo-bg-flat: #E1E1E7;
-  --stage: #CFCFD6;
-  /* Texto secundario y enlaces más oscuros: sobre #ECECF1 el gris de iOS (#6E6E73)
-     daba 4.3:1 y el azul #0066CC daba 4.3:1 sobre las tarjetas; ahora superan 4.5:1. */
-  --text-dim: #636366; --text-mute: #636366;
-  --accent-ink: #005BC0;
+  --bg: #F5F5F7; --bg-alt: #F5F5F7;
+  --store-bg: #F5F5F7; --console-bg: #F5F5F7;
+  --surface: #FFFFFF; --surface-2: #E8E8ED; --border: #D2D2D7;
+  --card-bg: #FFFFFF; --card-border: #D2D2D7;
+  --sidebar-bg: #E8E8ED;
+  --photo-bg: #E8E8ED; --photo-bg-flat: #E8E8ED;
+  --stage: #D2D2D7;
+  --text: #1D1D1F; --text-dim: #424245; --text-mute: #6E6E73;
+  --accent-ink: #0066CC;
+  --sombra: 0 0 0 1px #D2D2D7, 0 1px 3px rgba(0, 0, 0, .06);
 }
+
+/* Las tarjetas se levantan del fondo */
+:root[data-theme="light"] .device :is(.stat-card, .value-card, .skill-card, .cert-card, .contact-card, .tl-list, .lw:not(.lw-app), .home-widget, .launcher-clock, .launcher-search) { box-shadow: var(--sombra); }
+@media (min-width: 840px) { :root[data-theme="light"] .device .lw-app { box-shadow: var(--sombra); } }
+:root[data-theme="light"] body .device .launcher { --w-fondo: #FFFFFF !important; --w-sobre: color-mix(in srgb, var(--accent) 7%, #FFFFFF) !important; }
 
 /* Elementos con blanco fijo en claro: siguen a las tarjetas */
 :root[data-platform="ios"][data-theme="light"] .seg-opt.is-on { background: var(--card-bg); }
+/* Dentro de la lista, la ficha abierta no es otra tarjeta: sin sombra propia */
+:root[data-theme="light"][data-platform] .device :is(.tl-list, .tl-pane) :is(.project-card, .timeline-card, .edu-card) { box-shadow: none; }
+/* Sobre el gris #E8E8ED, el texto pequeño usa el gris oscuro de Apple: con #6E6E73 daba 4.1:1 */
+:root[data-platform="ios"][data-theme="light"] .device .tl-row { --text-mute: #424245; }

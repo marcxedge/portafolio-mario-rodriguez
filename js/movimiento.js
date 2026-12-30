@@ -225,7 +225,7 @@
     return vt.updateCallbackDone;
   };
   // Móvil: una gota del color nuevo cubre la pantalla, debajo se aplica el cambio y la gota se aclara
-  const FONDO = { android: { light: '#EEF1F5', dark: '#131314' }, ios: { light: '#ECECF1', dark: '#000000' } };
+  const FONDO = { android: { light: '#F0F4F9', dark: '#131314' }, ios: { light: '#F5F5F7', dark: '#000000' } };
   const gota = async (claves, cambiar) => {
     const { x, y } = origen();
     const otro = (v, a, b) => (v === a ? b : a);

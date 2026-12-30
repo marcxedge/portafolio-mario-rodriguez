@@ -1,0 +1,94 @@
+/* ==========================================================================
+   VITRINA DE CAPTURAS (js/vitrina.js)
+   Móvil: teléfono en el centro con los de al lado asomando, y debajo el título.
+   Web: el teléfono a la izquierda y la lista de pantallas a la derecha.
+   ========================================================================== */
+.con-vitrina > :is(.project-gallery, .gallery-nav) { display: none !important; }
+.device .screen .project-card .con-vitrina, .device .mock-body .project-card .con-vitrina { display: block; margin-inline: 0 !important; padding: 0; overflow: visible; }
+
+.vitrina { --alto: clamp(340px, 54svh, 460px); --ancho: calc(var(--alto) * .462); position: relative; container-type: inline-size; }
+.vitrina-escena {
+  position: relative; height: calc(var(--alto) + 28px); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  border-radius: 20px; background: radial-gradient(70% 80% at 50% 45%, color-mix(in srgb, var(--accent) 20%, transparent), transparent), color-mix(in srgb, var(--accent) 7%, var(--surface-2));
+}
+
+/* Un teléfono. --d: a cuántos pasos está del centro; --lejos: lo mismo sin signo */
+.vitrina-tel {
+  position: absolute; left: 50%; top: 14px; width: var(--ancho); height: var(--alto); margin: 0 0 0 calc(var(--ancho) / -2); padding: 0; border: 0; background: none; cursor: pointer;
+  transform: translate3d(calc(var(--d) * var(--ancho) * .86 + var(--mueve, 0px)), var(--baja, 0px), 0) scale(calc(1 - var(--lejos) * .14));
+  opacity: calc(1 - var(--lejos) * .4); z-index: calc(5 - var(--lejos));
+  transition: transform .5s cubic-bezier(.2, .9, .25, 1), opacity .4s;
+}
+.vitrina-tel.es-oculta { opacity: 0; visibility: hidden; }
+.se-arrastra .vitrina-tel { transition: none; }
+.vitrina-tel:focus-visible { outline: none; }
+.vitrina-tel:focus-visible .vitrina-marco { outline: 3px solid var(--accent); outline-offset: 3px; }
+.vitrina-marco {
+  --r: calc(var(--ancho) * .13);
+  position: relative; box-sizing: border-box; display: block; width: 100%; height: 100%; padding: calc(var(--ancho) * .026); border-radius: var(--r); background: #0c0d10;
+  box-shadow: inset 0 0 0 1px #4a4e57, 0 12px 28px rgba(8, 14, 28, .3);
+}
+.vitrina-marco img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: calc(var(--r) - var(--ancho) * .026); background: #0c0d10; pointer-events: none; }
+/* Android: cámara en la pantalla. iPhone: marco de titanio, esquinas más redondas e isla */
+.vitrina-camara { position: absolute; left: 50%; top: calc(var(--ancho) * .055); width: calc(var(--ancho) * .045); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #050608; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
+:root[data-platform="ios"] .vitrina-marco { --r: calc(var(--ancho) * .17); box-shadow: inset 0 0 0 1.5px #8d9096, 0 12px 28px rgba(8, 14, 28, .3); }
+:root[data-platform="ios"] .vitrina-camara { top: calc(var(--ancho) * .05); width: calc(var(--ancho) * .24); aspect-ratio: 3.6; border-radius: 99px; }
+
+/* Títulos: en móvil solo se ve el actual, con el avance de todas en tramos */
+.vitrina-lista { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin: 0; padding: 14px 44px 0 0; min-height: 104px; list-style: none; align-content: start; }
+.vitrina-lista li { min-width: 0; margin: 0; padding: 0; }
+.vitrina-lista li::before { display: none; }
+.vitrina-fila { display: block; width: 100%; padding: 8px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.vitrina-fila :is(strong, .vitrina-desc) { display: none; }
+.vitrina-avance { display: block; height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--text) 18%, transparent); }
+.vitrina-avance i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.es-actual > .vitrina-fila .vitrina-avance i { transform: none; }
+.es-actual > .vitrina-fila strong, .es-actual > .vitrina-fila .vitrina-desc { display: block; position: absolute; left: 0; right: 0; top: 42px; }
+.es-actual > .vitrina-fila .vitrina-desc { top: 64px; }
+.vitrina-fila strong { font-size: .92rem; font-weight: 600; line-height: 1.3; }
+.vitrina-desc { font-size: .8rem; line-height: 1.4; color: var(--text-dim); }
+.vitrina-fila:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.vitrina-pausa, .visor-x { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; }
+.vitrina-pausa { position: absolute; right: -4px; top: calc(var(--alto) + 28px + 4px); }
+.vitrina-pausa svg, .visor-x svg { width: 20px; height: 20px; }
+.vitrina-pausa:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
+.vitrina-pausa:focus-visible, .visor-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@container device (min-width: 840px) {
+  .vitrina:not(.vitrina--grande) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); gap: 28px; align-items: center; }
+  .vitrina:not(.vitrina--grande) .vitrina-info { min-width: 0; }
+  .vitrina:not(.vitrina--grande) .vitrina-lista { grid-auto-flow: row; gap: 2px; max-height: calc(var(--alto) + 28px); min-height: 0; padding: 0 8px 0 0; overflow-y: auto; scrollbar-width: thin; }
+  .vitrina:not(.vitrina--grande) .vitrina-fila { padding: 8px 12px; border-radius: 12px; transition: background-color .2s; }
+  .vitrina:not(.vitrina--grande) .vitrina-fila strong { display: block; position: static; font-weight: 500; color: var(--text-dim); }
+  .vitrina:not(.vitrina--grande) .vitrina-fila:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  .vitrina:not(.vitrina--grande) .es-actual > .vitrina-fila { padding-block: 11px 13px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .vitrina:not(.vitrina--grande) .es-actual > .vitrina-fila strong { color: var(--text); font-weight: 600; }
+  .vitrina:not(.vitrina--grande) .es-actual > .vitrina-fila .vitrina-desc { position: static; margin-top: 2px; }
+  .vitrina:not(.vitrina--grande) .vitrina-avance { display: none; margin-top: 9px; height: 3px; }
+  .vitrina:not(.vitrina--grande) .es-actual > .vitrina-fila .vitrina-avance { display: block; }
+  .vitrina-pausa { right: auto; left: 10px; top: auto; bottom: 10px; z-index: 6; background: color-mix(in srgb, var(--surface) 80%, transparent); }
+  .vitrina-pausa:hover { background: var(--surface); }
+}
+
+/* ---------- Visor a pantalla completa ---------- */
+.visor { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: #fff; overflow: hidden; }
+.visor::backdrop { background: none; }
+.visor-fondo { position: absolute; inset: 0; background: rgba(6, 9, 16, .96); animation: visorEntra .3s ease-out; }
+@keyframes visorEntra { from { opacity: 0; } }
+.visor.sale :is(.visor-fondo, .visor-x, .vitrina-info, .vitrina-tel:not(.es-actual)) { opacity: 0; transition: opacity .26s; }
+.vitrina--grande {
+  --alto: min(calc(100svh - 190px), calc((100vw - 72px) * 2.16)); --text: #fff; --text-dim: #C9CDD6; --accent: #8AB4F8;
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; container-type: normal;
+}
+.vitrina--grande .vitrina-escena { width: 100%; flex: none; border-radius: 0; background: none; touch-action: none; overflow: visible; }
+.vitrina--grande .vitrina-info { position: relative; width: min(440px, calc(100% - 40px)); text-align: left; }
+.vitrina--grande .vitrina-lista { padding: 10px 0 0; }
+.vitrina--grande .vitrina-tel:not(.es-actual), .visor .vitrina-info, .visor-x { animation: visorEntra .45s ease-out; }
+.vitrina--grande .vitrina-tel:not(.es-actual) { opacity: calc(.62 - var(--lejos) * .2); }
+.vitrina--grande .vitrina-tel.es-oculta { opacity: 0; }
+.visor-x { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; color: #fff; background: rgba(255, 255, 255, .14); }
+.visor-x:hover { background: rgba(255, 255, 255, .24); }
+/* Teléfono en horizontal: el texto al lado */
+@media (max-height: 499px) { .vitrina--grande { --alto: calc(100svh - 40px); flex-direction: row; gap: 20px; } .vitrina--grande .vitrina-escena { width: 50%; } .vitrina--grande .vitrina-info { width: 40%; } }
+
+@media (prefers-reduced-motion: reduce) { .vitrina-tel { transition: none; } .visor-fondo, .visor-x, .visor .vitrina-info, .vitrina--grande .vitrina-tel:not(.es-actual) { animation: none; } }

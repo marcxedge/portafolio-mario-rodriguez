@@ -295,6 +295,10 @@ html:root[data-platform] body .device .to-top { right: calc(var(--fab-x) + (var(
 @container device (max-width: 839.98px) { html body .device .screen-scroll { padding-bottom: 88px; } }
 @media (prefers-reduced-motion: reduce) { .chat-fab, .chat-fab-txt, .chat-fab.is-saludo .chat-fab-txt { transition: none; } }
 
+/* Marc con vida (js/guia.js): los ojos siguen al ratón y parpadean; el brazo saluda desde el hombro */
+.marc-ojo { transform-box: fill-box; transform-origin: center; translate: var(--mira, 0 0); transition: translate .18s ease-out; }
+.marc-brazo { transform-origin: 72px 62px; }
+
 /* El recorrido guiado es la primera respuesta, en color */
 html:root[data-platform] body .device .guia-chip--tour { background: var(--accent); border-color: transparent; color: var(--on-accent); }
 
