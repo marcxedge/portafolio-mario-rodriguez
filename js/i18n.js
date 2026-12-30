@@ -312,7 +312,7 @@ const I18N_TRANSLATIONS = {
       role: 'Aspirante',
       date: 'May 2022 – Oct 2023',
       company: 'JCI Ecuador · Portoviejo, Manabí, Ecuador',
-      desc: 'Participé en proyectos de ayuda con impacto ambiental, social y cultural.'
+      desc: 'Puse mi tiempo al servicio de la comunidad, con proyectos que cuidan el medioambiente, apoyan a las personas y acercan la cultura.'
     },
     hobbies: {
       title: 'Vida más allá de la pantalla',
@@ -656,7 +656,7 @@ const I18N_TRANSLATIONS = {
       role: 'Aspirant',
       date: 'May 2022 – Oct 2023',
       company: 'JCI Ecuador · Portoviejo, Manabí, Ecuador',
-      desc: 'I took part in aid projects with environmental, social and cultural impact.'
+      desc: 'I gave my time to the community through projects that care for the environment, support people and bring culture closer.'
     },
     hobbies: {
       title: 'Life beyond the screen',
