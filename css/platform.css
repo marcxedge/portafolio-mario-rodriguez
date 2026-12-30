@@ -197,7 +197,7 @@
   transition: font-size 0.12s linear;
 }
 .device .appbar {
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--border) calc(var(--collapse) * 100%), transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--border) calc(var(--collapse) * 38%), transparent);
 }
 :root[data-platform="ios"] .device .appbar .appbar-brand { font-weight: 800; }
 @media (max-width: 700px) and (orientation: portrait) {

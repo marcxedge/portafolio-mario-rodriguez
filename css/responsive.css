@@ -254,7 +254,7 @@
   background: color-mix(in srgb, var(--screen-bg) 85%, transparent);
   -webkit-backdrop-filter: blur(20px) saturate(1.8);
   backdrop-filter: blur(20px) saturate(1.8);
-  border-bottom: 0.5px solid color-mix(in srgb, var(--border) calc(var(--collapse, 0) * 100%), transparent);
+  border-bottom: 0;
   transition: background-color 0.3s;
 }
 /* Barra lateral con el gris agrupado de iPadOS, opaca y coherente en ambos temas */
