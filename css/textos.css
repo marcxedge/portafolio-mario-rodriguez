@@ -21,11 +21,14 @@ html:root[data-platform] body .device :is(.hero-title, .hero-title > span, .hero
 html:root[data-platform] body .device .hero-title :is(.text-gradient, .role-word) { font-size: inherit; }
 html:root[data-platform] body .device .section-title { font-size: var(--t-seccion); line-height: 1.2; }
 html:root[data-platform] body .device :is(.project-header h3, .timeline-head h3, .edu-body h3) { font-size: var(--t-detalle); line-height: 1.25; }
-html:root[data-platform] body .device :is(.volunteer-content h3, .tl-emp .tl-txt strong, .apps-titulo) { font-size: .92rem; }
+html:root[data-platform] body .device :is(.tl-emp .tl-txt strong, .apps-titulo) { font-size: .92rem; }
 html:root[data-platform] body .device .project-card h4:not(.gallery-caption h4, .gallery-item h4) { font-size: var(--t-bloque); }
 
 /* Párrafos y nombres */
-html:root[data-platform] body .device :is(.hero-desc, .about-text, .about-text strong, .hobbies-intro, .contact-desc, .project-desc, .project-desc strong, .project-features li, .project-card li, .timeline-desc, .job-points li, .volunteer-org, .timeline-company, .edu-note) { font-size: var(--t-texto); line-height: 1.55; }
+html:root[data-platform] body .device .vol-org strong { font-size: .92rem; }
+html:root[data-platform] body .device .vol h4 { font-size: var(--t-nombre); }
+html:root[data-platform] body .device .vol-fechas { font-size: var(--t-menor); }
+html:root[data-platform] body .device :is(.hero-desc, .about-text, .about-text strong, .hobbies-intro, .contact-desc, .project-desc, .project-desc strong, .project-features li, .project-card li, .timeline-desc, .job-points li, .timeline-company, .edu-note) { font-size: var(--t-texto); line-height: 1.55; }
 html:root[data-platform] body .device :is(.value-card h3, .skill-card h3, .soft-skills h3, .contact-value, .tl-row .tl-txt strong, .job-project-txt strong, .lang-name, .lang-level) { font-size: var(--t-nombre); }
 html:root[data-platform] body .device :is(.timeline-intro, .hobby-chip, .cert-card h3) { font-size: .8rem; }
 html:root[data-platform] body .device .stat-num { font-size: 1.3rem; }

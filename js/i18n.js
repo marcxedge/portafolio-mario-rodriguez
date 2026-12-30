@@ -310,7 +310,7 @@ const I18N_TRANSLATIONS = {
     },
     volunteering: {
       role: 'Aspirante',
-      date: 'May 2022 – Oct 2023 · 1 año 6 meses'
+      date: 'May 2022 – Oct 2023', duration: '1 año 6 meses'
     },
     hobbies: {
       title: 'Vida más allá de la pantalla',
@@ -652,7 +652,7 @@ const I18N_TRANSLATIONS = {
     },
     volunteering: {
       role: 'Aspirant',
-      date: 'May 2022 – Oct 2023 · 1 yr 6 mos'
+      date: 'May 2022 – Oct 2023', duration: '1 yr 6 mos'
     },
     hobbies: {
       title: 'Life beyond the screen',

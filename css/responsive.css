@@ -446,15 +446,12 @@
 
 /* Dentro de las tarjetas */
 .device :is(.value-card .value-icon, .cert-card .cert-icon) { margin-bottom: var(--sp-card); }
-.device :is(.value-card, .cert-card, .skill-card, .soft-skills, .edu-body, .volunteer-content) > h3 { margin-top: 0; margin-bottom: 0; }
+.device :is(.value-card, .cert-card, .skill-card, .soft-skills, .edu-body) > h3 { margin-top: 0; margin-bottom: 0; }
 .device :is(.value-card, .cert-card) > h3 + p { margin-top: var(--sp-text); }
 .device .cert-card > p + .cert-link { margin-top: var(--sp-card); }
 .device :is(.skill-card, .soft-skills) > h3 + .tags { margin-top: var(--sp-card); }
 .device .skill-card > .tags + .skill-note { margin-top: var(--sp-row); }
 .device .timeline-card > .timeline-head + :is(ul, .timeline-desc) { margin-top: var(--sp-card); }
-.device .volunteer-card { gap: var(--sp-card); }
-.device .volunteer-content > .volunteer-org { margin-top: var(--sp-meta); }
-.device .volunteer-content > .volunteer-org + .timeline-date { margin-top: var(--sp-text); }
 .device .edu-body > * { margin-top: 0; margin-bottom: 0; }
 .device .edu-body > * + * { margin-top: var(--sp-text); }
 
@@ -496,8 +493,6 @@
 .device .timeline-head > div:not(.company-logo) > .status-chip { margin: var(--sp-meta) 0 var(--sp-meta); }
 .device .timeline-head > div:not(.company-logo) > * { margin-top: 0; margin-bottom: 0; }
 .device .edu-body > h3 { margin-top: var(--sp-text); }
-.device .volunteer-content > * { margin-bottom: 0; }
-.device .volunteer-content > .timeline-date + .status-chip { margin-top: var(--sp-text); }
 .device .project-entry > * { margin-top: 0; }
 .device .lang-row { margin: 0; }
 .device .languages { display: flex; flex-direction: column; gap: var(--sp-row); }

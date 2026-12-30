@@ -1186,38 +1186,6 @@ img { max-width: 100%; height: auto; display: block; }
   overflow: hidden;
 }
 
-/* ===== Volunteer ===== */
-.volunteer-card {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 26px 28px;
-  max-width: 640px;
-  transition: transform 0.3s var(--ease), border-color 0.3s;
-}
-.volunteer-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-.volunteer-logo {
-  width: 56px; height: 56px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--logo-jci);
-  box-shadow: var(--shadow);
-}
-.volunteer-logo img {
-  width: 100%; height: 100%;
-  object-fit: contain;
-}
-.volunteer-content h3 { font-size: 1.1rem; margin-bottom: 4px; }
-.volunteer-org { color: var(--text-mute); font-size: 0.88rem; margin-bottom: 12px; }
-
 /* ===== Certifications ===== */
 .cert-grid {
   display: grid;
@@ -1504,7 +1472,6 @@ img { max-width: 100%; height: auto; display: block; }
   .gallery-nav { width: 34px; height: 34px; }
   .gallery-nav svg { width: 15px; height: 15px; }
   .lang-row { grid-template-columns: 100px 1fr 36px; gap: 8px; }
-  .volunteer-card { flex-direction: column; align-items: flex-start; text-align: left; }
 }
 
 @media (max-width: 400px) {
