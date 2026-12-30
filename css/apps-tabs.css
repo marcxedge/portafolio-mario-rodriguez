@@ -140,7 +140,6 @@ html { -webkit-tap-highlight-color: transparent; }
   .device #experiencia .app-block.tray-panel > .container > .container > :is(.tl-split, .volunteer-card) { margin-top: 16px; }   /* igual que en Proyectos */
   :root[data-platform="ios"] .device #experiencia .app-block.tray-panel > .container > .container > :is(.tl-split, .volunteer-card) { margin-top: 12px; }
   #experiencia .apps-tab { padding: 0 6px; }
-  #experiencia .apps-tab svg { flex: none; width: 18px; height: 18px; }
 }
 @container device (min-width: 840px) {
   #experiencia .tray-tabs { display: none; }
@@ -162,8 +161,15 @@ html { -webkit-tap-highlight-color: transparent; }
 /* En móvil la barra superior no saca línea al desplazarse: se funde con las pestañas y el contenido */
 @container device (max-width: 839.98px) { html:root[data-platform] body .device .appbar { box-shadow: none; border-bottom-color: transparent; } }
 
-/* En móviles estrechos los tres nombres no caben con icono */
-@container device (max-width: 399.98px) { #experiencia .apps-tab svg { display: none; } }
+/* El icono solo sale en la pestaña activa; entra y sale con el texto deslizándose a su lado */
+.device .apps-tabs .apps-tab { gap: 0; }
+.device .apps-tabs .apps-tab > svg { height: 18px; }
+.device .apps-tabs .apps-tab > :is(svg, .material-symbols-rounded) { flex: none; width: 0; margin-right: 0; overflow: hidden; opacity: 0; transition: width .22s cubic-bezier(.2, 0, 0, 1), margin-right .22s cubic-bezier(.2, 0, 0, 1), opacity .16s; }
+.device .apps-tabs .apps-tab.is-on > :is(svg, .material-symbols-rounded) { width: 18px; margin-right: 6px; opacity: 1; }
+.device .apps-tabs .apps-tab.is-on > .material-symbols-rounded { width: 20px; }
+@media (prefers-reduced-motion: reduce) { .device .apps-tabs .apps-tab > :is(svg, .material-symbols-rounded) { transition: none; } }
+/* En móviles estrechos cada pestaña ocupa lo que pide su texto, y así la activa cabe con icono */
+@container device (max-width: 399.98px) { .device #experiencia .apps-tab { flex: 1 1 auto; } }
 
 /* Trayectoria: el mismo aire que Proyectos entre pestañas y tarjetas (móvil) y entre bloques (web) */
 html body .device #experiencia .app-block.tray-panel { padding-block: 0; }
