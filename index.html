@@ -81,7 +81,7 @@
 <link rel="preload" href="assets/fonts/Roboto-latin-41ca6b7e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Una sola hoja (css/bundle.css), generada con node scripts/build-css.mjs a partir de css/*.css: edita css/*.css y vuelve a generarla. -->
-<link rel="stylesheet" href="css/bundle.css?v=b610eb0f">
+<link rel="stylesheet" href="css/bundle.css?v=6e2e63d6">
 <!-- Sin JavaScript: sin arranque ni escritorio; el portafolio se ve como una página normal y se puede leer entero -->
 <noscript>
 <style>
@@ -1450,16 +1450,16 @@ html body .device.is-home > .screens { display: block !important; }
         <span class="bat-text">100%</span>
         <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="20" height="10.8" rx="3"/><rect class="bat-fill" x="2.6" y="2.6" width="16" height="6.8" rx="1.5" fill="currentColor" stroke="none"/><rect x="21.6" y="4" width="2" height="4" rx="1" fill="currentColor" stroke="none"/></svg>
       </div>
-      <!-- Web: el escritorio es una cuadrícula de widgets con las apps en una barra inferior. Esta ficha y los
-           widgets de apps (.lw) solo se ven ahí; en móvil se queda la pantalla de inicio de siempre -->
-      <button class="lw lw-ficha" type="button" data-goto="inicio">
+      <!-- Pantalla de inicio: una cuadrícula de widgets. La ficha es la puerta a Mi Portafolio y cada app
+           tiene un solo widget, con su etapa -->
+      <button class="lw lw-ficha" type="button" data-open-app>
         <img src="assets/img/profile-480.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
         <span class="lw-txt">
           <strong>Mario Rodríguez</strong>
           <span data-i18n="launcher.role">Desarrollador Móvil</span>
           <small data-i18n="launcher.stack">Flutter · Android · iOS · Valencia, España</small>
+          <span class="lw-cta"><span data-i18n="launcher.open">Abrir Mi Portafolio</span><span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></span>
         </span>
-        <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
       </button>
       <!-- Reloj: "De un vistazo" en Android, widget de reloj en iOS -->
       <div class="launcher-clock">
@@ -1473,16 +1473,8 @@ html body .device.is-home > .screens { display: block !important; }
           <span data-i18n="ajustes.title">Preferencias</span>
         </button>
       </div>
-      <!-- Mi Portafolio y Mi CV como widgets; la cuadrícula queda solo para las apps.
-           Mi CV abre un visor al estilo Drive dentro del escritorio (cvView en js/app.js) -->
+      <!-- Mi CV abre un visor al estilo Drive dentro del escritorio (cvView en js/app.js) -->
       <div class="launcher-widgets">
-        <button class="app-icon home-widget" type="button" data-open-app>
-          <span class="app-ico"><img src="assets/img/icon-portafolio.svg" width="96" height="96" alt=""></span>
-          <span class="home-widget-text">
-            <span class="app-name" data-i18n="launcher.app">Mi Portafolio</span>
-            <span class="home-widget-sub" data-i18n="launcher.appSub">Trayectoria, proyectos y aptitudes</span>
-          </span>
-        </button>
         <button class="app-icon home-widget" type="button" data-mock="cv">
           <span class="app-ico"><img src="assets/img/icon-cv.svg" width="96" height="96" alt=""></span>
           <span class="home-widget-text">
@@ -1496,42 +1488,30 @@ html body .device.is-home > .screens { display: block !important; }
         <svg class="marc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.300" y="4.300" width="11.400" height="17.200" rx="3.200"/><path d="M9.700 16.600q2.300 1.800 4.600 0"/><g fill="currentColor" stroke="none"><path d="M12 5.500C10.900 2.900 7.700 2.200 5.800 3.900 4.100 5.400 3.900 8.100 4.500 10.400c.3.900 1.200 1.200 1.700.500.5-.7.500-1.400.700-2.100 2.500-.4 4.400-1.600 5.100-3.300ZM12 5.500C13.100 2.900 16.300 2.200 18.200 3.900 19.900 5.400 20.100 8.100 19.500 10.400c-.3.900-1.200 1.200-1.700.500-.5-.7-.500-1.400-.700-2.100-2.500-.4-4.400-1.600-5.100-3.300Z"/><circle cx="9.800" cy="13" r="1.050"/><circle cx="14.200" cy="13" r="1.050"/></g></svg>
         <span><span data-guia-search>Pregúntale a Marc</span><small class="lw-sub" data-i18n="launcher.marcSub">Te guía por el portafolio</small></span>
       </button>
-      <div class="launcher-grid">
-        <button class="app-icon" type="button" data-mock="tramo">
-          <span class="app-ico app-ico-shot" data-logo="tramo"><img src="assets/img/tramo/icon-tramo.webp" width="256" height="256" alt=""><span class="app-badge app-badge--web" role="img" data-i18n-attr="aria-label:launcher.badgeWeb;title:launcher.badgeWeb" aria-label="App web" title="App web"><span class="material-symbols-rounded" aria-hidden="true">language</span></span></span>
-          <span class="app-name">Tramo</span>
-        </button>
-        <button class="app-icon" type="button" data-mock="liftxto">
-          <span class="app-ico app-ico-shot" data-logo="liftxto"><img src="assets/img/icon-liftxto.webp" width="256" height="256" alt=""><span class="app-badge app-badge--mobile" role="img" data-i18n-attr="aria-label:launcher.badgeMobile;title:launcher.badgeMobile" aria-label="App móvil" title="App móvil"><span class="material-symbols-rounded" aria-hidden="true">smartphone</span></span></span>
-          <span class="app-name">Lift.xto</span>
-        </button>
-        <button class="app-icon" type="button" data-mock="amobile">
-          <span class="app-ico app-ico-shot" data-logo="amobile"><img src="assets/img/icon-amobile.webp" width="256" height="256" alt=""><span class="app-badge app-badge--mobile" role="img" data-i18n-attr="aria-label:launcher.badgeMobile;title:launcher.badgeMobile" aria-label="App móvil" title="App móvil"><span class="material-symbols-rounded" aria-hidden="true">smartphone</span></span></span>
-          <span class="app-name">AMobile 7</span>
-        </button>
-        <button class="app-icon" type="button" data-mock="slassist">
-          <span class="app-ico app-ico-shot" data-logo="tesis"><img src="assets/img/icon-tesis.webp" width="256" height="235" alt=""><span class="app-badge app-badge--mobile" role="img" data-i18n-attr="aria-label:launcher.badgeMobile;title:launcher.badgeMobile" aria-label="App móvil" title="App móvil"><span class="material-symbols-rounded" aria-hidden="true">smartphone</span></span></span>
-          <span class="app-name">SL Assist</span>
-        </button>
-      </div>
       <div class="lw-apps">
         <button class="lw lw-app" type="button" data-mock="tramo">
-          <img src="assets/img/tramo/icon-tramo.webp" width="256" height="256" alt="" loading="lazy" decoding="async">
+          <span class="lw-ico"><img src="assets/img/tramo/icon-tramo.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span class="app-badge app-badge--web" role="img" data-i18n-attr="aria-label:launcher.badgeWeb;title:launcher.badgeWeb" aria-label="App web" title="App web"><span class="material-symbols-rounded" aria-hidden="true">language</span></span></span>
           <span class="lw-txt"><strong>Tramo</strong><small data-i18n="launcher.tramoSub">Recorta mediciones de gases</small></span>
           <span class="status-chip" data-state="prototype" data-i18n="project4.status">Prototipo en pruebas</span>
           <span class="lw-etapas" aria-hidden="true"><i class="es-previa"></i><i class="es-este"></i><i></i></span>
         </button>
         <button class="lw lw-app" type="button" data-mock="liftxto">
-          <img src="assets/img/icon-liftxto.webp" width="256" height="256" alt="" loading="lazy" decoding="async">
+          <span class="lw-ico"><img src="assets/img/icon-liftxto.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span class="app-badge app-badge--mobile" role="img" data-i18n-attr="aria-label:launcher.badgeMobile;title:launcher.badgeMobile" aria-label="App móvil" title="App móvil"><span class="material-symbols-rounded" aria-hidden="true">smartphone</span></span></span>
           <span class="lw-txt"><strong>Lift.xto</strong><small data-i18n="launcher.liftSub">Seguimiento de gimnasio</small></span>
           <span class="status-chip" data-state="dev" data-i18n="project2.status">Pruebas cerradas</span>
           <span class="lw-etapas" aria-hidden="true"><i class="es-previa"></i><i class="es-este"></i><i></i></span>
         </button>
         <button class="lw lw-app" type="button" data-mock="amobile">
-          <img src="assets/img/icon-amobile.webp" width="256" height="256" alt="" loading="lazy" decoding="async">
+          <span class="lw-ico"><img src="assets/img/icon-amobile.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span class="app-badge app-badge--mobile" role="img" data-i18n-attr="aria-label:launcher.badgeMobile;title:launcher.badgeMobile" aria-label="App móvil" title="App móvil"><span class="material-symbols-rounded" aria-hidden="true">smartphone</span></span></span>
           <span class="lw-txt"><strong>AMobile 7</strong><small data-i18n="launcher.amobileSub">Para equipos en campo</small></span>
           <span class="status-chip" data-state="stores" data-i18n="hybrid.stStores">En tiendas</span>
           <span class="lw-etapas" aria-hidden="true"><i class="es-previa"></i><i class="es-previa"></i><i class="es-este"></i></span>
+        </button>
+        <button class="lw lw-app" type="button" data-mock="slassist">
+          <span class="lw-ico"><img src="assets/img/icon-tesis.webp" width="256" height="235" alt="" loading="lazy" decoding="async"><span class="app-badge app-badge--mobile" role="img" data-i18n-attr="aria-label:launcher.badgeMobile;title:launcher.badgeMobile" aria-label="App móvil" title="App móvil"><span class="material-symbols-rounded" aria-hidden="true">smartphone</span></span></span>
+          <span class="lw-txt"><strong>SL Assist</strong><small data-i18n="launcher.slassistSub">Lenguaje de señas</small></span>
+          <span class="status-chip" data-state="prototype" data-i18n="hybrid.stPrototype">Prototipo</span>
+          <span class="lw-etapas" aria-hidden="true"><i class="es-este"></i><i></i><i></i></span>
         </button>
       </div>
     </section>
@@ -1584,9 +1564,9 @@ html body .device.is-home > .screens { display: block !important; }
   </div>
 </div>
 
-<script src="js/i18n.js?v=133"></script>
+<script src="js/i18n.js?v=134"></script>
 <script src="js/main.js?v=94"></script>
-<script src="js/app.js?v=125"></script>
+<script src="js/app.js?v=126"></script>
 <script src="js/platform.js?v=85"></script>
 <script src="js/timeline.js?v=112"></script>
 <script src="js/apps-tabs.js?v=87"></script>
@@ -1594,6 +1574,6 @@ html body .device.is-home > .screens { display: block !important; }
 <script src="js/toggles.js?v=94"></script>
 <script src="js/ajustes.js?v=85"></script>
 <script src="js/anim.js?v=85"></script>
-<script src="js/guia.js?v=106"></script>
+<script src="js/guia.js?v=107"></script>
 </body>
 </html>

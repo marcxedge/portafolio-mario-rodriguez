@@ -95,7 +95,7 @@
 
   // Cada app con su icono real del escritorio
   const APPS = [
-    { key: 'portafolio', sel: '[data-open-app]', nombre: () => (en() ? 'My Portfolio' : 'Mi Portafolio') },
+    { key: 'portafolio', sel: '[data-open-app]', img: 'assets/img/icon-portafolio.svg', nombre: () => (en() ? 'My Portfolio' : 'Mi Portafolio') },
     { key: 'cv', sel: '[data-mock="cv"]', nombre: () => (en() ? 'My CV' : 'Mi CV') },
     { key: 'tramo', sel: '[data-mock="tramo"]', nombre: () => 'Tramo' },
     { key: 'liftxto', sel: '[data-mock="liftxto"]', nombre: () => 'Lift.xto' },
@@ -103,7 +103,7 @@
     { key: 'slassist', sel: '[data-mock="slassist"]', nombre: () => 'SL Assist' },
   ];
   const icono = (app) => document.querySelector(app.sel);
-  const imgDe = (app) => icono(app)?.querySelector('img')?.getAttribute('src') || '';
+  const imgDe = (app) => app.img || icono(app)?.querySelector('img')?.getAttribute('src') || '';
   // El icono de asistente del botón flotante, también en el chat y en la notificación
   const retrato = (cls) => { const s = el('span', cls); s.append(document.querySelector('#chatFab svg').cloneNode(true)); return s; };
 

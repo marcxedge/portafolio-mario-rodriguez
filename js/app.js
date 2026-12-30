@@ -634,7 +634,7 @@ function initMockApps() {
     // Clave sin vista propia: nada que abrir
     if (!views[key]) return;
     const btn = document.querySelector(`[data-mock="${key}"]`);
-    const name = btn?.querySelector('.app-name');
+    const name = btn?.querySelector('.app-name, .lw-txt strong');
     if (!name) return;
     if (cleanup) cleanup();
     cleanup = null;

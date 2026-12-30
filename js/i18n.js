@@ -51,6 +51,7 @@ const I18N_TRANSLATIONS = {
       app: 'Mi Portafolio', cv: 'Mi CV',
       role: 'Desarrollador Móvil', stack: 'Flutter · Android · iOS · Valencia, España',
       tramoSub: 'Recorta mediciones de gases', liftSub: 'Seguimiento de gimnasio', amobileSub: 'Para equipos en campo', marcSub: 'Te guía por el portafolio',
+      open: 'Abrir Mi Portafolio', slassistSub: 'Lenguaje de señas',
       appSub: 'Trayectoria, proyectos y aptitudes', cvSub: 'PDF · 1 página · ES y EN',
       homeButton: 'Volver al inicio',
       badgeMobile: 'App móvil', badgeWeb: 'App web'
@@ -399,6 +400,7 @@ const I18N_TRANSLATIONS = {
       app: 'My Portfolio', cv: 'My CV',
       role: 'Mobile Developer', stack: 'Flutter · Android · iOS · Valencia, Spain',
       tramoSub: 'Cuts gas measurements', liftSub: 'Gym tracking', amobileSub: 'For field teams', marcSub: 'Your guide to the portfolio',
+      open: 'Open My Portfolio', slassistSub: 'Sign language',
       appSub: 'Experience, projects and skills', cvSub: 'PDF · 1 page · ES and EN',
       homeButton: 'Back to home',
       badgeMobile: 'Mobile app', badgeWeb: 'Web app'

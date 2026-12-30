@@ -3,8 +3,8 @@
    · Android: pantalla de inicio de Pixel con Material You. Reloj "De un
      vistazo" alineado a la izquierda, barra de búsqueda y cuadrícula de 4 columnas con todas las apps.
    · iOS: pantalla de inicio de iPhone. Widget de reloj translúcido, búsqueda en píldora e iconos redondeados.
-   · Web (≥ 840): cuadrícula de widgets, apps en una barra inferior y un fondo con
-     un degradado muy suave (al final de esta hoja). En móvil, fondo plano y sin barra.
+   · En las dos, y en todos los tamaños: cuadrícula de widgets sobre un degradado muy
+     suave (al final de esta hoja). Cada cosa aparece una sola vez, sin barra de apps.
    La búsqueda abre la conversación de la guía.
    ========================================================================== */
 
@@ -231,95 +231,122 @@ html[data-platform="ios"] body .device .launcher .home-widget .app-name { font-s
 }
 
 /* ==========================================================================
-   ESCRITORIO EN WEB (≥ 840): widgets y barra de apps
+   WIDGETS DE LA PANTALLA DE INICIO
+   Móvil: dos columnas (ficha; hora y CV; Marc; apps de dos en dos).
+   Web: cuatro columnas (ficha a doble altura con la hora, el CV y Marc al lado; apps en fila).
    ========================================================================== */
-.lw, .lw-apps, .lw-sub { display: none; }
-@container device (min-width: 840px) {
-  html:root body .device .launcher {
-    --w-fondo: color-mix(in srgb, var(--accent) 9%, var(--surface));
-    --w-sobre: color-mix(in srgb, var(--accent) 15%, var(--surface));
-    --w-radio: 28px;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: 14px;
-    padding: 76px max(32px, calc((100cqw - 1080px) / 2)) 112px;
-    background-image:
-      radial-gradient(60% 70% at 12% 8%, color-mix(in srgb, var(--accent) 13%, transparent), transparent),
-      radial-gradient(55% 65% at 92% 96%, color-mix(in srgb, var(--accent) 10%, transparent), transparent);
-    background-size: 100% 100%; background-repeat: no-repeat; background-position: 0 0;
-  }
-  html:root[data-platform="ios"] body .device .launcher {
-    --w-fondo: color-mix(in srgb, var(--surface) 80%, transparent);
-    --w-sobre: var(--surface);
-    --w-radio: 22px;
-    gap: 16px;
-  }
-  html:root[data-platform="ios"][data-theme="dark"] body .device .launcher { --w-fondo: color-mix(in srgb, var(--surface-2) 74%, transparent); --w-sobre: var(--surface-2); }
-  html:root body .device .launcher > :is(.launcher-clock, .launcher-widgets, .launcher-grid, .launcher-search) { max-width: none; margin: 0; }
-
-  /* Un widget: todos comparten fondo, esquinas y respuesta al ratón */
-  html:root body .device .launcher :is(.lw, .home-widget, .launcher-clock, .launcher-search) {
-    box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 16px 18px;
-    border: 0; border-radius: var(--w-radio); background: var(--w-fondo); color: var(--text);
-    font: inherit; text-align: left; transition: background-color .2s, transform .2s;
-  }
-  html:root[data-platform="ios"] body .device .launcher :is(.lw, .home-widget, .launcher-clock, .launcher-search) { -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
-  html:root body .device .launcher :is(.lw, .home-widget, .launcher-search) { cursor: pointer; }
-  html:root body .device .launcher :is(.lw, .home-widget, .launcher-search):hover { background: var(--w-sobre); transform: translateY(-2px); }
-  html:root body .device .launcher :is(.lw, .home-widget, .launcher-search):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  /* Fila 1: quién es y la hora */
-  html:root body .device .launcher .lw-ficha { grid-column: span 2; display: flex; align-items: center; gap: 18px; order: 1; }
-  .lw-ficha img { flex: none; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
-  html:root[data-platform="ios"] .lw-ficha img { border-radius: 24px; }
-  .lw-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .lw-ficha strong { font-size: 1.625rem; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
-  html:root[data-platform="ios"] .lw-ficha strong { font-weight: 700; letter-spacing: -.022em; }
-  .lw-ficha .lw-txt > span { font-size: 1rem; color: var(--accent-ink); font-weight: 500; }
-  .lw-txt small { font-size: .8125rem; line-height: 1.35; color: var(--text-dim); }
-  .lw-ficha > .material-symbols-rounded { color: var(--text-mute); }
-  html:root body .device .launcher .launcher-clock { order: 2; display: flex; flex-direction: column; justify-content: center; }
-  html:root body .device .launcher :is(.launcher-time, .launcher-date) { padding-left: 0; }
-
-  /* Fila 2: portafolio, CV y Marc */
-  html:root body .device .launcher .launcher-widgets { display: contents; }
-  html:root body .device .launcher .home-widget { order: 3; gap: 14px; }
-  html:root body .device .launcher .launcher-search { order: 4; display: flex; align-items: center; justify-content: flex-start; gap: 14px; min-height: 84px; font-size: .875rem; font-weight: 600; }
-  html:root body .device .launcher .launcher-search .marc-ico { box-sizing: border-box; width: 44px; height: 44px; padding: 9px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
-  .lw-sub { display: block; margin-top: 2px; font-size: .75rem; font-weight: 400; color: var(--text-mute); }
-  html:root[data-platform="ios"] body .device .launcher .launcher-search .marc-ico { width: 40px; height: 40px; border-radius: 10px; }
-
-  /* Fila 3: las tres apps más recientes, con su etapa */
-  html:root body .device .launcher .lw-apps { display: contents; }
-  html:root body .device .launcher .lw-app { order: 5; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px 14px; align-items: center; }
-  .lw-app img { width: 44px; height: 44px; border-radius: 50%; object-fit: contain; background: #fff; }
-  .lw-app img[src*="icon-amobile"] { box-sizing: border-box; padding: 7px; }
-  .lw-app img:is([src*="icon-tramo"], [src*="icon-liftxto"]) { object-fit: cover; background: none; }
-  html:root[data-platform="ios"] .lw-app img { border-radius: 10px; }
-  .lw-app strong { font-size: .9375rem; font-weight: 600; line-height: 1.25; }
-  .lw-app .status-chip { grid-column: 1 / -1; justify-self: start; margin: 0; font-size: .75rem; }
-  .lw-etapas { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: -4px; }
-  .lw-etapas i { height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--text) 14%, transparent); }
-  .lw-etapas .es-previa { background: color-mix(in srgb, var(--accent) 45%, transparent); }
-  .lw-etapas .es-este { background: var(--accent); }
-
-  /* Barra de apps: abajo, centrada; el nombre sale al pasar el ratón */
-  html:root body .device .launcher .launcher-grid {
-    position: fixed; z-index: 2; left: 50%; bottom: 16px; transform: translateX(-50%);
-    display: flex; gap: 12px; width: auto; padding: 10px 12px; border-radius: 34px;
-    background: color-mix(in srgb, var(--surface) 82%, transparent);
-    -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 60%, transparent), 0 10px 30px rgba(0, 0, 0, .18);
-  }
-  html:root[data-platform="ios"] body .device .launcher .launcher-grid { border-radius: 24px; }
-  html:root body .device .launcher .launcher-grid .app-icon { position: relative; }
-  html:root body .device .launcher .launcher-grid .app-ico { width: 48px; transition: transform .2s; }
-  html:root body .device .launcher .launcher-grid .app-icon:hover .app-ico { transform: translateY(-4px) scale(1.06); }
-  html:root body .device .launcher .launcher-grid .app-badge { display: none; }
-  html:root[data-platform] body .device .launcher .launcher-grid .app-icon > .app-name {
-    position: absolute; bottom: calc(100% + 16px); left: 50%; transform: translateX(-50%); max-width: none; overflow: visible;
-    padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: .74rem; font-weight: 500; white-space: nowrap;
-    opacity: 0; pointer-events: none; transition: opacity .15s;
-  }
-  html:root[data-platform] body .device .launcher .launcher-grid .app-icon:focus-visible > .app-name { opacity: 1; }
+html:root body .device .launcher {
+  --w-fondo: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --w-sobre: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  --w-radio: 24px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 12px;
+  padding: calc(66px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  background-image:
+    radial-gradient(60% 70% at 12% 8%, color-mix(in srgb, var(--accent) 13%, transparent), transparent),
+    radial-gradient(55% 65% at 92% 96%, color-mix(in srgb, var(--accent) 10%, transparent), transparent);
+  background-size: 100% 100%; background-repeat: no-repeat; background-position: 0 0;
 }
-@media (hover: hover) and (min-width: 840px) { html:root[data-platform] body .device .launcher .launcher-grid .app-icon:hover > .app-name { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { html:root body .device .launcher :is(.lw, .home-widget, .launcher-search, .app-ico) { transition: none; transform: none !important; } }
+html:root[data-platform="ios"] body .device .launcher {
+  --w-fondo: color-mix(in srgb, var(--surface) 80%, transparent);
+  --w-sobre: var(--surface);
+  --w-radio: 22px;
+}
+html:root[data-platform="ios"][data-theme="dark"] body .device .launcher { --w-fondo: color-mix(in srgb, var(--surface-2) 74%, transparent); --w-sobre: var(--surface-2); }
+html:root body .device .launcher > :is(.launcher-clock, .launcher-widgets, .launcher-search) { max-width: none; }
+
+/* Un widget: todos comparten fondo, esquinas y respuesta */
+html:root body .device .launcher :is(.lw, .home-widget, .launcher-clock, .launcher-search) {
+  box-sizing: border-box; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 14px;
+  border: 0; border-radius: var(--w-radio); background: var(--w-fondo); color: var(--text);
+  font: inherit; text-align: left; transition: background-color .2s, transform .2s;
+}
+html:root[data-platform="ios"] body .device .launcher :is(.lw, .home-widget, .launcher-clock, .launcher-search) { -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
+html:root body .device .launcher :is(.lw, .home-widget, .launcher-search) { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+html:root body .device .launcher :is(.lw, .home-widget, .launcher-search):active { transform: scale(.98); }
+html:root body .device .launcher :is(.lw, .home-widget, .launcher-search):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.device .lw.guia-foco { outline: 3px solid var(--accent); outline-offset: 3px; }
+.lw-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lw-txt small { font-size: .75rem; line-height: 1.35; color: var(--text-dim); overflow-wrap: anywhere; }
+
+/* Ficha: quién es, y la entrada a Mi Portafolio */
+html:root body .device .launcher .lw-ficha { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
+.lw-ficha > img { flex: none; width: 92px; height: 92px; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+:root[data-platform="ios"] .lw-ficha > img { border-radius: 22px; }
+.lw-ficha strong { font-size: 1.25rem; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
+:root[data-platform="ios"] .lw-ficha strong { font-weight: 700; letter-spacing: -.022em; }
+.lw-ficha .lw-txt > [data-i18n="launcher.role"] { font-size: .875rem; font-weight: 500; color: var(--accent-ink); }
+.lw-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; margin-top: 8px; padding: 6px 8px 6px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: .78rem; font-weight: 600; line-height: 1.2; }
+.lw-cta .material-symbols-rounded { font-size: 18px; }
+
+/* Hora, CV y Marc */
+html:root body .device .launcher .launcher-clock { display: flex; flex-direction: column; justify-content: center; }
+html:root body .device .launcher :is(.launcher-time, .launcher-date) { padding-left: 0; }
+html:root[data-platform] body .device .launcher .launcher-hm { font-size: clamp(2.1rem, 10cqw, 2.6rem); }
+html:root[data-platform] body .device .launcher .launcher-ampm { font-size: .95rem; }
+html:root[data-platform] body .device .launcher .launcher-date { font-size: .78rem; }
+html:root body .device .launcher .launcher-widgets { display: contents; }
+html:root body .device .launcher .home-widget { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+html:root body .device .launcher .launcher-search { grid-column: 1 / -1; align-self: stretch; display: flex; align-items: center; justify-content: flex-start; gap: 12px; font-size: .86rem; font-weight: 600; }
+html:root body .device .launcher .launcher-search .marc-ico { box-sizing: border-box; flex: none; width: 40px; height: 40px; padding: 8px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+html:root[data-platform="ios"] body .device .launcher .launcher-search .marc-ico { border-radius: 10px; }
+.lw-sub { display: block; margin-top: 2px; font-size: .75rem; font-weight: 400; color: var(--text-mute); }
+
+/* Apps: icono con su tipo (web o móvil), estado y las tres etapas */
+html:root body .device .launcher .lw-apps { display: contents; }
+html:root body .device .launcher .lw-app { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px 14px; align-items: center; align-content: space-between; }
+.lw-ico { position: relative; display: block; width: 40px; height: 40px; }
+.lw-ico > img { box-sizing: border-box; display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: contain; background: #fff; }
+.lw-ico > img:is([src*="icon-amobile"], [src*="icon-tesis"]) { padding: 6px; }
+.lw-ico > img:is([src*="icon-tramo"], [src*="icon-liftxto"]) { object-fit: cover; background: none; }
+:root[data-platform="ios"] .lw-ico > img { border-radius: 10px; }
+.device .lw-ico .app-badge { top: auto; bottom: -4px; right: -6px; width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--surface); }
+.device .lw-ico .app-badge .material-symbols-rounded { font-size: 11px; }
+.lw-app strong { font-size: .875rem; font-weight: 600; line-height: 1.25; }
+.device .lw-app .status-chip { grid-column: 1 / -1; justify-self: start; margin: 0; font-size: .72rem; }
+.lw-etapas { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: -2px; }
+.lw-etapas i { height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--text) 14%, transparent); }
+.lw-etapas .es-previa { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.lw-etapas .es-este { background: var(--accent); }
+
+/* Los widgets crecen con el alto de la pantalla, para llenarla sin desplazarse */
+html:root body .device .launcher .lw-ficha { min-height: clamp(130px, 18svh, 184px); }
+html:root body .device .launcher :is(.launcher-clock, .home-widget) { min-height: clamp(84px, 12svh, 120px); }
+html:root body .device .launcher .launcher-search { min-height: clamp(68px, 9svh, 88px); }
+html:root body .device .launcher .lw-app { min-height: clamp(116px, 17svh, 168px); }
+@container device (max-width: 359px) {
+  html:root body .device .launcher { gap: 10px; }
+  html:root body .device .launcher :is(.lw, .home-widget, .launcher-clock, .launcher-search) { padding: 12px; }
+  .lw-ficha > img { width: 76px; height: 76px; }
+  .lw-ficha strong { font-size: 1.1rem; }
+  html:root body .device .launcher .lw-app { grid-template-columns: 34px minmax(0, 1fr); gap: 8px 12px; }
+  .lw-ico { width: 34px; height: 34px; }
+  .lw-txt small, .lw-sub, html:root[data-platform] body .device .launcher .home-widget-sub { font-size: .6875rem; }
+}
+
+/* Tablet: la misma cuadrícula de móvil, centrada */
+@container device (min-width: 600px) { html:root body .device .launcher { padding-inline: max(24px, calc((100cqw - 640px) / 2)); } }
+
+@container device (min-width: 840px) {
+  html:root body .device .launcher { grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: center; gap: 14px; padding: 76px max(32px, calc((100cqw - 1280px) / 2)) 48px; --w-radio: 28px; }
+  html:root[data-platform="ios"] body .device .launcher { gap: 16px; --w-radio: 24px; }
+  html:root body .device .launcher :is(.lw, .home-widget, .launcher-clock, .launcher-search) { padding: 18px; }
+  html:root body .device .launcher .lw-ficha { grid-column: span 2; grid-row: span 2; gap: 26px; padding: 26px 28px; }
+  .lw-ficha > img { width: clamp(120px, 15cqw, 176px); height: clamp(120px, 15cqw, 176px); }
+  :root[data-platform="ios"] .lw-ficha > img { border-radius: 38px; }
+  .lw-ficha strong { font-size: 1.75rem; }
+  .lw-ficha .lw-txt > [data-i18n="launcher.role"] { font-size: 1.0625rem; }
+  .lw-ficha .lw-txt small { font-size: .8125rem; }
+  .lw-cta { margin-top: 14px; padding: 9px 12px 9px 18px; font-size: .86rem; }
+  html:root body .device .launcher .launcher-clock { grid-column: span 2; padding-inline: 24px; min-height: clamp(120px, 18svh, 190px); }
+  html:root body .device .launcher :is(.home-widget, .launcher-search) { min-height: clamp(88px, 13svh, 132px); }
+  html:root body .device .launcher .lw-app { min-height: clamp(122px, 18svh, 184px); }
+  html:root[data-platform] body .device .launcher .launcher-hm { font-size: 3.5rem; }
+  html:root[data-platform="ios"] body .device .launcher .launcher-hm { font-size: 3rem; }
+  html:root[data-platform] body .device .launcher .launcher-ampm { font-size: 1.25rem; }
+  html:root[data-platform] body .device .launcher .launcher-date { font-size: .9rem; }
+  html:root body .device .launcher .launcher-search { grid-column: auto; }
+  .lw-app strong { font-size: .9375rem; }
+}
+@media (hover: hover) { html:root body .device .launcher :is(.lw, .home-widget, .launcher-search):hover { background: var(--w-sobre); } }
+@media (hover: hover) and (min-width: 840px) { html:root body .device .launcher :is(.lw, .home-widget, .launcher-search):not(:active):hover { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { html:root body .device .launcher :is(.lw, .home-widget, .launcher-search) { transition: none; transform: none !important; } }
