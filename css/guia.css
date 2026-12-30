@@ -295,6 +295,9 @@ html:root[data-platform] body .device .to-top { right: calc(var(--fab-x) + (var(
 @container device (max-width: 839.98px) { html body .device .screen-scroll { padding-bottom: 88px; } }
 @media (prefers-reduced-motion: reduce) { .chat-fab, .chat-fab-txt, .chat-fab.is-saludo .chat-fab-txt { transition: none; } }
 
+/* El recorrido guiado es la primera respuesta, en color */
+html:root[data-platform] body .device .guia-chip--tour { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+
 /* El botón se transforma en el chat (js/guia.js) */
 .guia-chat { min-height: 232px; }
 .guia-chat .guia-chat-log { flex: 1 1 auto; }

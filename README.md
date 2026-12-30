@@ -52,6 +52,7 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
 │   ├── toggles.css        # Interruptores de interfaz, idioma y tema (js/toggles.js)
 │   ├── anim.css           # Animaciones de pantallas y navegación (js/anim.js)
 │   ├── movimiento.css     # Transiciones entre pantallas (js/movimiento.js)
+│   ├── recorrido.css      # Recorrido guiado (js/recorrido.js)
 │   ├── claro.css          # Modo claro con superficies tonales
 │   ├── scroll.css         # Barra de desplazamiento con ratón o trackpad
 │   ├── guia.css           # Guía del escritorio (js/guia.js)
@@ -69,6 +70,7 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
 │   ├── toggles.js         # Interruptores de interfaz, idioma y tema
 │   ├── ajustes.js         # Ventana de Preferencias
 │   ├── anim.js            # Animaciones al abrir cada pantalla
+│   ├── recorrido.js       # Recorrido guiado de 30 segundos; enlace directo con ?recorrido=1
 │   ├── movimiento.js      # Abrir desde el widget, cambio Android/Apple y tema, entrada del inicio
 │   └── guia.js            # Guía: notificación y conversación de la primera visita
 ├── assets/

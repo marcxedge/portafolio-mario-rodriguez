@@ -1,8 +1,8 @@
 // ==========================================================================
 // Mario Rodríguez — Guía del escritorio
-// En la primera visita llega una notificación mía que ofrece explicar cada
-// app. Se queda en pantalla hasta que se responde ("Sí, explícame" abre la
-// conversación, "Ahora no" la quita) o se entra por cuenta propia en una app.
+// En la primera visita llega una notificación de Marc que ofrece el recorrido de
+// 30 segundos (js/recorrido.js). Se queda en pantalla hasta que se responde ("Sí,
+// empezar" lo inicia, "Ahora no" la quita) o se entra por cuenta propia en una app.
 // Desde ese momento se guarda en localStorage y no vuelve a salir en ese
 // navegador. Para verla otra vez: ?guia=c (o ?guia=a / ?guia=b, las otras
 // dos opciones que se probaron: conversación directa y consejos por icono).
@@ -42,8 +42,9 @@
       siguiente: 'Siguiente',
       entendido: 'Entendido',
       de: 'de',
-      notaMsg: 'Hola, soy Marc. ¿Te enseño el portafolio de Mario?',
-      notaSi: 'Sí, enséñame',
+      tour: 'Conoce a Mario en 30 segundos',
+      notaMsg: 'Hola, soy Marc. ¿Te presento a Mario en 30 segundos?',
+      notaSi: 'Sí, empezar',
       notaNo: 'Ahora no',
       introTitulo: 'Mi escritorio',
       finTitulo: 'Volver aquí',
@@ -76,8 +77,9 @@
       siguiente: 'Next',
       entendido: 'Got it',
       de: 'of',
-      notaMsg: 'Hi, I am Marc. Shall I show you Mario\'s portfolio?',
-      notaSi: 'Yes, show me',
+      tour: 'Meet Mario in 30 seconds',
+      notaMsg: 'Hi, I am Marc. Shall I introduce Mario in 30 seconds?',
+      notaSi: 'Yes, start',
       notaNo: 'Not now',
       introTitulo: 'My home screen',
       finTitulo: 'Coming back here',
@@ -249,6 +251,11 @@
     };
     const ponerRespuestas = () => {
       replies.textContent = '';
+      if (window.RECORRIDO) {
+        const tour = el('button', 'guia-chip guia-chip--tour', T().tour); tour.type = 'button';
+        tour.addEventListener('click', () => { cerrar(); setTimeout(window.RECORRIDO.empezar, reduce.matches ? 0 : 420); });
+        replies.append(tour);
+      }
       APPS.filter((a) => !preguntadas.has(a.key)).forEach((app) => {
         const b = el('button', 'guia-chip', app.nombre()); b.type = 'button';
         b.addEventListener('click', () => preguntar(app));
@@ -315,7 +322,7 @@
       n.classList.remove('is-visible');
       setTimeout(() => n.remove(), 400);
     };
-    si.addEventListener('click', () => { quitar(); setTimeout(abrirChat, 250); });
+    si.addEventListener('click', () => { quitar(); setTimeout(() => (window.RECORRIDO ? window.RECORRIDO.empezar() : abrirChat()), 250); });
     no.addEventListener('click', () => { marcarVista(); quitar(); });
     // No se cierra sola: se queda hasta que se responde o se entra en una app
     // por cuenta propia. Entonces se da por vista y no vuelve a salir.
@@ -489,9 +496,12 @@
   else initAccesos();
 
   window.GUIA = {
-    pendiente: () => !!forzada || !yaVista(),
+    retrato,
+    vista: marcarVista,
+    pendiente: () => !!forzada || !!window.RECORRIDO?.pedido || !yaVista(),
     start() {
-      if (forzada === 'a') abrirChat();
+      if (window.RECORRIDO?.pedido) window.RECORRIDO.empezar();
+      else if (forzada === 'a') abrirChat();
       else if (forzada === 'b') consejos();
       else notificacion();
     },

@@ -1,0 +1,54 @@
+/* ==========================================================================
+   RECORRIDO GUIADO (js/recorrido.js)
+   Tarjeta de Marc sobre la pantalla que enseña: abajo y centrada en web, sobre la
+   barra inferior en móvil. Android: superficie tonal de Material. Apple: material
+   translúcido, como las notificaciones.
+   ========================================================================== */
+.recorrido {
+  position: fixed; z-index: 68; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box; width: min(460px, calc(100% - 24px)); padding: 14px 16px 12px;
+  border-radius: 26px; background: var(--surface-2); color: var(--text);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent), 0 14px 40px rgba(0, 0, 0, .3);
+  opacity: 0; transform: translate(-50%, 24px); transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.recorrido.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.recorrido:focus { outline: none; }
+:root[data-platform="ios"] .recorrido { border-radius: 22px; background: color-mix(in srgb, var(--surface) 88%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); }
+:root[data-platform="ios"][data-theme="dark"] .recorrido { background: color-mix(in srgb, var(--surface-2) 88%, transparent); }
+
+.recorrido-barra { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin-right: 40px; }
+.recorrido-barra span { height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--text) 16%, transparent); }
+.recorrido-barra i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.recorrido-barra i.es-hecho { transform: none; }
+
+.recorrido-cuerpo { display: flex; align-items: flex-start; gap: 12px; margin-top: 14px; min-height: 76px; }
+.recorrido-av { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--marc); }
+:root[data-platform="ios"] .recorrido-av { border-radius: 12px; }
+.recorrido-av svg { width: 80%; height: 80%; }
+.recorrido-txt { flex: 1; min-width: 0; }
+.recorrido-txt strong { display: block; font-size: .95rem; font-weight: 600; line-height: 1.3; }
+.recorrido-txt p { margin: 3px 0 0; font-size: .86rem; line-height: 1.4; color: var(--text-dim); }
+
+.recorrido-acciones { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.recorrido-cuenta { flex: 1; padding-left: 56px; font-size: .75rem; color: var(--text-mute); }
+.recorrido button { border: 0; font: inherit; color: inherit; cursor: pointer; }
+.recorrido-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; background: transparent; }
+.recorrido-btn:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
+.recorrido-btn svg { width: 20px; height: 20px; }
+.recorrido-btn[hidden] { display: none; }
+.recorrido-x { position: absolute; top: 2px; right: 6px; }
+.recorrido .recorrido-sig { height: 40px; padding: 0 18px; border-radius: 20px; background: var(--accent); color: var(--on-accent); font-size: .84rem; font-weight: 600; }
+.recorrido button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* En móvil, por encima de la barra inferior del portafolio */
+@container device (max-width: 839.98px) { .device:not(.is-home):not(:has(> .mockapp.is-open)) > .recorrido { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
+/* Poco alto (teléfono en horizontal): más ancha y más baja */
+@media (max-height: 499px) { .recorrido { bottom: 8px; width: min(560px, calc(100% - 24px)); padding-block: 10px 8px; } .recorrido-cuerpo { min-height: 0; margin-top: 8px; } .recorrido-acciones { margin-top: 0; } }
+
+/* Mientras dura, Marc ya está en la tarjeta: su botón y el de subir se retiran */
+html.con-recorrido body .device > :is(.chat-fab, .to-top) { visibility: hidden; }
+/* La tarjeta no participa en las transiciones de pantalla: se queda quieta por encima (js/movimiento.js) */
+.recorrido { view-transition-name: recorrido; }
+html.mov::view-transition-group(recorrido) { z-index: 10; }
+html.mov::view-transition-old(recorrido) { display: none; }
+@media (prefers-reduced-motion: reduce) { .recorrido { transition: none; } }

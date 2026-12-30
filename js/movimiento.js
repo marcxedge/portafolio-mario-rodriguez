@@ -84,7 +84,7 @@
     if (clave) ultima = clave;
     const el = pieza(ultima);
     const desde = abrir && el ? medida(el) : null;
-    if (!e?.isTrusted || !puede() || !el || (desde && !aLaVista(desde))) { cambiar(); return; }
+    if (!(e?.isTrusted || api.guiado) || !puede() || !el || (desde && !aLaVista(desde))) { cambiar(); return; }
     const easing = ios() ? 'cubic-bezier(.3, 1, .4, 1)' : 'cubic-bezier(.2, 0, 0, 1)';
     const duration = abrir ? 440 : 380;
     transicion(abrir ? 'mov-abrir' : 'mov-cerrar', cambiar, () => {
@@ -141,6 +141,9 @@
     return piel && enInicio() ? giro(cambiar) : circulo(cambiar);
   };
 
+  // guiado: el recorrido de Marc (js/recorrido.js) lo activa para que sus clics también se animen
+  const api = { ventana, cambio, guiado: false };
+
   // ---------- Entrada tras el arranque ----------
   const entrada = () => {
     if (quieto.matches || !enInicio()) return;
@@ -165,5 +168,5 @@
   // Lo que abra la guía por código también cuenta para saber a qué widget se vuelve
   document.addEventListener('mockapp:open', ({ detail }) => { ultima = detail.key; });
 
-  window.MOVIMIENTO = { ventana, cambio };
+  window.MOVIMIENTO = api;
 })();
