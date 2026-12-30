@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-lateral="corta">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -136,7 +136,7 @@ html body .device.is-home > .screens { display: block !important; }
     </div>
     <header class="appbar">
       <!-- Solo en Android (web): contrae el riel a iconos -->
-      <button class="lateral-btn lateral-btn--riel" type="button" aria-expanded="true" aria-label="Contraer menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="lateral-btn lateral-btn--riel" type="button" aria-expanded="false" aria-label="Expandir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <button class="appbar-back" id="appbarBack" type="button" data-i18n-attr="aria-label:launcher.homeButton;title:launcher.homeButton" aria-label="Ir a la pantalla de inicio">
         <svg class="ico-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 12 4l8 6v10h-5v-6H9v6H4z"/></svg><svg class="ico-ios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/></svg>
       </button>
@@ -1385,7 +1385,7 @@ html body .device.is-home > .screens { display: block !important; }
     </main>
     <nav class="tabbar" aria-label="Navegación">
       <!-- Solo en la barra lateral de Apple (web): la contrae a iconos -->
-      <button class="lateral-btn" id="lateralBtn" type="button" aria-expanded="true" aria-label="Contraer menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3.500"/><path d="M9.300 4.500v15M5.700 8h1M5.700 10.800h1M5.700 13.600h1" stroke-linecap="round"/></svg></button>
+      <button class="lateral-btn" id="lateralBtn" type="button" aria-expanded="false" aria-label="Expandir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3.500"/><path d="M9.300 4.500v15M5.700 8h1M5.700 10.800h1M5.700 13.600h1" stroke-linecap="round"/></svg></button>
       <button class="tab" type="button" data-tab="inicio"><svg class="ico-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20v-1c0-2.8 2.2-5 5-5h6c2.8 0 5 2.2 5 5v1z"/></svg><svg class="ico-ios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M5 21h14a1 1 0 0 0 1-1.1c-.6-3.6-3.8-5.9-8-5.9s-7.4 2.3-8 5.9A1 1 0 0 0 5 21z"/></svg><span data-i18n="nav.home">Perfil</span></button>
       <button class="tab" type="button" data-tab="experiencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span data-i18n="nav.experience">Trayectoria</span></button>
       <button class="tab" type="button" data-tab="proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="nav.project">Proyectos</span></button>
@@ -1553,7 +1553,7 @@ html body .device.is-home > .screens { display: block !important; }
 
 <script src="js/i18n.js?v=131"></script>
 <script src="js/main.js?v=94"></script>
-<script src="js/app.js?v=123"></script>
+<script src="js/app.js?v=124"></script>
 <script src="js/platform.js?v=85"></script>
 <script src="js/timeline.js?v=112"></script>
 <script src="js/apps-tabs.js?v=87"></script>

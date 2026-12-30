@@ -228,7 +228,7 @@ function initLauncher() {
   });
 }
 
-/* Menú lateral en web (barra de Apple, riel de Android): se contrae a iconos. Siempre empieza expandido */
+/* Menú lateral en web (barra de Apple, riel de Android): se contrae a iconos. Siempre empieza contraído (data-lateral en index.html) */
 function initLateral() {
   // Hay uno en la barra lateral de Apple y otro en la barra superior de Android; comparten estado
   const botones = document.querySelectorAll('.lateral-btn');
