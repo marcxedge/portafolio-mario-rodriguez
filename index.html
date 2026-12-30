@@ -81,7 +81,7 @@
 <link rel="preload" href="assets/fonts/Roboto-latin-41ca6b7e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Una sola hoja (css/bundle.css), generada con node scripts/build-css.mjs a partir de css/*.css: edita css/*.css y vuelve a generarla. -->
-<link rel="stylesheet" href="css/bundle.css?v=e3a67a1e">
+<link rel="stylesheet" href="css/bundle.css?v=775c517a">
 <!-- Sin JavaScript: sin arranque ni escritorio; el portafolio se ve como una página normal y se puede leer entero -->
 <noscript>
 <style>
@@ -1094,21 +1094,31 @@ html body .device.is-home > .screens { display: block !important; }
     </div></div></div>
 <div class="app-block tray-panel" id="tray-social" role="tabpanel" aria-labelledby="tab-tray-social" hidden><div class="container"><div class="container">
       <h3 class="apps-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800L12 21.200l8.800-7.800a5.500 5.500 0 0 0 0-7.800Z"/></svg><span data-i18n="experience.tabSocial">Voluntariado</span></h3>
-      <div class="vol" data-reveal>
-        <div class="vol-org">
-          <img class="tl-icon" loading="lazy" decoding="async" src="assets/img/logo-jci.webp" width="418" height="418" alt="">
-          <div>
-            <strong>JCI Ecuador</strong>
-            <p class="vol-sitio"><span>Portoviejo, Manabí, Ecuador</span><span aria-hidden="true">Portoviejo · Ecuador</span></p>
+      <div class="projects-timeline-nav" data-cols="1" role="tablist" aria-label="Voluntariado" data-i18n-attr="aria-label:experience.tabSocial">
+        <button class="project-thumb" role="tab" data-target="vol-jci" aria-selected="false">
+          <img loading="lazy" decoding="async" class="thumb-icon thumb-icon--padded" src="assets/img/logo-jci.webp" width="418" height="418" alt="Logo de JCI Ecuador">
+          <div class="thumb-dot"></div>
+          <div class="thumb-label">
+            <strong class="thumb-title" data-i18n="volunteering.role">Aspirante</strong>
+            <span class="thumb-date">2022</span>
           </div>
-        </div>
-        <div class="vol-fila">
-          <span class="tl-node" aria-hidden="true"></span>
-          <div>
-            <h4 data-i18n="volunteering.role">Aspirante</h4>
-            <p class="vol-fechas"><span data-i18n="volunteering.date">May 2022 – Oct 2023</span><span data-i18n="volunteering.duration">1 año 6 meses</span></p>
+        </button>
+      </div>
+
+      <div class="project-entry" id="vol-jci" role="tabpanel">
+        <div class="timeline-card">
+          <div class="timeline-head">
+            <div class="company-logo">
+              <img loading="lazy" decoding="async" src="assets/img/logo-jci.webp" width="418" height="418" alt="Logo de JCI Ecuador">
+            </div>
+            <div>
+              <span class="timeline-date" data-i18n="volunteering.date">May 2022 – Oct 2023</span>
+              <span class="status-chip" data-state="done" data-i18n="hybrid.stDone">Finalizado</span>
+              <h3 data-i18n="volunteering.role">Aspirante</h3>
+              <p class="timeline-company" data-i18n="volunteering.company">JCI Ecuador · Portoviejo, Manabí, Ecuador</p>
+            </div>
           </div>
-          <span class="status-chip" data-state="done" data-i18n="hybrid.stDone">Finalizado</span>
+          <p class="timeline-desc" data-i18n="volunteering.desc">Participé en proyectos de ayuda con impacto ambiental, social y cultural.</p>
         </div>
       </div>
     </div></div></div>
@@ -1529,11 +1539,11 @@ html body .device.is-home > .screens { display: block !important; }
   </div>
 </div>
 
-<script src="js/i18n.js?v=128"></script>
+<script src="js/i18n.js?v=129"></script>
 <script src="js/main.js?v=94"></script>
 <script src="js/app.js?v=120"></script>
 <script src="js/platform.js?v=85"></script>
-<script src="js/timeline.js?v=111"></script>
+<script src="js/timeline.js?v=112"></script>
 <script src="js/apps-tabs.js?v=87"></script>
 <script src="js/tactil.js?v=85"></script>
 <script src="js/toggles.js?v=94"></script>

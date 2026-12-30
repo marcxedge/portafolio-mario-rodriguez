@@ -62,10 +62,10 @@
   };
 
   /* ---------- Ficha abierta: el título y las fechas pasan al detalle y aquí quedan el tiempo y su lugar en la línea ---------- */
-  const abierta = (fecha, dur, estudio, en) => {
+  const abierta = (fecha, dur, sinCargo, en) => {
     const inicio = fecha.split(' – ')[0].replace(' ', '\u00a0');
     const texto = dur ? dur.replace(/(\d+) /g, '$1\u00a0') : `${en ? 'Since' : 'Desde'} ${en ? inicio : inicio.toLowerCase()}`;
-    const rotulo = estudio ? (en ? 'Duration' : 'Duración') : (en ? 'In the role' : 'En el cargo');
+    const rotulo = sinCargo ? (en ? 'Duration' : 'Duración') : (en ? 'In the role' : 'En el cargo');
     return `<span class="tl-abierta" aria-hidden="true"><small>${rotulo}</small><b>${esc(texto)}</b><span class="tl-linea"><em></em><i></i><em></em></span></span>`;
   };
   // Proyectos: hasta qué etapa llegó cada app (data-etapa: 1 prototipo, 2 pruebas, 3 publicada)
@@ -223,7 +223,7 @@
               <strong>${esc(ctrl.titulo(i))}</strong>
               ${lugar ? `<span class="tl-org">${esc(lugar)}</span>` : ''}
               <small><span class="tl-date">${esc(fecha).replace(/([A-Za-zé]{3,}\.?) (\d{4})/g, '$1\u00a0$2')}</span>${dur ? `<span class="tl-dur">${dur}</span>` : ''}</small>
-            </span>${empresa ? abierta(fecha, dur, !!panel.querySelector('.edu-body'), en) : t.dataset.etapa ? etapas(t, fecha, dur, chip?.textContent.trim() || '', en) : ''}
+            </span>${empresa ? abierta(fecha, dur, !panel.id.startsWith('exp-'), en) : t.dataset.etapa ? etapas(t, fecha, dur, chip?.textContent.trim() || '', en) : ''}
             ${chip ? `<span class="status-chip" data-state="${chip.dataset.state}">${esc(chip.textContent.trim())}</span>` : ''}
             <span class="tl-go material-symbols-rounded" aria-hidden="true">expand_more</span>
           </button>`;

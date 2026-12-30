@@ -45,6 +45,7 @@
    El relleno usa el mismo color de fondo de cada imagen, así no se ve marco. */
 .tl-icon[src*="/logo-"] { object-fit: contain; padding: 5px; background: #fff; }
 .tl-icon[src$="logo-pardux.webp"] { background: #0c0c0c; }
+.tl-icon[src$="logo-jci.webp"] { padding: 0; }
 .tl-icon[src$="logo-utm-completo.webp"]    { background: #fff; }
 .tl-icon[src$="logo-uv-completo.webp"]     { background: #002c52; }
 .company-logo, .screen .company-logo { padding: 7px; }
@@ -245,26 +246,6 @@
 #proyecto .is-accordion:not(.is-closed) .tl-row.is-on > .status-chip { display: none; }
 #proyecto .is-accordion:not(.is-closed) .tl-row.is-on > .tl-abierta { display: grid; flex: 1; min-width: 0; animation: tl-aparece .3s .12s both; }
 
-/* ---------- Voluntariado: misma tarjeta que un puesto, fija (no hay detalle que abrir) ---------- */
-.vol { overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
-:root[data-platform="ios"] .vol { border: 0; border-radius: 12px; }
-.vol-org, .vol-fila { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
-.vol-org { border-bottom: 1px solid var(--border); }
-.vol-org strong { display: block; font-weight: 600; line-height: 1.25; }
-.vol-sitio { margin: 2px 0 0; line-height: 1.35; color: var(--text-dim); }
-.vol-sitio span + span { display: none; }   /* en web, la forma corta, como en los puestos */
-.vol-org .tl-icon { width: 40px; height: 40px; padding: 0; }
-.vol-fila { padding-block: 10px; }
-.vol-fila > .tl-node { flex: none; margin-inline: 15px; }
-.vol-fila > div { flex: 1; min-width: 0; overflow: hidden; }
-.vol-fila h4 { margin: 0; font-weight: 600; line-height: 1.25; color: var(--text); }
-.vol-fechas { display: flex; flex-wrap: wrap; margin: 2px 0 0 -12px; line-height: 1.35; color: var(--text-dim); }
-.vol-fechas span:first-child { margin-left: 12px; }
-.vol-fechas span + span { color: var(--text-mute); }
-.vol-fechas span + span::before { content: "·"; display: inline-block; width: 12px; text-align: center; }
-.vol .status-chip { flex: none; margin: 0; padding: 2px 8px; }
-:root[data-platform="ios"] .vol .status-chip { padding: 0; }
-
 /* ---------- Pantalla ancha: tira de tarjetas por empresa y detalle debajo ---------- */
 @container device (min-width: 840px) {
   :is(#experiencia, #proyecto) .tl-split { display: block; position: relative; }
@@ -295,15 +276,10 @@
   :is(#experiencia, #proyecto) .tl-row > .tl-rail { width: 10px; height: 17px; align-self: flex-start; margin: 0; }
   :is(#experiencia, #proyecto) .tl-row .tl-txt strong { font-size: .82rem; }
   #experiencia :is(.tl-row, .tl-emp) .tl-txt small { font-size: .7rem; }
-  /* Voluntariado: del ancho de una tarjeta de Formación */
-  .vol { width: calc(50% - 5px); padding: 12px; background: color-mix(in srgb, var(--surface) 45%, transparent); }
-  .vol-org { padding: 0 0 10px; border: 0; }
-  .vol-sitio span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .vol-sitio span + span { display: inline; position: static; width: auto; height: auto; clip-path: none; }
-  .vol-fila { align-items: flex-start; gap: 9px; padding: 9px 10px; border-radius: 10px; background: color-mix(in srgb, var(--text) 5%, transparent); }
-  .vol-fila > .tl-node { margin: 4px 0 0; }
-  .vol-fechas span + span { flex-basis: 100%; margin-left: 12px; }
-  .vol-fechas span + span::before { display: none; }
+  /* Voluntariado: una sola tarjeta, del ancho de una de Formación; no llega al borde derecho del detalle */
+  #experiencia #tray-social .tl-list { grid-auto-columns: calc(50% - 5px); }
+  #experiencia #tray-social .tl-empresa:has(.tl-row.is-on)::after { display: block; }
+  #experiencia #tray-social .tl-split:has(.tl-row.is-on) > .tl-pane { border-top-right-radius: 16px; }
   #experiencia .tl-row .tl-dur { flex-basis: 100%; }   /* el tiempo en el cargo, siempre en su propia línea */
   :is(#experiencia, #proyecto) .tl-row .tl-go { margin: -1px -2px 0 0; font-size: 18px; transition: transform .2s, color .2s; }
   :is(#experiencia, #proyecto) .tl-row.is-on .tl-go { transform: rotate(180deg); }

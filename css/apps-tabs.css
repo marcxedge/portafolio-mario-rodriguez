@@ -137,8 +137,8 @@ html { -webkit-tap-highlight-color: transparent; }
 @container device (max-width: 839.98px) {
   #experiencia .tray-panel[hidden] { display: none !important; }
   #experiencia .apps-tabs { margin: 0; }
-  .device #experiencia .app-block.tray-panel > .container > .container > :is(.tl-split, .vol) { margin-top: 16px; }   /* igual que en Proyectos */
-  :root[data-platform="ios"] .device #experiencia .app-block.tray-panel > .container > .container > :is(.tl-split, .vol) { margin-top: 12px; }
+  .device #experiencia .app-block.tray-panel > .container > .container > .tl-split { margin-top: 16px; }   /* igual que en Proyectos */
+  :root[data-platform="ios"] .device #experiencia .app-block.tray-panel > .container > .container > .tl-split { margin-top: 12px; }
   #experiencia .apps-tab { padding: 0 6px; }
 }
 @container device (min-width: 840px) {
