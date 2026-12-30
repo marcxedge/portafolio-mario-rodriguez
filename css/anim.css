@@ -34,6 +34,16 @@
   }
   @keyframes anim-ios-fade { from { opacity: 0; } }
 
+  /* La que se va desaparece ya: fundirlas juntas superponía los dos textos */
+  :root[data-anim] .screen:not(.is-active) { transition: none; }
+  /* De una sección a otra: se desliza en el sentido del menú, de lado en móvil y en vertical en web */
+  :root[data-anim] .screen.is-active.anim-desliza { animation: anim-desliza 340ms var(--m3-emph-decel) backwards; }
+  @keyframes anim-desliza { from { opacity: 0; transform: translate3d(calc(var(--dir, 1) * 36px), 0, 0); } }
+  @media (min-width: 840px) {
+    :root[data-anim] .screen.is-active.anim-desliza { animation-name: anim-desliza-v; }
+    @keyframes anim-desliza-v { from { opacity: 0; transform: translate3d(0, calc(var(--dir, 1) * 32px), 0); } }
+  }
+
   /* Durante la pantalla de carga la app espera oculta (js/anim.js) */
   :root.anim-pre .screen.is-active { opacity: 0; }
 

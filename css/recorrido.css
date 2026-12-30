@@ -49,6 +49,6 @@
 html.con-recorrido body .device > :is(.chat-fab, .to-top) { visibility: hidden; }
 /* La tarjeta no participa en las transiciones de pantalla: se queda quieta por encima (js/movimiento.js) */
 .recorrido { view-transition-name: recorrido; }
-html.mov::view-transition-group(recorrido) { z-index: 10; }
-html.mov::view-transition-old(recorrido) { display: none; }
+html.mov-circulo::view-transition-group(recorrido) { z-index: 10; }
+html.mov-circulo::view-transition-old(recorrido) { display: none; }
 @media (prefers-reduced-motion: reduce) { .recorrido { transition: none; } }

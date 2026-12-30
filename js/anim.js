@@ -26,11 +26,32 @@
   // la entrada se reserva para cuando el portafolio se ve de verdad.
   const covered = () => (boot && !boot.classList.contains('is-off')) || device?.classList.contains('is-home');
 
+  // De una sección a otra: un solo deslizamiento en el sentido del menú (css/anim.css). Mover la pantalla
+  // entera es una capa; escalonar cada bloque eran decenas, y se notaba en móviles lentos
+  const orden = [...document.querySelectorAll('.tab[data-tab]')].map((t) => t.dataset.tab);
+  let anterior = null;
+  const cambiaPantalla = () => {
+    const screen = document.querySelector('.screen.is-active');
+    const antes = anterior;
+    anterior = screen?.id || null;
+    if (reduce.matches || covered() || root.classList.contains('mov-abrir') || !screen || !antes || antes === screen.id) return;
+    screen.style.setProperty('--dir', orden.indexOf(screen.id) < orden.indexOf(antes) ? -1 : 1);
+    screen.classList.remove('anim-in');
+    screen.querySelectorAll('.anim-stagger').forEach((n) => n.classList.remove('anim-stagger'));
+    restart(screen, 'anim-desliza');
+    llenaBarras(screen);
+  };
+  const llenaBarras = (screen) => screen.querySelectorAll('.lang-fill').forEach((bar, k) => {
+    bar.style.setProperty('--i', k);
+    restart(bar, 'anim-fill');
+  });
+
   const enterScreen = () => {
     // si la app entra creciendo desde su widget (js/movimiento.js), el contenido ya va dentro
     if (reduce.matches || covered() || root.classList.contains('mov-abrir')) return;
     const screen = document.querySelector('.screen.is-active');
     if (!screen) return;
+    screen.classList.remove('anim-desliza');
     restart(screen, 'anim-in');
 
     // Solo los bloques de primer nivel visibles sin hacer scroll
@@ -49,10 +70,7 @@
     });
 
     // Barras (idiomas y tecnologías por área)
-    screen.querySelectorAll('.lang-fill').forEach((bar, k) => {
-      bar.style.setProperty('--i', k);
-      restart(bar, 'anim-fill');
-    });
+    llenaBarras(screen);
   };
 
   // ---- iOS: selector deslizante del control segmentado ----
@@ -79,7 +97,8 @@
   if (boot && !boot.classList.contains('is-off') && !reduce.matches) root.classList.add('anim-pre');
 
   const init = () => {
-    document.addEventListener('app:screenchange', () => requestAnimationFrame(enterScreen));
+    document.addEventListener('app:screenchange', () => requestAnimationFrame(cambiaPantalla));
+    anterior = document.querySelector('.screen.is-active')?.id || null;
     requestAnimationFrame(enterScreen);
 
     // Al apagarse la pantalla de carga y al salir del escritorio, el Inicio

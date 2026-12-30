@@ -57,8 +57,9 @@
     $(`.tab[data-tab="${tab}"]`).click();
   };
   const interfaz = () => window.TOGGLES?.AJUSTES.platform;
-  const cambiarInterfaz = () => {
-    const directo = () => window.TOGGLES.directo(interfaz().src);
+  // "sigue" se vuelve a mirar al aplicar: el giro tarda, y a mitad se puede haber pasado de paso
+  const cambiarInterfaz = (sigue) => {
+    const directo = () => { if (sigue()) window.TOGGLES.directo(interfaz().src); };
     if (window.MOVIMIENTO) window.MOVIMIENTO.cambio(['platform'], directo);
     else directo();
   };
@@ -78,9 +79,9 @@
       const suya = interfaz().valor();
       (async () => {
         await wait(1300);
-        if (sigue()) cambiarInterfaz();
+        if (sigue()) cambiarInterfaz(sigue);
         await wait(2400);
-        if (sigue() && interfaz().valor() !== suya) cambiarInterfaz();
+        if (sigue() && interfaz().valor() !== suya) cambiarInterfaz(sigue);
       })();
       // si se pasa de paso a mitad, se queda como la tenía
       return () => { if (interfaz().valor() !== suya) window.TOGGLES.directo(interfaz().src); };

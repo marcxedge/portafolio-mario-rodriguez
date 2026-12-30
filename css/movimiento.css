@@ -1,15 +1,21 @@
 /* ==========================================================================
    MOVIMIENTO DEL TELÉFONO (js/movimiento.js)
-   El script dibuja las animaciones; aquí solo se prepara el escenario: se apagan
-   los fundidos de serie y las transiciones propias de la página, para que la
-   captura nueva salga ya terminada, y se decide qué capa va encima.
+   El script anima; aquí están las capas que usa y lo que se congela mientras tanto.
    ========================================================================== */
 .lw-etapas i { transform-origin: 0 50%; }
 
-html.mov .device, html.mov .device *, html.mov .device *::before, html.mov .device *::after { transition: none !important; }
-html.mov::view-transition { background: var(--bg); pointer-events: none; }
-html.mov::view-transition-old(*), html.mov::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
-html.mov-abrir::view-transition-new(root), html.mov-cerrar::view-transition-old(root) { transform-origin: 0 0; z-index: 2; }
-html.mov-abrir::view-transition-old(root), html.mov-cerrar::view-transition-new(root) { z-index: 1; }
+/* Ventana que crece desde un widget, la imagen que viaja con ella y la gota de color */
+.mov-caja, .mov-icono, .mov-gota { position: fixed; z-index: 60; margin: 0; pointer-events: none; will-change: transform, opacity; }
+.mov-caja { inset: 0; background: var(--bg); transform-origin: 0 0; overflow: hidden; }
+.mov-icono { z-index: 61; box-sizing: border-box; max-width: none; transform-origin: 0 0; }
+.mov-gota { z-index: 90; width: 200px; height: 200px; border-radius: 50%; }
+
+/* Al abrir, el inicio sigue debajo hasta que la ventana lo tapa. En los dos sentidos, sin sus fundidos de serie */
+html:is(.mov-abrir, .mov-cerrar) body .device :is(.launcher, .mockapp) { transition: none; }
+html.mov-abrir body .device .launcher { z-index: 50; opacity: 1; visibility: visible; transform: none; }
+
+/* Cambio de tema o de interfaz: todo pasa de golpe */
+html.mov-golpe *, html.mov-golpe *::before, html.mov-golpe *::after { transition: none !important; }
+html.mov-circulo::view-transition { pointer-events: none; }
+html.mov-circulo::view-transition-old(*), html.mov-circulo::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
 html.mov-circulo::view-transition-new(root) { z-index: 2; }
-html.mov-piel::view-transition-group(*) { animation-duration: .4s; }

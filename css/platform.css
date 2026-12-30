@@ -3,10 +3,9 @@
    El atributo data-platform de <html> lo pone js/platform.js.
    ========================================================================== */
 
-/* El acento cambia con suavidad cuando lo recalcula el color dinámico */
+/* El acento no se anima en :root: al heredarlo todo, cada fotograma recalculaba la página entera */
 @property --accent { syntax: '<color>'; inherits: true; initial-value: #3b82f6; }
 @property --accent-soft { syntax: '<color>'; inherits: true; initial-value: rgba(59, 130, 246, 0.12); }
-:root { transition: --accent 0.6s ease, --accent-soft 0.6s ease; }
 
 /* ---------- Botón para cambiar de interfaz ---------- */
 .platform-toggle img { width: 18px; height: 18px; object-fit: contain; }
