@@ -147,6 +147,12 @@
 .job-project-txt strong { font-size: 0.9rem; font-weight: 600; color: var(--text); }
 .job-project .material-symbols-rounded { font-size: 20px; color: var(--text-mute); }
 .job-points ~ .tags .tag-ico { object-fit: contain; }
+/* Fecha de un estudio: la misma píldora que la de un puesto */
+.device :is(.tl-pane, .tl-list) .edu-date { border-radius: 999px; }
+:root[data-platform="ios"] .device :is(.tl-pane, .tl-list) .edu-date { background: var(--accent-soft); }
+/* En un estudio, el proyecto va debajo de la nota */
+.device .edu-body > .edu-proyecto { order: 9; flex: 0 0 100%; margin-top: 4px; }
+.device .edu-proyecto .job-label { margin: 8px 0; font-size: .72rem; font-weight: 600; color: var(--text); }
 
 /* ---------- Empleos y estudios, por empresa o institución ---------- */
 .tl-empresa { display: flex; flex-direction: column; }

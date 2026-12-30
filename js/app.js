@@ -209,11 +209,20 @@ function initLauncher() {
       if (!ficha) return;
       document.querySelector(`.apps-tab[aria-controls="${ficha.closest('.apps-panel')?.id}"]`)?.click();
       document.querySelector(`[data-target="${el.dataset.proyecto}"]`)?.click();
-      requestAnimationFrame(() => {
+      const mostrar = () => {
         const fila = document.querySelector(`.tl-row[aria-controls="${el.dataset.proyecto}"]`);
         const barra = (document.querySelector('.device .appbar')?.offsetHeight || 0) + (ficha.closest('.screen')?.querySelector('.tabs-fijas')?.offsetHeight || 0);
-        if (fila) window.scrollTo({ top: fila.getBoundingClientRect().top + window.scrollY - barra - 12 });
-      });
+        // En web, hasta el título de su bloque (la fila es una tira y hay que verla entera); en móvil, hasta la fila.
+        // Se suma offsetTop porque la pantalla está entrando con una animación y sus coordenadas aún se mueven.
+        let destino = fila?.closest('.is-accordion') ? fila : ficha.closest('.apps-panel') || fila;
+        if (!destino) return;
+        let top = 0;
+        for (; destino; destino = destino.offsetParent) top += destino.offsetTop;
+        window.scrollTo({ top: top - barra - 12 });
+      };
+      requestAnimationFrame(mostrar);
+      // En móvil la ficha crece al abrirse: hasta que termina, la página puede no dar para llegar
+      setTimeout(mostrar, 380);
     });
   });
 }

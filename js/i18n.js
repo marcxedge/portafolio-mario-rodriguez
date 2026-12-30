@@ -124,6 +124,7 @@ const I18N_TRANSLATIONS = {
       degreeDate: 'Oct 2015 – Ago 2023', degreeTitle: 'Grado en Ingeniería en Sistemas Informáticos',
       degreePlace: 'Universidad Técnica de Manabí · Portoviejo, Manabí, Ecuador',
       degreeNote: 'Proyecto de titulación: app móvil colaborativa de comunicación aumentada para inclusión auditiva (Android SDK en Java, Firebase Cloud, Machine Learning).',
+      slassistNote: 'Asistente de lenguaje de señas · Prototipo Android',
     },
     projectsSection: {
       tabsLabel: 'Tipo de app', tabMobile: 'Apps móviles', tabWeb: 'Apps web',
@@ -468,6 +469,7 @@ const I18N_TRANSLATIONS = {
       degreeDate: 'Oct 2015 – Aug 2023', degreeTitle: "Bachelor's Degree in Computer Systems Engineering",
       degreePlace: 'Universidad Técnica de Manabí · Portoviejo, Manabí, Ecuador',
       degreeNote: 'Thesis: collaborative mobile app for augmented communication for hearing inclusion (Android SDK in Java, Firebase Cloud, Machine Learning).',
+      slassistNote: 'Sign language assistant · Android prototype',
     },
     projectsSection: {
       tabsLabel: 'App type', tabMobile: 'Mobile apps', tabWeb: 'Web apps',
