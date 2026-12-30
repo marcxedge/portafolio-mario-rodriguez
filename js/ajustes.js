@@ -84,6 +84,18 @@
       });
     };
 
+    // El widget del escritorio dice lo que está puesto: "Android · Español · Oscuro"
+    const estado = document.getElementById('prefEstado');
+    const NOMBRES = { android: 'Android', ios: 'Apple', es: 'Español', en: 'English' };
+    const pintarEstado = () => {
+      if (!estado) return;
+      const texto = CLAVES.map((k) => { const v = T.AJUSTES[k].valor(); return NOMBRES[v] || T.t(`ajustes.${v}`); }).join(' · ');
+      if (estado.textContent !== texto) estado.textContent = texto;
+    };
+    pintarEstado();
+    new MutationObserver(pintarEstado).observe(document.documentElement, { attributes: true, attributeFilter: ['data-platform', 'data-theme', 'lang'] });
+    document.addEventListener('i18n:changed', pintarEstado);
+
     const abrir = () => {
       CLAVES.forEach((k) => { elegido[k] = T.AJUSTES[k].valor(); });
       pintar();

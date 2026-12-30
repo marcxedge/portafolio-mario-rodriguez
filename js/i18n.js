@@ -15,7 +15,7 @@ const I18N_TRANSLATIONS = {
       theme: 'Tema', dark: 'Oscuro', light: 'Claro',
       lang: 'Idioma', langValue: 'Español', platform: 'Interfaz'
     },
-    ajustes: { title: 'Preferencias', cancel: 'Cancelar', save: 'Guardar' },
+    ajustes: { title: 'Preferencias', cancel: 'Cancelar', save: 'Guardar', light: 'Claro', dark: 'Oscuro' },
     platform: {
       toggle: 'Cambiar interfaz Android / Apple',
       android: 'Interfaz Android',
@@ -364,7 +364,7 @@ const I18N_TRANSLATIONS = {
       theme: 'Theme', dark: 'Dark', light: 'Light',
       lang: 'Language', langValue: 'English', platform: 'Interface'
     },
-    ajustes: { title: 'Preferences', cancel: 'Cancel', save: 'Save' },
+    ajustes: { title: 'Preferences', cancel: 'Cancel', save: 'Save', light: 'Light', dark: 'Dark' },
     platform: {
       toggle: 'Switch Android / Apple interface',
       android: 'Android interface',
