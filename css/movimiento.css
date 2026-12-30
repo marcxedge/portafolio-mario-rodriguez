@@ -1,0 +1,15 @@
+/* ==========================================================================
+   MOVIMIENTO DEL TELÉFONO (js/movimiento.js)
+   El script dibuja las animaciones; aquí solo se prepara el escenario: se apagan
+   los fundidos de serie y las transiciones propias de la página, para que la
+   captura nueva salga ya terminada, y se decide qué capa va encima.
+   ========================================================================== */
+.lw-etapas i { transform-origin: 0 50%; }
+
+html.mov .device, html.mov .device *, html.mov .device *::before, html.mov .device *::after { transition: none !important; }
+html.mov::view-transition { background: var(--bg); pointer-events: none; }
+html.mov::view-transition-old(*), html.mov::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+html.mov-abrir::view-transition-new(root), html.mov-cerrar::view-transition-old(root) { transform-origin: 0 0; z-index: 2; }
+html.mov-abrir::view-transition-old(root), html.mov-cerrar::view-transition-new(root) { z-index: 1; }
+html.mov-circulo::view-transition-new(root) { z-index: 2; }
+html.mov-piel::view-transition-group(*) { animation-duration: .4s; }

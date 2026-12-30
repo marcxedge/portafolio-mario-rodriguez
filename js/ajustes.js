@@ -103,13 +103,18 @@
       dlg.querySelector('.seg-opt.is-on')?.focus();
     };
     const cerrar = () => { dlg.close(); boton?.focus({ preventScroll: true }); };
+    // Todo lo elegido se aplica de una vez, en una sola animación (js/movimiento.js)
     const guardar = () => {
-      CLAVES.forEach((k) => { if (T.AJUSTES[k].valor() !== elegido[k]) T.pulsar(T.AJUSTES[k].src); });
+      const cambian = CLAVES.filter((k) => T.AJUSTES[k].valor() !== elegido[k]);
+      const aplicar = () => cambian.forEach((k) => T.directo(T.AJUSTES[k].src));
+      cerrar();   // antes de animar, para que el velo de la ventana no salga en la captura
+      if (window.MOVIMIENTO) window.MOVIMIENTO.cambio(cambian, aplicar);
+      else aplicar();
     };
 
     botones.forEach((b) => b.addEventListener('click', () => { boton = b; abrir(); }));
     dlg.querySelector('[data-ajustes="cancelar"]').addEventListener('click', cerrar);
-    dlg.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); guardar(); cerrar(); });
+    dlg.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); guardar(); });
     // Esc cierra sin guardar (el navegador ya lo hace; se devuelve el foco)
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
     // Tocar fuera de la caja también cancela

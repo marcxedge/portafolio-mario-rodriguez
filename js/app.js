@@ -121,14 +121,15 @@ function initLauncher() {
   homeBtn.addEventListener('click', () => setHome(!device.classList.contains('is-home')));
   // Abrir el portafolio: solo el pulso del icono, la app entra sin pantalla de carga
   let openTimer;
-  const openPortfolio = () => {
+  // Con un toque real la ventana crece desde su widget (js/movimiento.js); por código, el cambio es directo
+  const ventana = (e, abrir, clave, cambiar) => (window.MOVIMIENTO ? window.MOVIMIENTO.ventana(e, abrir, clave, cambiar) : cambiar());
+  const openPortfolio = (e) => {
     if (openTimer) return;
     const icon = document.querySelector('[data-open-app]');
     icon?.classList.remove('is-tapped');
     void icon?.offsetWidth;
     icon?.classList.add('is-tapped');
-    // sin aviso de apertura ni splash: la app entra directa
-    setHome(false);
+    ventana(e, true, 'portafolio', () => setHome(false));
     openTimer = setTimeout(() => {
       icon?.classList.remove('is-tapped');
       openTimer = null;
@@ -137,8 +138,8 @@ function initLauncher() {
   document.querySelectorAll('[data-open-app]').forEach((btn) => {
     btn.addEventListener('click', openPortfolio);
   });
-  document.getElementById('appbarBack')?.addEventListener('click', () => setHome(true));
-  document.getElementById('railBack')?.addEventListener('click', () => setHome(true));
+  document.getElementById('appbarBack')?.addEventListener('click', (e) => ventana(e, false, 'portafolio', () => setHome(true)));
+  document.getElementById('railBack')?.addEventListener('click', (e) => ventana(e, false, 'portafolio', () => setHome(true)));
   document.addEventListener('i18n:changed', updateClock);
 
   // Real battery level when the browser exposes it (Chromium on laptops and Android); otherwise the static 100%
@@ -654,9 +655,13 @@ function initMockApps() {
   };
 
   document.querySelectorAll('[data-mock]').forEach((btn) => {
-    btn.addEventListener('click', () => open(btn.dataset.mock));
+    btn.addEventListener('click', (e) => {
+      const abrir = () => open(btn.dataset.mock);
+      if (window.MOVIMIENTO) window.MOVIMIENTO.ventana(e, true, btn.dataset.mock, abrir);
+      else abrir();
+    });
   });
-  back.addEventListener('click', close);
+  back.addEventListener('click', (e) => (window.MOVIMIENTO ? window.MOVIMIENTO.ventana(e, false, null, close) : close()));
   // the side home button also leaves a sample app and goes to the home screen
   document.getElementById('homeBtn')?.addEventListener('click', () => {
     if (wrap.classList.contains('is-open')) close();

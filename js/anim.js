@@ -27,7 +27,8 @@
   const covered = () => (boot && !boot.classList.contains('is-off')) || device?.classList.contains('is-home');
 
   const enterScreen = () => {
-    if (reduce.matches || covered()) return;
+    // si la app entra creciendo desde su widget (js/movimiento.js), el contenido ya va dentro
+    if (reduce.matches || covered() || root.classList.contains('mov-abrir')) return;
     const screen = document.querySelector('.screen.is-active');
     if (!screen) return;
     restart(screen, 'anim-in');

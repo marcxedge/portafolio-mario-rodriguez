@@ -46,7 +46,14 @@
 
   // Se pulsa el botón original con un clic que no sube por el documento, para
   // que el menú de más opciones no lo tome como un clic fuera y se cierre
-  const pulsar = (id) => document.getElementById(id)?.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true }));
+  const directo = (id) => document.getElementById(id)?.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true }));
+  // El cambio de interfaz o de tema se anima (js/movimiento.js). Devuelve una promesa: resuelta, ya está aplicado
+  const pulsar = (id) => {
+    const clave = Object.keys(AJUSTES).find((k) => AJUSTES[k].src === id);
+    if (window.MOVIMIENTO) return window.MOVIMIENTO.cambio([clave], () => directo(id));
+    directo(id);
+    return Promise.resolve();
+  };
 
   const crear = (clave) => {
     const a = AJUSTES[clave];
@@ -72,8 +79,7 @@
       if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       e.preventDefault();
       e.stopPropagation();
-      pulsar(a.src);
-      requestAnimationFrame(() => seg.querySelector('[aria-checked="true"]')?.focus());
+      pulsar(a.src).then(() => requestAnimationFrame(() => seg.querySelector('[aria-checked="true"]')?.focus()));
     });
     return seg;
   };
@@ -137,7 +143,7 @@
   };
 
   // La ventana de preferencias del escritorio (js/ajustes.js) reutiliza las opciones
-  window.TOGGLES = { AJUSTES, pulsar, t };
+  window.TOGGLES = { AJUSTES, directo, t };
 
   document.addEventListener('DOMContentLoaded', () => {
     // Barra superior del portafolio (web): Mi CV, chat y después los interruptores
