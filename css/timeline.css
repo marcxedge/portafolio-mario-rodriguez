@@ -250,7 +250,9 @@
 :root[data-platform="ios"] .vol { border: 0; border-radius: 12px; }
 .vol-org, .vol-fila { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
 .vol-org { border-bottom: 1px solid var(--border); }
-.vol-org strong { font-weight: 600; line-height: 1.25; }
+.vol-org strong { display: block; font-weight: 600; line-height: 1.25; }
+.vol-sitio { margin: 2px 0 0; line-height: 1.35; color: var(--text-dim); }
+.vol-sitio span + span { display: none; }   /* en web, la forma corta, como en los puestos */
 .vol-org .tl-icon { width: 40px; height: 40px; padding: 0; }
 .vol-fila { padding-block: 10px; }
 .vol-fila > .tl-node { flex: none; margin-inline: 15px; }
@@ -296,6 +298,8 @@
   /* Voluntariado: del ancho de una tarjeta de Formación */
   .vol { width: calc(50% - 5px); padding: 12px; background: color-mix(in srgb, var(--surface) 45%, transparent); }
   .vol-org { padding: 0 0 10px; border: 0; }
+  .vol-sitio span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vol-sitio span + span { display: inline; position: static; width: auto; height: auto; clip-path: none; }
   .vol-fila { align-items: flex-start; gap: 9px; padding: 9px 10px; border-radius: 10px; background: color-mix(in srgb, var(--text) 5%, transparent); }
   .vol-fila > .tl-node { margin: 4px 0 0; }
   .vol-fechas span + span { flex-basis: 100%; margin-left: 12px; }

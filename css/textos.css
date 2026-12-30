@@ -27,7 +27,7 @@ html:root[data-platform] body .device .project-card h4:not(.gallery-caption h4, 
 /* Párrafos y nombres */
 html:root[data-platform] body .device .vol-org strong { font-size: .92rem; }
 html:root[data-platform] body .device .vol h4 { font-size: var(--t-nombre); }
-html:root[data-platform] body .device .vol-fechas { font-size: var(--t-menor); }
+html:root[data-platform] body .device :is(.vol-fechas, .vol-sitio) { font-size: var(--t-menor); }
 html:root[data-platform] body .device :is(.hero-desc, .about-text, .about-text strong, .hobbies-intro, .contact-desc, .project-desc, .project-desc strong, .project-features li, .project-card li, .timeline-desc, .job-points li, .timeline-company, .edu-note) { font-size: var(--t-texto); line-height: 1.55; }
 html:root[data-platform] body .device :is(.value-card h3, .skill-card h3, .soft-skills h3, .contact-value, .tl-row .tl-txt strong, .job-project-txt strong, .lang-name, .lang-level) { font-size: var(--t-nombre); }
 html:root[data-platform] body .device :is(.timeline-intro, .hobby-chip, .cert-card h3) { font-size: .8rem; }
