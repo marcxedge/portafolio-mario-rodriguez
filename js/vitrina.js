@@ -20,6 +20,14 @@
   const SVG = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const PAUSA = SVG('M9 6v12M15 6v12'), SEGUIR = SVG('M8 5.5v13l10.5-6.5z'), CERRAR = SVG('M6 6l12 12M18 6L6 18');
 
+  // Las vitrinas en uso. Un solo juego de oyentes para todas: las fichas se copian cada vez que se abre una
+  // app, y con oyentes propios cada copia se quedaba en memoria para siempre
+  const vivas = new Set();
+  const podar = () => vivas.forEach((v) => { if (!v.raiz.isConnected) { v.fin(); vivas.delete(v); } });
+  const revisar = () => { podar(); vivas.forEach((v) => v.marchar()); };
+  ['visibilitychange', 'app:screenchange', 'mockapp:open', 'mockapp:close'].forEach((t) => document.addEventListener(t, () => setTimeout(revisar)));
+  document.addEventListener('i18n:changed', () => { podar(); vivas.forEach((v) => v.textos()); });
+
   // items: los .gallery-item. op.grande: es la del visor (no avanza sola y se cierra arrastrando hacia abajo)
   function crear(items, op = {}) {
     const datos = items.map((n) => ({ img: n.querySelector('img'), h: n.querySelector('h4'), p: n.querySelector('p') }));
@@ -69,7 +77,7 @@
       pausa.title = manual ? T().seguir : T().pausa;
     };
     const marchar = () => {
-      const debe = !manual && visible && !encima && !document.hidden && raiz.isConnected;
+      const debe = !manual && visible && !encima && !document.hidden && raiz.isConnected && (raiz.checkVisibility?.({ visibilityProperty: true }) ?? true);
       if (!debe) { reloj?.pause(); return; }
       if (reloj) { reloj.play(); return; }
       reloj = filas[actual].barra.animate({ transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: DURACION, fill: 'both' });
@@ -163,10 +171,9 @@
       mostrarPausa();
       marchar();
     });
-    if (!op.grande) new IntersectionObserver(([x]) => { visible = x.isIntersecting; marchar(); }, { threshold: .45 }).observe(escena);
-    document.addEventListener('visibilitychange', marchar);
-    const idioma = () => { if (raiz.isConnected) textos(); else document.removeEventListener('i18n:changed', idioma); };
-    document.addEventListener('i18n:changed', idioma);
+    const io = op.grande ? null : new IntersectionObserver(([x]) => { visible = x.isIntersecting; marchar(); }, { threshold: .45 });
+    io?.observe(escena);
+    vivas.add({ raiz, marchar, textos, fin: () => { parar(); io?.disconnect(); } });
 
     const api = { raiz, items, ir, aMano, actual: () => actual, marco: () => tels[actual].firstChild, tel: () => tels[actual] };
     ir(actual);
@@ -227,5 +234,9 @@
     wrap.append(crear(items, { alTocar: ampliar }).raiz);
   });
   window.VITRINA = { montar };
-  document.addEventListener('DOMContentLoaded', () => montar(document));
+  document.addEventListener('DOMContentLoaded', () => {
+    montar(document);
+    const device = document.querySelector('.device');
+    if (device) new MutationObserver(() => setTimeout(revisar)).observe(device, { attributes: true, attributeFilter: ['class'] });
+  });
 })();

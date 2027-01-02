@@ -192,10 +192,12 @@
     });
 
     const preguntadas = new Set();
+    const oyentes = new AbortController();   // los que cuelgan de fuera del chat se van con él
     let cerrado = false;
     const cerrar = () => {
       if (cerrado) return;
       cerrado = true;
+      oyentes.abort();
       marcarVista();
       marcarIcono(null);
       chatAbierto = null;
@@ -211,12 +213,10 @@
     };
     x.addEventListener('click', cerrar);
     scrim.addEventListener('click', cerrar);
-    document.addEventListener('keydown', function onKey(e) {
-      if (e.key === 'Escape') { cerrar(); document.removeEventListener('keydown', onKey); }
-    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); }, { signal: oyentes.signal });
     // abrir cualquier app desde el escritorio también cierra la guía
     device.querySelectorAll('[data-open-app], [data-mock], [data-goto]').forEach((b) => {
-      b.addEventListener('click', () => { if (!chat.contains(b)) cerrar(); });
+      b.addEventListener('click', () => { if (!chat.contains(b)) cerrar(); }, { signal: oyentes.signal });
     });
 
     const bajar = () => { log.scrollTop = log.scrollHeight; };

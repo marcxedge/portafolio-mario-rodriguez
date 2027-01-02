@@ -398,6 +398,8 @@ function startTyping(el, lang) {
 
   const tick = () => {
     if (generation !== typedGeneration) return;
+    // fuera de la vista no escribe (js/anim.js)
+    if (document.documentElement.classList.contains('portada-quieta')) { setTimeout(tick, 500); return; }
     const current = words[wordIndex];
 
     if (!deleting) {

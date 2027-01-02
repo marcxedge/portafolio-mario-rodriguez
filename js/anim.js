@@ -96,7 +96,22 @@
   // que no se vea un instante y luego vuelva a entrar
   if (boot && !boot.classList.contains('is-off') && !reduce.matches) root.classList.add('anim-pre');
 
+  // Lo que se mueve siempre en la portada (insignias, punto verde, texto que se escribe) para si no se ve
+  const vigilarPortada = () => {
+    const frame = document.querySelector('.photo-frame'), badge = document.querySelector('.hero-badge');
+    if (!frame || !device || !('IntersectionObserver' in window)) return;
+    const vistas = new Set();
+    const decidir = () => root.classList.toggle('portada-quieta', !vistas.size || document.hidden || device.classList.contains('is-home')
+      || !!device.querySelector('.mockapp.is-open') || !document.getElementById('inicio')?.classList.contains('is-active'));
+    const io = new IntersectionObserver((l) => { l.forEach((e) => vistas[e.isIntersecting ? 'add' : 'delete'](e.target)); decidir(); });
+    [frame, badge].forEach((n) => n && io.observe(n));
+    new MutationObserver(decidir).observe(device, { attributes: true, attributeFilter: ['class'] });
+    ['app:screenchange', 'mockapp:open', 'mockapp:close', 'visibilitychange'].forEach((t) => document.addEventListener(t, () => setTimeout(decidir)));
+    decidir();
+  };
+
   const init = () => {
+    vigilarPortada();
     document.addEventListener('app:screenchange', () => requestAnimationFrame(cambiaPantalla));
     anterior = document.querySelector('.screen.is-active')?.id || null;
     requestAnimationFrame(enterScreen);

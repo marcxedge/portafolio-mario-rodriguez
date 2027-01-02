@@ -44,6 +44,11 @@
     const icono = b.querySelector('.lw-ico');
     return icono && getComputedStyle(b).flexDirection === 'column' ? icono : b;
   };
+  // En web el retrato lleva un marco con su fondo: viaja el marco entero
+  const imagen = (b) => {
+    const marco = b.querySelector('.lw-retrato');
+    return marco && getComputedStyle(marco).display !== 'contents' ? marco : b.querySelector('img');
+  };
   const medida = (n) => {
     const b = n.getBoundingClientRect();
     const esquina = getComputedStyle(n.matches('.lw-ico') ? n.querySelector('img') : n).borderTopLeftRadius;
@@ -66,6 +71,7 @@
   // Lo que se ve de la imagen: con "contain" el dibujo ocupa solo una parte de su hueco (el retrato del móvil)
   const dibujo = (img) => {
     const r = img.getBoundingClientRect(), c = getComputedStyle(img);
+    if (!img.matches('img')) return r;
     if (c.objectFit !== 'contain' || c.paddingLeft !== '0px' || !img.naturalWidth) return r;
     const k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
     const width = img.naturalWidth * k, height = img.naturalHeight * k;
@@ -73,14 +79,15 @@
     return { left: r.left + (r.width - width) * px, top: r.top + (r.height - height) * py, width, height };
   };
   // Copia de la imagen que viaja entre los dos sitios
-  const viajera = (img) => {
-    const r = dibujo(img), c = getComputedStyle(img);
+  const viajera = (pieza) => {
+    const img = pieza.matches('img') ? pieza : pieza.querySelector('img');
+    const r = dibujo(pieza), c = getComputedStyle(pieza), ci = getComputedStyle(img);
     const n = img.cloneNode();
     n.removeAttribute('loading');
     n.className = 'mov-icono';
     n.alt = '';
     n.setAttribute('aria-hidden', 'true');
-    Object.assign(n.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, padding: c.padding, borderRadius: c.borderRadius, background: c.backgroundColor, objectFit: c.objectFit, objectPosition: c.objectPosition, maskImage: c.maskImage, maskComposite: c.maskComposite });
+    Object.assign(n.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, padding: c.padding, borderRadius: c.borderRadius, background: c.backgroundColor, objectFit: ci.objectFit, objectPosition: ci.objectPosition, maskImage: ci.maskImage, maskComposite: ci.maskComposite });
     document.body.append(n);
     n.base = r;
     return n;
@@ -99,7 +106,7 @@
     const b = boton(ultima);
     const el = b && pieza(b);
     if (!(e?.isTrusted || api.guiado) || !puede() || !el || (abrir && !aLaVista(medida(el)))) { cambiar(); return; }
-    (abrir ? abrirDesde : cerrarHacia)(el, b.querySelector('img'), ultima, cambiar);
+    (abrir ? abrirDesde : cerrarHacia)(el, imagen(b), ultima, cambiar);
   };
 
   // Prepara la limpieza y el "terminar ya" de una animación de ventana
