@@ -446,6 +446,28 @@
       setTimeout(saludaConLaMano, reduce.matches ? 0 : 350);
       reloj = setTimeout(() => fab.classList.remove('is-saludo'), 5500);
     };
+    // En web, con el ratón encima (o al llegar con el teclado) vuelve a presentarse: el mensaje se queda y
+    // saluda de vez en cuando hasta que se aparta
+    let mano = 0;
+    const atiende = () => {
+      if (chatAbierto || !visible(fab)) return;
+      clearTimeout(reloj);
+      clearInterval(mano);
+      medirSaludo(fab);
+      fab.classList.add('is-saludo');
+      saludaConLaMano();
+      mano = setInterval(saludaConLaMano, 2600);
+    };
+    const descansa = () => {
+      clearInterval(mano);
+      clearTimeout(reloj);
+      reloj = setTimeout(() => fab.classList.remove('is-saludo'), 250);
+    };
+    fab.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') atiende(); });
+    fab.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') descansa(); });
+    fab.addEventListener('focus', () => { if (fab.matches(':focus-visible')) atiende(); });
+    fab.addEventListener('blur', descansa);
+    fab.addEventListener('click', () => clearInterval(mano));
     const mirar = () => {
       const v = vistaActual();
       if (v === vista) return;
@@ -469,7 +491,7 @@
   };
   const saludaConLaMano = () => {
     if (reduce.matches) return;
-    document.querySelectorAll('.chat-fab .marc-brazo').forEach((b) => b.animate({ transform: ['rotate(0deg)', 'rotate(-34deg)', 'rotate(6deg)', 'rotate(-34deg)', 'rotate(6deg)', 'rotate(0deg)'] }, { duration: 1300, easing: 'ease-in-out' }));
+    document.querySelectorAll('.chat-fab .marc-brazo').forEach((b) => !b.getAnimations().length && b.animate({ transform: ['rotate(0deg)', 'rotate(-34deg)', 'rotate(6deg)', 'rotate(-34deg)', 'rotate(6deg)', 'rotate(0deg)'] }, { duration: 1300, easing: 'ease-in-out' }));
   };
   const initVida = () => {
     setTimeout(parpadea, 3000);
