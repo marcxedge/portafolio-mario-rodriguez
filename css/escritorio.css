@@ -339,6 +339,21 @@ html:root body .device .launcher .lw-app { display: grid; grid-template-columns:
   html:root body .device .launcher .launcher-search { grid-column: auto; }
   .lw-app strong { font-size: .9375rem; }
 }
+/* Captura que asoma en el widget de una app al pasar el ratón (js/app.js, initAsomos) */
+.lw-asomo { display: none; }
+@media (hover: hover) and (min-width: 840px) and (min-height: 500px) {
+  html:root body .device .launcher .lw-app { position: relative; overflow: hidden; }
+  .lw-asomo.es-lista {
+    display: block; position: absolute; inset: 66px 0 0; overflow: hidden; border-top: 1px solid var(--border); background: var(--surface);
+    opacity: 0; transform: translateY(24px); transition: opacity .22s ease-out, transform .36s cubic-bezier(.2, .9, .25, 1);
+  }
+  .lw-asomo img { display: block; width: 100%; height: auto; transform: translateY(var(--desde)); transition: transform .5s ease-out; }
+  .lw-app:is(:hover, :focus-visible) .lw-asomo { opacity: 1; transform: none; transition-delay: .09s; }
+  .lw-app:is(:hover, :focus-visible) .lw-asomo img { transform: translateY(var(--hasta)); transition: transform 5s .5s ease-in-out; }
+}
+/* Widgets estrechos: el subtítulo ocupa dos líneas */
+@media (min-width: 840px) and (max-width: 1139px) { .lw-asomo.es-lista { top: 80px; } .lw-app:is(:hover, :focus-visible):has(.es-lista) .lw-txt small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } }
+@media (prefers-reduced-motion: reduce) { .lw-asomo, .lw-app:is(:hover, :focus-visible) .lw-asomo img { transition: none; } .lw-app:is(:hover, :focus-visible) .lw-asomo img { transform: translateY(var(--desde)); } }
 @media (hover: hover) { html:root body .device .launcher :is(.lw, .home-widget, .launcher-search):hover { background: var(--w-sobre); } }
 @media (hover: hover) and (min-width: 840px) { html:root body .device .launcher :is(.lw, .home-widget, .launcher-search):not(:active):hover { transform: translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) { html:root body .device .launcher :is(.lw, .home-widget, .launcher-search) { transition: none; transform: none !important; } }

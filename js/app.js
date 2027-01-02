@@ -10,8 +10,44 @@ document.addEventListener('DOMContentLoaded', () => {
   initToTop();
   initStatusBar();
   initMockApps();
+  initAsomos();
   initAppbarHeight();
 });
+
+/* Web: al pasar el ratón por el widget de una app asoma una captura suya, que se desliza despacio
+   (css/escritorio.css, .lw-asomo). En porcentaje del alto de la imagen: desde dónde y hasta dónde.
+   Las imágenes no se piden hasta que el ratón entra en el escritorio. */
+const ASOMOS = {
+  tramo: ['assets/img/tramo/inicio.webp', 0, 30],
+  liftxto: ['assets/img/lift-xto/progreso_volumen.webp', 44, 53],
+  amobile: ['assets/img/amobile/01-bandeja-mapa.webp', 13, 32],
+  slassist: ['assets/img/project/01-inicio.webp', 46, 62],
+};
+function initAsomos() {
+  const launcher = document.getElementById('launcher');
+  if (!launcher || !matchMedia('(hover: hover)').matches) return;
+  const poner = () => {
+    if (innerWidth < 840) return;
+    launcher.removeEventListener('pointerenter', poner);
+    launcher.removeEventListener('focusin', poner);
+    Object.entries(ASOMOS).forEach(([clave, [src, desde, hasta]]) => {
+      const capa = document.createElement('span');
+      capa.className = 'lw-asomo';
+      capa.setAttribute('aria-hidden', 'true');
+      capa.style.setProperty('--desde', `${-desde}%`);
+      capa.style.setProperty('--hasta', `${-hasta}%`);
+      const img = document.createElement('img');
+      img.alt = '';
+      img.decoding = 'async';
+      img.addEventListener('load', () => capa.classList.add('es-lista'));
+      img.src = src;
+      capa.append(img);
+      launcher.querySelector(`.lw-app[data-mock="${clave}"]`)?.append(capa);
+    });
+  };
+  launcher.addEventListener('pointerenter', poner);
+  launcher.addEventListener('focusin', poner);
+}
 
 /* Altura real de la barra superior fija, para lo que tiene que quedar debajo */
 function initAppbarHeight() {
