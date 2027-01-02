@@ -87,24 +87,27 @@
     lista.forEach(({ p, r }, i) => mover(p, r, puesta, base + Math.min(i * paso, tope)));
   };
 
-  // La línea en la que se monta y se desmonta: algo por encima del borde, para que se vea ocurrir.
-  // Cerca del principio y del final de la página baja hasta el borde: ahí tiene que estar todo puesto
-  const linea = () => {
-    const c = carril(), barra = zona.matches('.screen') && innerWidth < 840 ? document.querySelector('.device .tabbar')?.offsetHeight || 0 : 0;
-    const alto = innerHeight - barra, queda = c.scrollHeight - c.clientHeight - c.scrollTop;
-    return alto - Math.max(0, Math.min(alto * .12, c.scrollTop * .6, queda * .6));
-  };
+  // Alto de la ventana que se ve de verdad, sin la barra inferior del móvil
+  const altoUtil = () => innerHeight - (zona.matches('.screen') && innerWidth < 840 ? document.querySelector('.device .tabbar')?.offsetHeight || 0 : 0);
+  // Bajando, se monta algo por encima del borde, para que se vea ocurrir. Cerca del principio y del final de
+  // la página la línea baja hasta el borde: ahí tiene que estar todo puesto
+  const lineaBajar = (alto, c) => alto - Math.max(0, Math.min(alto * .12, c.scrollTop * .6, (c.scrollHeight - c.clientHeight - c.scrollTop) * .6));
+  const SUBIR = .28;   // subiendo, se desmonta esta parte de abajo de la pantalla
 
-  const revisar = (sube) => {
+  // modo: 'baja', 'sube' o 'quieta' (se ha dejado de desplazar: todo lo que se ve, en su sitio)
+  const revisar = (modo) => {
     if (!zona || !zona.isConnected) return;
-    const L = linea(), monta = [], desmonta = [];
+    const c = carril(), alto = altoUtil(), y = c.scrollTop, sube = modo === 'sube';
+    const L = sube ? alto * (1 - SUBIR) : modo === 'quieta' ? alto : lineaBajar(alto, c);
+    const monta = [], desmonta = [];
     piezas().map((p) => ({ p, r: p.getBoundingClientRect() })).forEach(({ p, r }) => {
       if (!r.height) { if (estados.has(p)) { estado(p).anims.forEach((a) => a.cancel()); p.classList.remove('por-montar'); estados.delete(p); } return; }
       const e = estado(p);
       // lo que acaba de aparecer (un detalle que se abre) ya está puesto si se ve
       if (!e) { const puesta = r.top < innerHeight; estados.set(p, { puesta, anims: [] }); p.classList.toggle('por-montar', !puesta); return; }
-      if (!e.puesta && r.top < L) monta.push({ p, r });
-      else if (e.puesta && sube && r.top > L + 18) {
+      const arriba = r.top + y < alto;   // se verá al llegar al principio: no se quita para volver a ponerla
+      if (!e.puesta && (r.top < L || (sube && arriba))) monta.push({ p, r });
+      else if (e.puesta && sube && !arriba && r.top > L) {
         if (r.top < innerHeight + 60) desmonta.push({ p, r });
         else { e.puesta = false; acabada(p, e); }
       }
@@ -138,14 +141,19 @@
   document.addEventListener('DOMContentLoaded', () => {
     const d = device();
     if (!d) return;
+    let subido = 0, pausa = 0;
     document.addEventListener('scroll', (e) => {
-      if (!zona || pedido || (e.target !== document && e.target !== zona)) return;
+      if (!zona || (e.target !== document && e.target !== zona)) return;
+      clearTimeout(pausa);
+      pausa = setTimeout(() => { subido = 0; revisar('quieta'); }, 900);
+      if (pedido) return;
       pedido = requestAnimationFrame(() => {
         pedido = 0;
         if (!zona) return;
-        const y = carril().scrollTop, sube = y < ultimoY - .5;
+        const y = carril().scrollTop;
+        subido = y < ultimoY ? subido + ultimoY - y : y > ultimoY ? 0 : subido;
         ultimoY = y;
-        revisar(sube);
+        revisar(subido > 3 ? 'sube' : 'baja');   // unos píxeles de margen para el temblor del dedo
       });
     }, { passive: true, capture: true });
     document.addEventListener('app:screenchange', () => { if (!d.classList.contains('is-home')) entrar(); });
@@ -157,8 +165,8 @@
       enInicio = ahora;
       if (ahora) { limpiar(); zona = null; } else if (!d.querySelector('.mockapp.is-open')) entrar();
     }).observe(d, { attributes: true, attributeFilter: ['class'] });
-    window.addEventListener('resize', () => requestAnimationFrame(() => revisar(false)));
-    document.addEventListener('click', () => setTimeout(() => revisar(false), 60));   // pestañas y detalles que se abren
+    window.addEventListener('resize', () => requestAnimationFrame(() => revisar('quieta')));
+    document.addEventListener('click', () => setTimeout(() => revisar('baja'), 60));   // pestañas y detalles que se abren
     // con el teclado, lo que recibe el foco tiene que estar puesto
     document.addEventListener('focusin', (e) => {
       const p = e.target.closest?.('.por-montar');
