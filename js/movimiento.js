@@ -124,7 +124,7 @@
         s.aplicar();
         alAcabar.forEach((f) => f());
         piezas.forEach((n) => n.remove());
-        root.classList.remove('mov-abrir', 'mov-cerrar');
+        root.classList.remove('mov-abrir', 'mov-cerrar', 'mov-foto');
         if (enCurso === s.acabar) enCurso = null;
       },
     };
@@ -140,10 +140,78 @@
     return ver;
   };
 
+  // ---------- El retrato ----------
+  // Una sola foto que se transforma entre la ficha del inicio y la portada. Lleva dos capas: debajo, la foto
+  // como se ve en la ficha (redonda o difuminada); encima, una copia exacta de la de la portada, que aparece
+  // por el camino. Como en cada extremo es idéntica a la de verdad, al aterrizar no hay relevo que se note.
+  const SUAVE = () => (ios() ? 'cubic-bezier(.32, .72, 0, 1)' : 'cubic-bezier(.3, 0, .1, 1)');
+  const px = (v, lado) => (v.includes('%') ? (lado * parseFloat(v)) / 100 : parseFloat(v) || 0);
+  // Limpia: la original puede estar ya escondida, y la copia no debe heredarlo
+  const copiaDe = (foto) => {
+    const f = foto.cloneNode();
+    ['loading', 'style', 'class', 'data-i18n-attr'].forEach((a) => f.removeAttribute(a));
+    f.alt = '';
+    return f;
+  };
+  const comoEnFicha = (pieza) => {
+    const conMarco = !pieza.matches('img');
+    const img = conMarco ? pieza.querySelector('img') : pieza;
+    const caja = dibujo(pieza), c = getComputedStyle(pieza);
+    return { caja, figura: conMarco ? img.getBoundingClientRect() : caja, radio: conMarco ? px(c.borderTopLeftRadius, caja.width) : null, fondo: conMarco ? c.backgroundColor : 'transparent', mascara: getComputedStyle(img) };
+  };
+  // La de la portada se mide antes de que su pantalla desaparezca
+  const comoEnPortada = (foto) => {
+    const c = getComputedStyle(foto), T = foto.getBoundingClientRect();
+    return { foto, T, borde: parseFloat(c.borderTopWidth) || 0, radio: px(c.borderTopLeftRadius, T.width), estilo: { border: `${parseFloat(c.borderTopWidth) || 0}px solid ${c.borderTopColor}`, background: c.backgroundColor, boxShadow: c.boxShadow } };
+  };
+  const retrato = (s, ficha, { foto, T, borde, radio, estilo }) => {
+    const k = ficha.caja.width / T.width, hueco = T.width - borde * 2;
+    const nodo = (cls, padre) => { const n = document.createElement('div'); n.className = cls; padre.append(n); return n; };
+    const todo = s.pon(capa('mov-retrato'));
+    Object.assign(todo.style, { left: `${T.left}px`, top: `${T.top}px`, width: `${T.width}px`, height: `${T.height}px` });
+    const salida = nodo('mov-retrato-capa', todo), llegada = nodo('mov-retrato-capa', todo);
+    salida.style.background = ficha.fondo;
+    Object.assign(llegada.style, estilo);
+    salida.style.padding = `${borde}px`;
+    const figuras = [salida, llegada].map((n) => {
+      const f = copiaDe(foto);
+      n.append(f);
+      return f;
+    });
+    Object.assign(figuras[0].style, { maskImage: ficha.mascara.maskImage, maskComposite: ficha.mascara.maskComposite });
+    const radioFicha = ficha.radio === null ? radio : ficha.radio / k;
+    // Dónde cae la figura de la ficha, en las medidas de la portada
+    const fig = `translate(${(ficha.figura.left - ficha.caja.left) / k - borde}px, ${(ficha.figura.top - ficha.caja.top) / k - borde}px) scale(${ficha.figura.width / k / hueco})`;
+    const lugar = `translate(${ficha.caja.left - T.left}px, ${ficha.caja.top - T.top}px) scale(${k})`;
+    return {
+      todo, base: T,
+      // ida: de la ficha a la portada. La vuelta es lo mismo al revés
+      volar: (ida, duration) => {
+        const op = { duration, easing: SUAVE(), fill: 'both', direction: ida ? 'normal' : 'reverse' };
+        figuras.forEach((f) => f.animate({ transform: [fig, 'none'] }, op));
+        [salida, llegada].forEach((n) => n.animate({ borderRadius: [`${radioFicha}px`, `${radio}px`] }, op));
+        llegada.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .12 }, { opacity: 1, offset: .7 }, { opacity: 1, offset: 1 }], { ...op, easing: 'linear' });
+        return todo.animate({ transform: [lugar, 'none'] }, { ...op });
+      },
+    };
+  };
+  const quieta = (s, { foto, T, borde, radio, estilo }) => {
+    const n = s.pon(capa('mov-retrato mov-retrato-capa'));
+    Object.assign(n.style, { ...estilo, left: `${T.left}px`, top: `${T.top}px`, width: `${T.width}px`, height: `${T.height}px`, borderRadius: `${radio}px`, inset: 'auto', translate: 'none' });
+    Object.assign(n.style, { left: `${T.left}px`, top: `${T.top}px` });
+    n.append(copiaDe(foto));
+    s.sujeta = n;
+  };
+  // Las insignias de la portada brotan cuando la foto ya ha llegado
+  const insignias = (delay) => document.querySelectorAll('.screen.is-active .photo-chip').forEach((n, i) => {
+    n.animate({ scale: [0, 1.08, 1] }, { duration: 320, delay: delay + i * 70, easing: 'ease-out', fill: 'backwards' });
+  });
+
   const abrirDesde = async (el, img, clave, cambiar) => {
     const s = sesion(cambiar);
     const r = medida(el), mini = encogida(r);
-    const D = ios() ? 460 : 400;
+    const D = ios() ? 460 : 400, conRetrato = clave === 'portafolio';
+    const ficha = conRetrato ? comoEnFicha(img) : null;
     const caja = s.pon(capa('mov-caja'));
     const icono = s.pon(viajera(img));
     esconde(s, img);
@@ -152,23 +220,25 @@
     caja.animate({ borderRadius: [mini.radio, ios() ? '40px' : '28px', '0px'] }, { duration: D * .8, easing: 'ease-out', fill: 'both' });
     caja.animate({ opacity: [0, 1] }, { duration: 90, fill: 'both' });
     document.querySelector('.launcher').animate({ transform: ['scale(1)', 'scale(.94)'] }, { duration: D, easing: frenada() });
-    let vuelo = icono.animate({ transform: ['none', hacia(icono, centro(Math.max(96, icono.base.width)))] }, { duration: D, easing: frenada(), fill: 'both' });
+    // La imagen espera en su sitio hasta saber adónde va: así hace un solo recorrido, sin cambiar de rumbo
+    if (clave === 'cv') icono.animate({ transform: ['none', hacia(icono, centro(Math.max(96, icono.base.width)))] }, { duration: D, easing: frenada(), fill: 'both' });
     await pintado();
     if (!s.viva()) return;
+    if (conRetrato) root.classList.add('mov-foto');   // la portada, sin inclinación mientras se mide y aterriza
     s.aplicar();
-    // Montada la app, el icono corrige el rumbo hacia su sitio de verdad
     const meta = destino(clave);
-    let verMeta = null;
-    let rumbo = '';
-    const apunta = (duration) => {
-      const nuevo = hacia(icono, dibujo(meta));
-      if (nuevo === rumbo) return;
-      rumbo = nuevo;
-      const ahora = getComputedStyle(icono).transform;
-      vuelo.cancel();
-      vuelo = icono.animate({ transform: [ahora, nuevo] }, { duration, easing: frenada(), fill: 'both' });
-    };
-    if (meta) { verMeta = esconde(s, meta); apunta(D); }
+    let verMeta = null, llega = null, foto = null;
+    if (meta) {
+      verMeta = esconde(s, meta);
+      if (conRetrato) {
+        foto = retrato(s, ficha, comoEnPortada(meta));
+        llega = foto.volar(true, ios() ? 560 : 520);
+        icono.remove();
+        insignias(ios() ? 440 : 400);
+      } else {
+        llega = icono.animate({ transform: ['none', hacia(icono, dibujo(meta))] }, { duration: D, easing: SUAVE(), fill: 'both' });
+      }
+    }
     // En cuanto la ventana cubre casi todo, el inicio se retira y el contenido se aclara
     await Promise.race([fin(crece), new Promise((ok) => { setTimeout(ok, D * (ios() ? .42 : .34)); })]);
     if (!s.viva()) return;
@@ -176,40 +246,52 @@
     root.classList.add('mov-cerrar');
     await pintado();
     if (!s.viva()) return;
-    if (meta) apunta(D * .7);   // por si la página se ha recolocado al terminar de montarse
-    else icono.animate({ opacity: 0 }, { duration: 140, fill: 'both' });
-    await Promise.all([fin(caja.animate({ opacity: 0 }, { duration: 220, easing: 'ease-out', fill: 'both' })), meta && fin(vuelo)]);
+    if (foto) {
+      // por si la página se ha recolocado al terminar de montarse: se corrige sin que se note, durante el vuelo
+      const T = meta.getBoundingClientRect(), dx = T.left - foto.base.left, dy = T.top - foto.base.top;
+      if (Math.hypot(dx, dy) > .5) foto.todo.animate({ translate: ['0px 0px', `${dx}px ${dy}px`] }, { duration: 260, easing: 'ease-in-out', fill: 'both' });
+    } else if (!meta) icono.animate({ opacity: 0 }, { duration: 140, fill: 'both' });
+    await Promise.all([fin(caja.animate({ opacity: 0 }, { duration: conRetrato ? 320 : 220, easing: 'ease-out', fill: 'both' })), llega && fin(llega)]);
     if (!s.viva()) return;
-    if (meta) { verMeta(); await fin(icono.animate({ opacity: 0 }, { duration: 90, fill: 'both' })); }
+    if (meta) { verMeta(); if (!foto) await fin(icono.animate({ opacity: 0 }, { duration: 90, fill: 'both' })); else await pintado(); }
     s.acabar();
   };
 
   const cerrarHacia = async (el, img, clave, cambiar) => {
     const s = sesion(cambiar);
-    const D = ios() ? 440 : 360;
+    const conRetrato = clave === 'portafolio';
+    const D = conRetrato ? (ios() ? 500 : 460) : ios() ? 440 : 360;
+    if (conRetrato) root.classList.add('mov-foto');
     const salida = destino(clave);
+    const portada = conRetrato && salida ? comoEnPortada(salida) : null;
     const caja = s.pon(capa('mov-caja'));
+    // Mientras la app se funde, la imagen se sujeta con una copia en el mismo sitio. La de la portada se queda
+    // ella misma por encima de la capa hasta que empieza el vuelo
     const icono = s.pon(viajera(salida || img));
-    let verImg = null;
+    let verImg = null, vuelta = null;
+    if (portada) { icono.remove(); quieta(s, portada); }
     if (salida) { esconde(s, salida); verImg = esconde(s, img); } else icono.style.opacity = '0';
     // La app se funde en su propio color; debajo, sin que se note, vuelve el inicio
-    await fin(caja.animate({ opacity: [0, 1] }, { duration: 90, fill: 'both' }));
+    await fin(caja.animate({ opacity: [0, 1] }, { duration: portada ? 130 : 90, fill: 'both' }));
     if (!s.viva()) return;
     root.classList.add('mov-cerrar');
     s.aplicar();
-    const r = medida(el), mini = encogida(r);
+    const r = medida(el), mini = encogida(r), llegada = salida && (portada ? comoEnFicha(img) : dibujo(img));
+    if (portada) {
+      const foto = retrato(s, llegada, portada);
+      vuelta = foto.volar(false, D);
+      s.sujeta?.remove();
+    }
     const encoge = caja.animate({ transform: [PLENA, mini.transform] }, { duration: D, easing: frenada(), fill: 'both' });
     caja.animate({ borderRadius: ['0px', ios() ? '40px' : '28px', mini.radio] }, { duration: D, easing: 'ease-in', fill: 'both' });
     caja.animate({ opacity: [1, 0] }, { duration: D * .4, delay: D * .4, easing: 'linear', fill: 'forwards' });
     document.querySelector('.launcher').animate({ transform: ['scale(.94)', 'scale(1)'] }, { duration: D, easing: frenada() });
-    if (salida) {
-      icono.animate({ transform: ['none', hacia(icono, dibujo(img))] }, { duration: D, easing: frenada(), fill: 'both' });
-    }
-    // Al volver, el widget recibe la ventana con un pequeño asentamiento
-    el.animate({ transform: ios() ? ['scale(.92)', 'scale(1.03)', 'scale(1)'] : ['scale(.96)', 'scale(1)'] }, { duration: D * .7, delay: D * .35, easing: 'ease-out', fill: 'backwards' });
-    await fin(encoge);
+    if (salida && !portada) icono.animate({ transform: ['none', hacia(icono, llegada)] }, { duration: D, easing: SUAVE(), fill: 'both' });
+    // Al volver, el widget recibe la ventana con un pequeño asentamiento. Con la foto no: se movería bajo ella
+    if (!portada) el.animate({ transform: ios() ? ['scale(.92)', 'scale(1.03)', 'scale(1)'] : ['scale(.96)', 'scale(1)'] }, { duration: D * .7, delay: D * .35, easing: 'ease-out', fill: 'backwards' });
+    await Promise.all([fin(encoge), vuelta && fin(vuelta)]);
     if (!s.viva()) return;
-    if (salida) { verImg(); await fin(icono.animate({ opacity: 0 }, { duration: 90, fill: 'both' })); }
+    if (salida) { verImg(); if (!portada) await fin(icono.animate({ opacity: 0 }, { duration: 90, fill: 'both' })); else await pintado(); }
     s.acabar();
   };
 

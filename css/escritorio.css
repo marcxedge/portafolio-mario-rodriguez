@@ -366,7 +366,7 @@ html:root body .device .launcher .lw-app { display: grid; grid-template-columns:
    los iconos. Solo se desplaza si alguien agranda tanto la letra que el texto ya no cabe. */
 @media (max-width: 839px), (max-height: 499px) {
   html:root[data-platform] body .device .launcher {
-    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(min-content, 1.75fr) minmax(min-content, 1fr) auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(min-content, 1fr) auto auto;
     align-content: stretch; gap: 12px; --w-radio: 26px;
     /* los bordes respiran: 24 px en un móvil normal, algo menos en los muy estrechos o bajos */
     --aire: clamp(16px, 6cqw, 24px);
@@ -376,7 +376,7 @@ html:root body .device .launcher .lw-app { display: grid; grid-template-columns:
 
   /* Ficha: el retrato recortado apoya en la esquina, como en un widget de fotos */
   html:root[data-platform] body .device .launcher .lw-ficha { grid-column: 1 / -1; grid-row: auto; position: relative; align-items: stretch; overflow: hidden; }
-  html:root[data-platform] .lw-ficha .lw-retrato > img { position: absolute; right: 0; bottom: 0; width: 54%; height: auto; max-height: 96%; border-radius: 0; background: none; object-fit: contain; object-position: right bottom;
+  html:root[data-platform] .lw-ficha .lw-retrato > img { position: absolute; right: 0; bottom: 0; width: clamp(54%, 31svh, 74%); height: auto; max-height: 96%; border-radius: 0; background: none; object-fit: contain; object-position: right bottom;
     /* La foto está recortada en recto por los hombros: se desvanece por la izquierda y por abajo para fundirse con la tarjeta */
     -webkit-mask: linear-gradient(to right, transparent, #000 32%), linear-gradient(to top, transparent, #000 30%); -webkit-mask-composite: source-in;
     mask: linear-gradient(to right, transparent, #000 32%), linear-gradient(to top, transparent, #000 30%); mask-composite: intersect; }
@@ -385,8 +385,8 @@ html:root body .device .launcher .lw-app { display: grid; grid-template-columns:
   html:root[data-platform] .lw-ficha .lw-txt > [data-i18n="launcher.role"] { font-size: clamp(.8125rem, 1.9svh, 1rem); }
   html:root[data-platform] .lw-ficha .lw-cta { margin-top: auto; padding: 8px 10px 8px 14px; white-space: nowrap; }
 
-  /* Mi CV y Marc: icono arriba y texto abajo, como dos widgets cuadrados */
-  html:root[data-platform] body .device .launcher :is(.home-widget, .launcher-search) { grid-column: auto; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px; height: 100%; margin: 0; }
+  /* Mi CV y Marc: icono y texto juntos, sin hueco entre medias; lo que sobra de alto es para la ficha */
+  html:root[data-platform] body .device .launcher :is(.home-widget, .launcher-search) { grid-column: auto; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(8px, 1.3svh, 12px); height: 100%; margin: 0; }
   html:root[data-platform] body .device .launcher .home-widget .app-ico { width: clamp(32px, 5.4svh, 48px); height: clamp(32px, 5.4svh, 48px); }
   html:root[data-platform] body .device .launcher .launcher-search .marc-ico { width: clamp(32px, 5.4svh, 48px); height: clamp(32px, 5.4svh, 48px); padding: clamp(6px, 1svh, 9px); }
 

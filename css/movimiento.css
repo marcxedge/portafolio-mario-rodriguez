@@ -10,6 +10,14 @@
 .mov-icono { z-index: 61; box-sizing: border-box; max-width: none; transform-origin: 0 0; }
 .mov-gota { z-index: 90; width: 200px; height: 200px; border-radius: 50%; }
 
+/* El retrato que se transforma: dos capas con la misma figura, la de la ficha y la de la portada */
+.mov-retrato { position: fixed; z-index: 61; margin: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+.mov-retrato-capa { box-sizing: border-box; overflow: hidden; }
+.mov-retrato > .mov-retrato-capa { position: absolute; inset: 0; }
+.mov-retrato img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; transform-origin: 0 0; }
+/* Mientras aterriza, la foto de la portada no se inclina hacia el ratón */
+html.mov-foto .photo-frame > img { transform: none; transition: none; animation: none; }
+
 /* Al abrir, el inicio sigue debajo hasta que la ventana lo tapa. En los dos sentidos, sin sus fundidos de serie */
 html:is(.mov-abrir, .mov-cerrar) body .device :is(.launcher, .mockapp) { transition: none; }
 html.mov-abrir body .device .launcher { z-index: 50; opacity: 1; visibility: visible; transform: none; }
