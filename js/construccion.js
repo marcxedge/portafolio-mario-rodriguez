@@ -1,7 +1,8 @@
 // ==========================================================================
 // CONSTRUCCIÓN DE LA INTERFAZ AL DESPLAZARSE
-//   Al bajar, cada pieza llega y encaja en su sitio; al subir, se desmonta por donde
-//   vino y en orden inverso. Al entrar en una sección se monta lo que ya se ve.
+//   Lo que está en el centro de la pantalla está construido. Las piezas se montan y se
+//   desmontan por los dos extremos: al bajar llegan por abajo y se van por arriba; al
+//   subir, al revés. Al entrar en una sección se monta lo que ya se ve.
 //   · Los títulos llegan desde la izquierda, las tarjetas desde el lado que les toca
 //     y los iconos y etiquetas brotan cuando su tarjeta ya ha llegado.
 //   · Cada pieza tiene una sola animación que va y vuelve: si se cambia de sentido a
@@ -14,8 +15,9 @@
   if (quieto.matches || !Element.prototype.animate) return;
 
   const TITULOS = '.section-title, .apps-titulo, .timeline-intro, .contact-desc';
+  const PORTADA = '.hero-text > *, .hero-visual';
   const PIEZAS = [
-    TITULOS, '.about-text', '.stat-card', '.value-card', '.hobbies-intro', '.hobby-chip', '.cert-card', '.skill-card', '.soft-skills', '.languages',
+    PORTADA, TITULOS, '.about-text', '.stat-card', '.value-card', '.hobbies-intro', '.hobby-chip', '.cert-card', '.skill-card', '.soft-skills', '.languages',
     '.contact-card', '.tl-empresa', '.project-card > .project-footer', '.con-vitrina', '.project-body > *', '.project-card > .store-extra',
     '.timeline-card > :not(.timeline-head)', '.edu-card > *', '.mock-jump', '.footer',
   ].join(', ');
@@ -23,7 +25,7 @@
   const LLEGA = 'cubic-bezier(.2, .9, .25, 1)', SE_VA = 'cubic-bezier(.5, 0, .8, .5)';
   const root = document.documentElement;
 
-  const estados = new Map();   // pieza -> { puesta, anims }
+  const estados = new Map();   // pieza -> { puesta, anims, arriba: si se fue por arriba }
   let zona = null, ultimoY = 0, pedido = 0;
 
   const device = () => document.querySelector('.device');
@@ -34,18 +36,35 @@
   };
   // Las apps se desplazan en su propio cuerpo; el portafolio, en la página
   const carril = () => (zona?.matches('.mock-body') && zona.scrollHeight > zona.clientHeight + 4 ? zona : document.scrollingElement);
+  // La lista de piezas y las barras no cambian al desplazarse: se buscan una vez y se guardan
+  let lista = null, marco = null, sitios = null;
+  const olvidar = () => { lista = null; marco = null; sitios = null; };
   const piezas = () => {
-    const todas = [...zona.querySelectorAll(PIEZAS)];
-    const lista = new Set(todas);
-    return todas.filter((p) => { for (let a = p.parentElement; a && a !== zona; a = a.parentElement) if (lista.has(a)) return false; return true; });
+    if (lista) return lista;
+    const todas = [...zona.querySelectorAll(PIEZAS)], son = new Set(todas);
+    lista = todas.filter((p) => { for (let a = p.parentElement; a && a !== zona; a = a.parentElement) if (son.has(a)) return false; return true; });
+    return lista;
   };
 
-  // De dónde viene cada pieza: del lado de la pantalla que le queda más cerca
-  const origen = (p, r) => {
-    if (p.matches(TITULOS)) return { opacity: 0, translate: '-34px 0px', scale: '1', rotate: '0deg' };
-    if (p.closest('.cert-timeline') || r.width > innerWidth * .7) return { opacity: 0, translate: '0px 42px', scale: '.96', rotate: '0deg' };
+  // El sitio de cada pieza dentro del contenido, sin contar su animación. Preguntarlo en cada fotograma
+  // obligaba a recalcular la página; así, al desplazarse solo hay que restar
+  const medirSitio = (p) => {
+    let t = 0, l = 0;
+    for (let n = p; n; n = n.offsetParent) { t += n.offsetTop; l += n.offsetLeft; }
+    return { p, t, l, w: p.offsetWidth, h: p.offsetHeight };
+  };
+  const medidas = (y) => {
+    sitios ||= piezas().map(medirSitio);
+    return sitios.map(({ p, t, l, w, h }) => ({ p, r: { top: t - y, bottom: t - y + h, left: l, right: l + w, width: w, height: h } }));
+  };
+
+  // De dónde viene (o adónde se va) cada pieza: por arriba o por abajo, y del lado que le queda más cerca
+  const origen = (p, r, arriba) => {
+    const y = arriba ? -1 : 1;
+    if (p.matches(TITULOS)) return { opacity: 0, translate: `-34px ${arriba ? -14 : 0}px`, scale: '1', rotate: '0deg' };
+    if (p.closest('.cert-timeline') || r.width > innerWidth * .7) return { opacity: 0, translate: `0px ${42 * y}px`, scale: '.96', rotate: '0deg' };
     const lado = (r.left + r.width / 2) / innerWidth - .5;   // -0,5 izquierda, 0,5 derecha
-    return { opacity: 0, translate: `${Math.round(lado * 84)}px 38px`, scale: '.9', rotate: `${(lado * 5).toFixed(1)}deg` };
+    return { opacity: 0, translate: `${Math.round(lado * 84)}px ${38 * y}px`, scale: '.9', rotate: `${(lado * 5 * y).toFixed(1)}deg` };
   };
   const PUESTA = { opacity: 1, translate: '0px 0px', scale: '1', rotate: '0deg' };
   const BROTE = { opacity: 0, scale: '.4' }, BROTADA = { opacity: 1, scale: '1' };
@@ -67,7 +86,7 @@
     const e = estado(p);
     e.puesta = puesta;
     if (e.anims.length) { e.anims.forEach((a) => a.reverse()); vigilar(p, e); return; }   // a mitad: da la vuelta
-    const fuera = origen(p, r);
+    const fuera = origen(p, r, e.arriba);
     const op = puesta ? { duration: 560, delay, easing: LLEGA, fill: 'both' } : { duration: 300, delay, easing: SE_VA, fill: 'both' };
     e.anims = [p.animate(puesta ? [fuera, PUESTA] : [PUESTA, fuera], op)];
     [...p.querySelectorAll(DETALLES)].slice(0, 12).forEach((d, i) => {
@@ -79,42 +98,56 @@
     p.parentElement.classList.add('en-obras');   // su contenedor aún no enseña el fondo (css/anim.css)
     vigilar(p, e);
   };
-  // En el orden en que se leen; al desmontar, al revés
-  const enCadena = (lista, puesta, base = 0) => {
+  // En cadena: empieza la pieza más cercana al extremo por el que pasa
+  const enCadena = (lista, puesta, arriba, base = 0) => {
     lista.sort((a, b) => (Math.abs(a.r.top - b.r.top) > 12 ? a.r.top - b.r.top : a.r.left - b.r.left));
-    if (!puesta) lista.reverse();
+    if (puesta === arriba) lista.reverse();   // por abajo se montan de arriba abajo y se desmontan al revés; por arriba, lo contrario
     const paso = puesta ? 55 : 30, tope = puesta ? 440 : 150;
-    lista.forEach(({ p, r }, i) => mover(p, r, puesta, base + Math.min(i * paso, tope)));
+    lista.forEach(({ p, r }, i) => { estado(p).arriba = arriba; mover(p, r, puesta, base + Math.min(i * paso, tope)); });
   };
 
-  // Alto de la ventana que se ve de verdad, sin la barra inferior del móvil
-  const altoUtil = () => innerHeight - (zona.matches('.screen') && innerWidth < 840 ? document.querySelector('.device .tabbar')?.offsetHeight || 0 : 0);
-  // Bajando, se monta algo por encima del borde, para que se vea ocurrir. Cerca del principio y del final de
-  // la página la línea baja hasta el borde: ahí tiene que estar todo puesto
-  const lineaBajar = (alto, c) => alto - Math.max(0, Math.min(alto * .12, c.scrollTop * .6, (c.scrollHeight - c.clientHeight - c.scrollTop) * .6));
-  const SUBIR = .28;   // subiendo, se desmonta esta parte de abajo de la pantalla
+  // Lo que se ve de verdad: entre la barra superior (con sus pestañas fijas) y la inferior del móvil
+  const ventana = () => marco || (marco = medirMarco());
+  const medirMarco = () => {
+    const app = zona.matches('.mock-body');
+    const barra = document.querySelector(app ? '.mock-bar' : '.device .appbar')?.getBoundingClientRect().bottom || 0;
+    const fijas = app ? 0 : [...zona.querySelectorAll('.tabs-fijas')].reduce((m, t) => Math.max(m, t.offsetHeight), 0);
+    const pie = !app && innerWidth < 840 ? document.querySelector('.device .tabbar')?.offsetHeight || 0 : 0;
+    return { techo: Math.max(0, barra) + fijas, suelo: innerHeight - pie };
+  };
+  const ABAJO = .28, ARRIBA = .2;   // parte de la pantalla en la que se desmonta, subiendo y bajando
 
-  // modo: 'baja', 'sube' o 'quieta' (se ha dejado de desplazar: todo lo que se ve, en su sitio)
+  // modo: 'baja', 'sube', 'casi' (aún no se sabe hacia dónde) o 'quieta' (todo lo que se ve, en su sitio)
   const revisar = (modo) => {
     if (!zona || !zona.isConnected) return;
-    const c = carril(), alto = altoUtil(), y = c.scrollTop, sube = modo === 'sube';
-    const L = sube ? alto * (1 - SUBIR) : modo === 'quieta' ? alto : lineaBajar(alto, c);
-    const monta = [], desmonta = [];
-    piezas().map((p) => ({ p, r: p.getBoundingClientRect() })).forEach(({ p, r }) => {
+    const c = carril(), { techo, suelo } = ventana(), alto = suelo - techo;
+    const y = c.scrollTop, queda = c.scrollHeight - c.clientHeight - y;
+    const sube = modo === 'sube', baja = modo === 'baja';
+    // Líneas de montaje, algo dentro de la pantalla para que se vea ocurrir. Cerca del principio y del final
+    // de la página se pegan al borde: ahí tiene que estar todo puesto
+    const pegado = (k) => Math.max(0, Math.min(alto * k, y * .6, queda * .6));
+    const lineaAbajo = sube ? suelo - alto * ABAJO : modo === 'quieta' ? suelo : suelo - pegado(.12);
+    const lineaArriba = baja ? techo + alto * ARRIBA : modo === 'quieta' ? techo : techo + pegado(.06);
+    const entra = [[], []], sale = [[], []];   // por abajo, por arriba
+    medidas(y).forEach(({ p, r }) => {
       if (!r.height) { if (estados.has(p)) { estado(p).anims.forEach((a) => a.cancel()); p.classList.remove('por-montar'); estados.delete(p); } return; }
       const e = estado(p);
       // lo que acaba de aparecer (un detalle que se abre) ya está puesto si se ve
-      if (!e) { const puesta = r.top < innerHeight; estados.set(p, { puesta, anims: [] }); p.classList.toggle('por-montar', !puesta); return; }
-      const arriba = r.top + y < alto;   // se verá al llegar al principio: no se quita para volver a ponerla
-      if (!e.puesta && (r.top < L || (sube && arriba))) monta.push({ p, r });
-      else if (e.puesta && sube && !arriba && r.top > L) {
-        if (r.top < innerHeight + 60) desmonta.push({ p, r });
-        else { e.puesta = false; acabada(p, e); }
-      }
+      if (!e) { const puesta = r.top < innerHeight; estados.set(p, { puesta, anims: [], arriba: false }); p.classList.toggle('por-montar', !puesta); return; }
+      // lo que se verá al llegar al principio o al final no se quita para volver a ponerlo
+      const alPrincipio = r.top + y < suelo, alFinal = r.bottom - queda > techo;
+      const cabeAbajo = r.top < lineaAbajo || (sube && alPrincipio), cabeArriba = r.bottom > lineaArriba || (baja && alFinal);
+      if (!e.puesta) { if (cabeAbajo && cabeArriba) entra[+e.arriba].push({ p, r }); return; }
+      const porArriba = baja && !cabeArriba;
+      if (!porArriba && !(sube && !cabeAbajo)) return;
+      if (r.bottom > -60 && r.top < innerHeight + 60) sale[+porArriba].push({ p, r });
+      else { e.puesta = false; e.arriba = porArriba; acabada(p, e); }
     });
-    enCadena(monta, true);
-    enCadena(desmonta, false);
+    [false, true].forEach((arriba) => { enCadena(entra[+arriba], true, arriba); enCadena(sale[+arriba], false, arriba); });
   };
+
+  // Si algo crece o encoge (un detalle que se abre, una imagen que llega), se vuelve a medir
+  const vigia = new ResizeObserver(() => { olvidar(); if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; revisar('casi'); }); });
 
   const limpiar = () => {
     estados.forEach((e, p) => { e.anims.forEach((a) => a.cancel()); p.classList.remove('por-montar'); p.parentElement?.classList.remove('en-obras'); });
@@ -124,36 +157,42 @@
   const entrar = () => {
     const nueva = zonaActiva();
     limpiar();
+    olvidar();
     zona = nueva;
+    vigia.disconnect();
     if (!zona) return;
+    [...zona.children].forEach((h) => vigia.observe(h));
     ultimoY = carril().scrollTop;
-    const visibles = [];
-    piezas().map((p) => ({ p, r: p.getBoundingClientRect() })).forEach(({ p, r }) => {
+    const visibles = [], desdeWidget = root.classList.contains('mov-abrir') || root.classList.contains('mov-foto');
+    medidas(ultimoY).forEach(({ p, r }) => {
       if (!r.height) return;
-      estados.set(p, { puesta: false, anims: [] });
+      // la portada ya llega montada con la foto cuando se abre desde su widget (js/movimiento.js)
+      const puesta = desdeWidget && p.matches(PORTADA);
+      estados.set(p, { puesta, anims: [], arriba: false });
+      if (puesta) return;
       p.classList.add('por-montar');
       if (r.top < innerHeight) visibles.push({ p, r });
     });
     // si la ventana está creciendo desde su widget (js/movimiento.js), espera a que se aclare
-    enCadena(visibles, true, root.classList.contains('mov-abrir') || root.classList.contains('mov-foto') ? 260 : 40);
+    enCadena(visibles, true, false, desdeWidget ? 260 : 40);
   };
 
   document.addEventListener('DOMContentLoaded', () => {
     const d = device();
     if (!d) return;
-    let subido = 0, pausa = 0;
+    let tramo = 0, pausa = 0;   // píxeles seguidos en el mismo sentido: positivo, bajando
     document.addEventListener('scroll', (e) => {
       if (!zona || (e.target !== document && e.target !== zona)) return;
       clearTimeout(pausa);
-      pausa = setTimeout(() => { subido = 0; revisar('quieta'); }, 900);
+      pausa = setTimeout(() => { tramo = 0; revisar('quieta'); }, 900);
       if (pedido) return;
       pedido = requestAnimationFrame(() => {
         pedido = 0;
         if (!zona) return;
-        const y = carril().scrollTop;
-        subido = y < ultimoY ? subido + ultimoY - y : y > ultimoY ? 0 : subido;
+        const y = carril().scrollTop, paso = y - ultimoY;
         ultimoY = y;
-        revisar(subido > 3 ? 'sube' : 'baja');   // unos píxeles de margen para el temblor del dedo
+        if (paso) tramo = Math.sign(paso) === Math.sign(tramo) ? tramo + paso : paso;
+        revisar(tramo > 3 ? 'baja' : tramo < -3 ? 'sube' : 'casi');   // unos píxeles de margen para el temblor del dedo
       });
     }, { passive: true, capture: true });
     document.addEventListener('app:screenchange', () => { if (!d.classList.contains('is-home')) entrar(); });
@@ -165,8 +204,8 @@
       enInicio = ahora;
       if (ahora) { limpiar(); zona = null; } else if (!d.querySelector('.mockapp.is-open')) entrar();
     }).observe(d, { attributes: true, attributeFilter: ['class'] });
-    window.addEventListener('resize', () => requestAnimationFrame(() => revisar('quieta')));
-    document.addEventListener('click', () => setTimeout(() => revisar('baja'), 60));   // pestañas y detalles que se abren
+    window.addEventListener('resize', () => requestAnimationFrame(() => { olvidar(); revisar('quieta'); }));
+    document.addEventListener('click', () => setTimeout(() => { olvidar(); revisar('casi'); }, 60));   // pestañas y detalles que se abren
     // con el teclado, lo que recibe el foco tiene que estar puesto
     document.addEventListener('focusin', (e) => {
       const p = e.target.closest?.('.por-montar');

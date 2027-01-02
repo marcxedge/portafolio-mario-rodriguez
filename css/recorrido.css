@@ -41,7 +41,7 @@
 .recorrido button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* En móvil, por encima de la barra inferior del portafolio */
-@container device (max-width: 839.98px) { .device:not(.is-home):not(:has(> .mockapp.is-open)) > .recorrido { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
+@container device (max-width: 839.98px) { .device:not(.is-home):not(.con-app) > .recorrido { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
 /* Poco alto (teléfono en horizontal): más ancha y más baja */
 @media (max-height: 499px) { .recorrido { bottom: 8px; width: min(560px, calc(100% - 24px)); padding-block: 10px 8px; } .recorrido-cuerpo { min-height: 0; margin-top: 8px; } .recorrido-acciones { margin-top: 0; } }
 

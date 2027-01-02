@@ -285,7 +285,8 @@
 /* Barra del mismo color que la pantalla activa (blanca en tienda, gris agrupado
    en consola) y separador fino que solo aparece al desplazar, como en iOS */
 .device { --screen-bg: var(--store-bg, var(--bg)); }
-.device:has(:is(#experiencia, #habilidades, #contacto).is-active) { --screen-bg: var(--console-bg, var(--bg)); }
+.device.fondo-consola {   /* Trayectoria, Aptitudes y Contacto (js/app.js). Con :has() se recalculaba la página a cada cambio de clase */
+  --screen-bg: var(--console-bg, var(--bg)); }
 :root[data-platform="ios"] .device { background: var(--screen-bg); }
 :root[data-platform="ios"] .device .appbar {
   position: relative;
@@ -721,8 +722,8 @@ html body .device #inicio .app-block:first-child { padding-top: var(--sp-block);
 
 /* Encendido: la página entera (también la franja de gestos del navegador) va en negro
    desde el primer pintado, antes incluso de que cargue el JavaScript */
-html:has(#bootScreen:not(.is-off)),
-html:has(#bootScreen:not(.is-off)) body { background-color: #000 !important; }
+html.arranque,
+html.arranque body { background-color: #000 !important; }
 
 /* Icono flotante de desarrollo web junto a la foto: globo con cursor, en el color del texto */
 .photo-chip.chip-web { color: var(--text); }

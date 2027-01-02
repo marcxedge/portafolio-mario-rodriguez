@@ -284,7 +284,7 @@
 .chat-fab.is-saludo { width: var(--saludo); }
 .chat-fab.is-saludo .chat-fab-txt { opacity: 1; transition: opacity .3s .18s; }
 /* En las apps sueltas y en Mi CV no hay barra inferior: baja a la esquina y queda sobre la vista */
-.device:has(> .mockapp.is-open) > .chat-fab { --fab-y: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 13; }
+.device.con-app > .chat-fab { --fab-y: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 13; }
 html body .device .mock-body.mock-project { padding-bottom: 96px; }
 .chat-fab:hover { filter: brightness(1.06); }
 .chat-fab:active { transform: scale(.94); }

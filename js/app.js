@@ -69,7 +69,7 @@ function initBootScreen() {
   const boot = document.getElementById('bootScreen');
   if (!boot) return;
   setTimeout(() => boot.classList.add('is-on'), BOOT_ON_DELAY);
-  setTimeout(() => boot.classList.add('is-off'), BOOT_OFF_DELAY);
+  setTimeout(() => { boot.classList.add('is-off'); document.documentElement.classList.remove('arranque'); }, BOOT_OFF_DELAY);
 }
 
 /* Status bar above the screens: time and battery, visible in the home screen and inside the app */
@@ -475,6 +475,7 @@ function initAppTabs() {
       else t.removeAttribute('aria-current');
     });
 
+    document.querySelector('.device')?.classList.toggle('fondo-consola', ['experiencia', 'habilidades', 'contacto'].includes(id));
     if (reset) window.scrollTo(0, 0);
     if (updateHash) {
       try { history.replaceState(history.state, '', `#${id}`); } catch { /* ignore */ }
@@ -661,6 +662,7 @@ function initMockApps() {
     if (cleanup) cleanup();
     cleanup = null;
     wrap.classList.remove('is-open');
+    document.querySelector('.device')?.classList.remove('con-app');
     wrap.setAttribute('aria-hidden', 'true');
     // back button returns to the home screen
     document.querySelector('.device')?.classList.add('is-home');
@@ -685,6 +687,7 @@ function initMockApps() {
     cleanup = views[key](body) || null;
     document.dispatchEvent(new CustomEvent('mockapp:open', { detail: { key } }));
     wrap.classList.add('is-open');
+    document.querySelector('.device')?.classList.add('con-app');
     wrap.setAttribute('aria-hidden', 'false');
     // the sample app takes over the screen, so the home screen is hidden under it
     document.querySelector('.device')?.classList.remove('is-home');

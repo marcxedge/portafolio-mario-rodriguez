@@ -2,7 +2,8 @@
    LUZ Y PROFUNDIDAD (js/luz.js)
    ========================================================================== */
 /* Luz en el borde: un anillo de 2 px que solo se ve alrededor del ratón */
-.con-luz--ancla { position: relative; }
+/* inset: auto porque al dejar de ser estática despertarían los top/left que tuviera (la lista de trayectoria bajaba 76 px) */
+.con-luz--ancla { position: relative; inset: auto !important; }
 @media (hover: hover) and (pointer: fine) {
   .con-luz::after {
     content: ""; position: absolute; inset: 0; z-index: 3; box-sizing: border-box; padding: 2px; border-radius: inherit; pointer-events: none;

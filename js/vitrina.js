@@ -76,8 +76,11 @@
       pausa.setAttribute('aria-label', manual ? T().seguir : T().pausa);
       pausa.title = manual ? T().seguir : T().pausa;
     };
+    // Por las clases y no por la visibilidad real: mientras una app se abre, aún consta como oculta
+    const enPantalla = () => !document.querySelector('.device.is-home') && !!raiz.closest('.mockapp') === !!document.querySelector('.mockapp.is-open')
+      && (!!raiz.closest('.mockapp') || !!raiz.closest('.screen.is-active'));
     const marchar = () => {
-      const debe = !manual && visible && !encima && !document.hidden && raiz.isConnected && (raiz.checkVisibility?.({ visibilityProperty: true }) ?? true);
+      const debe = !manual && visible && !encima && !document.hidden && raiz.isConnected && enPantalla();
       if (!debe) { reloj?.pause(); return; }
       if (reloj) { reloj.play(); return; }
       reloj = filas[actual].barra.animate({ transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: DURACION, fill: 'both' });
@@ -94,6 +97,15 @@
       });
       mostrarPausa();
     };
+    // Las capturas se piden cuando la vitrina está cerca de verse, y solo la actual y sus vecinas
+    let cerca = !!op.grande;
+    const cargar = () => {
+      if (!cerca) return;
+      tels.forEach((b, k) => {
+        const foto = b.querySelector('img');
+        if (+b.style.getPropertyValue('--lejos') <= 2 && !foto.getAttribute('src')) foto.src = datos[k].img.getAttribute('src');
+      });
+    };
     const ir = (i) => {
       parar();
       actual = (i + N) % N;
@@ -108,9 +120,8 @@
         b.classList.toggle('es-oculta', lejos > 2);
         b.tabIndex = d ? -1 : 0;
         b.setAttribute('aria-hidden', String(lejos > 0));
-        const foto = b.querySelector('img');
-        if (lejos <= 2 && !foto.getAttribute('src')) foto.src = datos[k].img.getAttribute('src');
       });
+      cargar();
       filas.forEach(({ li, b }, k) => {
         li.classList.toggle('es-actual', k === actual);
         if (k === actual) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
@@ -171,9 +182,11 @@
       mostrarPausa();
       marchar();
     });
-    const io = op.grande ? null : new IntersectionObserver(([x]) => { visible = x.isIntersecting; marchar(); }, { threshold: .45 });
+    const io = op.grande ? null : new IntersectionObserver((l) => { visible = l.at(-1).isIntersecting; marchar(); }, { threshold: .45 });
     io?.observe(escena);
-    vivas.add({ raiz, marchar, textos, fin: () => { parar(); io?.disconnect(); } });
+    const ioCerca = op.grande ? null : new IntersectionObserver((l) => { if (!l.some((x) => x.isIntersecting)) return; cerca = true; cargar(); ioCerca.disconnect(); }, { rootMargin: '400px 0px' });
+    ioCerca?.observe(escena);
+    vivas.add({ raiz, marchar, textos, fin: () => { parar(); io?.disconnect(); ioCerca?.disconnect(); } });
 
     const api = { raiz, items, ir, aMano, actual: () => actual, marco: () => tels[actual].firstChild, tel: () => tels[actual] };
     ir(actual);
