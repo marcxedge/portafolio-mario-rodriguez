@@ -44,11 +44,6 @@
     const icono = b.querySelector('.lw-ico');
     return icono && getComputedStyle(b).flexDirection === 'column' ? icono : b;
   };
-  // En web el retrato lleva un marco con su fondo: viaja el marco entero
-  const imagen = (b) => {
-    const marco = b.querySelector('.lw-retrato');
-    return marco && getComputedStyle(marco).display !== 'contents' ? marco : b.querySelector('img');
-  };
   const medida = (n) => {
     const b = n.getBoundingClientRect();
     const esquina = getComputedStyle(n.matches('.lw-ico') ? n.querySelector('img') : n).borderTopLeftRadius;
@@ -106,7 +101,7 @@
     const b = boton(ultima);
     const el = b && pieza(b);
     if (!(e?.isTrusted || api.guiado) || !puede() || !el || (abrir && !aLaVista(medida(el)))) { cambiar(); return; }
-    (abrir ? abrirDesde : cerrarHacia)(el, imagen(b), ultima, cambiar);
+    (abrir ? abrirDesde : cerrarHacia)(el, b.querySelector('img'), ultima, cambiar);
   };
 
   // Prepara la limpieza y el "terminar ya" de una animación de ventana
@@ -142,7 +137,7 @@
 
   // ---------- El retrato ----------
   // Una sola foto que se transforma entre la ficha del inicio y la portada. Lleva dos capas: debajo, la foto
-  // como se ve en la ficha (redonda o difuminada); encima, una copia exacta de la de la portada, que aparece
+  // como se ve en la ficha (difuminada); encima, una copia exacta de la de la portada, que aparece
   // por el camino. Como en cada extremo es idéntica a la de verdad, al aterrizar no hay relevo que se note.
   const SUAVE = () => (ios() ? 'cubic-bezier(.32, .72, 0, 1)' : 'cubic-bezier(.3, 0, .1, 1)');
   const px = (v, lado) => (v.includes('%') ? (lado * parseFloat(v)) / 100 : parseFloat(v) || 0);
@@ -153,12 +148,7 @@
     f.alt = '';
     return f;
   };
-  const comoEnFicha = (pieza) => {
-    const conMarco = !pieza.matches('img');
-    const img = conMarco ? pieza.querySelector('img') : pieza;
-    const caja = dibujo(pieza), c = getComputedStyle(pieza);
-    return { caja, figura: conMarco ? img.getBoundingClientRect() : caja, radio: conMarco ? px(c.borderTopLeftRadius, caja.width) : null, fondo: conMarco ? c.backgroundColor : 'transparent', mascara: getComputedStyle(img) };
-  };
+  const comoEnFicha = (img) => { const caja = dibujo(img); return { caja, mascara: getComputedStyle(img) }; };
   // La de la portada se mide antes de que su pantalla desaparezca
   const comoEnPortada = (foto) => {
     const c = getComputedStyle(foto), T = foto.getBoundingClientRect();
@@ -170,18 +160,17 @@
     const todo = s.pon(capa('mov-retrato'));
     Object.assign(todo.style, { left: `${T.left}px`, top: `${T.top}px`, width: `${T.width}px`, height: `${T.height}px` });
     const salida = nodo('mov-retrato-capa', todo), llegada = nodo('mov-retrato-capa', todo);
-    salida.style.background = ficha.fondo;
     Object.assign(llegada.style, estilo);
     salida.style.padding = `${borde}px`;
+    llegada.style.borderRadius = `${radio}px`;
     const figuras = [salida, llegada].map((n) => {
       const f = copiaDe(foto);
       n.append(f);
       return f;
     });
     Object.assign(figuras[0].style, { maskImage: ficha.mascara.maskImage, maskComposite: ficha.mascara.maskComposite });
-    const radioFicha = ficha.radio === null ? radio : ficha.radio / k;
-    // Dónde cae la figura de la ficha, en las medidas de la portada
-    const fig = `translate(${(ficha.figura.left - ficha.caja.left) / k - borde}px, ${(ficha.figura.top - ficha.caja.top) / k - borde}px) scale(${ficha.figura.width / k / hueco})`;
+    // En la ficha la figura llena su hueco; en la portada el borde le quita unos píxeles
+    const fig = `translate(${-borde}px, ${-borde}px) scale(${T.width / hueco})`;
     const lugar = `translate(${ficha.caja.left - T.left}px, ${ficha.caja.top - T.top}px) scale(${k})`;
     return {
       todo, base: T,
@@ -189,8 +178,9 @@
       volar: (ida, duration) => {
         const op = { duration, easing: SUAVE(), fill: 'both', direction: ida ? 'normal' : 'reverse' };
         figuras.forEach((f) => f.animate({ transform: [fig, 'none'] }, op));
-        [salida, llegada].forEach((n) => n.animate({ borderRadius: [`${radioFicha}px`, `${radio}px`] }, op));
         llegada.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .12 }, { opacity: 1, offset: .7 }, { opacity: 1, offset: 1 }], { ...op, easing: 'linear' });
+        // la difuminada se va cuando la otra ya la tapa, para que no asome por sus esquinas
+        salida.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: .7 }, { opacity: 0, offset: .9 }, { opacity: 0, offset: 1 }], { ...op, easing: 'linear' });
         return todo.animate({ transform: [lugar, 'none'] }, { ...op });
       },
     };

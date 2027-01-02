@@ -269,9 +269,14 @@ html:root body .device .launcher :is(.lw, .home-widget, .launcher-search):focus-
 .lw-txt small { font-size: .75rem; line-height: 1.35; color: var(--text-dim); overflow-wrap: anywhere; }
 
 /* Ficha: quién es, y la entrada a Mi Portafolio */
+html:root[data-platform] body .device .launcher .lw-ficha { position: relative; overflow: hidden; }
+/* El marco no cuenta: el retrato, recortado, apoya en la esquina de la ficha */
+.lw-retrato { display: contents; }
+html:root[data-platform] .lw-ficha .lw-retrato > img { position: absolute; right: 0; bottom: 0; width: auto; height: 100%; aspect-ratio: 1; border-radius: 0; background: none; object-fit: contain; object-position: right bottom;
+  /* La foto está recortada en recto por los hombros: se desvanece por la izquierda y por abajo para fundirse con la tarjeta */
+  -webkit-mask: linear-gradient(to right, transparent, #000 32%), linear-gradient(to top, transparent, #000 30%); -webkit-mask-composite: source-in;
+  mask: linear-gradient(to right, transparent, #000 32%), linear-gradient(to top, transparent, #000 30%); mask-composite: intersect; }
 html:root body .device .launcher .lw-ficha { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
-.lw-ficha :is(.lw-retrato, .lw-retrato > img) { flex: none; width: 92px; height: 92px; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
-:root[data-platform="ios"] .lw-ficha :is(.lw-retrato, .lw-retrato > img) { border-radius: 22px; }
 .lw-ficha strong { font-size: 1.25rem; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
 :root[data-platform="ios"] .lw-ficha strong { font-weight: 700; letter-spacing: -.022em; }
 .lw-ficha .lw-txt > [data-i18n="launcher.role"] { font-size: .875rem; font-weight: 500; color: var(--accent-ink); }
@@ -326,8 +331,6 @@ html:root body .device .launcher .lw-app { display: grid; grid-template-columns:
   html:root[data-platform="ios"] body .device .launcher { gap: 16px; --w-radio: 24px; }
   html:root body .device .launcher :is(.lw, .home-widget, .launcher-search) { padding: 18px; }
   html:root body .device .launcher .lw-ficha { grid-column: span 2; grid-row: span 2; gap: 26px; padding: 26px 28px; }
-  .lw-ficha :is(.lw-retrato, .lw-retrato > img) { width: clamp(120px, 15cqw, 176px); height: clamp(120px, 15cqw, 176px); }
-  :root[data-platform="ios"] .lw-ficha :is(.lw-retrato, .lw-retrato > img) { border-radius: 38px; }
   .lw-ficha strong { font-size: 1.75rem; }
   .lw-ficha .lw-txt > [data-i18n="launcher.role"] { font-size: 1.0625rem; }
   .lw-ficha .lw-txt small { font-size: .8125rem; }
@@ -376,10 +379,7 @@ html:root body .device .launcher .lw-app { display: grid; grid-template-columns:
 
   /* Ficha: el retrato recortado apoya en la esquina, como en un widget de fotos */
   html:root[data-platform] body .device .launcher .lw-ficha { grid-column: 1 / -1; grid-row: auto; position: relative; align-items: stretch; overflow: hidden; }
-  html:root[data-platform] .lw-ficha .lw-retrato > img { position: absolute; right: 0; bottom: 0; width: clamp(54%, 31svh, 74%); height: auto; max-height: 96%; border-radius: 0; background: none; object-fit: contain; object-position: right bottom;
-    /* La foto está recortada en recto por los hombros: se desvanece por la izquierda y por abajo para fundirse con la tarjeta */
-    -webkit-mask: linear-gradient(to right, transparent, #000 32%), linear-gradient(to top, transparent, #000 30%); -webkit-mask-composite: source-in;
-    mask: linear-gradient(to right, transparent, #000 32%), linear-gradient(to top, transparent, #000 30%); mask-composite: intersect; }
+  html:root[data-platform] .lw-ficha .lw-retrato > img { width: clamp(54%, 31svh, 74%); height: auto; max-height: 96%; }
   html:root[data-platform] .lw-ficha .lw-txt { position: relative; flex: none; width: 52%; gap: 4px; }
   html:root[data-platform] .lw-ficha strong { font-size: clamp(1.2rem, 3.3svh, 1.8rem); }
   html:root[data-platform] .lw-ficha .lw-txt > [data-i18n="launcher.role"] { font-size: clamp(.8125rem, 1.9svh, 1rem); }

@@ -42,7 +42,7 @@
     const limite = (v) => Math.max(-1, Math.min(1, v)).toFixed(3);
     const inclinar = (zona) => {
       if (quieto.matches) return;
-      zona?.querySelectorAll('.lw-retrato, .photo-frame').forEach((n) => {
+      zona?.querySelectorAll('.lw-retrato > img, .photo-frame').forEach((n) => {
         const r = n.getBoundingClientRect();
         if (!r.width || r.bottom < 0) return;
         n.style.setProperty('--px', limite((x - r.left - r.width / 2) / (innerWidth * .45)));
@@ -56,7 +56,7 @@
     }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => {
       iluminar(null);
-      device.querySelectorAll('.lw-retrato, .photo-frame').forEach((n) => { n.style.removeProperty('--px'); n.style.removeProperty('--py'); });
+      device.querySelectorAll('.lw-retrato > img, .photo-frame').forEach((n) => { n.style.removeProperty('--px'); n.style.removeProperty('--py'); });
     });
   });
 })();

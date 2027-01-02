@@ -14,14 +14,10 @@
   .con-luz.lw-pref { --luz-color: #fff; }
 }
 
-/* Retrato del inicio (web): el fondo redondo se queda y la figura se mueve por delante.
-   En móvil el marco no cuenta: la foto se coloca sola en la esquina de la ficha */
-.lw-retrato { display: contents; }
-@container device (min-width: 840px) {
-  @media (min-height: 500px) {
-    .lw-retrato { display: block; flex: none; overflow: hidden; background: color-mix(in srgb, var(--text) 9%, var(--surface)); }
-    .lw-ficha .lw-retrato > img { display: block; width: 100%; height: 100%; border-radius: 0; background: none; scale: 1.06; translate: calc(var(--px, 0) * 5px) calc(2% + var(--py, 0) * 4px); transition: translate .3s ease-out; }
-  }
+/* Retrato del inicio (web): la figura se mueve un poco dentro de la ficha */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lw-ficha .lw-retrato > img { transform-origin: 50% 100%; scale: 1.03; translate: calc(var(--px, 0) * 7px) calc(var(--py, 0) * 4px + 3px); transition: translate .3s ease-out; }
+  html.mov-foto .lw-ficha .lw-retrato > img { transition: none; }
 }
 
 /* Retrato de la portada: se inclina hacia el ratón y las insignias flotan por delante */
