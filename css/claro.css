@@ -33,7 +33,7 @@
 }
 
 /* Las tarjetas se levantan del fondo */
-:root[data-theme="light"] .device :is(.stat-card, .value-card, .skill-card, .cert-card, .contact-card, .tl-list, .lw:not(.lw-app), .home-widget, .launcher-clock, .launcher-search) { box-shadow: var(--sombra); }
+:root[data-theme="light"] .device :is(.stat-card, .value-card, .skill-card, .cert-card, .contact-card, .tl-list, .lw:not(.lw-app), .home-widget, .launcher-search) { box-shadow: var(--sombra); }
 @media (min-width: 840px) { :root[data-theme="light"] .device .lw-app { box-shadow: var(--sombra); } }
 :root[data-theme="light"] body .device .launcher { --w-fondo: #FFFFFF !important; --w-sobre: color-mix(in srgb, var(--accent) 7%, #FFFFFF) !important; }
 

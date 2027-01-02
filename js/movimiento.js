@@ -80,7 +80,7 @@
     n.className = 'mov-icono';
     n.alt = '';
     n.setAttribute('aria-hidden', 'true');
-    Object.assign(n.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, padding: c.padding, borderRadius: c.borderRadius, background: c.backgroundColor, objectFit: c.objectFit, objectPosition: c.objectPosition });
+    Object.assign(n.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, padding: c.padding, borderRadius: c.borderRadius, background: c.backgroundColor, objectFit: c.objectFit, objectPosition: c.objectPosition, maskImage: c.maskImage, maskComposite: c.maskComposite });
     document.body.append(n);
     n.base = r;
     return n;

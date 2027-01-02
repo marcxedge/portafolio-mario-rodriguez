@@ -81,7 +81,7 @@
 <link rel="preload" href="assets/fonts/Roboto-latin-41ca6b7e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/MaterialSymbolsRounded-all-082fe083.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Una sola hoja (css/bundle.css), generada con node scripts/build-css.mjs a partir de css/*.css: edita css/*.css y vuelve a generarla. -->
-<link rel="stylesheet" href="css/bundle.css?v=24a6e604">
+<link rel="stylesheet" href="css/bundle.css?v=1d378359">
 <!-- Sin JavaScript: sin arranque ni escritorio; el portafolio se ve como una página normal y se puede leer entero -->
 <noscript>
 <style>
@@ -1450,6 +1450,18 @@ html body .device.is-home > .screens { display: block !important; }
         <span class="bat-text">100%</span>
         <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="20" height="10.8" rx="3"/><rect class="bat-fill" x="2.6" y="2.6" width="16" height="6.8" rx="1.5" fill="currentColor" stroke="none"/><rect x="21.6" y="4" width="2" height="4" rx="1" fill="currentColor" stroke="none"/></svg>
       </div>
+      <!-- Cabecera: la hora y la fecha, sin tarjeta, y Preferencias a su lado -->
+      <div class="lw-cabeza">
+        <div class="launcher-clock">
+          <div class="launcher-time" id="launcherTime"></div>
+          <div class="launcher-date" id="launcherDate"></div>
+        </div>
+        <!-- Preferencias: widget con lo que está puesto; abre una ventana con interfaz, idioma y tema (js/ajustes.js) -->
+        <button class="lw lw-pref" type="button" id="launcherSettings" aria-haspopup="dialog" data-preferencias>
+          <span class="material-symbols-rounded" aria-hidden="true">tune</span>
+          <span class="lw-txt"><strong data-i18n="ajustes.title">Preferencias</strong><small id="prefEstado"></small></span>
+        </button>
+      </div>
       <!-- Pantalla de inicio: una cuadrícula de widgets. La ficha es la puerta a Mi Portafolio y cada app
            tiene un solo widget, con su etapa -->
       <button class="lw lw-ficha" type="button" data-open-app>
@@ -1461,11 +1473,6 @@ html body .device.is-home > .screens { display: block !important; }
           <span class="lw-cta"><span data-i18n="launcher.open">Abrir Mi Portafolio</span><span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></span>
         </span>
       </button>
-      <!-- Reloj: "De un vistazo" en Android, widget de reloj en iOS -->
-      <div class="launcher-clock">
-        <div class="launcher-time" id="launcherTime"></div>
-        <div class="launcher-date" id="launcherDate"></div>
-      </div>
       <!-- Mi CV abre un visor al estilo Drive dentro del escritorio (cvView en js/app.js) -->
       <div class="launcher-widgets">
         <button class="app-icon home-widget" type="button" data-mock="cv">
@@ -1480,11 +1487,6 @@ html body .device.is-home > .screens { display: block !important; }
       <button class="launcher-search" type="button" data-guia-open>
         <svg class="marc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.300" y="4.300" width="11.400" height="17.200" rx="3.200"/><path d="M9.700 16.600q2.300 1.800 4.600 0"/><g fill="currentColor" stroke="none"><path d="M12 5.500C10.900 2.900 7.700 2.200 5.800 3.900 4.100 5.400 3.900 8.100 4.500 10.400c.3.900 1.200 1.200 1.700.500.5-.7.500-1.400.700-2.100 2.500-.4 4.400-1.600 5.100-3.300ZM12 5.500C13.100 2.900 16.300 2.200 18.200 3.900 19.900 5.400 20.100 8.100 19.500 10.400c-.3.900-1.200 1.200-1.700.500-.5-.7-.500-1.400-.700-2.100-2.500-.4-4.400-1.600-5.100-3.300Z"/><circle cx="9.800" cy="13" r="1.050"/><circle cx="14.200" cy="13" r="1.050"/></g></svg>
         <span><span data-guia-search>Pregúntale a Marc</span><small class="lw-sub" data-i18n="launcher.marcSub">Te guía por el portafolio</small></span>
-      </button>
-      <!-- Preferencias: widget con lo que está puesto; abre una ventana con interfaz, idioma y tema (js/ajustes.js) -->
-      <button class="lw lw-pref" type="button" id="launcherSettings" aria-haspopup="dialog" data-preferencias>
-        <span class="material-symbols-rounded" aria-hidden="true">tune</span>
-        <span class="lw-txt"><strong data-i18n="ajustes.title">Preferencias</strong><small id="prefEstado"></small></span>
       </button>
       <div class="lw-apps">
         <button class="lw lw-app" type="button" data-mock="tramo">
@@ -1538,7 +1540,7 @@ html body .device.is-home > .screens { display: block !important; }
 
 
 <script src="js/i18n.js?v=135"></script>
-<script src="js/movimiento.js?v=5"></script>
+<script src="js/movimiento.js?v=6"></script>
 <script src="js/main.js?v=95"></script>
 <script src="js/app.js?v=129"></script>
 <script src="js/platform.js?v=85"></script>
