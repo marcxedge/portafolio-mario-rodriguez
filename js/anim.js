@@ -38,7 +38,7 @@
     screen.style.setProperty('--dir', orden.indexOf(screen.id) < orden.indexOf(antes) ? -1 : 1);
     screen.classList.remove('anim-in');
     screen.querySelectorAll('.anim-stagger').forEach((n) => n.classList.remove('anim-stagger'));
-    restart(screen, 'anim-desliza');
+    if (!window.CONSTRUCCION) restart(screen, 'anim-desliza');   // si no, la sección se monta pieza a pieza (js/construccion.js)
     llenaBarras(screen);
   };
   const llenaBarras = (screen) => screen.querySelectorAll('.lang-fill').forEach((bar, k) => {
@@ -52,6 +52,7 @@
     const screen = document.querySelector('.screen.is-active');
     if (!screen) return;
     screen.classList.remove('anim-desliza');
+    if (window.CONSTRUCCION) { llenaBarras(screen); return; }
     restart(screen, 'anim-in');
 
     // Solo los bloques de primer nivel visibles sin hacer scroll

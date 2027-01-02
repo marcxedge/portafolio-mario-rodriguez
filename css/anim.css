@@ -116,3 +116,9 @@
   :root[data-platform="ios"][data-theme="light"] .seg-thumb { background: var(--card-bg); }
   .seg-thumb.no-anim { transition: none !important; }
 }
+
+/* Piezas que aún no han llegado a su sitio (js/construccion.js) */
+.por-montar { opacity: 0 !important; }
+@media print { .por-montar { opacity: 1 !important; } }
+/* En Apple, los separadores de Contacto son el fondo de la rejilla: no se enseña hasta que están todas las tarjetas */
+.device .contact-grid.en-obras { background: none !important; box-shadow: none !important; }

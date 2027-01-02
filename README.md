@@ -72,6 +72,7 @@ escritorio, y desde ahí se abren el portafolio y el resto de apps.
 │   ├── toggles.js         # Interruptores de interfaz, idioma y tema
 │   ├── ajustes.js         # Ventana de Preferencias
 │   ├── anim.js            # Animaciones al abrir cada pantalla
+│   ├── construccion.js    # Las secciones se montan al bajar y se desmontan al subir
 │   ├── luz.js             # Luz en los bordes y retrato con profundidad
 │   ├── vitrina.js         # Capturas de las apps dentro de un teléfono
 │   ├── recorrido.js       # Recorrido guiado de 30 segundos; enlace directo con ?recorrido=1
