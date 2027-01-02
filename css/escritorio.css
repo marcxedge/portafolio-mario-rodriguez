@@ -310,7 +310,6 @@ html:root body .device .launcher .lw-apps { display: contents; }
 html:root body .device .launcher .lw-app { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px 14px; align-items: center; align-content: space-between; }
 .lw-ico { position: relative; display: block; width: 40px; height: 40px; }
 .lw-ico > img { box-sizing: border-box; display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: contain; background: #fff; }
-.lw-ico > img:is([src*="icon-amobile"], [src*="icon-tesis"]) { padding: 6px; }
 .lw-ico > img:is([src*="icon-tramo"], [src*="icon-liftxto"]) { object-fit: cover; background: none; }
 :root[data-platform="ios"] .lw-ico > img { border-radius: 10px; }
 .device .lw-ico .app-badge { top: auto; bottom: -4px; right: -6px; width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--surface); }
@@ -369,7 +368,9 @@ html:root body .device .launcher .lw-app { display: grid; grid-template-columns:
   html:root[data-platform] body .device .launcher {
     grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(min-content, 1.75fr) minmax(min-content, 1fr) auto;
     align-content: stretch; gap: 12px; --w-radio: 26px;
-    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    /* los bordes respiran: 24 px en un móvil normal, algo menos en los muy estrechos o bajos */
+    --aire: clamp(16px, 6cqw, 24px);
+    padding: calc(clamp(14px, 2.8svh, 26px) + env(safe-area-inset-top, 0px)) calc(var(--aire) + env(safe-area-inset-right, 0px)) calc(clamp(14px, 2.8svh, 26px) + env(safe-area-inset-bottom, 0px)) calc(var(--aire) + env(safe-area-inset-left, 0px));
   }
   html:root[data-platform] body .device .launcher :is(.lw-ficha, .home-widget, .launcher-search) { padding: clamp(12px, 2.1svh, 20px); min-height: 0; }
 
@@ -394,7 +395,6 @@ html:root body .device .launcher .lw-app { display: grid; grid-template-columns:
   html:root[data-platform] body .device .launcher .lw-app { display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; min-height: 0; padding: 2px 0; border-radius: 16px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; }
   html:root[data-platform] .lw-app .lw-ico { width: clamp(48px, 7.4svh, 62px); height: clamp(48px, 7.4svh, 62px); }
   html:root[data-platform="ios"] .lw-app .lw-ico > img { border-radius: 23%; }
-  html:root[data-platform] .lw-app .lw-ico > img:is([src*="icon-amobile"], [src*="icon-tesis"]) { padding: 17%; }
   html:root[data-platform] .lw-app .lw-txt { flex: none; width: 100%; }
   html:root[data-platform] .lw-app strong { font-size: .75rem; font-weight: 500; }
   html:root[data-platform] .lw-app :is(.lw-txt small, .status-chip, .lw-etapas), html:root[data-platform] .device .lw-app .status-chip { display: none; }
